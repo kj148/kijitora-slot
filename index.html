@@ -5358,36 +5358,51 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const ctx = getAudioCtx(); if (!ctx) return;
       try {
         const now = ctx.currentTime;
-        // 1. 「シャッ！」鋭い金属フラッシュ・スイープノイズ
-        const nLen = Math.floor(ctx.sampleRate * 0.24);
+        // 1. 「シャッ！」鋭い金属ブレード・フラッシュノイズ（スマホスピーカーでも埋もれない音量感）
+        const nLen = Math.floor(ctx.sampleRate * 0.20);
         const nBuf = ctx.createBuffer(1, nLen, ctx.sampleRate);
         const ch = nBuf.getChannelData(0);
-        for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / nLen, 1.4);
+        for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / nLen, 1.35);
         const ns = ctx.createBufferSource(); ns.buffer = nBuf;
-        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.6;
-        bp.frequency.setValueAtTime(2200, now);
-        bp.frequency.exponentialRampToValueAtTime(6400, now + 0.08);
-        bp.frequency.exponentialRampToValueAtTime(3600, now + 0.22);
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.2;
+        bp.frequency.setValueAtTime(1600, now);
+        bp.frequency.exponentialRampToValueAtTime(6200, now + 0.065);
+        bp.frequency.exponentialRampToValueAtTime(3400, now + 0.19);
         const ng = ctx.createGain();
         ng.gain.setValueAtTime(0.001, now);
-        ng.gain.linearRampToValueAtTime(0.14, now + 0.012);
-        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+        ng.gain.linearRampToValueAtTime(0.34, now + 0.010);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.195);
         ns.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
-        ns.start(now); ns.stop(now + 0.24);
-        // 2. 「キィィーン！！」きらめく高音ブレード倍音
+        ns.start(now); ns.stop(now + 0.20);
+
+        // 2. 金属のエッジ立ち上がり（シャッ→キッ！）
+        const edge = ctx.createOscillator(), edgeFilt = ctx.createBiquadFilter(), edgeGain = ctx.createGain();
+        edge.type = "sawtooth";
+        edge.frequency.setValueAtTime(780, now);
+        edge.frequency.exponentialRampToValueAtTime(1975, now + 0.055);
+        edgeFilt.type = "bandpass"; edgeFilt.frequency.setValueAtTime(2400, now); edgeFilt.Q.value = 1.8;
+        edgeGain.gain.setValueAtTime(0.001, now);
+        edgeGain.gain.linearRampToValueAtTime(0.24, now + 0.012);
+        edgeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        edge.connect(edgeFilt); edgeFilt.connect(edgeGain); edgeGain.connect(ctx.destination);
+        edge.start(now); edge.stop(now + 0.15);
+
+        // 3. 「キィィーン！！」澄んでよく響く金属ブレード倍音
         const blades = [
-          { f0: 1320, f1: 2640, type: "triangle", peak: 0.11, dur: 0.42, delay: 0.015 },
-          { f0: 1985, f1: 3970, type: "sine",     peak: 0.095, dur: 0.44, delay: 0.025 },
-          { f0: 3135, f1: 3160, type: "sine",     peak: 0.068, dur: 0.48, delay: 0.055 }
+          { f0: 1180, f1: 1318.5, type: "triangle", peak: 0.24, dur: 0.64, delay: 0.032 },
+          { f0: 1820, f1: 1975.5, type: "sine",     peak: 0.19, dur: 0.66, delay: 0.038 },
+          { f0: 2420, f1: 2637.0, type: "sine",     peak: 0.16, dur: 0.70, delay: 0.044 },
+          { f0: 3136, f1: 3296.3, type: "sine",     peak: 0.11, dur: 0.62, delay: 0.052 }
         ];
         blades.forEach((b) => {
           const t = now + b.delay;
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = b.type;
           osc.frequency.setValueAtTime(b.f0, t);
-          osc.frequency.exponentialRampToValueAtTime(b.f1, t + 0.095);
+          osc.frequency.exponentialRampToValueAtTime(b.f1, t + 0.045);
           g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(b.peak, t + 0.014);
+          g.gain.linearRampToValueAtTime(b.peak, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(b.peak * 0.36, t + 0.20);
           g.gain.exponentialRampToValueAtTime(0.001, t + b.dur);
           osc.connect(g); g.connect(ctx.destination);
           osc.start(t); osc.stop(t + b.dur + 0.02);
@@ -8687,7 +8702,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       playPlasticClick(r);
       if (stoppedCountAfter === 2 && hasSevenReach) {
         playSevenReachShakiinSound();
-        vibrate(45);
+        vibrate(145);
       } else if (state.aimSevenActive && stoppedCountAfter === 2) {
         playAimSevenTenpaiSound();
         vibrate(45);
