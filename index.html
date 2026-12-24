@@ -2233,7 +2233,7 @@
     }
     .rescue-msg-overlay.mode-grow {
       display: flex;
-      animation: rescueSlowGrow 2.6s cubic-bezier(0.18, 0.85, 0.3, 1) forwards;
+      animation: rescueSlowGrow var(--rescue-dur, 2.6s) cubic-bezier(0.18, 0.85, 0.3, 1) forwards;
     }
     @keyframes rescueSlowGrow {
       0%   { opacity: 0; transform: scale(0.72); }
@@ -2243,7 +2243,7 @@
     }
     .rescue-msg-overlay.mode-pop {
       display: flex;
-      animation: rescuePopHold 2.6s cubic-bezier(0.16, 1.15, 0.3, 1) forwards;
+      animation: rescuePopHold var(--rescue-dur, 2.6s) cubic-bezier(0.16, 1.15, 0.3, 1) forwards;
     }
     @keyframes rescuePopHold {
       0%   { opacity: 0; transform: scale(0.62); }
@@ -3167,7 +3167,7 @@
 
     .cutin { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.52); pointer-events: none; contain: layout style paint; overflow: hidden; }
     .cutin.show { display: flex; animation: cutinPop var(--cutin-dur, 2.0s) ease forwards; }
-    .cutin.show.sticky-tap { pointer-events: auto; cursor: pointer; animation: cutinStickyIn 0.16s cubic-bezier(0.08, 0.96, 0.2, 1) forwards; }
+    .cutin.show.sticky-tap { pointer-events: auto; cursor: pointer; animation: cutinStickyIn 0.30s cubic-bezier(0.12, 0.92, 0.22, 1) forwards; }
     @keyframes cutinStickyIn { 0% { opacity: 0; transform: translate3d(100vw, 0, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
     .cutin-wrap { width: 100vw; max-width: 100vw; display: flex; flex-direction: column; gap: 0; will-change: transform, opacity; backface-visibility: hidden; }
     .cutin-type-banner, .cutin-text { display: none !important; }
@@ -3207,7 +3207,7 @@
     .cutin.chance-wedge.show .cutin-wrap { width: 100vw; max-width: 100vw; filter: drop-shadow(0 0 22px rgba(255, 209, 102, 0.85)); animation: shyunRect var(--cutin-dur, 2.0s) cubic-bezier(0.06, 0.96, 0.18, 1) forwards; }
     .cutin.chance-wedge.show .cutin-card { clip-path: none; border-radius: 0; border: none; }
     .cutin.chance-wedge.sticky-tap.show { background: rgba(0, 0, 0, 0.44); pointer-events: auto; cursor: pointer; animation: none; opacity: 1; }
-    .cutin.chance-wedge.sticky-tap.show .cutin-wrap { animation: cutinStickyIn 0.18s cubic-bezier(0.08, 0.96, 0.2, 1) forwards; }
+    .cutin.chance-wedge.sticky-tap.show .cutin-wrap { animation: cutinStickyIn 0.30s cubic-bezier(0.12, 0.92, 0.22, 1) forwards; }
     @keyframes shyunRect { 0% { opacity: 0; transform: translate3d(100vw, 0, 0); } 11% { opacity: 1; transform: translate3d(0, 0, 0); } 78% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(-100vw, 0, 0); } }
     @keyframes cutinPop { 0% { opacity: 0; transform: translate3d(100vw, 0, 0); } 11% { opacity: 1; transform: translate3d(0, 0, 0); } 82% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(-100vw, 0, 0); } }
 
@@ -7271,9 +7271,11 @@ const APP_VERSION = "v2026.12.22-r8.87";
 
     let zeroMedalRescueBusy = false;
     let rescueTimers = [];
+    let rescueOverlayHideTimer = null;
     function clearRescueSequence() {
       rescueTimers.forEach((t) => clearTimeout(t));
       rescueTimers = [];
+      if (rescueOverlayHideTimer) { clearTimeout(rescueOverlayHideTimer); rescueOverlayHideTimer = null; }
       zeroMedalRescueBusy = false;
       const ov = document.getElementById("rescueMsgOverlay");
       if (ov) ov.classList.remove("mode-grow", "mode-pop");
@@ -7282,12 +7284,16 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const ov = document.getElementById("rescueMsgOverlay");
       const tx = document.getElementById("rescueMsgText");
       if (!ov || !tx) return;
+      if (rescueOverlayHideTimer) { clearTimeout(rescueOverlayHideTimer); rescueOverlayHideTimer = null; }
       tx.textContent = text;
+      ov.style.setProperty("--rescue-dur", `${durationMs}ms`);
       ov.classList.remove("mode-grow", "mode-pop");
       void ov.offsetWidth;
       ov.classList.add(mode === "grow" ? "mode-grow" : "mode-pop");
-      const t = setTimeout(() => { ov.classList.remove("mode-grow", "mode-pop"); }, durationMs + 60);
-      rescueTimers.push(t);
+      rescueOverlayHideTimer = setTimeout(() => {
+        rescueOverlayHideTimer = null;
+        ov.classList.remove("mode-grow", "mode-pop");
+      }, durationMs + 60);
     }
     function checkZeroMedalRescue() {
       if (zeroMedalRescueBusy || state.credit > 0 || state.spinning.some(Boolean) || payoutTimer || betAnimTimer || betAnimRemain > 0 || activeLastChanceGame || activeBarMiniGame || barMiniGamePending) return;
@@ -7304,7 +7310,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         triggerFlash("rgba(255, 240, 140, 0.92)");
         playTone(660, 0.2, "triangle", 0.14);
         forceVibrate([120, 40, 160]);
-        showRescueOverlay("まずはこれ！！！！\n200枚だー！！！！", "pop", 2650);
+        showRescueOverlay("まずはこれ！！！！\n200枚だー！！！！", "pop", 3400);
         state.credit = 200;
         state.displayedCredit = 0;
         state.payout = 200;
@@ -7343,7 +7349,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           const doneTimer = setTimeout(() => { zeroMedalRescueBusy = false; }, 1400);
           rescueTimers.push(doneTimer);
         }, 18);
-      }, 2550);
+      }, 2620);
       rescueTimers.push(stage2Timer);
     }
     let payoutTimer = null;
@@ -7428,14 +7434,47 @@ const APP_VERSION = "v2026.12.22-r8.87";
     let cutinTimer = null;
     let cutinOnClose = null;
     let cutinOpenedAt = 0;
+    let cutinLoadSeq = 0;
+    const cutinPreloadedSet = new Set();
+    function preloadAllCutinsQuietly() {
+      const keys = ["cutinChance", "cutinAimKijitora", "cutinAimKuromitsu", "cutinAimParurun", "cutinBigKijitora", "cutinBigKuromitsu", "cutinBigParurun", "cutinReg"];
+      const urls = [];
+      const seen = new Set();
+      keys.forEach((k) => {
+        const list = getImagePool(k);
+        list.forEach((u) => {
+          if (typeof u === "string" && u && !u.startsWith("data:") && !seen.has(u) && !cutinPreloadedSet.has(u)) {
+            seen.add(u);
+            urls.push(u);
+          }
+        });
+      });
+      if (!urls.length) return;
+      let idx = 0;
+      const runNext = () => {
+        if (idx >= urls.length) return;
+        const url = urls[idx++];
+        const im = new Image();
+        im.decoding = "async";
+        const done = () => { cutinPreloadedSet.add(url); setTimeout(runNext, 40); };
+        im.onload = done;
+        im.onerror = done;
+        im.src = url;
+      };
+      const concurrency = Math.min(3, urls.length);
+      for (let c = 0; c < concurrency; c++) runNext();
+    }
     function pickThreeStepCutinSrc(charType) {
       const cfg = BIG_TYPES[charType] || BIG_TYPES.kijitora;
       return pickImageFromKey(cfg.cutinKey) || pickImageFromKey(cfg.aimCutinKey) || state.images[cfg.symbol] || pickImageFromKey("cutinChance") || state.images.big || "";
     }
     function hideCutin(invokeOnClose = false) {
+      cutinLoadSeq += 1;
       if (cutinTimer) { clearTimeout(cutinTimer); cutinTimer = null; }
       const cutinEl = document.getElementById("cutin");
       if (cutinEl) cutinEl.classList.remove("show", "chance-wedge", "sticky-tap", "aim-seven-mode", "last-chance-mode");
+      const img = document.getElementById("cutinImg");
+      if (img) img.style.visibility = "hidden";
       const cb = cutinOnClose;
       cutinOnClose = null;
       if (invokeOnClose && typeof cb === "function") cb();
@@ -7443,6 +7482,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
     function showCutin(typeBanner, imgKey, text, durationMs = 2000, singleHintOnly = false, isChanceWedge = false, stickyUntilTap = false, directSrc = "", onCloseCb = null) {
       const cutin = document.getElementById("cutin");
       hideCutin(false);
+      const mySeq = ++cutinLoadSeq;
       cutinOnClose = typeof onCloseCb === "function" ? onCloseCb : null;
       const effectiveSticky = !!stickyUntilTap;
       cutin.style.setProperty("--cutin-dur", `${durationMs}ms`);
@@ -7455,15 +7495,59 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const hintEl = cutin.querySelector(".cutin-tap-hint");
       if (hintEl) hintEl.textContent = text ? "▲ タップして3択スタート！ ▲" : "▲ 画面をさわると消えるよ ▲";
       const img = document.getElementById("cutinImg"), src = directSrc || getCutinSrc(imgKey);
-      if (src) { if (img.src !== src) img.src = src; img.style.display = "block"; } else img.style.display = "none";
-      void cutin.offsetWidth;
-      cutinOpenedAt = performance.now();
-      cutin.classList.add("show");
-      if (!effectiveSticky) cutinTimer = setTimeout(() => hideCutin(true), durationMs + 80);
+      const revealNow = () => {
+        if (mySeq !== cutinLoadSeq) return;
+        if (src) { img.style.display = "block"; img.style.visibility = "visible"; } else { img.style.display = "none"; }
+        void cutin.offsetWidth;
+        cutinOpenedAt = performance.now();
+        cutin.classList.add("show");
+        if (!effectiveSticky) cutinTimer = setTimeout(() => hideCutin(true), durationMs + 80);
+      };
+      if (!src) {
+        revealNow();
+        return;
+      }
+      if (img.dataset.loadedSrc === src && img.complete && img.naturalWidth > 0) {
+        revealNow();
+        return;
+      }
+      // 古いカットイン画像が一瞬でも残って二重に表示されないよう、新画像の読み込み完了後に表示する
+      img.style.visibility = "hidden";
+      img.removeAttribute("src");
+      img.dataset.loadedSrc = "";
+      let finished = false;
+      const finishLoad = () => {
+        if (finished) return;
+        finished = true;
+        if (mySeq !== cutinLoadSeq) return;
+        if (!src.startsWith("data:")) cutinPreloadedSet.add(src);
+        img.dataset.loadedSrc = src;
+        img.src = src;
+        revealNow();
+      };
+      const loader = new Image();
+      loader.onload = () => {
+        if (typeof loader.decode === "function") {
+          loader.decode().then(finishLoad, finishLoad);
+        } else {
+          finishLoad();
+        }
+      };
+      loader.onerror = finishLoad;
+      loader.src = src;
+      if (loader.complete && loader.naturalWidth > 0) {
+        if (typeof loader.decode === "function") {
+          loader.decode().then(finishLoad, finishLoad);
+        } else {
+          finishLoad();
+        }
+      } else {
+        setTimeout(finishLoad, 1200);
+      }
     }
     document.getElementById("cutin").addEventListener("click", () => {
       if (!document.getElementById("cutin").classList.contains("sticky-tap")) return;
-      if (performance.now() - cutinOpenedAt < 250) return;
+      if (performance.now() - cutinOpenedAt < 380) return;
       hideCutin(true);
     });
 
@@ -12215,6 +12299,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
       requestAnimationFrame(() => { measureSymbolHeight(); renderReels(); requestAnimationFrame(() => { measureSymbolHeight(); renderReels(); }); });
       requestAnimationFrame(tick);
+      setTimeout(preloadAllCutinsQuietly, 1500);
     }
     initApp();
   </script>
