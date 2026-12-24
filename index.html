@@ -2553,9 +2553,10 @@
     .rep-streak-lamps {
       position: absolute; top: 0px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: flex-end; justify-content: center; gap: 3.5px;
-      pointer-events: none; z-index: 4;
+      pointer-events: none; z-index: 4; overflow: visible;
     }
     .rep-mini-lamp {
+      position: relative; overflow: visible;
       width: 5.5px; height: 5.5px; border-radius: 50%; display: block;
       background: radial-gradient(circle at 35% 30%, rgba(148, 163, 184, 0.55), rgba(15, 23, 42, 0.88) 72%);
       border: 1px solid rgba(226, 232, 240, 0.42);
@@ -2579,6 +2580,41 @@
       border-color: #ffffff;
       box-shadow: 0 0 8px #fff6a1, 0 0 16px rgba(244, 114, 182, 0.95);
       animation: repMiniMaxSpark 0.34s ease-in-out infinite alternate;
+    }
+    .rep-mini-lamp.just-lit {
+      animation: repLampLitPop 0.36s cubic-bezier(0.18, 1.45, 0.32, 1) forwards;
+    }
+    @keyframes repLampLitPop {
+      0%   { filter: brightness(2.6); box-shadow: 0 0 14px #ffffff, 0 0 24px var(--rep-glow, #38bdf8); }
+      45%  { filter: brightness(1.7); }
+      100% { filter: brightness(1); }
+    }
+    .rep-gather-spark {
+      position: absolute; left: 50%; top: 50%;
+      width: 3.6px; height: 3.6px; border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, #ffffff 0%, var(--rep-c, #7dd3fc) 65%, transparent 100%);
+      box-shadow: 0 0 6px var(--rep-c, #38bdf8);
+      animation: repSparkGather 0.31s cubic-bezier(0.32, 0.04, 0.78, 1) forwards;
+    }
+    @keyframes repSparkGather {
+      0%   { opacity: 0; transform: translate(calc(-50% + var(--gx, 0px)), calc(-50% + var(--gy, 0px))) scale(0.45); }
+      28%  { opacity: 1; transform: translate(calc(-50% + var(--gx, 0px) * 0.72), calc(-50% + var(--gy, 0px) * 0.72)) scale(1.15); }
+      88%  { opacity: 1; transform: translate(-50%, -50%) scale(0.85); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+    }
+    .rep-gather-ring {
+      position: absolute; left: 50%; top: 50%;
+      width: 10px; height: 10px; border-radius: 50%;
+      pointer-events: none;
+      border: 1.4px solid var(--rep-c, #7dd3fc);
+      box-shadow: 0 0 8px var(--rep-c, #38bdf8);
+      animation: repRingGather 0.29s ease-in forwards;
+    }
+    @keyframes repRingGather {
+      0%   { opacity: 0.15; transform: translate(-50%, -50%) scale(3.4); }
+      75%  { opacity: 0.95; transform: translate(-50%, -50%) scale(0.75); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.25); }
     }
     @keyframes repMiniPulse { 0% { opacity: 0.78; filter: brightness(0.95); } 100% { opacity: 1; filter: brightness(1.3); } }
     @keyframes repMiniMaxSpark { 0% { opacity: 0.85; filter: brightness(1.05); } 100% { opacity: 1; filter: brightness(1.45); } }
@@ -6449,19 +6485,19 @@ const APP_VERSION = "v2026.12.22-r8.87";
       // ショップ一番下: 金赤青777 強制チケット
       const ticketCard = document.createElement("div");
       ticketCard.className = "shop-item ticket-card";
-      ticketCard.innerHTML = `<div class="shop-item-name">🌈 金赤青777 強制チケット（5,000枚）
-(劇薬ぷぺー⋯⋯w)</div><div class="shop-item-price">${GOLD_RED_BLUE_TICKET_PRICE.toLocaleString()} 枚 ／ 次の1回目で強制発動</div>`;
+      ticketCard.innerHTML = `<div class="shop-item-name">🌈 金赤青777 強制チケット
+(劇薬ぷぺー⋯⋯w)</div><div class="shop-item-price">メダル ${GOLD_RED_BLUE_TICKET_PRICE.toLocaleString()} 枚 ／ 次の1回目で強制発動</div>`;
       const ticketBtn = document.createElement("button");
       ticketBtn.className = "shop-item-btn";
       if (state.pendingGoldRedBlueTicket) {
         ticketBtn.textContent = "✅ 発動待ち（次のレバーで発動！）";
         ticketBtn.disabled = true;
       } else {
-        ticketBtn.textContent = "🌈 購入する（5,000枚）";
+        ticketBtn.textContent = "🌈 チケット購入";
         ticketBtn.addEventListener("click", () => {
           if (state.credit < GOLD_RED_BLUE_TICKET_PRICE) { showShopNotice("メダルがたりないぷぺー⋯⋯"); return; }
           state.shopBuyConfirmStage = 1;
-          state.pendingBuyItem = { id: "ticket_gold_red_blue_777", name: "🌈 金赤青777 強制チケット（5,000枚）", price: GOLD_RED_BLUE_TICKET_PRICE, isGoldRedBlueTicket: true };
+          state.pendingBuyItem = { id: "ticket_gold_red_blue_777", name: "🌈 金赤青777 強制チケット", price: GOLD_RED_BLUE_TICKET_PRICE, isGoldRedBlueTicket: true };
           document.getElementById("shopConfirmText").textContent = "ほんとに買うのかぷぺー？";
           document.getElementById("confirmShopBuyBtn").textContent = "買うぷぺー";
           document.getElementById("shopConfirmModal").classList.add("open");
@@ -6906,6 +6942,31 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
       applyNormalStageTheme();
     }
+    let prevRepLampStreak = 0;
+    const repLampGatherTimers = [null, null, null];
+    function triggerRepLampLightGather(dot, tier) {
+      if (!dot) return;
+      const color = tier >= 3 ? "#f9a8d4" : (tier === 2 ? "#fde047" : "#7dd3fc");
+      dot.style.setProperty("--rep-glow", color);
+      const ring = document.createElement("span");
+      ring.className = "rep-gather-ring";
+      ring.style.setProperty("--rep-c", color);
+      dot.appendChild(ring);
+      setTimeout(() => ring.remove(), 340);
+      const count = 7;
+      for (let k = 0; k < count; k++) {
+        const ang = (Math.PI * 2 * k) / count + (Math.random() - 0.5) * 0.35;
+        const dist = 16 + Math.random() * 9;
+        const sp = document.createElement("span");
+        sp.className = "rep-gather-spark";
+        sp.style.setProperty("--gx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
+        sp.style.setProperty("--gy", `${(Math.sin(ang) * dist).toFixed(1)}px`);
+        sp.style.setProperty("--rep-c", color);
+        sp.style.animationDelay = `${Math.round(Math.random() * 45)}ms`;
+        dot.appendChild(sp);
+        setTimeout(() => sp.remove(), 400);
+      }
+    }
     function syncHighProbLamp() {
       const lampEl = document.getElementById("highProbLamp"), countEl = document.getElementById("highProbCount");
       if (!lampEl || !countEl) return;
@@ -6914,13 +6975,48 @@ const APP_VERSION = "v2026.12.22-r8.87";
       lampEl.classList.toggle("is-lit", isBoostLamp || isCzLamp);
       countEl.textContent = isBoostLamp ? String(bigBoostTotal) : (isCzLamp ? String(state.czRemain) : "");
       const repStreak = state.mode === "BIG" ? 0 : Math.max(0, Number(state.repStreak || 0));
+      const animateNewIdx = (repStreak === prevRepLampStreak + 1 && repStreak >= 1 && repStreak <= 3) ? (repStreak - 1) : -1;
+      prevRepLampStreak = repStreak;
       for (let i = 0; i < 3; i++) {
         const dot = document.getElementById(`repLamp${i}`);
         if (!dot) continue;
         const on = repStreak > i;
-        dot.classList.toggle("is-on", on);
-        dot.classList.toggle("is-warm", on && repStreak === 2);
-        dot.classList.toggle("is-max", repStreak >= 3);
+        if (!on) {
+          if (repLampGatherTimers[i]) { clearTimeout(repLampGatherTimers[i]); repLampGatherTimers[i] = null; }
+          dot.classList.remove("is-on", "is-warm", "is-max", "just-lit");
+          continue;
+        }
+        if (i === animateNewIdx) {
+          if (repLampGatherTimers[i]) { clearTimeout(repLampGatherTimers[i]); repLampGatherTimers[i] = null; }
+          dot.classList.remove("is-on", "is-warm", "is-max", "just-lit");
+          triggerRepLampLightGather(dot, repStreak);
+          const expectedStreak = repStreak;
+          repLampGatherTimers[i] = setTimeout(() => {
+            repLampGatherTimers[i] = null;
+            const cur = state.mode === "BIG" ? 0 : Math.max(0, Number(state.repStreak || 0));
+            if (cur <= i) return;
+            dot.classList.add("is-on");
+            dot.classList.toggle("is-warm", cur === 2);
+            dot.classList.toggle("is-max", cur >= 3);
+            dot.classList.remove("just-lit");
+            void dot.offsetWidth;
+            dot.classList.add("just-lit");
+            setTimeout(() => dot.classList.remove("just-lit"), 380);
+            if (expectedStreak >= 2) {
+              for (let j = 0; j < i; j++) {
+                const prevDot = document.getElementById(`repLamp${j}`);
+                if (prevDot) {
+                  prevDot.classList.toggle("is-warm", cur === 2);
+                  prevDot.classList.toggle("is-max", cur >= 3);
+                }
+              }
+            }
+          }, 270);
+        } else if (!repLampGatherTimers[i]) {
+          dot.classList.add("is-on");
+          dot.classList.toggle("is-warm", repStreak === 2);
+          dot.classList.toggle("is-max", repStreak >= 3);
+        }
       }
     }
 
