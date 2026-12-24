@@ -4325,7 +4325,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "runnerKuroAct1": "./assets/runnerKuroAct1.webp",
       "runnerKuroAct2": "./assets/runnerKuroAct2.webp",
       "runnerParuRunR1": "./assets/runnerParuRunR1.webp",
-      "runnerParuRunR2": "./assets/runnerParuRunR2.webp",
+      "runnerParuRunR2": "./assets/runnerParuRunR2.webp?v=2",
       "runnerParuRunL1": "./assets/runnerParuRunL1.webp",
       "runnerParuRunL2": "./assets/runnerParuRunL2.webp",
       "runnerParuAct1": "./assets/runnerParuAct1.webp",
@@ -5547,6 +5547,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           delete merged[oldK];
         }
       });
+      if (merged.runnerParuRunR2 === "./assets/runnerParuRunR2.webp") merged.runnerParuRunR2 = "./assets/runnerParuRunR2.webp?v=2";
       return merged;
     }
     function probeImage(url) { return new Promise((resolve) => { const img = new Image(); img.onload = () => resolve(url); img.onerror = () => resolve(null); img.src = url; }); }
@@ -6662,13 +6663,48 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "チャンスの予感がするよーっ！",
       "狙ってこー！キテるよ〜っ✨"
     ];
+    const CHIBI_RUNNER_SPEECH = {
+      kijitora: [
+        "ぴょんぴょんっ！きじとらー見参にゃー！⚡",
+        "わーい！いっぱい回してねっ🌟",
+        "ぴょーん！なんか良いことありそー！✨",
+        "ねこパワー充電中〜っ！⚡",
+        "きじとらーも応援してるよーっ！🔥"
+      ],
+      kuromitsu: [
+        "やっほー♪ くろみっちゃん参上〜💖",
+        "おつかれさまっ！スイーツ休憩しよ🍰",
+        "ふふっ、見ててね〜？ウィンクっ✨",
+        "今日もキマってるでしょ〜♪💖",
+        "甘いもの食べたら大当たりかも〜🍰✨"
+      ],
+      parurun: [
+        "ぷしゅっ…ふぅ、一杯やろっか🍺",
+        "ごくごく…うまっ！さ、回そーっ🍺✨",
+        "ちょっと一息いれてくね〜♪",
+        "カンパーイ！大当たりに乾杯っ🍺🔥",
+        "おつかれっ！のど潤してから勝負だね✨"
+      ],
+      pupe: [
+        "ぷぺー…ここに座るぷぺー…💜",
+        "じーっ…当たるところ見てるぷぺー✨",
+        "ぺたんっ…おやつの時間まだぷぺー？💜",
+        "ぷぺーも一緒に応援してるぷぺー🌟",
+        "のんびり回していいぷぺー…♪"
+      ]
+    };
+    let headerSpeechDismissOnTap = false;
+    let headerSpeechShownAt = 0;
     function hideHeaderSpeechBubble() {
+      headerSpeechDismissOnTap = false;
       if (headerSpeechTimer) { clearTimeout(headerSpeechTimer); headerSpeechTimer = null; }
       const b = document.getElementById("headerSpeechBubble");
       if (b) b.classList.remove("show", "hot", "from-left", "from-right");
     }
-    function showHeaderSpeechBubble(text, side = null, isHot = false) {
-      if (state.mode === "BIG" || normalizeRenStockCount(state.oneGameRenStock) > 0 || state.oneGameRenLaunching) return;
+    function showHeaderSpeechBubble(text, side = null, isHot = false, opts = null) {
+      const optObj = (opts && typeof opts === "object") ? opts : {};
+      const allowInBig = !!optObj.allowInBig;
+      if (!allowInBig && (state.mode === "BIG" || normalizeRenStockCount(state.oneGameRenStock) > 0 || state.oneGameRenLaunching)) return;
       const b = document.getElementById("headerSpeechBubble");
       if (!b || !text) return;
       const useSide = side === "left" || side === "right" ? side : (Math.random() < 0.5 ? "left" : "right");
@@ -6678,6 +6714,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
       if (isHot) b.classList.add("hot");
       void b.offsetWidth;
       b.classList.add("show");
+      headerSpeechDismissOnTap = !!optObj.dismissOnTap;
+      headerSpeechShownAt = performance.now();
       const faceEl = document.getElementById(useSide === "left" ? "faceLeft" : "faceRight");
       if (faceEl) {
         faceEl.classList.remove("bounce");
@@ -6686,6 +6724,11 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
       if (headerSpeechTimer) { clearTimeout(headerSpeechTimer); headerSpeechTimer = null; }
     }
+    document.addEventListener("pointerdown", () => {
+      if (!headerSpeechDismissOnTap) return;
+      if (performance.now() - headerSpeechShownAt < 280) return;
+      hideHeaderSpeechBubble();
+    }, true);
     function spawnNormalIconDrop(level, focusBigType = null) {
       const allIcons = ["⚡\uFE0F", "🍰", "🍺"];
       const focusIcon = focusBigType === "kuromitsu" ? "🍰" : (focusBigType === "parurun" ? "🍺" : (focusBigType === "kijitora" ? "⚡\uFE0F" : null));
@@ -10962,6 +11005,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const EXIT_MS = Math.max(750, Math.min(2400, Math.round(exitDist / 0.115)));
       const TOTAL_MS = RUN_MS + ACT_TOTAL_MS + EXIT_MS;
       const t0 = performance.now();
+      let runnerStopSpoken = false;
 
       const stepFrame = (now) => {
         if (!chibiRunnerActive) return;
@@ -10984,6 +11028,18 @@ const APP_VERSION = "v2026.12.22-r8.87";
           if (now - lastDustTs > 230) { lastDustTs = now; spawnDust(x); }
         } else if (el < RUN_MS + ACT_TOTAL_MS) {
           x = stopX;
+          if (!runnerStopSpoken) {
+            runnerStopSpoken = true;
+            if (normalizeRenStockCount(state.oneGameRenStock) <= 0 && !state.oneGameRenLaunching) {
+              const isHotNow = state.mode === "BIG" || (state.czRemain || 0) > 0 || state.bonusStock === "BIG" || state.normalStage === "night" || state.normalStage === "milkyway";
+              const ownLines = CHIBI_RUNNER_SPEECH[prof.id] || HEADER_SPEECH_CASUAL;
+              const useOwn = Math.random() < 0.55;
+              const pool = useOwn ? ownLines : (isHotNow && Math.random() < 0.5 ? HEADER_SPEECH_HOT : HEADER_SPEECH_CASUAL);
+              const line = pool[Math.floor(Math.random() * pool.length)] || ownLines[0];
+              const speechSide = (stopX + actorW * 0.5) < (w * 0.5) ? "left" : "right";
+              showHeaderSpeechBubble(line, speechSide, isHotNow && !useOwn, { allowInBig: true, dismissOnTap: true });
+            }
+          }
           const at = el - RUN_MS;
           const beatIdx = Math.min(ACT_COUNT - 1, Math.floor(at / ACT_EACH_MS));
           const bp = (at % ACT_EACH_MS) / ACT_EACH_MS;
