@@ -1517,41 +1517,50 @@
     }
     .title-xmas-bubble {
       position: absolute;
-      left: var(--xmas-left, 8px);
-      top: var(--xmas-top, 34%);
+      left: var(--xmas-left, 6px);
+      top: var(--xmas-top, 31%);
+      max-width: min(49vw, 198px);
       z-index: 9;
       pointer-events: none;
-      padding: 7px 11px;
-      border-radius: 16px;
+      padding: 6px 9px;
+      border-radius: 15px;
       background: linear-gradient(180deg, #fffdf7 0%, #fff4e6 100%);
       border: 2.5px solid #dc2626;
       box-shadow: 0 0 0 2px #fde047, 0 6px 18px rgba(0, 0, 0, 0.36), 0 0 18px rgba(254, 240, 138, 0.65);
       color: #991b1b;
-      font-size: clamp(0.66rem, 3.0vw, 0.82rem);
+      font-size: clamp(0.60rem, 2.65vw, 0.76rem);
       font-weight: 900;
-      line-height: 1.32;
+      line-height: 1.28;
       text-align: center;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: keep-all;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
       animation: xmasBubbleFloat 2.4s ease-in-out infinite alternate;
     }
-    .title-xmas-bubble::before {
-      content: "";
-      position: absolute;
-      right: -13px;
-      top: 44%;
-      border: 7px solid transparent;
-      border-left-color: #dc2626;
-      transform: rotate(-8deg);
+    .title-xmas-bubble .xmas-line-1 { display: block; }
+    .title-xmas-bubble .xmas-line-2 {
+      display: block;
+      margin-top: 3px;
+      padding-top: 3px;
+      border-top: 1.5px dashed rgba(220, 38, 38, 0.32);
+      color: #b91c1c;
+      font-size: clamp(0.62rem, 2.75vw, 0.79rem);
     }
-    .title-xmas-bubble::after {
-      content: "";
+    .title-xmas-bubble .xmas-loud {
+      display: block;
+      font-size: 0.86em;
+      color: #d97706;
+      letter-spacing: 0.02em;
+    }
+    .title-xmas-bubble .xmas-tail-svg {
       position: absolute;
-      right: -9px;
-      top: 44%;
-      border: 6px solid transparent;
-      border-left-color: #fffaf0;
-      transform: rotate(-8deg);
+      right: -17px;
+      top: 56%;
+      width: 20px;
+      height: 22px;
+      transform: translateY(-50%);
+      overflow: visible;
+      pointer-events: none;
     }
     @keyframes xmasBubbleFloat {
       0%   { transform: translateY(0px) rotate(-1.5deg); }
@@ -3807,7 +3816,7 @@
     <button class="maid-hitbox" id="hitEarRight" type="button" aria-label="耳" style="left:82%;top:24%;width:15%;height:15%;"></button>
     <button class="maid-hitbox" id="hitHairLeft" type="button" aria-label="髪" style="left:2%;top:31%;width:22%;height:24%;display:none;pointer-events:none;"></button>
     <button class="maid-hitbox" id="hitElbowLeft" type="button" aria-label="左肘" style="left:0%;top:78%;width:21%;height:18%;"></button>
-    <div class="title-xmas-bubble" id="titleXmasBubble" aria-label="くろみっちゃんー！メリークリスマス">くろみっちゃんー！<br>メリークリスマス🎄🌟🍣</div>
+    <div class="title-xmas-bubble" id="titleXmasBubble" aria-label="くろみっちゃんー！メリークリスマス！クリスマスプレゼントだよ！！！"><span class="xmas-line-1">くろみっちゃんー！<br>メリークリスマス🎄🎅🌟🍣</span><span class="xmas-line-2">クリスマスプレゼントだよ！！！<span class="xmas-loud">(クソデカボイス)</span></span><svg class="xmas-tail-svg" viewBox="0 0 22 22" aria-hidden="true"><path d="M1,4 L18,11 L1,18" fill="none" stroke="#fde047" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M1,4 L18,11 L1,18" fill="#fff8ee" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="4.8" width="7" height="12.4" fill="#fff8ee"/></svg></div>
     <div class="title-logo-outer" id="titleLogoBtn">きじとらーすろっと🌟</div>
     <div class="title-gag-toast" id="titleGagToast"></div>
     <div class="title-card maid-menu-board">
@@ -5957,8 +5966,13 @@ const APP_VERSION = "v2026.12.22-r8.87";
       screen.style.setProperty("--logo-top", "10px");
       screen.style.setProperty("--logo-left", "0px");
       screen.style.setProperty("--logo-scale", "1");
-      const xmasLeft = Math.max(6, Math.min(vw - 178, ox + 0.11 * rw));
-      const xmasTop = Math.max(52, Math.min(top - 64, oy + 0.345 * rh));
+      const xmasEl = document.getElementById("titleXmasBubble");
+      const bh = (xmasEl && xmasEl.offsetHeight > 20) ? xmasEl.offsetHeight : 82;
+      const bw = (xmasEl && xmasEl.offsetWidth > 40) ? xmasEl.offsetWidth : 186;
+      const mouthX = ox + 0.48 * rw;
+      const mouthY = oy + 0.372 * rh;
+      const xmasLeft = Math.max(6, Math.min(vw - bw - 18, mouthX - bw - 16));
+      const xmasTop = Math.max(52, Math.min(top - bh - 10, mouthY - bh * 0.56));
       screen.style.setProperty("--xmas-left", `${xmasLeft.toFixed(1)}px`);
       screen.style.setProperty("--xmas-top", `${xmasTop.toFixed(1)}px`);
     }
