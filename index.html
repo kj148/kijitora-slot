@@ -7691,7 +7691,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
     }
     function betMax() {
-      closeDiffHistoryRail(); closeDistancePopup(); hideHeaderSpeechBubble();
+      closeDiffHistoryRail(); closeDistancePopup();
       const btn = document.getElementById("betBtn");
       btn?.classList.add("pressed");
       setTimeout(() => btn?.classList.remove("pressed"), 110);
@@ -8223,7 +8223,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         const isHotBubbleCtx = f === "BIG" || f === "REG" || f === "WATERMELON" || f === "CHERRY" || (state.czRemain || 0) > 0 || state.bonusStock === "BIG" || state.normalStage === "night" || state.normalStage === "milkyway";
         if (isHotBubbleCtx && Math.random() < 0.55) {
           showHeaderSpeechBubble(HEADER_SPEECH_HOT[Math.floor(Math.random() * HEADER_SPEECH_HOT.length)], null, true);
-        } else if (!isHotBubbleCtx && Math.random() < 0.16) {
+        } else if (!isHotBubbleCtx && Math.random() < 0.33) {
           showHeaderSpeechBubble(HEADER_SPEECH_CASUAL[Math.floor(Math.random() * HEADER_SPEECH_CASUAL.length)], null, false);
         }
       }
@@ -8487,7 +8487,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       return baseCands[Math.floor(Math.random() * baseCands.length)];
     }
     function stopReel(r) {
-      closeDiffHistoryRail(); closeDistancePopup(); hideHeaderSpeechBubble();
+      closeDiffHistoryRail(); closeDistancePopup();
       if (activeLastChanceGame) {
         handleLastChanceChoice(r);
         return;
@@ -11096,14 +11096,24 @@ const APP_VERSION = "v2026.12.22-r8.87";
       [0, 1, 2].forEach((i) => {
         document.getElementById(`barChoice${i}`)?.addEventListener("click", () => handleBarMiniGameChoice(i));
       });
-      const onFaceTap = () => {
+      let lastFaceTapSpeech = "";
+      const onFaceTap = (side) => {
         const mood = state.mode === "BIG" ? "big" : (state.spinning.some(Boolean) ? "spin" : ["idle", "chance", "win"][Math.floor(Math.random() * 3)]);
         setChibiFaces(mood);
         playTone(720, 0.06, "triangle", 0.06);
         vibrate(18);
+        if (state.mode !== "BIG" && normalizeRenStockCount(state.oneGameRenStock) <= 0 && !state.oneGameRenLaunching) {
+          const isHotCtx = (state.czRemain || 0) > 0 || state.bonusStock === "BIG" || state.normalStage === "night" || state.normalStage === "milkyway";
+          const useHot = isHotCtx && Math.random() < 0.45;
+          const pool = useHot ? HEADER_SPEECH_HOT : HEADER_SPEECH_CASUAL;
+          const filtered = pool.length > 1 ? pool.filter((s) => s !== lastFaceTapSpeech) : pool;
+          const line = filtered[Math.floor(Math.random() * filtered.length)] || pool[0];
+          lastFaceTapSpeech = line;
+          showHeaderSpeechBubble(line, side, useHot);
+        }
       };
-      document.getElementById("faceLeft")?.addEventListener("click", onFaceTap);
-      document.getElementById("faceRight")?.addEventListener("click", onFaceTap);
+      document.getElementById("faceLeft")?.addEventListener("click", () => onFaceTap("left"));
+      document.getElementById("faceRight")?.addEventListener("click", () => onFaceTap("right"));
       const starLamp = document.getElementById("highProbLamp");
       if (starLamp) {
         const GROW_MS = 5200;
