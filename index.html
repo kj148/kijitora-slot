@@ -3941,7 +3941,7 @@
   </main>
 
   <section class="below-fold">
-    <div class="below-title">▼ 設定・セーブ・保存メニュー</div>
+    <div class="below-title">▼ 設定・セーブ（✨オートセーブON）</div>
     <div class="bottom-controls">
       <button class="util-btn" id="soundBtn">🔊 音声: ON</button>
       <button class="util-btn" id="vibeBtn">📳 バイブ: ON</button>
@@ -4971,6 +4971,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           state.bigAddBoostActive = false;
           applyBigTheme();
           updateHUD();
+          autoSaveActiveSlot();
           triggerBigShake();
           playBigStartVoice();
           scheduleBonusStartAfterSevenBanner(LAST_CHANCE_GAMES, `${(BIG_TYPES[state.bigType] || BIG_TYPES.kijitora).shortName} 引き戻し ${LAST_CHANCE_GAMES}ゲーム！！`, 100, "🌟すたーと！！🌟");
@@ -4996,6 +4997,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           state.pendingRenAfterResult = normalizeRenStockCount(state.oneGameRenStock);
           applyBigTheme();
           updateHUD();
+          autoSaveActiveSlot();
           runBigEndAfterglow();
         }, 1800);
       }
@@ -5855,17 +5857,42 @@ const APP_VERSION = "v2026.12.22-r8.87";
     }
 
     function loadSaves() { try { const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); if (Array.isArray(raw) && raw.length >= 2) return [raw[0] || null, raw[1] || null]; } catch (_) {} return [null, null]; }
-    function writeSaves(slots) { try { localStorage.setItem(SAVE_KEY, JSON.stringify([slots[0] || null, slots[1] || null])); } catch (_) {} }
-    function saveToSlot(slotIdx) {
+    function writeSaves(slots) {
+      const serialized = JSON.stringify([slots[0] || null, slots[1] || null]);
+      try {
+        localStorage.setItem(SAVE_KEY, serialized);
+        return true;
+      } catch (_) {
+        try {
+          localStorage.setItem(PREF_KEY, JSON.stringify(buildConfigBundle(false)));
+          localStorage.setItem(SAVE_KEY, serialized);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+    }
+    function saveToSlot(slotIdx, silent = false) {
       const idx = slotIdx === 1 ? 1 : 0;
       const slots = loadSaves();
       slots[idx] = { savedAt: new Date().toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }), savedTs: Date.now(), credit: state.credit, totalSpins: state.totalSpins, bigCount: state.bigCount, bigSessionCount: state.bigSessionCount, regCount: state.regCount, oneGameRenCount: state.oneGameRenCount, maxWin: state.maxWin, diffCount: state.diffCount, mode: state.mode, bigType: state.bigType, bigRemain: state.bigRemain, bigTotalPay: state.bigTotalPay, czRemain: state.czRemain, ceilingSpins: state.ceilingSpins, bigAddBoostPending: normalizeBoostStock(state.bigAddBoostPending), bigAddBoostActive: state.bigAddBoostActive, bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, ownedShopIds: state.ownedShopIds, ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit, spinHistory: (state.spinHistory || []).slice(0, 60), stats: state.stats };
-      writeSaves(slots);
+      const ok = writeSaves(slots);
       state.activeSlot = idx;
       try { localStorage.setItem(LAST_SLOT_KEY, String(idx)); } catch (_) {}
       persistBundleToStorage();
-      renderSaveSlots();
+      if (!silent) renderSaveSlots();
+      return ok;
     }
+    function autoSaveActiveSlot() {
+      const titleEl = document.getElementById("titleScreen");
+      if (!titleEl || !titleEl.classList.contains("hidden")) return false;
+      const idx = state.activeSlot === 1 ? 1 : 0;
+      const existing = loadSaves()[idx];
+      if (!existing && state.totalSpins === 0 && state.credit === 50 && state.bigCount === 0 && state.regCount === 0) return false;
+      return saveToSlot(idx, true);
+    }
+    window.addEventListener("pagehide", () => { autoSaveActiveSlot(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") autoSaveActiveSlot(); });
     function getLatestSavedSlotIndex() {
       try {
         const raw = localStorage.getItem(LAST_SLOT_KEY);
@@ -7346,6 +7373,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
             startBigBonus();
           }
           updateHUD();
+          autoSaveActiveSlot();
           const doneTimer = setTimeout(() => { zeroMedalRescueBusy = false; }, 1400);
           rescueTimers.push(doneTimer);
         }, 18);
@@ -7359,7 +7387,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const creditEl = document.getElementById("credit"), payoutEl = document.getElementById("payout");
       payoutEl.textContent = String(state.remainingPayout);
       payoutEl.classList.toggle("countdown", amount > 0);
-      if (amount <= 0) { applyMedalText(creditEl, state.credit); creditEl.classList.remove("counting"); syncShopButtonVisibility(); if (onDone) onDone(); else checkZeroMedalRescue(); return; }
+      if (amount <= 0) { applyMedalText(creditEl, state.credit); creditEl.classList.remove("counting"); syncShopButtonVisibility(); autoSaveActiveSlot(); if (onDone) onDone(); else checkZeroMedalRescue(); return; }
       creditEl.classList.add("counting");
       const intervalMs = customIntervalMs || (amount >= 100 ? 52 : 68);
       payoutTimer = setInterval(() => {
@@ -7375,6 +7403,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           payoutEl.classList.remove("countdown"); creditEl.classList.remove("counting");
           state.displayedCredit = state.credit; applyMedalText(creditEl, state.displayedCredit);
           syncShopButtonVisibility();
+          autoSaveActiveSlot();
           if (onDone) onDone(); else checkZeroMedalRescue();
         }
       }, intervalMs);
@@ -7893,6 +7922,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           state.bigAddBoostPending = 0; state.bigAddBoostActive = false;
           state.cockpitTransformed = true;
           applyBigTheme(); updateHUD();
+          autoSaveActiveSlot();
           requestAnimationFrame(() => { measureSymbolHeight(); buildStrips(); });
           scheduleBonusStartAfterSevenBanner(SUPER_BIG_GAMES, "🌈 金赤青 80ゲーム BIG！！", 1150);
           startPayoutTransfer(150);
@@ -8976,6 +9006,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
       if (state.oneGameRenLaunching) state.oneGameRenLaunching = false;
       updateHUD();
+      autoSaveActiveSlot();
       if (regHitNow && (prevMode === "NORMAL" || prevMode === "BIG")) {
         if (barMiniGameCutinTimer) { clearTimeout(barMiniGameCutinTimer); barMiniGameCutinTimer = null; }
         if (barMiniGameStartTimer) { clearTimeout(barMiniGameStartTimer); barMiniGameStartTimer = null; }
@@ -9001,6 +9032,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
             showWinMai(barMedals, false, prevMode === "BIG" ? `🎰 BAR ${correctCount}/3 +${barMedals}枚 & +10ゲーム！` : `🎰 BAR ${correctCount}/3 +${barMedals}枚！`);
             document.getElementById("winMaiPopup")?.classList.add("bar-result-big");
             updateHUD();
+            autoSaveActiveSlot();
             startPayoutTransfer(barMedals);
           });
         };
@@ -11505,7 +11537,10 @@ const APP_VERSION = "v2026.12.22-r8.87";
         persistBundleToStorage();
         playTone(720, 0.05, "triangle", 0.05);
       });
-      document.getElementById("quickSaveBtn").addEventListener("click", () => { saveToSlot(state.activeSlot); alert(`SLOT ${state.activeSlot + 1} にセーブしたよ！`); });
+      document.getElementById("quickSaveBtn").addEventListener("click", () => {
+        const ok = saveToSlot(state.activeSlot);
+        alert(ok ? `SLOT ${state.activeSlot + 1} にセーブしたよ！` : "ブラウザの保存がブロックされているみたい💦（シークレットモード等をOFFにしてみてね）");
+      });
       document.getElementById("backTitleBtn").addEventListener("click", () => document.getElementById("exitTitleModal").classList.add("open"));
       const cleanupForTitleReturn = () => {
         if (typeof window._restoreLaserIfActive === "function") window._restoreLaserIfActive();
@@ -11570,6 +11605,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           document.getElementById("winMaiPopup")?.classList.add("single-line-fit");
           playTone(780, 0.14, "triangle", 0.12);
         }
+        autoSaveActiveSlot();
       });
 
       function rollGagMedals200to10000() {
