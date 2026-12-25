@@ -3936,13 +3936,16 @@
         <button class="debug-stage-btn" type="button" data-stage="milkyway">🌌天</button>
       </div>
       <button class="debug-btn" id="debugRunChibiBtn" type="button">🏃‍♀️ ランダム走り</button>
-      <button class="debug-btn dotabata-btn" id="debugDotabataBtn" type="button">💨 4人ドタバタ走り</button>
+      <button class="debug-btn dotabata-btn" id="debugDotabataBtn" type="button">💨 7人ドタバタ走り</button>
       <button class="debug-btn zero-rescue" id="debugZeroRescueBtn" type="button">🔥 0枚復活テスト</button>
       <div class="floating-debug-runner-row" id="debugRunnerRow">
         <button class="debug-runner-btn" type="button" data-runner="kijitora">🐱きじ</button>
         <button class="debug-runner-btn" type="button" data-runner="kuromitsu">🎀くろ</button>
         <button class="debug-runner-btn" type="button" data-runner="parurun">🐾ぱる</button>
         <button class="debug-runner-btn" type="button" data-runner="pupe">😈ぷぺ</button>
+        <button class="debug-runner-btn" type="button" data-runner="yunomin">🧝ゆの</button>
+        <button class="debug-runner-btn" type="button" data-runner="yochimori">🐦よち</button>
+        <button class="debug-runner-btn" type="button" data-runner="cynical">🎩シニ</button>
       </div>
       <button class="debug-btn reset-big" id="resetToNormalBtn" type="button">🔄 BIGから通常に戻す</button>
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
@@ -4626,7 +4629,21 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "runnerPupeRun1": "./assets/runnerPupeRun1.webp",
       "runnerPupeRun2": "./assets/runnerPupeRun2.webp",
       "runnerPupeAct1": "./assets/runnerPupeAct1.webp",
-      "runnerPupeAct2": "./assets/runnerPupeAct2.webp"
+      "runnerPupeAct2": "./assets/runnerPupeAct2.webp",
+      "runnerYunoRunL1": "./assets/runnerYunoRunL1.webp",
+      "runnerYunoRunL2": "./assets/runnerYunoRunL2.webp",
+      "runnerYunoAct1": "./assets/runnerYunoAct1.webp",
+      "runnerYunoAct2": "./assets/runnerYunoAct2.webp",
+      "runnerYochiFly1": "./assets/runnerYochiFly1.webp",
+      "runnerYochiFly2": "./assets/runnerYochiFly2.webp",
+      "runnerYochiRunL1": "./assets/runnerYochiRunL1.webp",
+      "runnerYochiRunL2": "./assets/runnerYochiRunL2.webp",
+      "runnerYochiRunL3": "./assets/runnerYochiRunL3.webp",
+      "runnerYochiRunL4": "./assets/runnerYochiRunL4.webp",
+      "runnerCyniRunL1": "./assets/runnerCyniRunL1.webp",
+      "runnerCyniRunR1": "./assets/runnerCyniRunR1.webp",
+      "runnerCyniAct1": "./assets/runnerCyniAct1.webp",
+      "runnerCyniAct2": "./assets/runnerCyniAct2.webp"
     };
     const SLOT_DEFS = [
       { key: "big", label: "BIG (きじとらー7)", cat: "symbols" }, { key: "reg", label: "REG (BAR)", cat: "symbols" },
@@ -4677,6 +4694,20 @@ const APP_VERSION = "v2026.12.22-r8.87";
       { key: "runnerPupeRun2", label: "ぷぺーちゃん: 右走り②（透過推奨）", cat: "runner" },
       { key: "runnerPupeAct1", label: "ぷぺーちゃん: じーっ立ち（透過推奨）", cat: "runner" },
       { key: "runnerPupeAct2", label: "ぷぺーちゃん: ぺたんお座り（透過推奨）", cat: "runner" },
+      { key: "runnerYunoRunL1", label: "ゆのみん: 左走り①（透過推奨）", cat: "runner" },
+      { key: "runnerYunoRunL2", label: "ゆのみん: 左走り②（透過推奨）", cat: "runner" },
+      { key: "runnerYunoAct1", label: "ゆのみん: おじぎ立ち微笑み（透過推奨）", cat: "runner" },
+      { key: "runnerYunoAct2", label: "ゆのみん: おじぎウィンク（透過推奨）", cat: "runner" },
+      { key: "runnerYochiFly1", label: "よちもり: ゆる飛行①（透過推奨）", cat: "runner" },
+      { key: "runnerYochiFly2", label: "よちもり: ゆる飛行②（透過推奨）", cat: "runner" },
+      { key: "runnerYochiRunL1", label: "よちもり: 左走り①（透過推奨）", cat: "runner" },
+      { key: "runnerYochiRunL2", label: "よちもり: 左走り②（透過推奨）", cat: "runner" },
+      { key: "runnerYochiRunL3", label: "よちもり: 左走り③羽舞い（透過推奨）", cat: "runner" },
+      { key: "runnerYochiRunL4", label: "よちもり: 左走り④ダッシュ（透過推奨）", cat: "runner" },
+      { key: "runnerCyniRunL1", label: "シニカル: 左走り（透過推奨）", cat: "runner" },
+      { key: "runnerCyniRunR1", label: "シニカル: 右走り（透過推奨）", cat: "runner" },
+      { key: "runnerCyniAct1", label: "シニカル: 胸当て挨拶（透過推奨）", cat: "runner" },
+      { key: "runnerCyniAct2", label: "シニカル: 深い一礼（透過推奨）", cat: "runner" },
       ...Array.from({ length: 10 }, (_, i) => ({ key: `result${i + 1}`, label: `リザルトイラスト ${i + 1}`, cat: "results" }))
     ];
     const BIG_TYPES = {
@@ -7123,6 +7154,72 @@ const APP_VERSION = "v2026.12.22-r8.87";
         "ぺたんっ…おやつの時間まだぷぺー？💜",
         "ぷぺーも一緒に応援してるぷぺー🌟",
         "のんびり回していいぷぺー…♪"
+      ],
+      yunomin: [
+        "いらっしゃいませ。王城のメイド、ゆのみんです✨",
+        "今日も良い当たりが来ますように、お祈りしていますよ🌟",
+        "ぺこり。いつも楽しく遊んでくださって感謝です💖",
+        "お疲れさまです。紅茶でも淹れてきましょうか？☕",
+        "お掃除の合間に応援しに来ましたよ〜！🧹✨",
+        "なんだか空気があたたかいですね。チャンスですよ！",
+        "エプロンが揺れるくらい、元気いっぱい走りますよ♪",
+        "ゆっくり深呼吸して、ぽちっと押すのがおすすめです✨",
+        "お城のみんなも、こちらを応援していますよ🌸",
+        "鍵をじゃらじゃら鳴らしながら参りました〜♪",
+        "今日もすてきな一日になりますように、ですよ！🌟",
+        "おや、いい波が来ている気がしますよ…！✨",
+        "無理せず、ご自身のペースで楽しんでくださいね☕",
+        "よちもりさん、また夜勤前にお酒飲んでますよ…💦",
+        "シニカル執事、いつもありがとうございますですよ！",
+        "777が揃ったら、お祝いのケーキをご用意しますね🍰",
+        "お城の廊下では走らない約束なのですが…今日だけです！",
+        "エルフの耳もぴくぴくするくらい、ワクワクですよ✨",
+        "またいつでもお呼びくださいね。ぺこり。🎀",
+        "大当たり、きっとすぐそこですよ！応援してます！🔥"
+      ],
+      yochimori: [
+        "ふぁ〜…夜勤おわりぃ…シマエナガ妖精のよちもりだよ〜",
+        "ぷしゅっ…夜勤あけの一杯が最高なんだよねぇ🍺",
+        "パタパタ飛んできたけど…走った方がはやーい！💨",
+        "あれぇ…地面がちょっとふわふわしてる〜…かも？",
+        "銀髪ショートに羽根ピコピコ、かわいーでしょ〜♪",
+        "ひっく…飲んでないよ？いや、ちょっとだけ…🍺",
+        "夜勤ばっかりだから、おひさま眩しい〜✨",
+        "と…飛ぶより走る方が3倍はやいって気づいたよ！",
+        "おつかれー！いまから一緒にぐいっと行こー？🍶",
+        "ちっちゃいけど、応援パワーはおっきいんだぞ〜！",
+        "夜ふかし組の仲間だ〜！よろしくね〜🌟",
+        "あっ、またゆのみんに怒られるやつだ…隠れよ💦",
+        "ほろ酔いで回したら777出ちゃったりして〜！✨",
+        "羽根がもふもふでしょ〜？触ってもいいよ〜♪",
+        "眠いけど…当たるとこは見たいから起きてる〜！",
+        "トコトコ…着地成功！えらい！ほめてほめて〜！",
+        "夜勤シフト表？シニカルさんにお願いしたから平気〜",
+        "おつまみ持って応援しに来たよーっ！乾杯〜🍺",
+        "もふっと丸まって、大当たり祈願してるよ〜🌟",
+        "ふぅ〜っ…なんだか今、超アツい気がするぅ〜！🔥"
+      ],
+      cynical: [
+        "ごきげんよう。王城の執事、シニカルでございます。",
+        "そうですね…そろそろ良い流れが来るかもしれません。",
+        "それは、いいかもしれません。ぜひお試しください。",
+        "お嬢様方がまた賑やかに…ふぅ、ふぁいとー🌟",
+        "お茶のご用意からスロットの応援まで、何でも承ります。",
+        "器用貧乏と呼ばれましても、皆様のためなら本望です。",
+        "6人に振り回される日々ですが、不思議と退屈しませんね。",
+        "よちもり殿…勤務中はお酒を控えていただけますと…",
+        "そうですね、焦らず丁寧に押すのが一番かと存じます。",
+        "おっと、書類が…いえ、今は応援を優先いたします。",
+        "それは、いいかもしれませんね。私も大賛成です✨",
+        "ゆのみん、廊下は走らないようにと…ああ、もう遅いか。",
+        "眼鏡の位置を整えまして…はい、準備万端です。",
+        "たまには私も休みたいのですが…まぁ、ふぁいとー🌟",
+        "皆様の笑顔が見られるなら、苦労のしがいもあります。",
+        "今の気配…そうですね、見逃さない方がよろしいかと🔥",
+        "器用貧乏なりに、幸運の手助けをさせていただきます。",
+        "おや、全員集合の気配ですか…？これは騒がしくなりますね。",
+        "ご無理はなさらず。それではご武運を、一礼。🎩",
+        "ええ、良い結果になると思いますよ。ふぁいとー🌟"
       ]
     };
     const CHIBI_DOTABATA_SPEECH_MULTI = [
@@ -7130,13 +7227,15 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "待って待ってー！一緒に走るよ！✨",
       "みんなでかけっこだー！🎵",
       "おーい！置いてかないでー！💦",
-      "にぎやかに応援しに来たよー！🌟"
+      "にぎやかに応援しに来たよー！🌟",
+      "王城からも助っ人登場〜っ！！✨",
+      "シニカルさん待ってー！みんな走るよー！💨"
     ];
     const CHIBI_DOTABATA_SPEECH_ALL4 = [
-      "全員大集合ー！！超アツいかも！？🔥",
-      "4人ドタバタパレードだぷぺー！！🌟",
-      "みーんな集まっちゃった！！大チャンス！？✨",
-      "ドタバタ大騒ぎ！期待していいよ！！🔥"
+      "7人全員大集合ー！！超アツいかも！？🔥",
+      "王城もカフェも全員ドタバタパレード！！🌟",
+      "7人大行進だぷぺー！！大チャンス！？✨",
+      "シニカル大変！全員集合で大騒ぎ！！🔥"
     ];
     let headerSpeechDismissOnTap = false;
     let headerSpeechShownAt = 0;
@@ -12341,7 +12440,49 @@ const APP_VERSION = "v2026.12.22-r8.87";
           act1: pick("runnerPupeAct1"),
           act2: pick("runnerPupeAct2"),
           hasLeftArt: false,
-          hasRightArt: true
+          hasRightArt: true,
+          charScale: 1.0
+        };
+      }
+      if (charId === "yunomin") {
+        return {
+          id: "yunomin",
+          action: "bow",
+          runL1: pick("runnerYunoRunL1"),
+          runL2: pick("runnerYunoRunL2"),
+          act1: pick("runnerYunoAct1"),
+          act2: pick("runnerYunoAct2"),
+          hasLeftArt: true,
+          hasRightArt: false,
+          charScale: 1.0
+        };
+      }
+      if (charId === "yochimori") {
+        return {
+          id: "yochimori",
+          action: "flyThenRun",
+          fly1: pick("runnerYochiFly1"),
+          fly2: pick("runnerYochiFly2"),
+          runL1: pick("runnerYochiRunL1"),
+          runL2: pick("runnerYochiRunL2"),
+          runL3: pick("runnerYochiRunL3"),
+          runL4: pick("runnerYochiRunL4"),
+          hasLeftArt: true,
+          hasRightArt: false,
+          charScale: 0.88
+        };
+      }
+      if (charId === "cynical") {
+        return {
+          id: "cynical",
+          action: "greet",
+          runL1: pick("runnerCyniRunL1"),
+          runR1: pick("runnerCyniRunR1"),
+          act1: pick("runnerCyniAct1"),
+          act2: pick("runnerCyniAct2"),
+          hasLeftArt: true,
+          hasRightArt: true,
+          charScale: 1.0
         };
       }
       return {
@@ -12354,13 +12495,15 @@ const APP_VERSION = "v2026.12.22-r8.87";
         act1: pick("runnerJumpStand"),
         act2: pick("runnerJumpAir"),
         hasLeftArt: true,
-        hasRightArt: true
+        hasRightArt: true,
+        charScale: 1.0
       };
     }
+    const ALL_CHIBI_RUNNER_IDS = ["kijitora", "kuromitsu", "parurun", "pupe", "yunomin", "yochimori", "cynical"];
     function pickRandomChibiCharId() {
-      const pool = ["kijitora", "kuromitsu", "parurun", "pupe"].filter((id) => {
+      const pool = ALL_CHIBI_RUNNER_IDS.filter((id) => {
         const p = getChibiRunnerProfile(id);
-        return !!(p.runL1 || p.runR1 || p.act1);
+        return !!(p.runL1 || p.runR1 || p.fly1 || p.act1);
       });
       if (!pool.length) return "kijitora";
       if (state.mode === "BIG" && pool.includes(state.bigType) && Math.random() < 0.45) {
@@ -12454,6 +12597,60 @@ const APP_VERSION = "v2026.12.22-r8.87";
         osc.start(now); osc.stop(now + 0.18);
       } catch (_) {}
     }
+    function playChibiBowChime(idx = 0) {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const notes = [880 + idx * 40, 1108.73 + idx * 35, 1318.5 + idx * 40];
+        notes.forEach((f, i) => {
+          const t = now + i * 0.055;
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.048, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.3);
+        });
+      } catch (_) {}
+    }
+    function playChibiFlutterSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        [0, 0.08].forEach((off, i) => {
+          const t = now + off;
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520 + i * 110, t);
+          osc.frequency.exponentialRampToValueAtTime(760 + i * 90, t + 0.075);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.042, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.12);
+        });
+      } catch (_) {}
+    }
+    function playChibiButlerChime(idx = 0) {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const freqs = idx % 2 === 0 ? [392.0, 493.88, 587.33] : [440.0, 554.37, 659.25];
+        freqs.forEach((f, i) => {
+          const t = now + i * 0.045;
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.045, t + 0.016);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.36);
+        });
+      } catch (_) {}
+    }
     function playChibiDotabataSound(count = 2) {
       const ctx = getAudioCtx(); if (!ctx) return;
       try {
@@ -12493,10 +12690,9 @@ const APP_VERSION = "v2026.12.22-r8.87";
       if (!layer) return;
       positionChibiRunnerLayer();
 
-      const allIds = ["kijitora", "kuromitsu", "parurun", "pupe"];
-      const availablePool = allIds.filter((id) => {
+      const availablePool = ALL_CHIBI_RUNNER_IDS.filter((id) => {
         const p = getChibiRunnerProfile(id);
-        return !!(p.runL1 || p.runR1 || p.act1);
+        return !!(p.runL1 || p.runR1 || p.fly1 || p.act1);
       });
       if (!availablePool.length) return;
 
@@ -12508,14 +12704,21 @@ const APP_VERSION = "v2026.12.22-r8.87";
         count = Math.max(1, Math.min(availablePool.length, forcedCount));
       } else if (force) {
         const rf = Math.random();
-        count = rf < 0.15 ? 1 : (rf < 0.45 ? 2 : (rf < 0.75 ? 3 : 4));
+        if (rf < 0.12) count = 1;
+        else if (rf < 0.40) count = 2 + Math.floor(Math.random() * 2);
+        else if (rf < 0.70) count = 4 + Math.floor(Math.random() * 2);
+        else count = 6 + Math.floor(Math.random() * 2);
       } else {
         const isSuperHot = state.certainBigActive || state.bonusStock === "BIG" || state.currentFlag === "BIG" || state.normalStage === "milkyway";
         const isHot = state.mode === "BIG" || (state.czRemain || 0) > 0 || state.normalStage === "night" || state.currentFlag === "REG" || state.currentFlag === "WATERMELON" || state.currentFlag === "CHERRY";
         const rc = Math.random();
-        if (isSuperHot) count = rc < 0.35 ? 4 : (rc < 0.70 ? 3 : (rc < 0.90 ? 2 : 1));
-        else if (isHot) count = rc < 0.12 ? 4 : (rc < 0.34 ? 3 : (rc < 0.68 ? 2 : 1));
-        else count = rc < 0.03 ? 4 : (rc < 0.12 ? 3 : (rc < 0.36 ? 2 : 1));
+        if (isSuperHot) {
+          count = rc < 0.26 ? 7 : (rc < 0.60 ? (5 + Math.floor(Math.random() * 2)) : (rc < 0.88 ? (3 + Math.floor(Math.random() * 2)) : (1 + Math.floor(Math.random() * 2))));
+        } else if (isHot) {
+          count = rc < 0.07 ? 7 : (rc < 0.32 ? (4 + Math.floor(Math.random() * 3)) : (rc < 0.72 ? (2 + Math.floor(Math.random() * 2)) : 1));
+        } else {
+          count = rc < 0.02 ? 7 : (rc < 0.10 ? (4 + Math.floor(Math.random() * 3)) : (rc < 0.38 ? (2 + Math.floor(Math.random() * 2)) : 1));
+        }
       }
       count = Math.max(1, Math.min(availablePool.length, count));
 
@@ -12541,10 +12744,10 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const actorW = 88;
       const allSameDir = count === 1 || Math.random() < 0.65;
       const baseGoRight = Math.random() < 0.5;
-      const scaleBase = count >= 4 ? 0.84 : (count === 3 ? 0.90 : (count === 2 ? 0.96 : 1.0));
+      const scaleBase = count >= 7 ? 0.72 : (count >= 5 ? 0.78 : (count === 4 ? 0.84 : (count === 3 ? 0.90 : (count === 2 ? 0.96 : 1.0))));
 
-      const usableMin = 6;
-      const usableMax = Math.max(usableMin + 12, w - actorW - 6);
+      const usableMin = 4;
+      const usableMax = Math.max(usableMin + 12, w - actorW - 4);
       const span = usableMax - usableMin;
       const laneStops = [];
       for (let i = 0; i < count; i++) {
@@ -12593,11 +12796,12 @@ const APP_VERSION = "v2026.12.22-r8.87";
         const exitX = goRight ? w + 18 : -actorW - 18;
         const shadow = document.createElement("div");
         shadow.className = "chibi-runner-shadow";
-        shadow.style.bottom = `${2 + (idx % 2) * 2}px`;
+        const depthRow = idx % 3;
+        shadow.style.bottom = `${2 + depthRow * 2}px`;
         shadow.style.zIndex = String(1 + idx);
         const actor = document.createElement("div");
         actor.className = "chibi-runner-actor";
-        actor.style.bottom = `${4 + (idx % 2) * 3}px`;
+        actor.style.bottom = `${4 + depthRow * 3}px`;
         actor.style.zIndex = String(2 + idx);
         const img = document.createElement("img");
         img.alt = "走りキャラ";
@@ -12607,13 +12811,25 @@ const APP_VERSION = "v2026.12.22-r8.87";
 
         const runDist = Math.abs(stopX - startX);
         const exitDist = Math.abs(exitX - stopX);
-        const runSpeed = count >= 2 ? (0.088 + Math.random() * 0.024) : 0.088;
-        const RUN_MS = Math.max(1450, Math.min(4200, Math.round(runDist / runSpeed)));
-        const ACT_COUNT = 2 + Math.floor(Math.random() * 3);
-        const ACT_EACH_MS = prof.action === "hop" ? 500 : (prof.action === "drink" ? 720 : (prof.action === "sit" ? 760 : 580));
+        const isFlyThenRun = prof.action === "flyThenRun";
+        const runSpeed = isFlyThenRun ? 0.056 : (count >= 2 ? (0.088 + Math.random() * 0.024) : 0.088);
+        const RUN_MS = isFlyThenRun
+          ? Math.max(2000, Math.min(5400, Math.round(runDist / runSpeed)))
+          : Math.max(1450, Math.min(4200, Math.round(runDist / runSpeed)));
+        const ACT_COUNT = isFlyThenRun ? 2 : (2 + Math.floor(Math.random() * 3));
+        const ACT_EACH_MS = prof.action === "hop" ? 500
+          : (prof.action === "drink" ? 720
+          : (prof.action === "sit" ? 760
+          : (prof.action === "flyThenRun" ? 860
+          : (prof.action === "bow" ? 680
+          : (prof.action === "greet" ? 740 : 580)))));
         const ACT_TOTAL_MS = ACT_COUNT * ACT_EACH_MS;
-        const EXIT_MS = Math.max(750, Math.min(2400, Math.round(exitDist / (count >= 2 ? 0.125 : 0.115))));
-        const delayMs = idx * (170 + Math.random() * 210);
+        const exitSpeed = isFlyThenRun ? 0.165 : (count >= 2 ? 0.125 : 0.115);
+        const EXIT_MS = isFlyThenRun
+          ? Math.max(550, Math.min(1800, Math.round(exitDist / exitSpeed)))
+          : Math.max(750, Math.min(2400, Math.round(exitDist / exitSpeed)));
+        const delayMs = idx * (140 + Math.random() * 190);
+        const charScale = scaleBase * (prof.charScale || 1.0);
 
         const rObj = {
           idx, prof, goRight, startX, stopX, exitX,
@@ -12621,10 +12837,10 @@ const APP_VERSION = "v2026.12.22-r8.87";
           lastDustTs: 0, lastGlyphTs: 0, beatSounded: -1,
           delayMs, RUN_MS, ACT_COUNT, ACT_EACH_MS, ACT_TOTAL_MS, EXIT_MS,
           TOTAL_MS: RUN_MS + ACT_TOTAL_MS + EXIT_MS,
-          scaleBase, done: false
+          scaleBase: charScale, done: false
         };
-        actor.style.transform = `translate3d(${startX.toFixed(1)}px, 0, 0) scale(${scaleBase.toFixed(2)})`;
-        shadow.style.transform = `translate3d(${(startX + (actorW - 52) * 0.5).toFixed(1)}px, 0, 0) scale(${scaleBase.toFixed(2)})`;
+        actor.style.transform = `translate3d(${startX.toFixed(1)}px, 0, 0) scale(${charScale.toFixed(2)})`;
+        shadow.style.transform = `translate3d(${(startX + (actorW - 52) * 0.5).toFixed(1)}px, 0, 0) scale(${charScale.toFixed(2)})`;
         return rObj;
       });
       chibiRunnerRunners = runners;
@@ -12632,13 +12848,31 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const setRunnerSrc = (r, s) => { if (s && r.curSrc !== s) { r.curSrc = s; r.img.src = s; } };
       const applyRunSprite = (r, stride) => {
         const p = r.prof;
+        if (p.id === "cynical") {
+          if (r.goRight) {
+            if (stride % 2 === 0 && p.runR1) { setRunnerSrc(r, p.runR1); return 1; }
+            setRunnerSrc(r, p.runL1 || p.runR1); return -1;
+          }
+          if (stride % 2 === 0 && p.runL1) { setRunnerSrc(r, p.runL1); return 1; }
+          setRunnerSrc(r, p.runR1 || p.runL1); return -1;
+        }
+        if (p.id === "yochimori") {
+          const seq = [p.runL4, p.runL1, p.runL2, p.runL3].filter(Boolean);
+          const pickFrame = seq.length ? seq[Math.abs(stride) % seq.length] : (p.runL1 || p.fly1);
+          setRunnerSrc(r, pickFrame);
+          return r.goRight ? -1 : 1;
+        }
         if (r.goRight) {
           if (p.id === "kijitora") {
             if (stride === 0 && p.runR1) { setRunnerSrc(r, p.runR1); return 1; }
             setRunnerSrc(r, p.runL1 || p.runL2 || p.runR1); return -1;
           }
-          setRunnerSrc(r, stride === 0 ? (p.runR1 || p.runR2) : (p.runR2 || p.runR1));
-          return 1;
+          if (p.hasRightArt) {
+            setRunnerSrc(r, stride === 0 ? (p.runR1 || p.runR2) : (p.runR2 || p.runR1));
+            return 1;
+          }
+          setRunnerSrc(r, stride === 0 ? (p.runL1 || p.runL2) : (p.runL2 || p.runL1));
+          return -1;
         }
         if (p.hasLeftArt) {
           setRunnerSrc(r, stride === 0 ? (p.runL1 || p.runL2) : (p.runL2 || p.runL1));
@@ -12681,19 +12915,34 @@ const APP_VERSION = "v2026.12.22-r8.87";
           let x = r.startX, y = 0, scaleX = 1, scaleY = 1, rot = 0, shadowScale = 1;
           if (el < r.RUN_MS) {
             const t = el / r.RUN_MS;
-            const ease = t < 0.85 ? (t / 0.85) * 0.92 : 0.92 + (1 - Math.pow(1 - (t - 0.85) / 0.15, 2)) * 0.08;
-            x = r.startX + (r.stopX - r.startX) * ease;
-            const stride = Math.floor(el / (count >= 2 ? 145 : 165)) % 2;
-            scaleX = applyRunSprite(r, stride);
-            const bob = Math.abs(Math.sin((el / (count >= 2 ? 145 : 165)) * Math.PI));
-            y = bob * (count >= 2 ? 11 : 9);
-            rot = (r.goRight ? 3.5 : -3.5) + Math.sin((el / 155) * Math.PI) * (count >= 2 ? 3.2 : 2.0);
-            shadowScale = 1 - bob * 0.20;
-            const dustInt = count >= 2 ? 160 : 230;
-            if (now - r.lastDustTs > dustInt) { r.lastDustTs = now; spawnDust(x, r.goRight); }
-            if (count >= 2 && now - r.lastGlyphTs > 520 + r.idx * 90 && Math.random() < 0.45) {
-              r.lastGlyphTs = now;
-              spawnActionSparkles(x + (r.goRight ? -18 : 18), 6, [Math.random() < 0.5 ? "💨" : "💦"], ["#fff6a1"]);
+            if (prof.action === "flyThenRun") {
+              x = r.startX + (r.stopX - r.startX) * t;
+              const flap = Math.floor(el / 240) % 2;
+              setRunnerSrc(r, flap === 0 ? (prof.fly1 || prof.fly2) : (prof.fly2 || prof.fly1));
+              scaleX = r.goRight ? -1 : 1;
+              const hoverWave = Math.sin((el / 230) * Math.PI);
+              y = 32 + hoverWave * 13;
+              rot = (r.goRight ? 5 : -5) + hoverWave * 3.5;
+              shadowScale = 0.52 - hoverWave * 0.08;
+              if (now - r.lastGlyphTs > 620) {
+                r.lastGlyphTs = now;
+                spawnActionSparkles(x, y - 10, [Math.random() < 0.25 ? "🍺" : "🪶"], ["#f8fafc", "#fde68a"]);
+              }
+            } else {
+              const ease = t < 0.85 ? (t / 0.85) * 0.92 : 0.92 + (1 - Math.pow(1 - (t - 0.85) / 0.15, 2)) * 0.08;
+              x = r.startX + (r.stopX - r.startX) * ease;
+              const stride = Math.floor(el / (count >= 2 ? 145 : 165)) % 2;
+              scaleX = applyRunSprite(r, stride);
+              const bob = Math.abs(Math.sin((el / (count >= 2 ? 145 : 165)) * Math.PI));
+              y = bob * (count >= 2 ? 11 : 9);
+              rot = (r.goRight ? 3.5 : -3.5) + Math.sin((el / 155) * Math.PI) * (count >= 2 ? 3.2 : 2.0);
+              shadowScale = 1 - bob * 0.20;
+              const dustInt = count >= 2 ? 160 : 230;
+              if (now - r.lastDustTs > dustInt) { r.lastDustTs = now; spawnDust(x, r.goRight); }
+              if (count >= 2 && now - r.lastGlyphTs > 520 + r.idx * 90 && Math.random() < 0.45) {
+                r.lastGlyphTs = now;
+                spawnActionSparkles(x + (r.goRight ? -18 : 18), 6, [Math.random() < 0.5 ? "💨" : "💦"], ["#fff6a1"]);
+              }
             }
           } else if (el < r.RUN_MS + r.ACT_TOTAL_MS) {
             x = r.stopX;
@@ -12702,15 +12951,16 @@ const APP_VERSION = "v2026.12.22-r8.87";
               const isHotNow = state.mode === "BIG" || (state.czRemain || 0) > 0 || state.bonusStock === "BIG" || state.normalStage === "night" || state.normalStage === "milkyway";
               let line = "";
               let hotFlag = false;
-              if (count === 4) {
+              if (count >= 6 || count === availablePool.length) {
                 line = CHIBI_DOTABATA_SPEECH_ALL4[Math.floor(Math.random() * CHIBI_DOTABATA_SPEECH_ALL4.length)];
                 hotFlag = true;
-              } else if (count >= 2 && Math.random() < 0.55) {
+              } else if (count >= 2 && Math.random() < 0.45) {
                 line = CHIBI_DOTABATA_SPEECH_MULTI[Math.floor(Math.random() * CHIBI_DOTABATA_SPEECH_MULTI.length)];
                 hotFlag = isHotNow;
               } else {
                 const ownLines = CHIBI_RUNNER_SPEECH[prof.id] || HEADER_SPEECH_CASUAL;
-                const useOwn = Math.random() < 0.55;
+                const isNewChar = prof.id === "yunomin" || prof.id === "yochimori" || prof.id === "cynical";
+                const useOwn = Math.random() < (isNewChar ? 0.78 : 0.55);
                 const pool = useOwn ? ownLines : (isHotNow && Math.random() < 0.5 ? HEADER_SPEECH_HOT : HEADER_SPEECH_CASUAL);
                 line = pool[Math.floor(Math.random() * pool.length)] || ownLines[0];
                 hotFlag = isHotNow && !useOwn;
@@ -12776,7 +13026,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
                 scaleY = sipPhase ? 1.03 : 0.97;
                 shadowScale = 1.06;
               }
-            } else {
+            } else if (prof.action === "sit") {
               const isSit = bp >= 0.28;
               if (isSit && r.beatSounded !== beatIdx) {
                 r.beatSounded = beatIdx;
@@ -12793,15 +13043,82 @@ const APP_VERSION = "v2026.12.22-r8.87";
               } else {
                 y = 0; scaleY = 1.0; scaleX = 1.0; shadowScale = 1.0;
               }
+            } else if (prof.action === "bow") {
+              const isBow = bp >= 0.25 && bp < 0.78;
+              if (isBow && r.beatSounded !== beatIdx) {
+                r.beatSounded = beatIdx;
+                if (allowActionSfx(now, r.idx)) playChibiBowChime(beatIdx);
+                spawnActionSparkles(x, 20, ["✨", "🎀", "💚"], ["#fde047", "#f9a8d4", "#86efac"]);
+              }
+              setRunnerSrc(r, isBow ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
+              if (isBow) {
+                y = 0; rot = r.goRight ? 4.5 : -4.5; scaleY = 0.94; scaleX = 1.04; shadowScale = 1.08;
+              } else {
+                y = 0; rot = 0; scaleY = 1.0; scaleX = 1.0; shadowScale = 1.0;
+              }
+            } else if (prof.action === "greet") {
+              const isGreet = bp >= 0.30 && bp < 0.80;
+              if (isGreet && r.beatSounded !== beatIdx) {
+                r.beatSounded = beatIdx;
+                if (allowActionSfx(now, r.idx)) playChibiButlerChime(beatIdx);
+                spawnActionSparkles(x, 22, ["✨", "☕", "🌟"], ["#fde047", "#e2e8f0", "#fbbf24"]);
+              }
+              setRunnerSrc(r, isGreet ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
+              if (isGreet) {
+                y = 0; rot = r.goRight ? 3.0 : -3.0; scaleY = 0.94; scaleX = 1.03; shadowScale = 1.08;
+              } else {
+                y = 0; rot = 0; scaleY = 1.0; scaleX = 1.0; shadowScale = 1.0;
+              }
+            } else if (prof.action === "flyThenRun") {
+              const faceDir = r.goRight ? -1 : 1;
+              if (beatIdx === 0 && bp < 0.45) {
+                const lp = bp / 0.45;
+                y = 32 * (1 - lp * lp);
+                setRunnerSrc(r, lp < 0.65 ? (prof.fly2 || prof.fly1) : (prof.runL4 || prof.runL1));
+                scaleX = faceDir;
+                rot = (r.goRight ? 6 : -6) * (1 - lp);
+                shadowScale = 0.55 + lp * 0.48;
+                if (lp >= 0.9 && r.beatSounded !== 0) {
+                  r.beatSounded = 0;
+                  if (allowActionSfx(now, r.idx)) playChibiFlutterSound();
+                  spawnActionSparkles(x, 10, ["🪶", "✨"], ["#f8fafc", "#fde047"]);
+                }
+              } else {
+                if (r.beatSounded !== beatIdx) {
+                  r.beatSounded = beatIdx;
+                  if (allowActionSfx(now, r.idx)) playChibiFlutterSound();
+                  spawnActionSparkles(x, 14, ["🍺", "🪶", "✨"], ["#fde68a", "#f8fafc", "#bae6fd"]);
+                }
+                const readyDash = beatIdx >= 1 && bp > 0.55;
+                setRunnerSrc(r, readyDash ? (prof.runL4 || prof.runL1) : (bp < 0.5 ? (prof.runL1 || prof.runL4) : (prof.runL4 || prof.runL1)));
+                scaleX = faceDir;
+                y = Math.abs(Math.sin(at / 190)) * 3;
+                rot = Math.sin(at / 180) * 6;
+                scaleY = readyDash ? 0.95 : 1.0;
+                shadowScale = 1.04;
+              }
             }
           } else {
             const et = (el - r.RUN_MS - r.ACT_TOTAL_MS) / r.EXIT_MS;
-            x = r.stopX + (r.exitX - r.stopX) * Math.pow(et, 1.25);
-            const stride = Math.floor(el / (count >= 2 ? 130 : 145)) % 2;
-            scaleX = applyRunSprite(r, stride);
-            y = Math.abs(Math.sin((el / 140) * Math.PI)) * (count >= 2 ? 12 : 10);
-            rot = r.goRight ? 5 : -5;
-            shadowScale = 0.9;
+            x = r.stopX + (r.exitX - r.stopX) * Math.pow(et, prof.action === "flyThenRun" ? 1.12 : 1.25);
+            if (prof.action === "flyThenRun") {
+              const fastStride = Math.floor(el / 95);
+              scaleX = applyRunSprite(r, fastStride);
+              y = Math.abs(Math.sin((el / 95) * Math.PI)) * 12;
+              rot = r.goRight ? 7 : -7;
+              shadowScale = 0.92;
+              if (now - r.lastDustTs > 110) { r.lastDustTs = now; spawnDust(x, r.goRight); }
+              if (now - r.lastGlyphTs > 260) {
+                r.lastGlyphTs = now;
+                spawnActionSparkles(x + (r.goRight ? -18 : 18), 8, ["🪶"], ["#f8fafc"]);
+              }
+            } else {
+              const stride = Math.floor(el / (count >= 2 ? 130 : 145)) % 2;
+              scaleX = applyRunSprite(r, stride);
+              y = Math.abs(Math.sin((el / 140) * Math.PI)) * (count >= 2 ? 12 : 10);
+              rot = r.goRight ? 5 : -5;
+              shadowScale = 0.9;
+            }
           }
           r.actor.style.transform = `translate3d(${x.toFixed(1)}px, ${(-y).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${(scaleX * r.scaleBase).toFixed(2)}, ${(scaleY * r.scaleBase).toFixed(2)})`;
           r.shadow.style.transform = `translate3d(${(x + (actorW - 52) * 0.5).toFixed(1)}px, 0, 0) scale(${(shadowScale * r.scaleBase).toFixed(2)})`;
@@ -13255,7 +13572,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       });
       document.getElementById("debugDotabataBtn")?.addEventListener("click", () => {
         document.getElementById("floatingDebugPanel")?.classList.add("collapsed");
-        triggerChibiRunner(true, null, 4);
+        triggerChibiRunner(true, null, 7);
       });
       document.querySelectorAll(".debug-runner-btn[data-runner]").forEach((btn) => btn.addEventListener("click", () => {
         document.getElementById("floatingDebugPanel")?.classList.add("collapsed");
