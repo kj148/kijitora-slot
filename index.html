@@ -3885,6 +3885,14 @@
       }
       .below-fold .bottom-controls { grid-template-columns: 1fr; }
     }
+
+    /* --- r8.88: スマホ幅ではリールを画面の左右ギリギリまで広げる（縦の大きさは変えない） --- */
+    @media (max-width: 480px) {
+      .viewport-fit:not(.cinema-full) .reel-stage {
+        width: calc(100% + 16px); margin-left: -8px; margin-right: -8px; border-radius: 0;
+      }
+      .viewport-fit:not(.cinema-full) .reels { padding-left: 2px; padding-right: 2px; }
+    }
   </style>
 </head>
 <body>
