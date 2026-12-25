@@ -5111,6 +5111,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           state.displayedBigRemain = LAST_CHANCE_GAMES;
           state.bigAddBoostPending = 0;
           state.bigAddBoostActive = false;
+          state.repStreak = 0;
           applyBigTheme();
           updateHUD();
           autoSaveActiveSlot();
@@ -5132,6 +5133,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           document.getElementById("topBezel")?.classList.remove("cockpit-eject", "cockpit-dock");
           document.getElementById("cabinetDeck")?.classList.remove("cockpit-eject", "cockpit-dock");
           state.bigAddBoostActive = false;
+          state.repStreak = 0;
           state.lastResultPay = state.bigTotalPay;
           state.lastResultBigCount = Math.max(1, state.bigSessionCount);
           state.bigSessionCount = 0;
@@ -6975,7 +6977,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const isBoostLamp = state.mode === "BIG" && bigBoostTotal > 0, isCzLamp = state.mode !== "BIG" && (state.czRemain || 0) > 0;
       lampEl.classList.toggle("is-lit", isBoostLamp || isCzLamp);
       countEl.textContent = isBoostLamp ? String(bigBoostTotal) : (isCzLamp ? String(state.czRemain) : "");
-      const repStreak = state.mode === "BIG" ? 0 : Math.max(0, Number(state.repStreak || 0));
+      const repStreak = Math.max(0, Number(state.repStreak || 0));
       const animateNewIdx = (repStreak === prevRepLampStreak + 1 && repStreak >= 1 && repStreak <= 3) ? (repStreak - 1) : -1;
       prevRepLampStreak = repStreak;
       for (let i = 0; i < 3; i++) {
@@ -6994,7 +6996,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           const expectedStreak = repStreak;
           repLampGatherTimers[i] = setTimeout(() => {
             repLampGatherTimers[i] = null;
-            const cur = state.mode === "BIG" ? 0 : Math.max(0, Number(state.repStreak || 0));
+            const cur = Math.max(0, Number(state.repStreak || 0));
             if (cur <= i) return;
             dot.classList.add("is-on");
             dot.classList.toggle("is-warm", cur === 2);
@@ -8237,7 +8239,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           }
           recordSpinHistory("🌈777", 150, "gold");
           state.mode = "BIG"; state.bigFinishing = false; state.bigRemain = SUPER_BIG_GAMES; state.displayedBigRemain = SUPER_BIG_GAMES; state.bigTotalPay = 150;
-          state.bigAddBoostPending = 0; state.bigAddBoostActive = false;
+          state.bigAddBoostPending = 0; state.bigAddBoostActive = false; state.repStreak = 0;
           state.cockpitTransformed = true;
           applyBigTheme(); updateHUD();
           autoSaveActiveSlot();
@@ -9217,6 +9219,39 @@ const APP_VERSION = "v2026.12.22-r8.87";
             playBigStartVoice();
           }
         }
+        if (isRepHitNow) {
+          state.repStreak = (state.repStreak || 0) + 1;
+          if (state.repStreak === 2) {
+            playTone(680, 0.08, "triangle", 0.07);
+          } else if (state.repStreak === 3) {
+            clearBoostResultDelay();
+            const nextBoostRep = normalizeBoostStock(state.bigAddBoostPending) + 1;
+            state.bigAddBoostPending = nextBoostRep;
+            syncHighProbLamp();
+            showWinMai(win, true, nextBoostRep > 1 ? `🔄 リプレイ3連！\n🌟 高確率 ＋1ゲーム！（計${nextBoostRep}ゲーム） 🌟` : "🔄 リプレイ3連！\n🌟 高確率 1ゲーム獲得！ 🌟");
+            document.getElementById("winMaiPopup")?.classList.add("notice-hold-big", "hold-until-lever");
+            triggerFlash("rgba(96, 165, 250, 0.85)");
+            playSpecialComboSound();
+            forceVibrate([80, 35, 110]);
+          } else if (state.repStreak >= 4) {
+            clearBoostResultDelay();
+            const nextRenRep = normalizeRenStockCount(state.oneGameRenStock) + 1;
+            state.oneGameRenStock = nextRenRep;
+            if (!Array.isArray(state.oneGameRenQueue)) state.oneGameRenQueue = [];
+            const wonRenType = pickRandomBigType();
+            state.oneGameRenQueue.push(wonRenType);
+            state.oneGameRenBigType = state.oneGameRenQueue[0] || wonRenType;
+            syncHeaderTitle();
+            triggerBigShake();
+            triggerFlash("rgba(255, 224, 102, 0.96)");
+            playSevenAlignFanfare();
+            forceVibrate([180, 60, 260]);
+            showWinMai(win, true, nextRenRep > 1 ? `🔥 リプレイ4連！！\n🌟 1ゲーム連ストック！（計${nextRenRep}個） 🌟` : "🔥 リプレイ4連！！\n🌟 1ゲーム連確定！！ 🌟");
+            document.getElementById("winMaiPopup")?.classList.add("notice-hold-big", "hold-until-lever");
+          }
+        } else if (!bigHitNow && !regHitNow) {
+          state.repStreak = 0;
+        }
         if (state.bigRemain <= 0 && normalizeBoostStock(state.bigAddBoostPending) <= 0 && !regHitNow) {
           state.bigFinishing = true;
           state.bigAddBoostActive = false;
@@ -9243,6 +9278,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
               state.cockpitTransformed = false;
               state.renChainActive = true;
               state.pendingRenAfterResult = 0;
+              state.repStreak = 0;
               document.getElementById("topBezel")?.classList.remove("cockpit-eject", "cockpit-dock");
               document.getElementById("cabinetDeck")?.classList.remove("cockpit-eject", "cockpit-dock");
               applyBigTheme(); updateHUD();
