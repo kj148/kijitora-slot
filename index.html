@@ -1753,7 +1753,8 @@
       text-shadow: -2px -2px 0 #7f1d1d, 2px -2px 0 #7f1d1d, -2px 2px 0 #7f1d1d, 2px 2px 0 #7f1d1d;
     }
     .meoshi-intro-target {
-      font-size: clamp(1.28rem, 5.8vw, 1.65rem); font-weight: 900; line-height: 1.2;
+      font-size: clamp(1.28rem, 5.8vw, 1.65rem); font-weight: 900; line-height: 1.26;
+      white-space: pre-line;
       color: #ffffff;
       text-shadow: 0 0 14px rgba(253, 224, 71, 0.95), 0 2px 6px rgba(0, 0, 0, 0.92);
     }
@@ -3931,9 +3932,9 @@
     .bar-minigame-result { min-height: 1.6em; font-size: 1rem; font-weight: 900; color: #6ef7c8; }
 
 
-    /* --- r8.88: タイトル表示中はページをスクロールさせない --- */
+    /* --- タイトル表示中は通常のブラウザ操作（URLバー表示・下に引っ張って更新）を許可 --- */
     html:has(#titleScreen:not(.hidden)),
-    body:has(#titleScreen:not(.hidden)) { overflow: hidden; overscroll-behavior: none; touch-action: none; }
+    body:has(#titleScreen:not(.hidden)) { overscroll-behavior-y: auto; }
 
     /* --- r8.88: PC（マウス＋広い画面）専用レイアウト。スマホは対象外 --- */
     @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
@@ -4020,7 +4021,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.22-r8.87</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.88</div>
     </div>
   </div>
 
@@ -4081,7 +4082,7 @@
     <div class="title-bottom-area">
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.87</div>
+        <div class="title-version-badge" id="titleVersionBadge">r8.88</div>
       </div>
     </div>
   </section>
@@ -4535,7 +4536,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.22-r8.87";
+const APP_VERSION = "v2026.12.26-r8.88";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -4834,7 +4835,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       threeStepQueue: [], forcedPattern: null, directHitActive: false, instant777Active: false,
       goldRedBlueActive: false, goldRedBlueStep: 0, goldRedBlueHitCells: [null, null, null],
       goldRedBlueHoldAfter: false,
-      meoshiActive: false, meoshiStrips: null, meoshiTargetSym: null, meoshiTargetSyms: [], meoshiVariant: "normal2color", meoshiCharType: null,
+      meoshiActive: false, meoshiStrips: null, meoshiTargetSym: null, meoshiTargetSyms: [], meoshiSubSym: null, meoshiVariant: "normal2color", meoshiCharType: null,
       meoshiOriginMode: "NORMAL", meoshiResultLocked: false, meoshiStopLocked: false, meoshiReelHits: [0, 0, 0],
       teaserSpinActive: false, certainBigActive: false, certainFxEnabled: false, chanceCutinActive: false,
       certainReelBlackout: [false, false, false], lockedReachLine: null, targetPayline: null,
@@ -7661,6 +7662,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       state.meoshiStrips = null;
       state.meoshiTargetSym = null;
       state.meoshiTargetSyms = [];
+      state.meoshiSubSym = null;
       state.meoshiVariant = "normal2color";
       state.meoshiCharType = null;
       document.getElementById("meoshiIntroOverlay")?.classList.remove("is-super-w");
@@ -8905,6 +8907,13 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
     }
 
+    const MEOSHI_SUB_ROLE_META = {
+      bell:       { shortLabel: "🔔ベル",     bonusPayNormal: 7,  bonusPayBig: 15 },
+      watermelon: { shortLabel: "🍉スイカ",   bonusPayNormal: 5,  bonusPayBig: 10 },
+      cherry:     { shortLabel: "🍒チェリー", bonusPayNormal: 6,  bonusPayBig: 12 },
+      rep:        { shortLabel: "🔄リプレイ", bonusPayNormal: 3,  bonusPayBig: 6  },
+      reg:        { shortLabel: "🎰BAR",      bonusPayNormal: 25, bonusPayBig: 30 }
+    };
     function isMeoshiTargetSym(sym) {
       return Array.isArray(state.meoshiTargetSyms) && state.meoshiTargetSyms.includes(sym);
     }
@@ -8926,6 +8935,14 @@ const APP_VERSION = "v2026.12.22-r8.87";
         const pills = labels.map((lb, idx) => {
           const hit = state.meoshiReelHits[idx] || 0;
           if (state.spinning[idx]) return `<span class="meoshi-pill">${lb}:回転中</span>`;
+          if (state.meoshiVariant === "normal1koma") {
+            if (hit >= 2) return `<span class="meoshi-pill ok2">${lb}:7+役!!</span>`;
+            if (hit === 1) {
+              const hasSeven = [0, 1, 2].some((row) => isSevenSymbol(getSymbolAt(idx, row)));
+              return `<span class="meoshi-pill ok1">${lb}:${hasSeven ? "7!" : "役!"}</span>`;
+            }
+            return `<span class="meoshi-pill ng">${lb}:×</span>`;
+          }
           if (hit >= 3) return `<span class="meoshi-pill ok2">${lb}:3連7!!</span>`;
           if (hit >= 2) return `<span class="meoshi-pill ok2">${lb}:7・7!!</span>`;
           if (hit === 1) return `<span class="meoshi-pill ok1">${lb}:7!</span>`;
@@ -8959,7 +8976,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       if (forcedVariant === "superW") {
         variant = "superW";
       } else if (forcedVariant === "normal") {
-        variant = Math.random() < 0.55 ? "normal2color" : "normal1koma";
+        variant = Math.random() < 0.50 ? "normal2color" : "normal1koma";
       } else if (forcedVariant === "normal2color" || forcedVariant === "normal1koma") {
         variant = forcedVariant;
       } else {
@@ -8974,6 +8991,11 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const charType2 = otherChars[Math.floor(Math.random() * otherChars.length)] || "kuromitsu";
       const symA = getBigSymbolKeyForType(charType);
       const symB = getBigSymbolKeyForType(charType2);
+      const subPoolKeys = ["bell", "watermelon", "cherry", "rep", "reg"];
+      const subSym = variant === "normal1koma" ? subPoolKeys[Math.floor(Math.random() * subPoolKeys.length)] : null;
+      const subMeta = subSym ? MEOSHI_SUB_ROLE_META[subSym] : null;
+      const safeOthers = ["cherry", "bell", "rep", "watermelon", "sleepMiss", "reg"].filter((k) => k !== subSym);
+      const safeBase14 = Array.from({ length: 14 }, (_, i) => safeOthers[i % safeOthers.length]);
       const fillers15 = ["cherry", "bell", "rep", "watermelon", "sleepMiss", "reg", "bell", "rep", "cherry", "watermelon", "bell", "sleepMiss", "rep", "reg", "cherry"];
       const strips = [0, 1, 2].map((r) => {
         const shift = (r * 4) % fillers15.length;
@@ -8982,7 +9004,9 @@ const APP_VERSION = "v2026.12.22-r8.87";
           return r === 1 ? [symA, symA, symA, ...rotated.slice(0, 13)] : [symA, symA, ...rotated.slice(0, 14)];
         }
         if (variant === "normal1koma") {
-          return [symA, ...rotated.slice(0, 15)];
+          const sh14 = (r * 3) % safeBase14.length;
+          const rot14 = [...safeBase14.slice(sh14), ...safeBase14.slice(0, sh14)];
+          return [symA, subSym, ...rot14];
         }
         return [symA, symB, ...rotated.slice(0, 14)];
       });
@@ -8990,7 +9014,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
       state.meoshiStrips = strips;
       state.meoshiVariant = variant;
       state.meoshiTargetSym = symA;
-      state.meoshiTargetSyms = variant === "normal2color" ? [symA, symB] : [symA];
+      state.meoshiSubSym = subSym;
+      state.meoshiTargetSyms = variant === "normal2color" ? [symA, symB] : (variant === "normal1koma" && subSym ? [symA, subSym] : [symA]);
       state.meoshiCharType = charType;
       state.meoshiOriginMode = originMode;
       state.meoshiResultLocked = false;
@@ -9003,6 +9028,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       ];
       const cfgA = BIG_TYPES[charType] || BIG_TYPES.kijitora;
       const cfgB = BIG_TYPES[charType2] || BIG_TYPES.kuromitsu;
+      const charLabelA = (cfgA.badge || "きじとらー 7").replace(/\s*7$/, "");
       clearWinHighlights();
       clearReelDimOverlay();
       clearCertainReelBlackout();
@@ -9025,10 +9051,10 @@ const APP_VERSION = "v2026.12.22-r8.87";
         triggerFlash("rgba(255, 246, 161, 0.96)");
         forceVibrate([140, 45, 220]);
       } else if (variant === "normal1koma") {
-        introTitleTxt = "🎯 ハード目押しチャレンジ！！";
-        introTargetTxt = `${cfgA.badge}（1コマのみ・下は7以外！）`;
-        ruleTxt = `ビシッと揃えれば${originMode === "BIG" ? "+10G＆高確率（50%で1G連！）" : "BIG突入！"}`;
-        bannerMainTxt = `🎯 ハード目押し！ ${cfgA.badge}（1コマ）を狙え！`;
+        introTitleTxt = "🎯 目押しチャレンジ！！";
+        introTargetTxt = `${charLabelA}777を狙え！\n(クソデカボイス)`;
+        ruleTxt = originMode === "BIG" ? `777 or 光る${subMeta.shortLabel}揃いで+10G＆高確率（50%で1G連！）` : `777 or 光る${subMeta.shortLabel}揃いでBIG！両方なら役もゲット！`;
+        bannerMainTxt = `🎯 目押しチャレンジ！！ ${charLabelA}777＆${subMeta.shortLabel}を狙え！`;
         playAimSevenAppearSound();
         triggerFlash("rgba(255, 224, 102, 0.88)");
         forceVibrate([120, 45, 180]);
@@ -9057,7 +9083,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
       meoshiIntroShownAt = performance.now();
       if (meoshiIntroTimer) clearTimeout(meoshiIntroTimer);
-      meoshiIntroTimer = setTimeout(() => dismissMeoshiIntro(false), 2600);
+      meoshiIntroTimer = setTimeout(() => dismissMeoshiIntro(false), 4500);
       enterCinemaMode("meoshi");
       if (meoshiStartTimer) clearTimeout(meoshiStartTimer);
       meoshiStartTimer = setTimeout(() => {
@@ -9136,15 +9162,19 @@ const APP_VERSION = "v2026.12.22-r8.87";
           playSevenReachHighProbKyukyuinSound();
           forceVibrate([110, 40, 160]);
           updateMeoshiBanner("🔥 W777リーチ！！ 最後を決めろ！！ 🔥", "", "is-reach");
+        } else if (state.meoshiVariant === "normal1koma" && reachLineCount >= 2) {
+          playSevenReachShakiinSound();
+          vibrate(145);
+          updateMeoshiBanner("⚡ 777＆光る役Wリーチ！！ 最後を決めろ！！ ⚡", "", "is-reach");
         } else if (reachLineCount >= 1) {
           playSevenReachShakiinSound();
           vibrate(145);
-          updateMeoshiBanner("⚡ 777リーチ！！ 同じ7で揃えろ！！ ⚡", "", "is-reach");
+          updateMeoshiBanner(state.meoshiVariant === "normal1koma" ? "⚡ リーチ！！ 最後をビシッと揃えろ！！ ⚡" : "⚡ 777リーチ！！ 同じ7で揃えろ！！ ⚡", "", "is-reach");
         } else {
-          updateMeoshiBanner(state.meoshiVariant === "superW" ? "🔥 激アツW目押しチャレンジ！" : "🎯 実力目押しチャレンジ！", "");
+          updateMeoshiBanner(state.meoshiVariant === "superW" ? "🔥 激アツW目押しチャレンジ！" : (state.meoshiVariant === "normal1koma" ? "🎯 目押しチャレンジ！！" : "🎯 実力目押しチャレンジ！"), "");
         }
       } else if (stoppedReels.length === 1) {
-        updateMeoshiBanner(state.meoshiVariant === "superW" ? "🔥 激アツW目押しチャレンジ！" : "🎯 実力目押しチャレンジ！", "");
+        updateMeoshiBanner(state.meoshiVariant === "superW" ? "🔥 激アツW目押しチャレンジ！" : (state.meoshiVariant === "normal1koma" ? "🎯 目押しチャレンジ！！" : "🎯 実力目押しチャレンジ！"), "");
       }
 
       if (!state.spinning.some(Boolean)) {
@@ -9158,16 +9188,20 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const charType = state.meoshiCharType || pickRandomBigType();
       const variant = state.meoshiVariant || "normal2color";
       const isSuperW = variant === "superW";
-      const matchedSevenLines = [];
+      const subSym = variant === "normal1koma" ? state.meoshiSubSym : null;
+      const subMeta = subSym ? MEOSHI_SUB_ROLE_META[subSym] : null;
+      const matchedTargetLines = [];
       PAYLINES.forEach((line) => {
         const s0 = getSymbolAt(0, line.rows[0]);
         const s1 = getSymbolAt(1, line.rows[1]);
         const s2 = getSymbolAt(2, line.rows[2]);
         if (s0 === s1 && s1 === s2 && isMeoshiTargetSym(s0)) {
-          matchedSevenLines.push({ line, sym: s0 });
+          matchedTargetLines.push({ line, sym: s0 });
         }
       });
-      const wonCharType = matchedSevenLines.length ? meoshiSymToBigType(matchedSevenLines[0].sym) : charType;
+      const matchedSevenOnlyLines = matchedTargetLines.filter((m) => isSevenSymbol(m.sym));
+      const matchedSubLines = subSym ? matchedTargetLines.filter((m) => m.sym === subSym) : [];
+      const wonCharType = matchedSevenOnlyLines.length ? meoshiSymToBigType(matchedSevenOnlyLines[0].sym) : charType;
       const hitReelCount = state.meoshiReelHits.filter((c) => c > 0).length;
       const stageEl = document.getElementById("reelStage");
 
@@ -9219,8 +9253,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
         requestAnimationFrame(() => { measureSymbolHeight(); buildStrips(); });
       };
 
-      if (isSuperW && matchedSevenLines.length >= 2) {
-        const linesOnly = matchedSevenLines.map((m) => m.line);
+      if (isSuperW && matchedSevenOnlyLines.length >= 2) {
+        const linesOnly = matchedSevenOnlyLines.map((m) => m.line);
         linesOnly.forEach((line) => {
           [0, 1, 2].forEach((ri) => {
             const cell = getReelCellAt(ri, line.rows[ri]);
@@ -9287,8 +9321,13 @@ const APP_VERSION = "v2026.12.22-r8.87";
         return;
       }
 
-      if (matchedSevenLines.length >= 1) {
-        const displayLines = isSuperW ? [matchedSevenLines[0].line] : [matchedSevenLines[0].line];
+      if (matchedTargetLines.length >= 1) {
+        const hasSevenWin = matchedSevenOnlyLines.length >= 1;
+        const hasSubWin = matchedSubLines.length >= 1 && !!subMeta;
+        const hasBothSevenAndSub = hasSevenWin && hasSubWin;
+        const displayLines = hasBothSevenAndSub
+          ? [matchedSevenOnlyLines[0].line, matchedSubLines[0].line]
+          : (hasSevenWin ? [matchedSevenOnlyLines[0].line] : [matchedSubLines[0].line]);
         displayLines.forEach((line) => {
           [0, 1, 2].forEach((ri) => {
             const cell = getReelCellAt(ri, line.rows[ri]);
@@ -9303,20 +9342,32 @@ const APP_VERSION = "v2026.12.22-r8.87";
         playSevenAlignFanfare();
         forceVibrate([160, 45, 200, 45, 280]);
         showTripleSevenBanner();
-        updateMeoshiBanner(
-          originMode === "NORMAL" ? "🔥 777揃い！！ BIG突入！！ 🔥" : (isSuperW ? "🔥 777揃い！！ 1G連確定！！ 🔥" : "🔥 777揃い！！ +10G＆高確率！！ 🔥"),
-          "ナイス目押し！！ズガガッ！！",
-          "is-reach"
-        );
+        const basePay = originMode === "BIG" ? 30 : 15;
+        const subBonusPay = hasSubWin ? (originMode === "BIG" ? subMeta.bonusPayBig : subMeta.bonusPayNormal) : 0;
+        const winPay = basePay + subBonusPay;
+        const bannerWinMain = hasBothSevenAndSub
+          ? `🔥 777＋${subMeta.shortLabel} Wゲット！！ 🔥`
+          : (hasSubWin
+              ? `🔥 光る${subMeta.shortLabel}揃い！！ 当たり！！ 🔥`
+              : (originMode === "NORMAL" ? "🔥 777揃い！！ BIG突入！！ 🔥" : (isSuperW ? "🔥 777揃い！！ 1G連確定！！ 🔥" : "🔥 777揃い！！ +10G＆高確率！！ 🔥")));
+        const bannerWinSub = hasSubWin
+          ? (originMode === "NORMAL" ? `BIG突入＆${subMeta.shortLabel}(+${subBonusPay}枚)ゲット！！` : `+10G＆高確率＆${subMeta.shortLabel}(+${subBonusPay}枚)ゲット！！`)
+          : "ナイス目押し！！ズガガッ！！";
+        updateMeoshiBanner(bannerWinMain, bannerWinSub, "is-reach");
         if (meoshiEndTimer) clearTimeout(meoshiEndTimer);
         meoshiEndTimer = setTimeout(() => {
           meoshiEndTimer = null;
           exitMeoshiCinema();
-          const winPay = originMode === "BIG" ? 30 : 15;
           state.payout = winPay; state.credit = Math.min(99999999, state.credit + winPay); state.diffCount += winPay; state.bet = 0;
           if (winPay > state.maxWin) state.maxWin = winPay;
           if (state.stats) {
             state.stats.totalPayMedals += winPay;
+            if (hasSubWin) {
+              if (subSym === "bell") state.stats.bellCount += 1;
+              else if (subSym === "watermelon") state.stats.wmCount += 1;
+              else if (subSym === "cherry") state.stats.cherryCount += 1;
+              else if (subSym === "rep") state.stats.repCount += 1;
+            }
             if (originMode === "NORMAL") {
               state.stats.bonusLog.push({ type: "BIG", games: state.stats.sinceBonusSpins + 1, spinAt: state.totalSpins, pay: winPay });
               if (state.stats.bonusLog.length > 50) state.stats.bonusLog.shift();
@@ -9324,7 +9375,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
             }
             pushSlumpPoint();
           }
-          recordSpinHistory("🎯目押し777", winPay, "gold");
+          const winHistLabel = hasBothSevenAndSub ? `🎯777+${subMeta.shortLabel}` : (hasSubWin ? `🎯目押し${subMeta.shortLabel}` : "🎯目押し777");
+          recordSpinHistory(winHistLabel, winPay, "gold");
           if (originMode === "NORMAL") {
             state.bigType = wonCharType;
             state.bigCount += 1;
@@ -9332,8 +9384,15 @@ const APP_VERSION = "v2026.12.22-r8.87";
             state.lastResultBigCount = state.bigSessionCount;
             state.bonusStock = null; state.certainBigActive = false; state.ceilingSpins = 0;
             startBigBonus();
+            if (hasSubWin && subSym === "watermelon") {
+              state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1;
+              syncHighProbLamp();
+            }
             applyBigTheme(); updateHUD(); autoSaveActiveSlot();
-            scheduleBonusStartAfterSevenBanner(BIG_GAMES, "", 450);
+            const normalTitle = hasBothSevenAndSub
+              ? `🔥 777＋${subMeta.shortLabel} BIG！！ 🔥`
+              : (hasSubWin ? `🔥 ${subMeta.shortLabel}揃い BIG！！ 🔥` : "");
+            scheduleBonusStartAfterSevenBanner(BIG_GAMES, normalTitle, 450);
             startPayoutTransfer(winPay);
           } else if (isSuperW) {
             state.bigTotalPay += winPay;
@@ -9355,8 +9414,10 @@ const APP_VERSION = "v2026.12.22-r8.87";
           } else {
             state.bigTotalPay += winPay;
             state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1) + 10;
-            state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1;
+            const wmExtraBoost = (hasSubWin && subSym === "watermelon") ? 1 : 0;
+            state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1 + wmExtraBoost;
             syncHighProbLamp();
+            const wmBoostNote = wmExtraBoost ? "＆高確率+1G" : "";
             const renChance = variant === "normal1koma" ? 0.50 : 0.35;
             const wonRen = Math.random() < renChance;
             if (wonRen) {
@@ -9367,15 +9428,26 @@ const APP_VERSION = "v2026.12.22-r8.87";
               state.oneGameRenBigType = state.oneGameRenQueue[0] || wonCharType;
               syncHeaderTitle();
               applyBigTheme(); updateHUD(); autoSaveActiveSlot();
-              showAimSevenWinOverlay(
-                nextStock === 1
-                  ? "🔥 目押し777成功！！\n+10G＆高確率＆さらに1G連確定！！ 🔥"
-                  : `🔥おかわり777！\n+10G＆うわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`,
-                3600
-              );
+              const renOverlayText = nextStock === 1
+                ? (hasBothSevenAndSub
+                    ? `🔥 777＋${subMeta.shortLabel}ゲット！！\n${winPay}枚＆+10G＆高確率${wmBoostNote}＆1G連確定！！ 🔥`
+                    : (hasSubWin
+                        ? `🔥 ${subMeta.shortLabel}揃い成功！！\n${winPay}枚＆+10G＆高確率${wmBoostNote}＆1G連確定！！ 🔥`
+                        : "🔥 目押し777成功！！\n+10G＆高確率＆さらに1G連確定！！ 🔥"))
+                : (hasBothSevenAndSub
+                    ? `🔥おかわり777＋${subMeta.shortLabel}！\n${winPay}枚＆+10G${wmBoostNote}＆うわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`
+                    : (hasSubWin
+                        ? `🔥おかわり${subMeta.shortLabel}！\n${winPay}枚＆+10G${wmBoostNote}＆うわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`
+                        : `🔥おかわり777！\n+10G＆うわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`));
+              showAimSevenWinOverlay(renOverlayText, 3600);
             } else {
               applyBigTheme(); updateHUD(); autoSaveActiveSlot();
-              showAimSevenWinOverlay("🔥 目押し777成功！！\n30枚＆+10G＆高確率1G獲得！！ 🔥", 3200);
+              const noRenOverlayText = hasBothSevenAndSub
+                ? `🔥 777＋${subMeta.shortLabel}ゲット！！\n${winPay}枚＆+10G＆高確率${wmBoostNote}獲得！！ 🔥`
+                : (hasSubWin
+                    ? `🔥 ${subMeta.shortLabel}揃い成功！！\n${winPay}枚＆+10G＆高確率${wmBoostNote}獲得！！ 🔥`
+                    : "🔥 目押し777成功！！\n30枚＆+10G＆高確率1G獲得！！ 🔥");
+              showAimSevenWinOverlay(noRenOverlayText, 3200);
             }
             startPayoutTransfer(winPay);
           }
@@ -9389,7 +9461,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         triggerFlash("rgba(96, 165, 250, 0.85)");
         forceVibrate([90, 35, 130]);
         updateMeoshiBanner(
-          hitReelCount === 3 ? "✨ おしい！3リールに7停止！ ✨" : "✨ 2リール成功！ナイス！ ✨",
+          hitReelCount === 3 ? (variant === "normal1koma" ? "✨ おしい！3リールに光るコマ停止！ ✨" : "✨ おしい！3リールに7停止！ ✨") : "✨ 2リール成功！ナイス！ ✨",
           originMode === "BIG" ? "30枚＆+10G＆高確率1G！！" : "30枚＆高確率+10G＆ステージアップ！！"
         );
       } else if (hitReelCount === 1) {
@@ -11067,13 +11139,15 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.88"])[0];
+    const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
       "3.141185作ろう⋯⋯かまくらばくふ？",
       "シュリニヴァーサ・ラマヌジャン⋯⋯",
       "ばーーじょーーん！！！",
       "1192つくろう⋯⋯ってそれ古いよ！",
-      "r8.87って呪文みたいじゃない？",
+      `${APP_SHORT_VER}って呪文みたいじゃない？`,
       "桁が増えたらロマンも増えるぷぺー！",
       "0.0001の誤差に魂を込めるにゃ！",
       "素数みたいに割り切れないアプデ！",
@@ -11087,7 +11161,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "1729！タクシー数ってやつだよ！",
       "ビルド番号より、今日のヒキ！",
       "数値は嘘をつかない（演出は盛る）！",
-      "次はr8.88の夢を見てるぷぺー🌟"
+      `次は${APP_NEXT_VER}の夢を見てるぷぺー🌟`
     ];
 
     // =========================================================
@@ -14258,7 +14332,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_r8.87_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.88"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
