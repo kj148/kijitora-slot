@@ -1461,6 +1461,15 @@
       75% { transform: translate3d(-3px, -1px, 0) rotate(-0.2deg); }
     }
     .title-screen.hidden { display: none; }
+    .title-screen.sand-hidden { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
+    .title-screen.sand-restoring { transition: opacity 0.42s ease !important; }
+    .title-sand-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      z-index: 126; display: none; pointer-events: none;
+      background: linear-gradient(180deg, #090d1a 0%, #10182b 100%);
+      touch-action: none;
+    }
+    .title-sand-canvas.active { display: block; pointer-events: auto; }
     .title-screen > * { position: relative; z-index: 1; }
     .title-logo-outer {
       font-size: clamp(1.55rem, 6.2vw, 2.05rem); font-weight: 900; letter-spacing: 0.05em;
@@ -2404,6 +2413,7 @@
       opacity: 0.93;
       box-shadow: inset 0 0 42px 8px rgba(250, 204, 21, 0.72), inset 0 0 80px 14px rgba(56, 189, 248, 0.45);
     }
+    .reel-dim-overlay.dim-navi-miss { opacity: 0.36; }
     .payline-beam { stroke: #fff6a1; stroke-width: 3.0; stroke-linecap: round; fill: none; animation: linePulse 0.55s ease-in-out infinite alternate; }
     .payline-beam.double-w { stroke: #ffffff; stroke-width: 4.6; }
     .payline-star { fill: #fff6a1; stroke: #d91c5c; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: starTwinkle 0.55s ease-in-out infinite alternate; }
@@ -3568,6 +3578,11 @@
       object-position: center 14%;
       z-index: 0;
       pointer-events: none;
+      transform-origin: 50% 42%;
+      will-change: transform;
+    }
+    .title-maid-bg.maid-stretch-spring {
+      transition: transform 0.52s cubic-bezier(0.22, 1.52, 0.36, 1);
     }
     .title-screen.maid-hero-title .title-logo-outer {
       position: absolute;
@@ -3623,6 +3638,7 @@
       z-index: 8;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: none;
       padding-bottom: 10px;
     }
     .title-screen.maid-hero-title .save-slot { position: relative; z-index: 2; }
@@ -3873,6 +3889,7 @@
       </div>
     </div>
   </section>
+  <canvas class="title-sand-canvas" id="titleSandCanvas" aria-hidden="true"></canvas>
 
   <section class="result-screen" id="resultScreen">
     <div class="result-card">
@@ -4575,7 +4592,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       aimSevenActive: false, aimSevenHit: false, aimSevenCharType: null,
       questionTargetReel: -1, questionPickedReel: -1, questionHit: false,
       ceilingSpins: 0,
-      naviMode: "NONE", naviOrder: [0, 1, 2], naviStep: 0, naviMistake: false,
+      naviMode: "NONE", naviOrder: [0, 1, 2], naviStep: 0, naviMistake: false, naviWasSudden: false,
       threeStepQueue: [], forcedPattern: null, directHitActive: false, instant777Active: false,
       goldRedBlueActive: false, goldRedBlueStep: 0, goldRedBlueHitCells: [null, null, null],
       goldRedBlueHoldAfter: false,
@@ -5461,6 +5478,82 @@ const APP_VERSION = "v2026.12.22-r8.87";
         bg.gain.exponentialRampToValueAtTime(0.001, bt + 0.56);
         bell.connect(bg); bg.connect(ctx.destination);
         bell.start(bt); bell.stop(bt + 0.58);
+      } catch (_) {}
+    }
+    function playSevenReachHighProbKyukyuinSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        // 1. 1発目の「キュッ！」（鋭く跳ね上がる前振り）
+        const p1a = ctx.createOscillator(), p1b = ctx.createOscillator(), p1g = ctx.createGain();
+        p1a.type = "triangle"; p1b.type = "sine";
+        p1a.frequency.setValueAtTime(1320, now);
+        p1a.frequency.exponentialRampToValueAtTime(3400, now + 0.09);
+        p1b.frequency.setValueAtTime(2640, now);
+        p1b.frequency.exponentialRampToValueAtTime(4698, now + 0.09);
+        p1g.gain.setValueAtTime(0.001, now);
+        p1g.gain.linearRampToValueAtTime(0.21, now + 0.012);
+        p1g.gain.exponentialRampToValueAtTime(0.001, now + 0.125);
+        p1a.connect(p1g); p1b.connect(p1g); p1g.connect(ctx.destination);
+        p1a.start(now); p1b.start(now);
+        p1a.stop(now + 0.13); p1b.stop(now + 0.13);
+
+        // 1発目のキラッとした高域エッジノイズ
+        const addSparkleNoise = (startAt, durSec, peakGain) => {
+          const nLen = Math.floor(ctx.sampleRate * durSec);
+          const nBuf = ctx.createBuffer(1, nLen, ctx.sampleRate);
+          const ch = nBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / nLen, 1.5);
+          const ns = ctx.createBufferSource(); ns.buffer = nBuf;
+          const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.6;
+          bp.frequency.setValueAtTime(3400, startAt);
+          bp.frequency.exponentialRampToValueAtTime(7800, startAt + durSec * 0.72);
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.001, startAt);
+          ng.gain.linearRampToValueAtTime(peakGain, startAt + 0.01);
+          ng.gain.exponentialRampToValueAtTime(0.001, startAt + durSec);
+          ns.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+          ns.start(startAt); ns.stop(startAt + durSec + 0.01);
+        };
+        addSparkleNoise(now, 0.08, 0.15);
+
+        // 2. 2発目の長ーい「キュイィィィィーーーン！！」（高確率限定）
+        const t2 = now + 0.135;
+        const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain(), mainGain = ctx.createGain();
+        osc1.type = "triangle"; osc2.type = "sine";
+        osc1.frequency.setValueAtTime(1480, t2);
+        osc1.frequency.exponentialRampToValueAtTime(3951, t2 + 0.13);
+        osc1.frequency.exponentialRampToValueAtTime(3520, t2 + 1.08);
+        osc2.frequency.setValueAtTime(2960, t2);
+        osc2.frequency.exponentialRampToValueAtTime(5274, t2 + 0.13);
+        osc2.frequency.exponentialRampToValueAtTime(4698, t2 + 1.08);
+        lfo.type = "sine";
+        lfo.frequency.setValueAtTime(32, t2);
+        lfoGain.gain.setValueAtTime(115, t2);
+        lfoGain.gain.exponentialRampToValueAtTime(65, t2 + 1.08);
+        lfo.connect(lfoGain); lfoGain.connect(osc1.frequency);
+        mainGain.gain.setValueAtTime(0.001, t2);
+        mainGain.gain.linearRampToValueAtTime(0.24, t2 + 0.02);
+        mainGain.gain.exponentialRampToValueAtTime(0.14, t2 + 0.38);
+        mainGain.gain.exponentialRampToValueAtTime(0.001, t2 + 1.12);
+        osc1.connect(mainGain); osc2.connect(mainGain); mainGain.connect(ctx.destination);
+        osc1.start(t2); osc2.start(t2); lfo.start(t2);
+        osc1.stop(t2 + 1.15); osc2.stop(t2 + 1.15); lfo.stop(t2 + 1.15);
+
+        addSparkleNoise(t2, 0.11, 0.17);
+
+        // 3. 澄み渡る高倍音ベル余韻
+        const bell = ctx.createOscillator(), bg = ctx.createGain();
+        const bt = now + 0.21;
+        bell.type = "sine";
+        bell.frequency.setValueAtTime(4186, bt);
+        bell.frequency.exponentialRampToValueAtTime(4435, bt + 0.12);
+        bg.gain.setValueAtTime(0.001, bt);
+        bg.gain.linearRampToValueAtTime(0.11, bt + 0.018);
+        bg.gain.exponentialRampToValueAtTime(0.001, bt + 0.98);
+        bell.connect(bg); bg.connect(ctx.destination);
+        bell.start(bt); bell.stop(bt + 1.0);
       } catch (_) {}
     }
     function playAimSevenTenpaiSound() {
@@ -6795,7 +6888,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
     let dimClearTimer = null;
     function clearReelDimOverlay() {
       if (dimClearTimer) { clearTimeout(dimClearTimer); dimClearTimer = null; }
-      document.getElementById("reelDimOverlay")?.classList.remove("dim-step-1", "dim-step-2", "dim-step-3");
+      document.getElementById("reelDimOverlay")?.classList.remove("dim-step-1", "dim-step-2", "dim-step-3", "dim-navi-miss");
     }
     let headerSpeechTimer = null;
     const HEADER_SPEECH_CASUAL = [
@@ -7174,7 +7267,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const cfg = BIG_TYPES[charType] || BIG_TYPES.kijitora;
       return pickImageFromKey(cfg.aimCutinKey) || pickImageFromKey(cfg.cutinKey) || state.images[cfg.symbol] || state.images.cutinBig || state.images.big || "";
     }
-    function resetBigToNormal() { if (barMiniGameCutinTimer) { clearTimeout(barMiniGameCutinTimer); barMiniGameCutinTimer = null; } if (barMiniGameStartTimer) { clearTimeout(barMiniGameStartTimer); barMiniGameStartTimer = null; } if (barMiniGameFinishTimer1) { clearTimeout(barMiniGameFinishTimer1); barMiniGameFinishTimer1 = null; } if (barMiniGameFinishTimer2) { clearTimeout(barMiniGameFinishTimer2); barMiniGameFinishTimer2 = null; } document.getElementById("viewportFit")?.classList.remove("bar-minigame-theme"); document.getElementById("reelStage")?.classList.remove("bar-minigame-active"); if (lastChanceStartTimer) { clearTimeout(lastChanceStartTimer); lastChanceStartTimer = null; } barMiniGamePending = false; activeBarMiniGame = null; activeLastChanceGame = null; for (let r = 0; r < 3; r++) { state.spinning[r] = false; state.speed[r] = 0; state.targetSpeed[r] = 0; clearReelLaunchFx(r); setStopBtnDisabled(r, true); } document.getElementById("barPickBanner")?.classList.remove("active"); document.getElementById("lastChanceBanner")?.classList.remove("active"); if (cockpitDockTimer) { clearTimeout(cockpitDockTimer); cockpitDockTimer = null; } if (bigRemainTimer) { clearInterval(bigRemainTimer); bigRemainTimer = null; } if (autoStopTimer) { clearTimeout(autoStopTimer); autoStopTimer = null; } if (silentSpinTimer) { clearTimeout(silentSpinTimer); silentSpinTimer = null; } if (lastChancePreDelayTimer) { clearTimeout(lastChancePreDelayTimer); lastChancePreDelayTimer = null; } document.getElementById("aimSevenBanner")?.classList.remove("active"); document.getElementById("question3Banner")?.classList.remove("active"); clearAimSevenWinOverlay(); clearBoostResultDelay(); clearReelDimOverlay(); clearReelJudgeMarks(); hideWinMaiPopup(); hideHeaderSpeechBubble(); state.repStreak = 0; state.blackoutStepPlan = 0; state.blackoutStepDone = 0; if (forceCancelLeverHold) forceCancelLeverHold(); clearRescueSequence(); cancelBetAnim(); closeDiffHistoryRail(); closeDistancePopup(); unlockViewportFx(); hideCutin(); clearCertainReelBlackout(); exitCinemaMode(true); document.getElementById("shatterStage")?.classList.remove("active"); state.mode = "NORMAL"; state.bigRemain = 0; state.displayedBigRemain = 0; state.bigTotalPay = 0; state.bigSessionCount = 0; state.czRemain = 0; state.bigAddBoostPending = 0; state.bigAddBoostActive = false; state.bigFinishing = false; state.bonusStock = null; state.oneGameRenStock = 0; state.oneGameRenQueue = []; state.oneGameRenBigType = null; state.oneGameRenLaunching = false; state.pendingRenAfterResult = 0; state.renChainActive = false; state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null; state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false; state.forceBigWmBoost = false; state.certainBigActive = false; state.certainFxEnabled = false; state.chanceCutinActive = false; state.instant777Active = false; state.teaserSpinActive = false; state.lockedReachLine = null; state.goldRedBlueHoldAfter = false; state.threeStepQueue = []; state.forcedPattern = null; state.naviMode = "NONE"; state.naviMistake = false; state.cockpitTransformed = false; document.getElementById("topBezel").classList.remove("cockpit-eject", "cockpit-dock", "big-orbit"); document.getElementById("cabinetDeck").classList.remove("cockpit-eject", "cockpit-dock", "big-orbit", "big-screw-bolt", "big-screw-cake", "big-screw-beer"); document.getElementById("viewportFit").classList.remove("big-finishing", "rise-shake", "certain-stop-shake"); applyBigTheme(); buildStrips(); updateHUD(); playLeverClunk(); }
+    function resetBigToNormal() { if (barMiniGameCutinTimer) { clearTimeout(barMiniGameCutinTimer); barMiniGameCutinTimer = null; } if (barMiniGameStartTimer) { clearTimeout(barMiniGameStartTimer); barMiniGameStartTimer = null; } if (barMiniGameFinishTimer1) { clearTimeout(barMiniGameFinishTimer1); barMiniGameFinishTimer1 = null; } if (barMiniGameFinishTimer2) { clearTimeout(barMiniGameFinishTimer2); barMiniGameFinishTimer2 = null; } document.getElementById("viewportFit")?.classList.remove("bar-minigame-theme"); document.getElementById("reelStage")?.classList.remove("bar-minigame-active"); if (lastChanceStartTimer) { clearTimeout(lastChanceStartTimer); lastChanceStartTimer = null; } barMiniGamePending = false; activeBarMiniGame = null; activeLastChanceGame = null; for (let r = 0; r < 3; r++) { state.spinning[r] = false; state.speed[r] = 0; state.targetSpeed[r] = 0; clearReelLaunchFx(r); setStopBtnDisabled(r, true); } document.getElementById("barPickBanner")?.classList.remove("active"); document.getElementById("lastChanceBanner")?.classList.remove("active"); if (cockpitDockTimer) { clearTimeout(cockpitDockTimer); cockpitDockTimer = null; } if (bigRemainTimer) { clearInterval(bigRemainTimer); bigRemainTimer = null; } if (autoStopTimer) { clearTimeout(autoStopTimer); autoStopTimer = null; } if (silentSpinTimer) { clearTimeout(silentSpinTimer); silentSpinTimer = null; } if (lastChancePreDelayTimer) { clearTimeout(lastChancePreDelayTimer); lastChancePreDelayTimer = null; } document.getElementById("aimSevenBanner")?.classList.remove("active"); document.getElementById("question3Banner")?.classList.remove("active"); clearAimSevenWinOverlay(); clearBoostResultDelay(); clearReelDimOverlay(); clearReelJudgeMarks(); hideWinMaiPopup(); hideHeaderSpeechBubble(); state.repStreak = 0; state.blackoutStepPlan = 0; state.blackoutStepDone = 0; if (forceCancelLeverHold) forceCancelLeverHold(); clearRescueSequence(); cancelBetAnim(); closeDiffHistoryRail(); closeDistancePopup(); unlockViewportFx(); hideCutin(); clearCertainReelBlackout(); exitCinemaMode(true); document.getElementById("shatterStage")?.classList.remove("active"); state.mode = "NORMAL"; state.bigRemain = 0; state.displayedBigRemain = 0; state.bigTotalPay = 0; state.bigSessionCount = 0; state.czRemain = 0; state.bigAddBoostPending = 0; state.bigAddBoostActive = false; state.bigFinishing = false; state.bonusStock = null; state.oneGameRenStock = 0; state.oneGameRenQueue = []; state.oneGameRenBigType = null; state.oneGameRenLaunching = false; state.pendingRenAfterResult = 0; state.renChainActive = false; state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null; state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false; state.forceBigWmBoost = false; state.certainBigActive = false; state.certainFxEnabled = false; state.chanceCutinActive = false; state.instant777Active = false; state.teaserSpinActive = false; state.lockedReachLine = null; state.goldRedBlueHoldAfter = false; state.threeStepQueue = []; state.forcedPattern = null; state.naviMode = "NONE"; state.naviMistake = false; state.naviWasSudden = false; state.cockpitTransformed = false; document.getElementById("topBezel").classList.remove("cockpit-eject", "cockpit-dock", "big-orbit"); document.getElementById("cabinetDeck").classList.remove("cockpit-eject", "cockpit-dock", "big-orbit", "big-screw-bolt", "big-screw-cake", "big-screw-beer"); document.getElementById("viewportFit").classList.remove("big-finishing", "rise-shake", "certain-stop-shake"); applyBigTheme(); buildStrips(); updateHUD(); playLeverClunk(); }
     function triggerCockpitTransform() { const top = document.getElementById("topBezel"), bot = document.getElementById("cabinetDeck"); if (cockpitDockTimer) clearTimeout(cockpitDockTimer); state.cockpitTransformed = true; top.classList.remove("cockpit-dock", "cockpit-eject"); bot.classList.remove("cockpit-dock", "cockpit-eject"); void top.offsetWidth; top.classList.add("cockpit-eject"); bot.classList.add("cockpit-eject"); playTone(130, 0.35, "sawtooth", 0.08); cockpitDockTimer = setTimeout(() => { applyBigTheme(); top.classList.remove("cockpit-eject"); bot.classList.remove("cockpit-eject"); void top.offsetWidth; top.classList.add("cockpit-dock"); bot.classList.add("cockpit-dock"); playLeverClunk(); forceVibrate([90, 50, 160]); }, 2500); }
 
     let auraTimer = null;
@@ -8289,7 +8382,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       forceExitCinemaImmediate();
       forceScrollToSlotTop(); clearWinHighlights();
       const lever = document.getElementById("leverBtn"); lever.classList.add("pressed"); setTimeout(() => lever.classList.remove("pressed"), 180);
-      state.payout = 0; state.remainingPayout = 0; state.totalSpins += 1; incrementLifetimeSpins(); state.forceBigWmBoost = false; state.naviMode = "NONE"; state.naviMistake = false; state.directHitActive = false; state.instant777Active = false; state.goldRedBlueHoldAfter = false;
+      state.payout = 0; state.remainingPayout = 0; state.totalSpins += 1; incrementLifetimeSpins(); state.forceBigWmBoost = false; state.naviMode = "NONE"; state.naviMistake = false; state.naviWasSudden = false; state.directHitActive = false; state.instant777Active = false; state.goldRedBlueHoldAfter = false;
       state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null;
       state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false;
       document.getElementById("aimSevenBanner")?.classList.remove("active");
@@ -8851,25 +8944,41 @@ const APP_VERSION = "v2026.12.22-r8.87";
         }
         showReelJudgeMark(r, 1, state.questionHit, false);
       }
+      const isOrderNavi = state.naviMode === "BELL_FREE" || state.naviMode === "NORMAL_SUDDEN" || state.naviMode === "BIG_CERTAIN" || state.naviMode === "BIG_JUDGE";
+      if (isOrderNavi && state.naviOrder[state.naviStep] !== r) {
+        if (state.naviMode === "NORMAL_SUDDEN") state.naviWasSudden = true;
+        state.naviMistake = true;
+        state.naviMode = "NONE";
+        const dimEl = document.getElementById("reelDimOverlay");
+        if (dimEl) {
+          dimEl.classList.remove("dim-step-1", "dim-step-2", "dim-step-3");
+          dimEl.classList.add("dim-navi-miss");
+        }
+        playTone(185, 0.08, "triangle", 0.065);
+      }
       const isChanceMiss = state.chanceCutinActive && state.currentFlag === "MISS";
       const guaranteedBig = state.mode !== "BIG" && !isChanceMiss && (state.certainBigActive || state.bonusStock === "BIG" || state.naviMode === "BIG_CERTAIN" || state.naviMode === "BIG_JUDGE");
       if (guaranteedBig) state.currentFlag = "BIG";
-      else if (state.naviMode !== "NONE" && state.naviMode !== "BIG_QUESTION_3" && state.naviOrder[state.naviStep] !== r) { if (state.naviMode === "NORMAL_SUDDEN") state.naviMistake = true; if (state.naviMode === "BELL_FREE" || state.naviMode === "NORMAL_SUDDEN") state.naviMode = "NONE"; }
       const isBigSpin = guaranteedBig || state.currentFlag === "BIG";
       const slipFlag = state.naviMistake ? "MISS" : state.currentFlag;
       state.spinning[r] = false; state.speed[r] = 0; state.targetSpeed[r] = 0; clearReelLaunchFx(r); setStopBtnDisabled(r, true);
       const stoppedCountAfter = [0, 1, 2].filter((idx) => !state.spinning[idx]).length;
-      if (stoppedCountAfter === 3 && isBigSpin && (state.lockedReachLine || guaranteedBig)) {
+      if (stoppedCountAfter === 3 && isBigSpin && !state.naviMistake && (state.lockedReachLine || guaranteedBig)) {
         alignLastReelToLockedReach(r, guaranteedBig);
       } else {
         state.positions[r] = calcSlipPosition(r, state.positions[r], slipFlag);
-        alignGuaranteedReachOnSecondStop(r, guaranteedBig);
+        if (!state.naviMistake) alignGuaranteedReachOnSecondStop(r, guaranteedBig);
       }
       syncSpinningSevenGlow(r); renderReels();
       const hasSevenReach = updateReachSevenGlow();
       playPlasticClick(r);
       if (stoppedCountAfter === 2 && hasSevenReach) {
-        playSevenReachShakiinSound();
+        const isHighProbReach = state.mode === "BIG" ? !!state.bigAddBoostActive : ((state.czRemain || 0) > 0);
+        if (isHighProbReach) {
+          playSevenReachHighProbKyukyuinSound();
+        } else {
+          playSevenReachShakiinSound();
+        }
         vibrate(145);
       } else if (state.aimSevenActive && stoppedCountAfter === 2) {
         playAimSevenTenpaiSound();
@@ -8882,7 +8991,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         playDimStepSound(stoppedCountAfter);
         if (stoppedCountAfter === 3) { triggerFlash("rgba(255, 224, 102, 0.78)"); forceVibrate([60, 30, 100]); }
       }
-      if (guaranteedBig && state.certainFxEnabled) { state.certainReelBlackout[r] = true; applyCertainReelBlackout(); triggerCertainStopShakeAndVibe(r); triggerFlash("rgba(255, 240, 120, 0.72)"); }
+      if (guaranteedBig && state.certainFxEnabled && !state.naviMistake) { state.certainReelBlackout[r] = true; applyCertainReelBlackout(); triggerCertainStopShakeAndVibe(r); triggerFlash("rgba(255, 240, 120, 0.72)"); }
       if (state.naviMode !== "NONE" && state.naviMode !== "BIG_QUESTION_3" && state.naviOrder[state.naviStep] === r) { state.naviStep += 1; if (state.naviMode === "BIG_JUDGE" && state.naviStep === 2) { triggerTeaseReelShake(); triggerStepShake(); } }
       updateBellNaviUI(); if (!state.spinning.some(Boolean)) { if (autoStopTimer) { clearTimeout(autoStopTimer); autoStopTimer = null; } document.getElementById("aimSevenBanner")?.classList.remove("active"); clearCertainReelBlackout(); clearReachSevenGlow(); evaluateResult(); }
     }
@@ -8918,13 +9027,13 @@ const APP_VERSION = "v2026.12.22-r8.87";
     }
 
     function evaluateResult(forcedLine = null) {
-      const prevMode = state.mode, hadNormalSudden = state.naviMode === "NORMAL_SUDDEN", wasNaviMistake = state.naviMistake;
+      const prevMode = state.mode, hadNormalSudden = (state.naviMode === "NORMAL_SUDDEN") || !!state.naviWasSudden, wasNaviMistake = !!state.naviMistake;
       const wasAimSeven = state.aimSevenActive, aimCharType = state.aimSevenCharType;
       const wasQuestion3 = (state.naviMode === "BIG_QUESTION_3"), wasQuestionHit = state.questionHit, qAnsIdx = state.questionTargetReel;
       const wasForceBigWmBoost = !!state.forceBigWmBoost;
       state.forceBigWmBoost = false;
       const wasCertainBig = state.certainBigActive || state.bonusStock === "BIG" || state.naviMode === "BIG_CERTAIN" || state.naviMode === "BIG_JUDGE";
-      state.certainBigActive = false; state.certainFxEnabled = false; state.chanceCutinActive = false; state.teaserSpinActive = false; state.naviMode = "NONE"; state.naviMistake = false; state.lockedReachLine = null;
+      state.certainBigActive = false; state.certainFxEnabled = false; state.chanceCutinActive = false; state.teaserSpinActive = false; state.naviMode = "NONE"; state.naviMistake = false; state.naviWasSudden = false; state.lockedReachLine = null;
       state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null;
       state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false;
       document.getElementById("aimSevenBanner")?.classList.remove("active");
@@ -8948,12 +9057,17 @@ const APP_VERSION = "v2026.12.22-r8.87";
       };
 
       scanLines();
-      if (wasCertainBig && sevenLines.length === 0) {
+      if (wasCertainBig && sevenLines.length === 0 && !wasNaviMistake) {
         const targetSym = getBigSymbolKeyForType(state.bigType);
         forceSevenLine(forcedLine || pickBalancedPayline([1, 1, 1, 1, 1]), targetSym);
         scanLines();
       }
-      if (sevenLines.length > 0) {
+      if (wasCertainBig && sevenLines.length === 0 && wasNaviMistake) {
+        applyBigTheme();
+        bigHitNow = true;
+        win += 15;
+        hitLabel = BIG_TYPES[state.bigType]?.shortName || "7揃い";
+      } else if (sevenLines.length > 0) {
         const hitSym = sevenLines[0].sym;
         if (prevMode !== "BIG" && state.mode !== "BIG") {
           if (hitSym === "sevenKuromitsu") state.bigType = "kuromitsu";
@@ -9028,7 +9142,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       if (state.currentFlag === "CHERRY" && win === 0) { cherryHitNow = true; win = 2; hitLabel = "🍒 2まい！"; }
       if (state.currentFlag === "WATERMELON" && win < 5 && !cherryHitNow) { watermelonHitNow = true; win = 5; hitLabel = "🍉 スイカ!"; }
       const targetBellPay = prevMode === "BIG" ? 15 : 7;
-      if (state.currentFlag === "BELL" && win < targetBellPay && !wasNaviMistake && !cherryHitNow && !watermelonHitNow) {
+      if (state.currentFlag === "BELL" && win < targetBellPay && !cherryHitNow && !watermelonHitNow) {
         bellHitNow = true;
         win = targetBellPay;
         if (hadNormalSudden && Math.random() < 0.12) { state.bonusStock = "BIG"; }
@@ -9056,8 +9170,10 @@ const APP_VERSION = "v2026.12.22-r8.87";
         state.bet = 3;
       }
 
-      matchedCells.forEach((key) => { const [r, row] = key.split(":").map(Number), cell = getReelCellAt(r, row); if (cell) cell.classList.add(specialHitKey ? "special-glow" : "win-glow"); });
-      drawWinLinesAndStars(matchedLines, extraStarCells, { doubleW: doubleSevenTriggered, drawSecondCopy: doubleSevenTriggered && matchedLines.length === 1 });
+      if (!wasNaviMistake) {
+        matchedCells.forEach((key) => { const [r, row] = key.split(":").map(Number), cell = getReelCellAt(r, row); if (cell) cell.classList.add(specialHitKey ? "special-glow" : "win-glow"); });
+        drawWinLinesAndStars(matchedLines, extraStarCells, { doubleW: doubleSevenTriggered, drawSecondCopy: doubleSevenTriggered && matchedLines.length === 1 });
+      }
 
       state.payout = win; state.credit = Math.min(99999999, state.credit + win); state.diffCount += win;
       if (win > state.maxWin) state.maxWin = win;
@@ -9096,11 +9212,18 @@ const APP_VERSION = "v2026.12.22-r8.87";
         else recordSpinHistory("ハズレ", 0, "miss");
       }
 
-      if (bigHitNow || regHitNow || win >= 15) { showWinMai(win, !!bigHitNow, hitLabel); if (regHitNow) document.getElementById("winMaiPopup")?.classList.add("single-line-fit"); }
-      else if (watermelonHitNow && prevMode === "NORMAL") { /* 通常時スイカの高確率積み上げ表示は下段で実施 */ }
-      else if (win > 0) showWinMai(win, false, "");
+      if (!wasNaviMistake || bigHitNow || regHitNow) {
+        if (bigHitNow || regHitNow || win >= 15) { showWinMai(win, !!bigHitNow, hitLabel); if (regHitNow) document.getElementById("winMaiPopup")?.classList.add("single-line-fit"); }
+        else if (watermelonHitNow && prevMode === "NORMAL") { /* 通常時スイカの高確率積み上げ表示は下段で実施 */ }
+        else if (win > 0) showWinMai(win, false, "");
+      }
 
-      setChibiFaces(bigHitNow ? "big" : (win > 0 ? "win" : (state.mode === "BIG" ? "big" : "miss")));
+      setChibiFaces(bigHitNow ? "big" : ((!wasNaviMistake && win > 0) ? "win" : (state.mode === "BIG" ? "big" : "miss")));
+
+      if (wasNaviMistake) {
+        if (dimClearTimer) clearTimeout(dimClearTimer);
+        dimClearTimer = setTimeout(() => { dimClearTimer = null; clearReelDimOverlay(); }, 720);
+      }
 
       if (state.mode === "BIG") {
         state.bigTotalPay += win;
@@ -9152,7 +9275,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
             boostFlash = "rgba(255, 224, 102, 0.96)";
             playBigStartVoice();
             boostMsg = "🌟 BARミニゲーム＆+10ゲーム！🌟";
-          } else if (watermelonHitNow || cherryHitNow || (bellHitNow && !wasNaviMistake)) {
+          } else if (watermelonHitNow || cherryHitNow || bellHitNow) {
             addedGames = 5;
             state.bigRemain = baseRemain + addedGames;
             boostFlash = "rgba(255, 224, 102, 0.92)";
@@ -10740,11 +10863,290 @@ const APP_VERSION = "v2026.12.22-r8.87";
         ev.stopPropagation();
         restoreShakeCrumble();
       };
-      const triggerShakeCrumble = () => {
-        if (phoneCrumbleActive || laserActivePhase !== "idle") return;
+      let titleSandActive = false, titleSandRaf = null, titleSandRestoreTimer = null;
+      const playSandCrumbleSound = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const dur = 4.0;
+          const nLen = Math.floor(ac.sampleRate * dur);
+          const nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
+          const ch = nBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) ch[i] = Math.random() * 2 - 1;
+          const ns = ac.createBufferSource(); ns.buffer = nBuf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.85;
+          bp.frequency.setValueAtTime(2600, now);
+          bp.frequency.exponentialRampToValueAtTime(1400, now + dur);
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.001, now);
+          ng.gain.linearRampToValueAtTime(0.075, now + 0.22);
+          ng.gain.setValueAtTime(0.068, now + 2.4);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          ns.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+          ns.start(now); ns.stop(now + dur + 0.02);
+        } catch (_) {}
+      };
+      const roundRectPath = (c, x, y, w, h, r) => {
+        const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.lineTo(x + w - rad, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + rad);
+        c.lineTo(x + w, y + h - rad);
+        c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        c.lineTo(x + rad, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - rad);
+        c.lineTo(x, y + rad);
+        c.quadraticCurveTo(x, y, x + rad, y);
+        c.closePath();
+      };
+      const captureTitleScreenCanvas = (W, H) => {
+        const off = document.createElement("canvas");
+        off.width = W; off.height = H;
+        const c = off.getContext("2d");
+        c.fillStyle = "#87ceeb";
+        c.fillRect(0, 0, W, H);
+        const maidImg = document.getElementById("cafeMaidImg");
+        if (maidImg && maidImg.complete && maidImg.naturalWidth > 0) {
+          const nw = maidImg.naturalWidth, nh = maidImg.naturalHeight;
+          const sc = Math.max(W / nw, H / nh);
+          const rw = nw * sc, rh = nh * sc;
+          const ox = (W - rw) * 0.5, oy = (H - rh) * 0.14;
+          c.drawImage(maidImg, ox, oy, rw, rh);
+        }
+        const drawTextLines = (el, color, strokeColor = null, strokeW = 0) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          const cs = window.getComputedStyle(el);
+          c.save();
+          c.font = `${cs.fontWeight || "900"} ${cs.fontSize || "14px"} ${cs.fontFamily || "sans-serif"}`;
+          c.textAlign = cs.textAlign === "left" ? "left" : (cs.textAlign === "right" ? "right" : "center");
+          c.textBaseline = "middle";
+          const txt = (el.innerText || el.textContent || "").trim();
+          const lines = txt.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+          const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) || 14) * 1.25;
+          const tx = c.textAlign === "left" ? rect.left + 4 : (c.textAlign === "right" ? rect.right - 4 : rect.left + rect.width * 0.5);
+          const startY = rect.top + rect.height * 0.5 - ((lines.length - 1) * lh) * 0.5;
+          lines.forEach((line, i) => {
+            const yy = startY + i * lh;
+            if (strokeColor && strokeW > 0) {
+              c.lineWidth = strokeW; c.lineJoin = "round"; c.strokeStyle = strokeColor;
+              c.strokeText(line, tx, yy, rect.width + 6);
+            }
+            c.fillStyle = color;
+            c.fillText(line, tx, yy, rect.width + 6);
+          });
+          c.restore();
+        };
+        const logo = document.getElementById("titleLogoBtn");
+        if (logo) drawTextLines(logo, "#ffffff", "#0284c7", 4);
+        const xmas = document.getElementById("titleXmasBubble");
+        if (xmas) {
+          const r = xmas.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            c.save();
+            roundRectPath(c, r.left, r.top, r.width, r.height, 14);
+            c.fillStyle = "#fffaf0"; c.fill();
+            c.lineWidth = 5; c.strokeStyle = "#fde047"; c.stroke();
+            c.lineWidth = 2.4; c.strokeStyle = "#dc2626"; c.stroke();
+            c.restore();
+            drawTextLines(xmas, "#991b1b");
+          }
+        }
+        const board = document.querySelector(".maid-menu-board");
+        if (board) {
+          const br = board.getBoundingClientRect();
+          if (br.width > 0 && br.height > 0) {
+            c.save();
+            roundRectPath(c, br.left, br.top, br.width, br.height, 10);
+            c.fillStyle = "rgba(255, 251, 235, 0.84)"; c.fill();
+            c.lineWidth = 2; c.strokeStyle = "#92400e"; c.stroke();
+            c.clip();
+            const hdr = board.querySelector(".cafe-menu-header");
+            if (hdr) {
+              const hr = hdr.getBoundingClientRect();
+              roundRectPath(c, hr.left, hr.top, hr.width, hr.height, 7);
+              c.fillStyle = "#78350f"; c.fill();
+              const spans = hdr.querySelectorAll("span");
+              spans.forEach((sp, i) => {
+                const sr = sp.getBoundingClientRect();
+                c.font = `900 ${Math.max(8, Math.round(sr.height * 0.65))}px sans-serif`;
+                c.textBaseline = "middle";
+                c.textAlign = i === 0 ? "left" : "right";
+                c.fillStyle = "#fef3c7";
+                c.fillText(sp.textContent || "", i === 0 ? sr.left : sr.right, sr.top + sr.height * 0.5, sr.width + 6);
+              });
+            }
+            board.querySelectorAll(".save-slot").forEach((slot) => {
+              const sr = slot.getBoundingClientRect();
+              if (sr.width <= 0 || sr.height <= 0) return;
+              roundRectPath(c, sr.left, sr.top, sr.width, sr.height, 8);
+              c.fillStyle = "rgba(255, 255, 255, 0.94)"; c.fill();
+              c.lineWidth = 1.6; c.strokeStyle = "rgba(146, 64, 14, 0.5)"; c.stroke();
+              slot.querySelectorAll(".slot-head span, .slot-stats span").forEach((sp) => {
+                const tr = sp.getBoundingClientRect();
+                if (tr.width <= 0 || tr.height <= 0) return;
+                c.font = `800 ${Math.max(8, Math.round(tr.height * 0.72))}px sans-serif`;
+                c.textBaseline = "middle"; c.textAlign = "left";
+                c.fillStyle = sp.closest(".slot-head") ? "#451a03" : "#78350f";
+                c.fillText(sp.textContent || "", tr.left, tr.top + tr.height * 0.5, tr.width + 4);
+              });
+              slot.querySelectorAll(".slot-mini").forEach((btn) => {
+                const mr = btn.getBoundingClientRect();
+                if (mr.width <= 0 || mr.height <= 0) return;
+                roundRectPath(c, mr.left, mr.top, mr.width, mr.height, 7);
+                if (btn.classList.contains("load")) { c.fillStyle = "#facc15"; c.fill(); c.strokeStyle = "#92400e"; }
+                else if (btn.classList.contains("save")) { c.fillStyle = "#0d9488"; c.fill(); c.strokeStyle = "#99f6e4"; }
+                else if (btn.classList.contains("del")) { c.fillStyle = "#fff1f2"; c.fill(); c.strokeStyle = "rgba(190,18,60,0.5)"; }
+                else { c.fillStyle = "#192136"; c.fill(); c.strokeStyle = "rgba(255,255,255,0.35)"; }
+                c.lineWidth = 1; c.stroke();
+                drawTextLines(btn, btn.classList.contains("load") ? "#451a03" : (btn.classList.contains("del") ? "#be123c" : "#ffffff"));
+              });
+            });
+            const shopBtn = document.getElementById("openShopBtn");
+            if (shopBtn && shopBtn.offsetWidth > 0 && shopBtn.offsetHeight > 0) {
+              const sbr = shopBtn.getBoundingClientRect();
+              roundRectPath(c, sbr.left, sbr.top, sbr.width, sbr.height, 9);
+              c.fillStyle = "#0284c7"; c.fill();
+              c.lineWidth = 1.5; c.strokeStyle = "#ffffff"; c.stroke();
+              drawTextLines(shopBtn, "#ffffff");
+            }
+            c.restore();
+          }
+        }
+        [document.getElementById("titleGagBtn"), document.getElementById("titleVersionBadge")].forEach((pill) => {
+          if (!pill) return;
+          const pr = pill.getBoundingClientRect();
+          if (pr.width <= 0 || pr.height <= 0) return;
+          c.save();
+          roundRectPath(c, pr.left, pr.top, pr.width, pr.height, pr.height * 0.5);
+          c.fillStyle = "rgba(255, 255, 255, 0.92)"; c.fill();
+          c.lineWidth = 1.6; c.strokeStyle = "#ffffff"; c.stroke();
+          c.restore();
+          drawTextLines(pill, "#0369a1");
+        });
+        return off;
+      };
+      const restoreTitleSandCrumble = () => {
+        if (!titleSandActive) return;
+        titleSandActive = false;
+        if (titleSandRaf) { cancelAnimationFrame(titleSandRaf); titleSandRaf = null; }
+        if (titleSandRestoreTimer) { clearTimeout(titleSandRestoreTimer); titleSandRestoreTimer = null; }
+        window.removeEventListener("pointerdown", onTitleSandTap, true);
+        const sandCanvas = document.getElementById("titleSandCanvas");
         const title = document.getElementById("titleScreen");
-        if (title && !title.classList.contains("hidden")) return;
+        if (title) {
+          title.classList.remove("sand-hidden");
+          title.classList.add("sand-restoring");
+          setTimeout(() => title.classList.remove("sand-restoring"), 440);
+        }
+        if (sandCanvas) {
+          sandCanvas.classList.remove("active");
+          const sctx = sandCanvas.getContext("2d");
+          if (sctx) sctx.clearRect(0, 0, sandCanvas.width, sandCanvas.height);
+        }
+      };
+      const onTitleSandTap = (ev) => {
+        if (!titleSandActive) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        restoreTitleSandCrumble();
+      };
+      const triggerTitleSandCrumble = () => {
+        if (titleSandActive) return;
+        const sandCanvas = document.getElementById("titleSandCanvas");
+        const title = document.getElementById("titleScreen");
+        if (!sandCanvas || !title) return;
+        if (typeof window._resetTitleMaidStretch === "function") window._resetTitleMaidStretch();
+        const W = Math.max(1, Math.floor(window.innerWidth));
+        const H = Math.max(1, Math.floor(window.innerHeight));
+        sandCanvas.width = W; sandCanvas.height = H;
+        const ctx = sandCanvas.getContext("2d");
+        if (!ctx) return;
+        let src32;
+        try {
+          const srcCanvas = captureTitleScreenCanvas(W, H);
+          const sctx = srcCanvas.getContext("2d");
+          src32 = new Uint32Array(sctx.getImageData(0, 0, W, H).data.buffer.slice(0));
+        } catch (_) {
+          return;
+        }
+        titleSandActive = true;
+        const N = W * H;
+        const dstImg = ctx.createImageData(W, H);
+        const dst32 = new Uint32Array(dstImg.data.buffer);
+        const tRelease = new Uint16Array(N);
+        const drift = new Int8Array(N);
+        const spd = new Uint8Array(N);
+        for (let y = 0; y < H; y++) {
+          const rowBase = (1 - y / H) * 2650;
+          const rowOff = y * W;
+          for (let x = 0; x < W; x++) {
+            const idx = rowOff + x;
+            const wave = Math.sin(x * 0.045) * 130;
+            const tr = Math.round(rowBase + wave + Math.random() * 980);
+            tRelease[idx] = tr < 0 ? 0 : (tr > 4300 ? 4300 : tr);
+            drift[idx] = (Math.random() * 37 - 18) | 0;
+            spd[idx] = (72 + Math.random() * 61) | 0;
+          }
+        }
+        dst32.set(src32);
+        ctx.putImageData(dstImg, 0, 0);
+        sandCanvas.classList.add("active");
+        title.classList.add("sand-hidden");
+        playSandCrumbleSound();
+        forceVibrate([45, 25, 65]);
+        setTimeout(() => {
+          if (titleSandActive) window.addEventListener("pointerdown", onTitleSandTap, true);
+        }, 160);
+        const t0 = performance.now();
+        const stepSand = (now) => {
+          if (!titleSandActive) return;
+          const el = now - t0;
+          dst32.fill(0);
+          let aliveCount = 0;
+          for (let y = 0; y < H; y++) {
+            const rowOff = y * W;
+            const sinSeed = (y & 63) * 0.12;
+            for (let x = 0; x < W; x++) {
+              const idx = rowOff + x;
+              const tr = tRelease[idx];
+              if (el <= tr) {
+                dst32[idx] = src32[idx];
+                aliveCount++;
+              } else {
+                const dt = (el - tr) * 0.001;
+                const sp = spd[idx] * 0.01;
+                const ny = y + (((24 * dt + 175 * dt * dt) * sp) | 0);
+                if (ny < H) {
+                  const nx = x + ((drift[idx] * dt + Math.sin(dt * 4.2 + sinSeed) * 2.2) | 0);
+                  if (nx >= 0 && nx < W) {
+                    dst32[ny * W + nx] = src32[idx];
+                    aliveCount++;
+                  }
+                }
+              }
+            }
+          }
+          ctx.putImageData(dstImg, 0, 0);
+          if (aliveCount === 0 || el > 7800) {
+            restoreTitleSandCrumble();
+            return;
+          }
+          titleSandRaf = requestAnimationFrame(stepSand);
+        };
+        titleSandRaf = requestAnimationFrame(stepSand);
+        titleSandRestoreTimer = setTimeout(restoreTitleSandCrumble, 8200);
+      };
+      const triggerShakeCrumble = () => {
+        if (phoneCrumbleActive || titleSandActive || laserActivePhase !== "idle") return;
         if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open")) return;
+        const title = document.getElementById("titleScreen");
+        if (title && !title.classList.contains("hidden")) {
+          triggerTitleSandCrumble();
+          return;
+        }
         phoneCrumbleActive = true;
         playCrumbleSound();
         forceVibrate([70, 30, 95, 30, 120]);
@@ -10773,7 +11175,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       };
 
       const onMotion = (ev) => {
-        if (phoneCrumbleActive || laserActivePhase !== "idle") return;
+        if (phoneCrumbleActive || titleSandActive || laserActivePhase !== "idle") return;
         const acc = ev.accelerationIncludingGravity || ev.acceleration;
         if (!acc) return;
         const x = Number(acc.x || 0), y = Number(acc.y || 0), z = Number(acc.z || 0);
@@ -10801,7 +11203,108 @@ const APP_VERSION = "v2026.12.22-r8.87";
       } else if ("DeviceMotionEvent" in window) {
         attachMotion();
       }
-      window._restoreShakeCrumble = restoreShakeCrumble;
+      window._isTitleSandActive = () => titleSandActive;
+      window._restoreShakeCrumble = () => { restoreShakeCrumble(); restoreTitleSandCrumble(); };
+    }
+
+    // =========================================================
+    // タイトル画面メニュー空白こすり：縦横ゴムびよーん伸びギミック
+    // =========================================================
+    function bindTitleMenuRubStretch() {
+      const board = document.querySelector(".maid-menu-board");
+      const maidImg = document.getElementById("cafeMaidImg");
+      if (!board || !maidImg) return;
+      let active = false, pointerId = null, moved = false;
+      let startX = 0, startY = 0, lastX = 0, lastY = 0;
+      let rubX = 0, rubY = 0, soundDist = 0, springTimer = null;
+
+      const resetInstant = () => {
+        active = false; pointerId = null; moved = false;
+        rubX = 0; rubY = 0; soundDist = 0;
+        if (springTimer) { clearTimeout(springTimer); springTimer = null; }
+        maidImg.classList.remove("maid-stretch-spring");
+        maidImg.style.transform = "";
+      };
+      const playBoingReturn = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const osc = ac.createOscillator(), g = ac.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(240, now + 0.11);
+          osc.frequency.exponentialRampToValueAtTime(360, now + 0.22);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.08, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(g); g.connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.25);
+        } catch (_) {}
+      };
+      const releaseStretch = () => {
+        if (!active) return;
+        const didMove = moved;
+        active = false; pointerId = null; moved = false;
+        rubX = 0; rubY = 0; soundDist = 0;
+        if (didMove) {
+          if (springTimer) clearTimeout(springTimer);
+          maidImg.classList.add("maid-stretch-spring");
+          maidImg.style.transform = "";
+          playBoingReturn();
+          springTimer = setTimeout(() => {
+            springTimer = null;
+            maidImg.classList.remove("maid-stretch-spring");
+          }, 560);
+        }
+      };
+
+      board.addEventListener("pointerdown", (ev) => {
+        if (ev.target.closest("button, a, input, select, textarea")) return;
+        const title = document.getElementById("titleScreen");
+        if (!title || title.classList.contains("hidden")) return;
+        if (typeof window._isTitleSandActive === "function" && window._isTitleSandActive()) return;
+        if (springTimer) { clearTimeout(springTimer); springTimer = null; }
+        active = true; pointerId = ev.pointerId; moved = false;
+        startX = ev.clientX; startY = ev.clientY;
+        lastX = ev.clientX; lastY = ev.clientY;
+        rubX = 0; rubY = 0; soundDist = 0;
+        try { board.setPointerCapture?.(ev.pointerId); } catch (_) {}
+      });
+      board.addEventListener("pointermove", (ev) => {
+        if (!active || ev.pointerId !== pointerId) return;
+        const dx = ev.clientX - lastX;
+        const dy = ev.clientY - lastY;
+        lastX = ev.clientX; lastY = ev.clientY;
+        const stepDist = Math.abs(dx) + Math.abs(dy);
+        if (stepDist <= 0) return;
+        rubX = Math.min(1.85, rubX + Math.abs(dx) * 0.0052);
+        rubY = Math.min(1.75, rubY + Math.abs(dy) * 0.0052);
+        if (rubX + rubY > 0.02 || Math.abs(ev.clientX - startX) + Math.abs(ev.clientY - startY) > 4) {
+          moved = true;
+          const sx = 1 + rubX;
+          const sy = 1 + rubY;
+          const tugX = Math.max(-22, Math.min(22, (ev.clientX - startX) * 0.14));
+          const tugY = Math.max(-20, Math.min(20, (ev.clientY - startY) * 0.14));
+          maidImg.classList.remove("maid-stretch-spring");
+          maidImg.style.transform = `translate3d(${tugX.toFixed(1)}px, ${tugY.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+          soundDist += stepDist;
+          if (soundDist >= 85) {
+            soundDist = 0;
+            playTone(260 + Math.min(520, (rubX + rubY) * 180), 0.045, "sine", 0.045);
+            vibrate(10);
+          }
+        }
+      });
+      board.addEventListener("touchmove", (ev) => {
+        if (active && board.scrollHeight <= board.clientHeight + 4) {
+          ev.preventDefault();
+        }
+      }, { passive: false });
+      board.addEventListener("pointerup", releaseStretch);
+      board.addEventListener("pointercancel", releaseStretch);
+      board.addEventListener("lostpointercapture", releaseStretch);
+      window.addEventListener("blur", releaseStretch);
+      window._resetTitleMaidStretch = resetInstant;
     }
 
     // =========================================================
@@ -11499,6 +12002,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       });
       bindMaxBetLaser();
       bindPhoneShakeCrumble();
+      bindTitleMenuRubStretch();
       bindSecretDebugPerimeterGesture();
       initDebugPinAndDrag();
       bindLeverLongPress();
@@ -12231,7 +12735,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         clone.querySelector("#topBezel")?.style.removeProperty("--stage-bg-img");
         clone.querySelector("#cabinetDeck")?.classList.remove("star-overflow-open", "stage-morning", "stage-noon", "stage-evening", "stage-night", "stage-milkyway", "has-stage-img");
         clone.querySelector("#cabinetDeck")?.style.removeProperty("--stage-bg-img");
-        clone.querySelector("#reelDimOverlay")?.classList.remove("dim-step-1", "dim-step-2", "dim-step-3");
+        clone.querySelector("#reelDimOverlay")?.classList.remove("dim-step-1", "dim-step-2", "dim-step-3", "dim-navi-miss");
         clone.querySelector("#headerSpeechBubble")?.classList.remove("show", "hot", "from-left", "from-right");
         clone.querySelector("#stageChangeBanner")?.classList.remove("show", "is-milkyway-grow");
         clone.querySelector("#stageWaveDisp")?.setAttribute("scale", "0");
