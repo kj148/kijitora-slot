@@ -9450,7 +9450,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
             state.currentFlag = "BIG";
             bigCue = Math.random() < 0.50 ? "kyuin" : (Math.random() < 0.70 ? "silent" : "normal");
           } else if (r < (1 / 180) + 0.055) {
-            if (Math.random() < 0.26) {
+            if (Math.random() < 0.42) {
               playLeverClunk();
               startMeoshiSequence();
               return;
@@ -9594,7 +9594,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           });
           return;
         }
-        const meoshiProb = (inCz || curStage === "night" || curStage === "milkyway") ? (1 / 95) : (1 / 280);
+        const meoshiProb = (inCz || curStage === "night" || curStage === "milkyway") ? (1 / 55) : (1 / 170);
         if (Math.random() < meoshiProb) {
           playLeverClunk();
           startMeoshiSequence();
