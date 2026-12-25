@@ -1385,6 +1385,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>きじとらーすろっと🌟</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
   <style>
     :root {
       --bg: #090b12;
@@ -1583,7 +1585,7 @@
     .slot-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 6px; font-size: 0.68rem; color: #78350f; font-variant-numeric: tabular-nums; }
     .slot-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .slot-mini { flex: 1; padding: 6px 7px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.28); background: #192136; color: #fff; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
-    .slot-mini.load { background: linear-gradient(180deg, #facc15, #eab308); color: #451a03; border-color: #92400e; }
+    .slot-mini.load { background: linear-gradient(180deg, #facc15, #eab308); color: #2b1100; border-color: #78350f; font-weight: 900; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
     .slot-mini.new-menu { background: linear-gradient(180deg, #ff7eb8, #db2777); color: #fff; border-color: #831843; }
     .slot-mini.save { background: #0d9488; border-color: #99f6e4; }
     .slot-mini.del { background: #fff1f2; color: #be123c; border-color: rgba(190, 18, 60, 0.45); flex: 0 0 auto; }
@@ -2001,8 +2003,8 @@
     .reel-stage.cz-sparkle { box-shadow: 0 0 0 2px rgba(255, 216, 77, 0.85), 0 0 20px rgba(255, 140, 0, 0.55); }
     .reel-stage.tease-shake .reels { animation: teaseReelsShake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) 2; }
     @keyframes teaseReelsShake { 0%, 100% { transform: translate3d(0, 0, 0); } 18% { transform: translate3d(-9px, 5px, 0) rotate(-0.9deg); } 38% { transform: translate3d(9px, -6px, 0) rotate(0.9deg); } 58% { transform: translate3d(-7px, -4px, 0) rotate(-0.6deg); } 78% { transform: translate3d(7px, 4px, 0) rotate(0.6deg); } }
-    .reels { position: relative; z-index: 1; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 5px; }
-    .reel { position: relative; height: 100%; overflow: hidden; border-radius: 10px; background: rgba(9, 11, 18, 0.30); box-shadow: inset 0 10px 16px rgba(0,0,0,0.42), inset 0 -10px 16px rgba(0,0,0,0.42); transition: box-shadow 0.22s ease, border-color 0.22s ease, filter 0.22s ease, opacity 0.22s ease; border: 2px solid transparent; }
+    .reels { position: relative; z-index: 1; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5px; padding: 6px 3px; }
+    .reel { position: relative; height: 100%; overflow: hidden; border-radius: 10px; background: rgba(9, 11, 18, 0.30); box-shadow: inset 0 10px 16px rgba(0,0,0,0.42), inset 0 -10px 16px rgba(0,0,0,0.42); transition: box-shadow 0.22s ease, border-color 0.22s ease, filter 0.22s ease, opacity 0.22s ease; border: 1px solid transparent; }
     .reel.certain-blackout { border-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.62); filter: brightness(0.56) contrast(1.08); opacity: 1; }
     .reel.navi-lit-col { z-index: 4; border-color: #fff6a1; box-shadow: 0 0 22px var(--big-spark-1), 0 0 40px var(--big-spark-2), inset 0 0 24px rgba(255, 246, 161, 0.55); animation: reelColGlow 0.34s ease-in-out infinite alternate; }
     @keyframes reelColGlow { 0% { filter: brightness(1.1); } 100% { filter: brightness(1.36); } }
@@ -3860,6 +3862,29 @@
     .bar-choice-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #4c0519; }
     .bar-minigame-result { min-height: 1.6em; font-size: 1rem; font-weight: 900; color: #6ef7c8; }
 
+
+    /* --- r8.88: タイトル表示中はページをスクロールさせない --- */
+    html:has(#titleScreen:not(.hidden)),
+    body:has(#titleScreen:not(.hidden)) { overflow: hidden; overscroll-behavior: none; touch-action: none; }
+
+    /* --- r8.88: PC（マウス＋広い画面）専用レイアウト。スマホは対象外 --- */
+    @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+      /* タイトル: スマホ縦長の比率で中央に配置し、左右は暗くする */
+      .title-screen.maid-hero-title {
+        --title-col: min(100vw, 480px, 62dvh);
+        inset: 0 auto 0 calc(50% - var(--title-col) / 2);
+        width: var(--title-col);
+        box-shadow: 0 0 0 100vmax rgba(9, 11, 18, 0.94);
+      }
+      /* 設定・セーブはゲーム画面の右横に常時表示（スクロール不要） */
+      .below-fold {
+        position: fixed; z-index: 3; max-width: none; margin: 0; padding: 14px 14px 16px;
+        width: 290px; top: 50%; left: calc(50% + 240px + 18px); transform: translateY(-50%);
+        border-radius: 16px; background: rgba(9, 13, 24, 0.78); border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(4px);
+      }
+      .below-fold .bottom-controls { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -6354,7 +6379,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           ? `<div class="slot-head"><span>SLOT ${idx + 1}（${d.savedAt}）</span><span>${modeLabel}</span></div><div class="slot-stats"><span>メダル: ${d.credit}</span><span>BIG: ${d.bigCount}</span><span>回転: ${d.totalSpins}</span><span>差枚: ${(d.diffCount >= 0 ? "+" : "") + d.diffCount}</span></div>`
           : `<div class="slot-head"><span>SLOT ${idx + 1}</span><span style="color:#92400e">保存なし</span></div>`;
         const btns = document.createElement("div"); btns.className = "slot-btns";
-        const contBtn = document.createElement("button"); contBtn.className = "slot-mini load"; contBtn.textContent = d ? "▶ コンティニュー" : "✨ ニューゲーム";
+        const contBtn = document.createElement("button"); contBtn.className = "slot-mini load"; contBtn.textContent = d ? "▶ コンティニュー" : "★ ニューゲーム";
         contBtn.addEventListener("click", () => {
           if (d) {
             loadFromSlot(idx);
