@@ -1635,6 +1635,93 @@
       background: radial-gradient(circle at 50% 50%, rgba(255, 246, 161, 0.16), rgba(9, 11, 18, 0.72) 78%);
     }
     .viewport-fit.cinema-full .reels { gap: 8px; padding: 14px 8px 92px; }
+    .viewport-fit.cinema-full.meoshi-mode .reel-stage {
+      box-shadow: 0 0 0 4px #fde047, inset 0 0 60px rgba(250, 204, 21, 0.35);
+      background: radial-gradient(circle at 50% 48%, rgba(253, 224, 71, 0.20), rgba(15, 10, 24, 0.86) 78%);
+    }
+    .viewport-fit.cinema-full.meoshi-mode .reels {
+      gap: 8px; padding: 62px 8px 96px; align-content: center;
+    }
+    .viewport-fit.cinema-full.meoshi-mode .reel {
+      height: calc(var(--symbol-h) * 3 + 4px); align-self: center;
+      border-color: rgba(253, 224, 71, 0.45);
+      box-shadow: inset 0 12px 18px rgba(0, 0, 0, 0.52), inset 0 -12px 18px rgba(0, 0, 0, 0.52), 0 0 18px rgba(250, 204, 21, 0.25);
+    }
+    .viewport-fit.cinema-full.meoshi-mode .symbol.meoshi-target-7 {
+      filter: brightness(1.16) saturate(1.2);
+      box-shadow: inset 0 0 22px rgba(255, 246, 161, 0.85);
+      outline: 2px solid rgba(253, 224, 71, 0.9);
+      z-index: 2;
+    }
+    .viewport-fit.cinema-full.meoshi-mode .symbol.meoshi-target-7 img { opacity: 1; }
+    .viewport-fit.cinema-full.meoshi-mode .symbol.meoshi-non-target {
+      filter: brightness(0.62) saturate(0.78);
+    }
+    .symbol.meoshi-double-hit {
+      z-index: 5 !important;
+      outline: 3.5px solid #fff6a1 !important;
+      box-shadow: inset 0 0 32px rgba(255, 240, 120, 0.98), 0 0 28px rgba(250, 204, 21, 0.98) !important;
+      animation: winCellPulse 0.34s ease-in-out infinite alternate !important;
+    }
+    .reel-stage.meoshi-zugaga-shake .reels {
+      animation: meoshiZugagaShake 0.86s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes meoshiZugagaShake {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+      10%  { transform: translate3d(-14px, 10px, 0) rotate(-1.8deg); }
+      20%  { transform: translate3d(13px, -9px, 0) rotate(1.7deg); }
+      30%  { transform: translate3d(-11px, -7px, 0) rotate(-1.3deg); }
+      42%  { transform: translate3d(10px, 8px, 0) rotate(1.2deg); }
+      54%  { transform: translate3d(-8px, 5px, 0) rotate(-0.9deg); }
+      68%  { transform: translate3d(6px, -4px, 0) rotate(0.6deg); }
+      82%  { transform: translate3d(-3px, 2px, 0) rotate(-0.3deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+    .meoshi-banner {
+      position: fixed; left: 50%; top: 10px; transform: translateX(-50%);
+      z-index: 140; pointer-events: none; display: none; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+      max-width: calc(100vw - 16px); min-width: min(320px, calc(100vw - 20px));
+      padding: 6px 14px; border-radius: 16px; text-align: center;
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.94), rgba(180, 83, 9, 0.95), rgba(153, 27, 27, 0.94));
+      border: 2px solid #fde047;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.85), 0 4px 14px rgba(0, 0, 0, 0.72);
+    }
+    .meoshi-banner.active { display: flex; animation: meoshiBannerPulse 0.56s ease-in-out infinite alternate; }
+    .meoshi-banner.is-reach {
+      background: linear-gradient(90deg, rgba(190, 18, 60, 0.96), rgba(217, 119, 6, 0.96), rgba(190, 18, 60, 0.96));
+      box-shadow: 0 0 28px rgba(253, 224, 71, 0.95), 0 0 42px rgba(244, 63, 94, 0.82);
+    }
+    .meoshi-banner.is-w777 {
+      background: linear-gradient(90deg, #b45309, #db2777, #0284c7, #b45309);
+      border-color: #fff6a1;
+      box-shadow: 0 0 34px rgba(255, 246, 161, 0.98), 0 0 54px rgba(244, 114, 182, 0.92);
+    }
+    .meoshi-banner-main {
+      font-size: clamp(0.86rem, 3.8vw, 1.12rem); font-weight: 900; line-height: 1.18;
+      color: #fff6a1; white-space: nowrap;
+      text-shadow: -1.5px -1.5px 0 #7f1d1d, 1.5px -1.5px 0 #7f1d1d, -1.5px 1.5px 0 #7f1d1d, 1.5px 1.5px 0 #7f1d1d;
+    }
+    .meoshi-banner-sub {
+      font-size: clamp(0.64rem, 2.75vw, 0.78rem); font-weight: 800; line-height: 1.15;
+      color: #f8fafc; white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+    }
+    .meoshi-banner-pills {
+      display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
+    }
+    .meoshi-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 6px; border-radius: 999px; font-size: 0.64rem; font-weight: 900;
+      background: rgba(15, 23, 42, 0.75); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    .meoshi-pill.ok1 { background: #f59e0b; color: #1c1917; border-color: #fef08a; }
+    .meoshi-pill.ok2 { background: linear-gradient(180deg, #fff6a1, #f59e0b); color: #7f1d1d; border-color: #fff; box-shadow: 0 0 8px #fde047; }
+    .meoshi-pill.ng { background: rgba(51, 65, 85, 0.85); color: #94a3b8; border-color: rgba(148, 163, 184, 0.3); }
+    @keyframes meoshiBannerPulse {
+      0%   { filter: brightness(1); transform: translateX(-50%) scale(0.99); }
+      100% { filter: brightness(1.16); transform: translateX(-50%) scale(1.02); }
+    }
 
     .cinema-stop-dock {
       position: fixed; left: 0; right: 0; bottom: 18px; z-index: 135;
@@ -3131,6 +3218,8 @@
     .floating-debug-panel.collapsed { display: none; }
     .floating-debug-panel .debug-btn { padding: 6px 5px; font-size: 0.68rem; border-radius: 8px; background: rgba(30, 27, 46, 0.72); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-weight: 800; cursor: pointer; }
     .floating-debug-panel .debug-btn.gold-tri { grid-column: span 2; background: linear-gradient(90deg, rgba(180,120,0,0.85), rgba(190,24,93,0.85), rgba(2,132,199,0.85)); border-color: #fff6a1; color: #fff; }
+    .floating-debug-panel .debug-btn.meoshi-test { grid-column: span 2; background: linear-gradient(90deg, rgba(185,28,28,0.9), rgba(217,119,6,0.92), rgba(185,28,28,0.9)); border-color: #fde047; color: #fff6a1; }
+    .floating-debug-panel .debug-btn.dotabata-btn { background: linear-gradient(90deg, rgba(126,34,206,0.82), rgba(219,39,119,0.82)); border-color: rgba(253,224,71,0.72); color: #fef9c3; }
     .floating-debug-panel .debug-btn.reset-big { grid-column: span 2; background: rgba(14, 116, 144, 0.78); border-color: rgba(125, 211, 252, 0.75); color: #e0f2fe; }
     .floating-debug-stage-row { grid-column: span 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
     .floating-debug-runner-row { grid-column: span 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
@@ -3805,6 +3894,7 @@
       <button class="debug-btn" data-force="reg">🎰 REG成立</button>
       <button class="debug-btn" data-force="high_prob">🌟 高確率突入</button>
       <button class="debug-btn gold-tri" data-force="gold_red_blue_777">🌈 金赤青777 (80ゲーム)</button>
+      <button class="debug-btn meoshi-test" data-force="meoshi_challenge">🎯 実力目押しテスト</button>
       <div class="floating-debug-stage-row" id="debugStageRow">
         <button class="debug-stage-btn" type="button" data-stage="morning">🌅朝</button>
         <button class="debug-stage-btn" type="button" data-stage="noon">☀️昼</button>
@@ -3813,6 +3903,7 @@
         <button class="debug-stage-btn" type="button" data-stage="milkyway">🌌天</button>
       </div>
       <button class="debug-btn" id="debugRunChibiBtn" type="button">🏃‍♀️ ランダム走り</button>
+      <button class="debug-btn dotabata-btn" id="debugDotabataBtn" type="button">💨 4人ドタバタ走り</button>
       <button class="debug-btn zero-rescue" id="debugZeroRescueBtn" type="button">🔥 0枚復活テスト</button>
       <div class="floating-debug-runner-row" id="debugRunnerRow">
         <button class="debug-runner-btn" type="button" data-runner="kijitora">🐱きじ</button>
@@ -3955,6 +4046,11 @@
   </div>
   <div class="laser-drag-guide" id="laserDragGuide" aria-hidden="true"><span class="laser-arrow">←</span><span class="laser-knob">〇</span><span class="laser-arrow">→</span></div>
   <div class="secret-trace-dot" id="secretTraceDot" aria-hidden="true"></div>
+
+  <div class="meoshi-banner" id="meoshiBanner" aria-live="polite">
+    <div class="meoshi-banner-main" id="meoshiBannerMain">🎯 実力目押しチャレンジ！ 7・7を狙え！</div>
+    <div class="meoshi-banner-sub" id="meoshiBannerSub">左・中・右 どの順でもOK！</div>
+  </div>
 
   <div class="cinema-stop-dock" id="cinemaStopDock">
     <div class="stop-socket" id="cinemaSocket0"><button class="stop-btn" id="cinemaStop0" disabled>STOP</button></div>
@@ -4596,6 +4692,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
       threeStepQueue: [], forcedPattern: null, directHitActive: false, instant777Active: false,
       goldRedBlueActive: false, goldRedBlueStep: 0, goldRedBlueHitCells: [null, null, null],
       goldRedBlueHoldAfter: false,
+      meoshiActive: false, meoshiStrips: null, meoshiTargetSym: null, meoshiCharType: null,
+      meoshiOriginMode: "NORMAL", meoshiResultLocked: false, meoshiReelHits: [0, 0, 0],
       teaserSpinActive: false, certainBigActive: false, certainFxEnabled: false, chanceCutinActive: false,
       certainReelBlackout: [false, false, false], lockedReachLine: null, targetPayline: null,
       spinning: [false, false, false], positions: [0, 0, 0], speed: [0, 0, 0], targetSpeed: [0, 0, 0],
@@ -5196,7 +5294,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
     function applyCertainReelBlackout() { for (let i = 0; i < 3; i++) document.getElementById(`reelCol${i}`)?.classList.toggle("certain-blackout", !!state.certainReelBlackout[i]); }
 
     function triggerBigStopButtonEffect(reelIdx, isCinema = false) {
-      if (state.mode !== "BIG" && !state.goldRedBlueActive) return;
+      if (state.mode !== "BIG" && !state.goldRedBlueActive && !state.meoshiActive) return;
       const socket = document.getElementById(isCinema ? `cinemaSocket${reelIdx}` : `stopSocket${reelIdx}`);
       if (!socket) return;
       const modeMap = {
@@ -5647,6 +5745,39 @@ const APP_VERSION = "v2026.12.22-r8.87";
           cGain.gain.linearRampToValueAtTime(0.055, t + 0.05);
           cGain.gain.exponentialRampToValueAtTime(0.001, t + 1.35);
           ch.connect(cGain); cGain.connect(lp); ch.start(t); ch.stop(t + 1.4);
+        });
+      } catch (_) {}
+    }
+    function playMeoshiZugagaSound() {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const hits = [0.0, 0.14, 0.29];
+        hits.forEach((off, idx) => {
+          const t = now + off;
+          const dur = idx === 2 ? 0.34 : 0.16;
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(idx === 2 ? 185 : 155 - idx * 14, t);
+          osc.frequency.exponentialRampToValueAtTime(38, t + dur);
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(idx === 2 ? 1400 : 980, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(idx === 2 ? 0.20 : 0.15, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(lp); lp.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + dur + 0.02);
+
+          const nLen = Math.max(1, Math.floor(ctx.sampleRate * (idx === 2 ? 0.22 : 0.10)));
+          const nBuf = ctx.createBuffer(1, nLen, ctx.sampleRate);
+          const ch = nBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.32));
+          const ns = ctx.createBufferSource(); ns.buffer = nBuf;
+          const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(idx === 2 ? 1800 : 1200, t); bp.Q.value = 1.1;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(idx === 2 ? 0.13 : 0.09, t);
+          ng.gain.exponentialRampToValueAtTime(0.001, t + (idx === 2 ? 0.22 : 0.10));
+          ns.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+          ns.start(t); ns.stop(t + (idx === 2 ? 0.24 : 0.12));
         });
       } catch (_) {}
     }
@@ -6961,6 +7092,19 @@ const APP_VERSION = "v2026.12.22-r8.87";
         "のんびり回していいぷぺー…♪"
       ]
     };
+    const CHIBI_DOTABATA_SPEECH_MULTI = [
+      "ドタバタ大行進〜！！💨",
+      "待って待ってー！一緒に走るよ！✨",
+      "みんなでかけっこだー！🎵",
+      "おーい！置いてかないでー！💦",
+      "にぎやかに応援しに来たよー！🌟"
+    ];
+    const CHIBI_DOTABATA_SPEECH_ALL4 = [
+      "全員大集合ー！！超アツいかも！？🔥",
+      "4人ドタバタパレードだぷぺー！！🌟",
+      "みーんな集まっちゃった！！大チャンス！？✨",
+      "ドタバタ大騒ぎ！期待していいよ！！🔥"
+    ];
     let headerSpeechDismissOnTap = false;
     let headerSpeechShownAt = 0;
     function hideHeaderSpeechBubble() {
@@ -7146,22 +7290,38 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }, 85);
     }
 
-    function enterCinemaMode() {
+    let meoshiStartTimer = null;
+    let meoshiEndTimer = null;
+    function enterCinemaMode(mode = "goldRedBlue") {
       stopChibiRunner();
+      hideChibiRunnerSpeech();
       unlockViewportFx();
       document.getElementById("topBezel").classList.add("cinema-slide-up");
       document.getElementById("cabinetDeck").classList.add("cinema-slide-down");
       document.getElementById("cinemaRainbowAura").classList.add("active");
       setTimeout(() => {
-        if (!state.goldRedBlueActive) return;
-        document.getElementById("viewportFit").classList.add("cinema-full");
+        if (!state.goldRedBlueActive && !state.meoshiActive) return;
+        const vp = document.getElementById("viewportFit");
+        vp.classList.add("cinema-full");
+        vp.classList.toggle("meoshi-mode", mode === "meoshi");
         requestAnimationFrame(() => requestAnimationFrame(() => { measureSymbolHeight(); renderReels(); }));
       }, 360);
     }
     function forceExitCinemaImmediate() {
+      if (meoshiStartTimer) { clearTimeout(meoshiStartTimer); meoshiStartTimer = null; }
+      if (meoshiEndTimer) { clearTimeout(meoshiEndTimer); meoshiEndTimer = null; }
       state.goldRedBlueActive = false;
       state.goldRedBlueStep = 0;
       state.goldRedBlueHitCells = [null, null, null];
+      state.meoshiActive = false;
+      state.meoshiStrips = null;
+      state.meoshiTargetSym = null;
+      state.meoshiCharType = null;
+      state.meoshiResultLocked = false;
+      state.meoshiReelHits = [0, 0, 0];
+      const mb = document.getElementById("meoshiBanner");
+      if (mb) mb.classList.remove("active", "is-reach", "is-w777");
+      document.getElementById("reelStage")?.classList.remove("meoshi-zugaga-shake");
       const dock = document.getElementById("cinemaStopDock");
       if (dock) dock.classList.remove("active");
       for (let i = 0; i < 3; i++) {
@@ -7169,7 +7329,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         if (b) { b.disabled = true; b.classList.remove("navi-lit", "navi-dimmed", "pressed"); }
       }
       document.getElementById("cinemaRainbowAura")?.classList.remove("active");
-      document.getElementById("viewportFit")?.classList.remove("cinema-full");
+      document.getElementById("viewportFit")?.classList.remove("cinema-full", "meoshi-mode");
       document.getElementById("topBezel")?.classList.remove("cinema-slide-up", "cockpit-eject", "cockpit-dock");
       document.getElementById("cabinetDeck")?.classList.remove("cinema-slide-down", "cockpit-eject", "cockpit-dock");
     }
@@ -7274,8 +7434,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
     function triggerNaviAura(targetReel = -1) { if (auraTimer) clearTimeout(auraTimer); for (let i = 0; i < 3; i++) document.getElementById(`stopSocket${i}`).classList.toggle("navi-aura", i === targetReel); auraTimer = setTimeout(() => { for (let i = 0; i < 3; i++) document.getElementById(`stopSocket${i}`).classList.remove("navi-aura"); }, 2400); }
     function updateBellNaviUI() {
       const navi = document.getElementById("bellNavi"), spinningAny = state.spinning.some(Boolean);
-      const isQ3 = !state.goldRedBlueActive && state.naviMode === "BIG_QUESTION_3" && spinningAny;
-      const active = !state.goldRedBlueActive && state.naviMode !== "NONE" && spinningAny;
+      const isQ3 = !state.goldRedBlueActive && !state.meoshiActive && state.naviMode === "BIG_QUESTION_3" && spinningAny;
+      const active = !state.goldRedBlueActive && !state.meoshiActive && state.naviMode !== "NONE" && spinningAny;
       const naviSuf = document.getElementById("naviSuffix");
       const labels = ["左", "中", "右"];
       let currentReel = -1;
@@ -7431,10 +7591,16 @@ const APP_VERSION = "v2026.12.22-r8.87";
     function clearReachSevenGlow() {
       document.querySelectorAll(".symbol.reach-glow, .symbol.reach-glow-bar, .symbol.reach-glow-wm, .symbol.reach-glow-rep").forEach((el) => el.classList.remove("reach-glow", "reach-glow-bar", "reach-glow-wm", "reach-glow-rep"));
     }
+    function getActiveReelStrip(reelIdx) {
+      if (state.meoshiActive && Array.isArray(state.meoshiStrips) && Array.isArray(state.meoshiStrips[reelIdx])) {
+        return state.meoshiStrips[reelIdx];
+      }
+      return REEL_STRIPS[reelIdx];
+    }
     function getReelCellAt(reelIdx, rowOffset) {
       const strip = document.getElementById(`strip${reelIdx}`);
       if (!strip) return null;
-      const len = REEL_STRIPS[reelIdx].length;
+      const len = getActiveReelStrip(reelIdx).length;
       const wrapped = ((Math.floor(state.positions[reelIdx]) % len) + len) % len;
       return strip.children[len + wrapped + rowOffset] || null;
     }
@@ -7532,9 +7698,24 @@ const APP_VERSION = "v2026.12.22-r8.87";
     function drawWinLinesAndStars(matchedLines, extraStarCells = [], options = {}) {
       const layer = document.getElementById("starLineLayer"); layer.innerHTML = "";
       if ((!matchedLines || !matchedLines.length) && (!extraStarCells || !extraStarCells.length)) return;
-      const stage = document.getElementById("reelStage"), w = stage.clientWidth || 360, h = stage.clientHeight || (symbolH * 3 + 10);
-      const colX = [Math.round(w * (1 / 6)), Math.round(w * 0.5), Math.round(w * (5 / 6))];
-      const rowY = [Math.round(h * (1 / 6)), Math.round(h * 0.5), Math.round(h * (5 / 6))];
+      const stage = document.getElementById("reelStage");
+      const stageRect = stage.getBoundingClientRect();
+      const w = (options.useExactReelRect && stageRect.width > 0) ? Math.round(stageRect.width) : (stage.clientWidth || 360);
+      const h = (options.useExactReelRect && stageRect.height > 0) ? Math.round(stageRect.height) : (stage.clientHeight || (symbolH * 3 + 10));
+      let colX = [Math.round(w * (1 / 6)), Math.round(w * 0.5), Math.round(w * (5 / 6))];
+      let rowY = [Math.round(h * (1 / 6)), Math.round(h * 0.5), Math.round(h * (5 / 6))];
+      if (options.useExactReelRect && stageRect.width > 0 && stageRect.height > 0) {
+        const rects = [0, 1, 2].map((i) => document.getElementById(`reelCol${i}`)?.getBoundingClientRect());
+        if (rects.every((rc) => rc && rc.width > 0 && rc.height > 0)) {
+          colX = rects.map((rc) => Math.round(rc.left - stageRect.left + rc.width * 0.5));
+          const r0 = rects[0];
+          rowY = [
+            Math.round(r0.top - stageRect.top + r0.height * (1 / 6)),
+            Math.round(r0.top - stageRect.top + r0.height * 0.5),
+            Math.round(r0.top - stageRect.top + r0.height * (5 / 6))
+          ];
+        }
+      }
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
       const isDoubleW = !!options.doubleW || (matchedLines && matchedLines.length >= 2);
@@ -7566,7 +7747,10 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const isCinema = document.getElementById("viewportFit")?.classList.contains("cinema-full");
       const stageEl = document.getElementById("reelStage");
       const stageH = stageEl?.clientHeight || 0;
-      if (isCinema) {
+      if (isCinema && state.meoshiActive) {
+        const h = stageH || window.innerHeight;
+        symbolH = Math.max(112, Math.min(220, Math.floor((h - 166) / 3)));
+      } else if (isCinema) {
         const h = stageH || window.innerHeight;
         symbolH = Math.max(128, Math.min(220, Math.floor((h - 110) / 3)));
       } else if (stageH >= 150) {
@@ -7578,8 +7762,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
       document.documentElement.style.setProperty("--symbol-h", `${symbolH}px`);
       positionChibiRunnerLayer();
     }
-    function clearWinHighlights() { document.querySelectorAll(".symbol.win-glow, .symbol.special-glow, .symbol.reach-glow, .symbol.reach-glow-bar, .symbol.reach-glow-wm, .symbol.reach-glow-rep, .symbol.tri-gold, .symbol.tri-red, .symbol.tri-blue").forEach((el) => el.classList.remove("win-glow", "special-glow", "reach-glow", "reach-glow-bar", "reach-glow-wm", "reach-glow-rep", "tri-gold", "tri-red", "tri-blue")); document.getElementById("starLineLayer").innerHTML = ""; clearReelJudgeMarks(); }
-    function getSymbolAt(reelIndex, rowOffset) { const len = REEL_STRIPS[reelIndex].length; return REEL_STRIPS[reelIndex][(Math.floor(state.positions[reelIndex]) + rowOffset + len) % len]; }
+    function clearWinHighlights() { document.querySelectorAll(".symbol.win-glow, .symbol.special-glow, .symbol.reach-glow, .symbol.reach-glow-bar, .symbol.reach-glow-wm, .symbol.reach-glow-rep, .symbol.tri-gold, .symbol.tri-red, .symbol.tri-blue, .symbol.meoshi-double-hit").forEach((el) => el.classList.remove("win-glow", "special-glow", "reach-glow", "reach-glow-bar", "reach-glow-wm", "reach-glow-rep", "tri-gold", "tri-red", "tri-blue", "meoshi-double-hit")); document.getElementById("starLineLayer").innerHTML = ""; clearReelJudgeMarks(); }
+    function getSymbolAt(reelIndex, rowOffset) { const arr = getActiveReelStrip(reelIndex); const len = arr.length; return arr[(Math.floor(state.positions[reelIndex]) + rowOffset + len) % len]; }
     function getBigVisualSpec(bigType) { const cfg = BIG_TYPES[bigType] || BIG_TYPES.kijitora; return { symKey: cfg.symbol, src: state.images[cfg.symbol] || state.images.big || "", badge: cfg.badge, badgeBg: cfg.badgeBg }; }
     function getSymbolVisualSpec(sym) {
       const isCertainBigNow = state.certainBigActive || state.bonusStock === "BIG" || state.naviMode === "BIG_CERTAIN" || state.naviMode === "BIG_JUDGE";
@@ -7610,10 +7794,12 @@ const APP_VERSION = "v2026.12.22-r8.87";
       measureSymbolHeight();
       for (let r = 0; r < 3; r++) {
         const strip = document.getElementById(`strip${r}`); strip.innerHTML = "";
-        [...REEL_STRIPS[r], ...REEL_STRIPS[r], ...REEL_STRIPS[r]].forEach((sym) => {
+        const baseStrip = getActiveReelStrip(r);
+        [...baseStrip, ...baseStrip, ...baseStrip].forEach((sym) => {
           const spec = getSymbolVisualSpec(sym);
           const el = document.createElement("div");
-          el.className = `symbol${spec.isBig ? " big-symbol spin-7-glow" : ""}${sym === "reg" ? " reg-letterbox" : ""}`;
+          const meoshiCls = state.meoshiActive ? (sym === state.meoshiTargetSym ? " meoshi-target-7" : " meoshi-non-target") : "";
+          el.className = `symbol${spec.isBig ? " big-symbol spin-7-glow" : ""}${sym === "reg" ? " reg-letterbox" : ""}${meoshiCls}`;
           if (spec.src) { const img = document.createElement("img"); img.src = spec.src; img.alt = sym; el.appendChild(img); }
           if (!HIDE_BADGE_SYMBOLS.has(sym)) {
             const badge = document.createElement("div"); badge.className = "symbol-badge";
@@ -7642,7 +7828,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
     }
     function renderReels() {
       for (let r = 0; r < 3; r++) {
-        const strip = document.getElementById(`strip${r}`), len = REEL_STRIPS[r].length, wrapped = ((state.positions[r] % len) + len) % len;
+        const strip = document.getElementById(`strip${r}`), len = getActiveReelStrip(r).length, wrapped = ((state.positions[r] % len) + len) % len;
         const kickPx = state.spinning[r] ? Math.round((state.launchOffset[r] || 0) * symbolH) : 0;
         strip.style.transform = `translate3d(0, ${(-((wrapped + len) * symbolH) + kickPx).toFixed(2)}px, 0)`;
       }
@@ -7651,6 +7837,12 @@ const APP_VERSION = "v2026.12.22-r8.87";
       clearReelLaunchFx(r);
       const strip = document.getElementById(`strip${r}`);
       if (!strip || !state.spinning[r]) return;
+      if (state.meoshiActive) {
+        state.reelDelayUntil[r] = 0;
+        state.reelLaunchStartAt[r] = 0;
+        state.launchOffset[r] = 0;
+        return;
+      }
       const startAt = performance.now() + delayMs;
       state.reelDelayUntil[r] = startAt;
       state.reelLaunchStartAt[r] = startAt;
@@ -8114,7 +8306,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const btn = document.getElementById("betBtn");
       btn?.classList.add("pressed");
       setTimeout(() => btn?.classList.remove("pressed"), 110);
-      if (state.bigFinishing || zeroMedalRescueBusy || silentSpinTimer || activeLastChanceGame || activeBarMiniGame || barMiniGamePending) return;
+      if (state.bigFinishing || state.meoshiActive || zeroMedalRescueBusy || silentSpinTimer || activeLastChanceGame || activeBarMiniGame || barMiniGamePending) return;
       if (betAnimTimer || betAnimRemain > 0) {
         flushBetAnimIfRunning();
         if (state.bet >= 3 || (state.bet > 0 && state.credit === 0)) pullLever();
@@ -8147,8 +8339,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
     }
     function startSpinningReels(speeds = [22.5, 22.5, 22.5], skipRebuild = false) {
       if (autoStopTimer) { clearTimeout(autoStopTimer); autoStopTimer = null; }
-      if (!state.goldRedBlueActive) forceExitCinemaImmediate();
-      if (!state.goldRedBlueActive) document.getElementById("cinemaStopDock")?.classList.remove("active");
+      if (!state.goldRedBlueActive && !state.meoshiActive) forceExitCinemaImmediate();
+      if (!state.goldRedBlueActive && !state.meoshiActive) document.getElementById("cinemaStopDock")?.classList.remove("active");
       clearCertainReelBlackout();
       clearReelDimOverlay();
       state.blackoutStepDone = 0;
@@ -8349,6 +8541,443 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
     }
 
+    function updateMeoshiBanner(mainText, subText = "", modeCls = "") {
+      const mb = document.getElementById("meoshiBanner");
+      const mm = document.getElementById("meoshiBannerMain");
+      const ms = document.getElementById("meoshiBannerSub");
+      if (!mb || !mm || !ms) return;
+      mm.textContent = mainText;
+      if (subText) {
+        ms.innerHTML = subText;
+      } else {
+        const labels = ["左", "中", "右"];
+        const pills = labels.map((lb, idx) => {
+          const hit = state.meoshiReelHits[idx] || 0;
+          if (state.spinning[idx]) return `<span class="meoshi-pill">${lb}:回転中</span>`;
+          if (hit >= 2) return `<span class="meoshi-pill ok2">${lb}:7・7!!</span>`;
+          if (hit === 1) return `<span class="meoshi-pill ok1">${lb}:7!</span>`;
+          return `<span class="meoshi-pill ng">${lb}:×</span>`;
+        }).join("");
+        ms.innerHTML = `左・中・右 どの順でもOK！<span class="meoshi-banner-pills">${pills}</span>`;
+      }
+      mb.classList.remove("is-reach", "is-w777");
+      if (modeCls) mb.classList.add(modeCls);
+      mb.classList.add("active");
+    }
+    function updateMeoshiCinemaButtons() {
+      if (!state.meoshiActive) return;
+      const dock = document.getElementById("cinemaStopDock");
+      dock?.classList.add("active");
+      for (let r = 0; r < 3; r++) {
+        const btn = document.getElementById(`cinemaStop${r}`);
+        if (!btn) continue;
+        const canStop = !!state.spinning[r] && !state.meoshiResultLocked;
+        btn.disabled = !canStop;
+        btn.classList.toggle("navi-lit", canStop);
+        btn.classList.toggle("navi-dimmed", !canStop);
+      }
+    }
+    function startMeoshiSequence(forcedCharType = null) {
+      if (state.meoshiActive || state.goldRedBlueActive) return;
+      preloadGoldRedBlueImages();
+      lockViewportFx(25000);
+      const originMode = state.mode === "BIG" ? "BIG" : "NORMAL";
+      const chars = ["kijitora", "kuromitsu", "parurun"];
+      const charType = (forcedCharType && BIG_TYPES[forcedCharType])
+        ? forcedCharType
+        : (originMode === "BIG" && Math.random() < 0.60 ? state.bigType : chars[Math.floor(Math.random() * chars.length)]);
+      const targetSym = getBigSymbolKeyForType(charType);
+      const fillers = ["cherry", "bell", "rep", "watermelon", "sleepMiss", "reg", "bell", "rep", "cherry", "watermelon"];
+      const strips = [0, 1, 2].map((r) => {
+        const shift = (r * 3) % fillers.length;
+        const rotated = [...fillers.slice(shift), ...fillers.slice(0, shift)];
+        return [targetSym, targetSym, ...rotated];
+      });
+      state.meoshiActive = true;
+      state.meoshiStrips = strips;
+      state.meoshiTargetSym = targetSym;
+      state.meoshiCharType = charType;
+      state.meoshiOriginMode = originMode;
+      state.meoshiResultLocked = false;
+      state.meoshiReelHits = [0, 0, 0];
+      state.positions = [
+        (2 + Math.random() * 1.5) % 12,
+        (6 + Math.random() * 1.5) % 12,
+        (10 + Math.random() * 1.5) % 12
+      ];
+      const cfg = BIG_TYPES[charType] || BIG_TYPES.kijitora;
+      clearWinHighlights();
+      clearReelDimOverlay();
+      clearCertainReelBlackout();
+      document.getElementById("aimSevenBanner")?.classList.remove("active");
+      document.getElementById("question3Banner")?.classList.remove("active");
+      hideWinMaiPopup();
+      hideHeaderSpeechBubble();
+      playAimSevenAppearSound();
+      triggerFlash("rgba(255, 224, 102, 0.88)");
+      forceVibrate([120, 45, 180]);
+      updateMeoshiBanner(
+        `🎯 実力目押しチャレンジ！ ${cfg.badge}×2 を狙え！`,
+        `1ライン777→${originMode === "BIG" ? "1G連確定" : "BIG突入"} ／ 2ライン→W777！！`
+      );
+      enterCinemaMode("meoshi");
+      if (meoshiStartTimer) clearTimeout(meoshiStartTimer);
+      meoshiStartTimer = setTimeout(() => {
+        meoshiStartTimer = null;
+        if (!state.meoshiActive) return;
+        buildStrips();
+        for (let r = 0; r < 3; r++) {
+          state.spinning[r] = true;
+          state.speed[r] = 10.8;
+          state.targetSpeed[r] = 10.8;
+          state.reelDelayUntil[r] = 0;
+          state.reelLaunchStartAt[r] = 0;
+          state.launchOffset[r] = 0;
+          setStopBtnDisabled(r, false);
+        }
+        syncSpinningSevenGlow();
+        renderReels();
+        updateMeoshiCinemaButtons();
+      }, 420);
+    }
+    function stopMeoshiReel(r) {
+      if (!state.meoshiActive || state.meoshiResultLocked || !state.spinning[r]) return;
+      const btn = document.getElementById(`cinemaStop${r}`);
+      if (btn) { btn.classList.add("pressed"); setTimeout(() => btn.classList.remove("pressed"), 140); }
+      const len = getActiveReelStrip(r).length;
+      state.positions[r] = ((Math.round(state.positions[r]) % len) + len) % len;
+      state.spinning[r] = false;
+      state.speed[r] = 0;
+      state.targetSpeed[r] = 0;
+      clearReelLaunchFx(r);
+      setStopBtnDisabled(r, true);
+      syncSpinningSevenGlow(r);
+      renderReels();
+      playPlasticClick(r);
+
+      const sevenRows = [];
+      for (let row = 0; row < 3; row++) {
+        if (getSymbolAt(r, row) === state.meoshiTargetSym) sevenRows.push(row);
+      }
+      state.meoshiReelHits[r] = sevenRows.length;
+      if (sevenRows.length === 2) {
+        sevenRows.forEach((row) => {
+          const cell = getReelCellAt(r, row);
+          if (cell) cell.classList.add("win-glow", "meoshi-double-hit");
+        });
+        playTone(880, 0.10, "triangle", 0.10);
+        setTimeout(() => playTone(1174.66, 0.16, "triangle", 0.11), 65);
+        triggerFlash("rgba(255, 240, 120, 0.85)");
+        forceVibrate([70, 25, 110]);
+        triggerBigStopButtonEffect(r, true);
+      } else if (sevenRows.length === 1) {
+        const cell = getReelCellAt(r, sevenRows[0]);
+        if (cell) cell.classList.add("win-glow");
+        playTone(784, 0.13, "triangle", 0.09);
+        triggerFlash("rgba(255, 224, 102, 0.50)");
+        vibrate(55);
+        triggerBigStopButtonEffect(r, true);
+      } else {
+        playTone(170, 0.12, "triangle", 0.08);
+        vibrate(25);
+      }
+
+      updateMeoshiCinemaButtons();
+      const stoppedReels = [0, 1, 2].filter((idx) => !state.spinning[idx]);
+      if (stoppedReels.length === 2) {
+        let reachLineCount = 0;
+        PAYLINES.forEach((line) => {
+          if (stoppedReels.every((ri) => getSymbolAt(ri, line.rows[ri]) === state.meoshiTargetSym)) {
+            reachLineCount += 1;
+          }
+        });
+        updateReachSevenGlow();
+        if (reachLineCount >= 2) {
+          playSevenReachHighProbKyukyuinSound();
+          forceVibrate([110, 40, 160]);
+          updateMeoshiBanner("🔥 W777リーチ！！ 最後を決めろ！！ 🔥", "", "is-reach");
+        } else if (reachLineCount === 1) {
+          playSevenReachShakiinSound();
+          vibrate(145);
+          updateMeoshiBanner("⚡ 777リーチ！！ 狙え！！ ⚡", "", "is-reach");
+        } else {
+          updateMeoshiBanner("🎯 実力目押しチャレンジ！", "");
+        }
+      } else if (stoppedReels.length === 1) {
+        updateMeoshiBanner("🎯 実力目押しチャレンジ！", "");
+      }
+
+      if (!state.spinning.some(Boolean)) {
+        state.meoshiResultLocked = true;
+        document.getElementById("cinemaStopDock")?.classList.remove("active");
+        finishMeoshiChallenge();
+      }
+    }
+    function finishMeoshiChallenge() {
+      const targetSym = state.meoshiTargetSym;
+      const originMode = state.meoshiOriginMode || "NORMAL";
+      const charType = state.meoshiCharType || pickRandomBigType();
+      const matchedSevenLines = [];
+      PAYLINES.forEach((line) => {
+        if ([0, 1, 2].every((ri) => getSymbolAt(ri, line.rows[ri]) === targetSym)) {
+          matchedSevenLines.push(line);
+        }
+      });
+      const hitReelCount = state.meoshiReelHits.filter((c) => c > 0).length;
+      const stageEl = document.getElementById("reelStage");
+
+      const runBigFinishIfNeeded = (winPay) => {
+        if (originMode !== "BIG") {
+          startPayoutTransfer(winPay);
+          return;
+        }
+        if (state.bigRemain <= 0 && normalizeBoostStock(state.bigAddBoostPending) <= 0) {
+          state.bigFinishing = true;
+          state.bigAddBoostActive = false;
+          const renCountNow = normalizeRenStockCount(state.oneGameRenStock);
+          if (renCountNow > 0) {
+            applyBigTheme(); updateHUD();
+            startPayoutTransfer(winPay, () => setTimeout(() => {
+              clearWinHighlights();
+              hideWinMaiPopup();
+              state.mode = "NORMAL";
+              state.bigFinishing = false;
+              state.cockpitTransformed = false;
+              state.renChainActive = true;
+              state.pendingRenAfterResult = 0;
+              state.repStreak = 0;
+              document.getElementById("topBezel")?.classList.remove("cockpit-eject", "cockpit-dock");
+              document.getElementById("cabinetDeck")?.classList.remove("cockpit-eject", "cockpit-dock");
+              applyBigTheme(); updateHUD();
+              setTimeout(() => {
+                if (state.mode !== "NORMAL" || !state.renChainActive) return;
+                const renNotice = renCountNow > 1 ? `🔥 次のレバーで1ゲーム連発動！！（残り${renCountNow}） 🔥` : "🔥 次のレバーで1ゲーム連発動！！ 🔥";
+                showWinMai(0, true, renNotice);
+                document.getElementById("winMaiPopup")?.classList.add("single-line-fit", "hold-until-lever");
+                playTone(780, 0.14, "triangle", 0.12);
+              }, 160);
+            }, 450));
+          } else {
+            applyBigTheme(); updateHUD();
+            startPayoutTransfer(winPay, () => setTimeout(() => triggerBigLastChance(winPay), 1150));
+          }
+          return;
+        }
+        startPayoutTransfer(winPay);
+      };
+
+      const exitMeoshiCinema = () => {
+        clearWinHighlights();
+        clearReachSevenGlow();
+        forceExitCinemaImmediate();
+        unlockViewportFx();
+        requestAnimationFrame(() => { measureSymbolHeight(); buildStrips(); });
+      };
+
+      if (matchedSevenLines.length >= 2) {
+        matchedSevenLines.forEach((line) => {
+          [0, 1, 2].forEach((ri) => {
+            const cell = getReelCellAt(ri, line.rows[ri]);
+            if (cell) cell.classList.add("win-glow", "meoshi-double-hit");
+          });
+        });
+        drawWinLinesAndStars(matchedSevenLines, [], { doubleW: true, useExactReelRect: true });
+        triggerFlash("rgba(255, 250, 200, 0.99)");
+        setTimeout(() => triggerFlash("rgba(255, 130, 225, 0.92)"), 260);
+        if (stageEl) { stageEl.classList.remove("meoshi-zugaga-shake"); void stageEl.offsetWidth; stageEl.classList.add("meoshi-zugaga-shake"); }
+        playMeoshiZugagaSound();
+        playSevenAlignFanfare();
+        playAimSevenWinSound();
+        forceVibrate([200, 50, 240, 50, 380]);
+        showTripleSevenBanner();
+        updateMeoshiBanner("👑 W777揃い！！ 神目押し！！ 👑", "2ライン同時777！超豪華ご褒美確定！！", "is-w777");
+        if (meoshiEndTimer) clearTimeout(meoshiEndTimer);
+        meoshiEndTimer = setTimeout(() => {
+          meoshiEndTimer = null;
+          exitMeoshiCinema();
+          const winPay = originMode === "BIG" ? 90 : 45;
+          state.payout = winPay; state.credit = Math.min(99999999, state.credit + winPay); state.diffCount += winPay; state.bet = 0;
+          if (winPay > state.maxWin) state.maxWin = winPay;
+          if (state.stats) {
+            state.stats.totalPayMedals += winPay;
+            if (originMode === "NORMAL") {
+              state.stats.bonusLog.push({ type: "BIG", games: state.stats.sinceBonusSpins + 1, spinAt: state.totalSpins, pay: winPay });
+              if (state.stats.bonusLog.length > 50) state.stats.bonusLog.shift();
+              state.stats.sinceBonusSpins = 0;
+            }
+            pushSlumpPoint();
+          }
+          recordSpinHistory("🌟目押しW777", winPay, "gold");
+          if (originMode === "NORMAL") {
+            state.bigType = charType;
+            state.bigCount += 1;
+            state.bigSessionCount = state.renChainActive ? (Math.max(1, state.bigSessionCount || 1) + 1) : 1;
+            state.lastResultBigCount = state.bigSessionCount;
+            state.bonusStock = null; state.certainBigActive = false; state.ceilingSpins = 0;
+            startBigBonus();
+            state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1;
+            state.oneGameRenStock = normalizeRenStockCount(state.oneGameRenStock) + 1;
+            if (!Array.isArray(state.oneGameRenQueue)) state.oneGameRenQueue = [];
+            state.oneGameRenQueue.push(charType);
+            state.oneGameRenBigType = state.oneGameRenQueue[0] || charType;
+            syncHeaderTitle();
+            applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+            scheduleBonusStartAfterSevenBanner(BIG_GAMES, "👑 W777 BIG！！（1G連＋高確率！）", 450);
+            startPayoutTransfer(winPay);
+          } else {
+            state.bigTotalPay += winPay;
+            state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1) + 10;
+            state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1;
+            state.oneGameRenStock = normalizeRenStockCount(state.oneGameRenStock) + 1;
+            if (!Array.isArray(state.oneGameRenQueue)) state.oneGameRenQueue = [];
+            state.oneGameRenQueue.push(charType);
+            state.oneGameRenBigType = state.oneGameRenQueue[0] || charType;
+            syncHeaderTitle();
+            applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+            showAimSevenWinOverlay("👑 神目押し W777！！\n90枚＆1G連＆+10G＆高確率！！ 👑", 3800);
+            startPayoutTransfer(winPay);
+          }
+        }, 1950);
+        return;
+      }
+
+      if (matchedSevenLines.length === 1) {
+        matchedSevenLines.forEach((line) => {
+          [0, 1, 2].forEach((ri) => {
+            const cell = getReelCellAt(ri, line.rows[ri]);
+            if (cell) cell.classList.add("win-glow");
+          });
+        });
+        drawWinLinesAndStars(matchedSevenLines, [], { doubleW: false, useExactReelRect: true });
+        triggerFlash("rgba(255, 250, 190, 0.99)");
+        setTimeout(() => triggerFlash("rgba(255, 224, 102, 0.90)"), 280);
+        if (stageEl) { stageEl.classList.remove("meoshi-zugaga-shake"); void stageEl.offsetWidth; stageEl.classList.add("meoshi-zugaga-shake"); }
+        playMeoshiZugagaSound();
+        playSevenAlignFanfare();
+        forceVibrate([160, 45, 200, 45, 280]);
+        showTripleSevenBanner();
+        updateMeoshiBanner(
+          originMode === "NORMAL" ? "🔥 777揃い！！ BIG突入！！ 🔥" : "🔥 777揃い！！ 1G連確定！！ 🔥",
+          "ナイス目押し！！ズガガッ！！",
+          "is-reach"
+        );
+        if (meoshiEndTimer) clearTimeout(meoshiEndTimer);
+        meoshiEndTimer = setTimeout(() => {
+          meoshiEndTimer = null;
+          exitMeoshiCinema();
+          const winPay = originMode === "BIG" ? 30 : 15;
+          state.payout = winPay; state.credit = Math.min(99999999, state.credit + winPay); state.diffCount += winPay; state.bet = 0;
+          if (winPay > state.maxWin) state.maxWin = winPay;
+          if (state.stats) {
+            state.stats.totalPayMedals += winPay;
+            if (originMode === "NORMAL") {
+              state.stats.bonusLog.push({ type: "BIG", games: state.stats.sinceBonusSpins + 1, spinAt: state.totalSpins, pay: winPay });
+              if (state.stats.bonusLog.length > 50) state.stats.bonusLog.shift();
+              state.stats.sinceBonusSpins = 0;
+            }
+            pushSlumpPoint();
+          }
+          recordSpinHistory("🎯目押し777", winPay, "gold");
+          if (originMode === "NORMAL") {
+            state.bigType = charType;
+            state.bigCount += 1;
+            state.bigSessionCount = state.renChainActive ? (Math.max(1, state.bigSessionCount || 1) + 1) : 1;
+            state.lastResultBigCount = state.bigSessionCount;
+            state.bonusStock = null; state.certainBigActive = false; state.ceilingSpins = 0;
+            startBigBonus();
+            applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+            scheduleBonusStartAfterSevenBanner(BIG_GAMES, "", 450);
+            startPayoutTransfer(winPay);
+          } else {
+            state.bigTotalPay += winPay;
+            const nextStock = normalizeRenStockCount(state.oneGameRenStock) + 1;
+            state.oneGameRenStock = nextStock;
+            if (!Array.isArray(state.oneGameRenQueue)) state.oneGameRenQueue = [];
+            state.oneGameRenQueue.push(charType);
+            state.oneGameRenBigType = state.oneGameRenQueue[0] || charType;
+            state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1);
+            syncHeaderTitle();
+            applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+            showAimSevenWinOverlay(
+              nextStock === 1
+                ? "🔥 目押し777成功！！\n1ゲーム連確定！！ 🔥"
+                : `🔥おかわり777！\nうわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`,
+              3600
+            );
+            runBigFinishIfNeeded(winPay);
+          }
+        }, 1700);
+        return;
+      }
+
+      // 0ライン揃い（止めたリール数に応じてご褒美！）
+      if (hitReelCount >= 2) {
+        playSpecialComboSound();
+        triggerFlash("rgba(96, 165, 250, 0.85)");
+        forceVibrate([90, 35, 130]);
+        updateMeoshiBanner(
+          hitReelCount === 3 ? "✨ おしい！3リールに7停止！ ✨" : "✨ 2リール成功！ナイス！ ✨",
+          originMode === "BIG" ? "30枚＆+10G＆高確率1G！！" : "30枚＆高確率+10G＆ステージアップ！！"
+        );
+      } else if (hitReelCount === 1) {
+        playPinPonSound();
+        triggerFlash("rgba(255, 224, 102, 0.65)");
+        vibrate(75);
+        updateMeoshiBanner(
+          "👍 1リール成功！",
+          originMode === "BIG" ? "15枚＆+5Gゲット！" : "15枚＆高確率+5Gゲット！"
+        );
+      } else {
+        playTone(165, 0.22, "triangle", 0.10);
+        updateMeoshiBanner("💦 どんまーい！", "次は7・7をビシッと止めよう！");
+      }
+      if (meoshiEndTimer) clearTimeout(meoshiEndTimer);
+      meoshiEndTimer = setTimeout(() => {
+        meoshiEndTimer = null;
+        exitMeoshiCinema();
+        const winPay = hitReelCount >= 2 ? 30 : (hitReelCount === 1 ? 15 : 0);
+        state.payout = winPay; state.credit = Math.min(99999999, state.credit + winPay); state.diffCount += winPay; state.bet = 0;
+        if (winPay > state.maxWin) state.maxWin = winPay;
+        if (state.stats) {
+          state.stats.totalPayMedals += winPay;
+          if (originMode === "NORMAL") state.stats.sinceBonusSpins += 1;
+          pushSlumpPoint();
+        }
+        const histRole = hitReelCount >= 2 ? "🎯目押し2〇" : (hitReelCount === 1 ? "🎯目押し1〇" : "🎯目押し×");
+        recordSpinHistory(histRole, winPay, winPay > 0 ? "gold" : "miss");
+        let msg = "惜しい！7が揃わなかった…";
+        if (originMode === "NORMAL") {
+          if (hitReelCount >= 2) {
+            state.czRemain = (state.czRemain || 0) + 10;
+            stepUpNormalStage(true);
+            msg = `🎯 ${hitReelCount}リール成功！\n30枚＆高確率+10G！`;
+          } else if (hitReelCount === 1) {
+            state.czRemain = (state.czRemain || 0) + 5;
+            msg = "🎯 1リール成功！\n15枚＆高確率+5G！";
+          }
+        } else {
+          state.bigTotalPay += winPay;
+          const baseRem = Math.max(0, (Number(state.bigRemain) || 0) - 1);
+          if (hitReelCount >= 2) {
+            state.bigRemain = baseRem + 10;
+            state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1;
+            syncHighProbLamp();
+            msg = `🎯 ${hitReelCount}リール成功！\n30枚＆+10G＆高確率！`;
+          } else if (hitReelCount === 1) {
+            state.bigRemain = baseRem + 5;
+            msg = "🎯 1リール成功！\n15枚＆+5G上乗せ！";
+          } else {
+            state.bigRemain = baseRem;
+          }
+        }
+        updateHUD();
+        autoSaveActiveSlot();
+        showWinMai(winPay, true, msg);
+        document.getElementById("winMaiPopup")?.classList.add("notice-hold-big", "hold-until-lever");
+        if (winPay === 0) document.getElementById("winMaiPopup")?.classList.add("donmai-fit");
+        runBigFinishIfNeeded(winPay);
+      }, 1250);
+    }
     function launchSpinWithCue(speeds, cueType = "normal", preSpinCb = null, customTargetLine = null) {
       if (silentSpinTimer) { clearTimeout(silentSpinTimer); silentSpinTimer = null; }
       if (cueType === "kyuin") {
@@ -8375,7 +9004,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
     }
     function pullLever() {
       closeDiffHistoryRail(); closeDistancePopup();
-      if (state.bigFinishing || zeroMedalRescueBusy || silentSpinTimer || state.spinning.some(Boolean) || activeLastChanceGame || activeBarMiniGame || barMiniGamePending) return;
+      if (state.bigFinishing || state.meoshiActive || zeroMedalRescueBusy || silentSpinTimer || state.spinning.some(Boolean) || activeLastChanceGame || activeBarMiniGame || barMiniGamePending) return;
       flushBetAnimIfRunning();
       if (state.bet < 1) { betMax(); flushBetAnimIfRunning(); if (state.bet < 1) return; }
       clearBoostResultDelay(); clearReelDimOverlay(); hideWinMaiPopup(); hideHeaderSpeechBubble(); state.blackoutStepPlan = 0; state.blackoutStepDone = 0;
@@ -8393,6 +9022,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         playLeverClunk();
         const fp = state.forcedPattern; state.forcedPattern = null; state.teaserSpinActive = false; state.certainBigActive = false; state.certainFxEnabled = false; state.chanceCutinActive = false;
         if (fp === "gold_red_blue_777") { startGoldRedBlueSequence(); return; }
+        if (fp === "meoshi_challenge") { startMeoshiSequence(); return; }
         if (fp === "reg") { state.currentFlag = "REG"; setChibiFaces("chance"); triggerFlash("rgba(255, 209, 102, 0.85)"); showCutin("", "cutinReg", "", 1900, false, true, true, pickImageFromKey("cutinReg", state.images.reg || "")); startSpinningReels([22.5, 22.5, 22.5]); return; }
         if (fp === "high_prob") { state.currentFlag = "WATERMELON"; if (state.mode === "BIG") state.forceBigWmBoost = true; setChibiFaces("chance"); triggerFlash("rgba(80, 220, 255, 0.78)"); showCutin("", "cutinChance", "", 1800, false, true, true); startSpinningReels([22.5, 22.5, 22.5]); return; }
         if (fp === "big_kijitora" || fp === "big_kuromitsu" || fp === "big_parurun") { const t = fp.replace("big_", ""); armCertainBig(t); showCutin("", BIG_TYPES[t].cutinKey, "", 2200, true, false, true); startSpinningReels([24, 24, 24]); return; }
@@ -8452,6 +9082,11 @@ const APP_VERSION = "v2026.12.22-r8.87";
             state.currentFlag = "BIG";
             bigCue = Math.random() < 0.50 ? "kyuin" : (Math.random() < 0.70 ? "silent" : "normal");
           } else if (r < (1 / 180) + 0.055) {
+            if (Math.random() < 0.26) {
+              playLeverClunk();
+              startMeoshiSequence();
+              return;
+            }
             const chars = ["kijitora", "kuromitsu", "parurun"];
             const aimCharType = Math.random() < 0.5 ? state.bigType : chars[Math.floor(Math.random() * chars.length)];
             const aimHit = Math.random() < 0.18;
@@ -8507,7 +9142,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           document.getElementById("winMaiPopup")?.classList.add("countdown-line");
         }
         setChibiFaces("big");
-        if (!bigPreCb && !isBoostTurn && Math.random() < 0.11) triggerChibiRunner(false);
+        if (!bigPreCb && !isBoostTurn && Math.random() < 0.16) triggerChibiRunner(false);
         launchSpinWithCue([22.5, 22.5, 22.5], bigCue, bigPreCb, bigCustomLine);
         return;
       }
@@ -8591,6 +9226,12 @@ const APP_VERSION = "v2026.12.22-r8.87";
           });
           return;
         }
+        const meoshiProb = (inCz || curStage === "night" || curStage === "milkyway") ? (1 / 95) : (1 / 280);
+        if (Math.random() < meoshiProb) {
+          playLeverClunk();
+          startMeoshiSequence();
+          return;
+        }
         if (roll < regCut) state.currentFlag = "REG";
         else if (roll < repCut) state.currentFlag = "REP";
         else if (roll < bellCut) state.currentFlag = "BELL";
@@ -8667,7 +9308,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       } else if (!state.chanceCutinActive) {
         setChibiFaces("spin");
       }
-      const runnerProb = (state.czRemain > 0 || state.currentFlag === "CHERRY" || state.currentFlag === "BELL" || state.bonusStock === "BIG") ? 0.22 : 0.08;
+      const runnerProb = (state.czRemain > 0 || state.currentFlag === "CHERRY" || state.currentFlag === "BELL" || state.bonusStock === "BIG") ? 0.28 : 0.10;
       if (Math.random() < runnerProb) triggerChibiRunner(false);
       launchSpinWithCue([22.5, 22.5, 22.5], "normal");
     }
@@ -8927,6 +9568,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
       if (state.bigFinishing || silentSpinTimer) return;
       if (state.goldRedBlueActive) { stopGoldRedBlueReel(r); return; }
+      if (state.meoshiActive) { stopMeoshiReel(r); return; }
       btn.classList.add("pressed"); setTimeout(() => btn.classList.remove("pressed"), 120); vibrate(32);
       if (state.mode === "BIG") triggerBigStopButtonEffect(r, false);
       if (state.naviMode === "BIG_QUESTION_3" && state.questionPickedReel < 0) {
@@ -11776,66 +12418,114 @@ const APP_VERSION = "v2026.12.22-r8.87";
         osc.start(now); osc.stop(now + 0.18);
       } catch (_) {}
     }
+    function playChibiDotabataSound(count = 2) {
+      const ctx = getAudioCtx(); if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const steps = Math.min(14, 4 + count * 2);
+        for (let i = 0; i < steps; i++) {
+          const t = now + i * 0.09 + Math.random() * 0.025;
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle";
+          const baseF = 240 + (i % 3) * 55 + Math.random() * 40;
+          osc.frequency.setValueAtTime(baseF, t);
+          osc.frequency.exponentialRampToValueAtTime(baseF * 0.45, t + 0.065);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.048, t + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.085);
+        }
+      } catch (_) {}
+    }
+    let chibiRunnerRunners = [];
     function stopChibiRunner() {
       if (chibiRunnerRaf) { cancelAnimationFrame(chibiRunnerRaf); chibiRunnerRaf = null; }
       chibiRunnerActive = false;
       chibiRunnerBeatSounded = -1;
+      chibiRunnerRunners = [];
       const layer = document.getElementById("reelRunnerLayer");
       if (layer) layer.innerHTML = "";
     }
-    function triggerChibiRunner(force = false, forcedChar = null) {
+    function triggerChibiRunner(force = false, forcedChar = null, forcedCount = null) {
       if (chibiRunnerActive) {
         if (!force) return;
         stopChibiRunner();
       }
-      if (!force && (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || silentSpinTimer || phoneCrumbleActive || state.goldRedBlueActive)) return;
+      if (!force && (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || silentSpinTimer || phoneCrumbleActive || state.goldRedBlueActive || state.meoshiActive)) return;
       const layer = document.getElementById("reelRunnerLayer");
       if (!layer) return;
       positionChibiRunnerLayer();
-      const charId = (forcedChar && ["kijitora", "kuromitsu", "parurun", "pupe"].includes(forcedChar)) ? forcedChar : pickRandomChibiCharId();
-      const prof = getChibiRunnerProfile(charId);
-      if (!prof.runL1 && !prof.runR1 && !prof.act1) return;
+
+      const allIds = ["kijitora", "kuromitsu", "parurun", "pupe"];
+      const availablePool = allIds.filter((id) => {
+        const p = getChibiRunnerProfile(id);
+        return !!(p.runL1 || p.runR1 || p.act1);
+      });
+      if (!availablePool.length) return;
+
+      let count = 1;
+      const validForcedChar = forcedChar && availablePool.includes(forcedChar) ? forcedChar : null;
+      if (validForcedChar) {
+        count = 1;
+      } else if (Number.isInteger(forcedCount)) {
+        count = Math.max(1, Math.min(availablePool.length, forcedCount));
+      } else if (force) {
+        const rf = Math.random();
+        count = rf < 0.15 ? 1 : (rf < 0.45 ? 2 : (rf < 0.75 ? 3 : 4));
+      } else {
+        const isSuperHot = state.certainBigActive || state.bonusStock === "BIG" || state.currentFlag === "BIG" || state.normalStage === "milkyway";
+        const isHot = state.mode === "BIG" || (state.czRemain || 0) > 0 || state.normalStage === "night" || state.currentFlag === "REG" || state.currentFlag === "WATERMELON" || state.currentFlag === "CHERRY";
+        const rc = Math.random();
+        if (isSuperHot) count = rc < 0.35 ? 4 : (rc < 0.70 ? 3 : (rc < 0.90 ? 2 : 1));
+        else if (isHot) count = rc < 0.12 ? 4 : (rc < 0.34 ? 3 : (rc < 0.68 ? 2 : 1));
+        else count = rc < 0.03 ? 4 : (rc < 0.12 ? 3 : (rc < 0.36 ? 2 : 1));
+      }
+      count = Math.max(1, Math.min(availablePool.length, count));
+
+      let selectedIds = [];
+      if (validForcedChar) {
+        selectedIds = [validForcedChar];
+      } else if (count === 1 && state.mode === "BIG" && availablePool.includes(state.bigType) && Math.random() < 0.45) {
+        selectedIds = [state.bigType];
+      } else {
+        const shuffled = availablePool.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        selectedIds = shuffled.slice(0, count);
+      }
+
       chibiRunnerActive = true;
       chibiRunnerBeatSounded = -1;
       layer.innerHTML = "";
 
       const w = Math.max(260, layer.clientWidth || document.getElementById("cabinetDeck")?.clientWidth || 360);
-      const goRight = Math.random() < 0.5;
       const actorW = 88;
-      const startX = goRight ? -actorW - 10 : w + 10;
-      const stopX = Math.round(14 + Math.random() * Math.max(24, w - actorW - 28));
-      const exitX = goRight ? w + 18 : -actorW - 18;
+      const allSameDir = count === 1 || Math.random() < 0.65;
+      const baseGoRight = Math.random() < 0.5;
+      const scaleBase = count >= 4 ? 0.84 : (count === 3 ? 0.90 : (count === 2 ? 0.96 : 1.0));
 
-      const shadow = document.createElement("div");
-      shadow.className = "chibi-runner-shadow";
-      const actor = document.createElement("div");
-      actor.className = "chibi-runner-actor";
-      const img = document.createElement("img");
-      img.alt = "走りキャラ";
-      actor.appendChild(img);
-      layer.appendChild(shadow);
-      layer.appendChild(actor);
+      const usableMin = 6;
+      const usableMax = Math.max(usableMin + 12, w - actorW - 6);
+      const span = usableMax - usableMin;
+      const laneStops = [];
+      for (let i = 0; i < count; i++) {
+        if (count === 1) {
+          laneStops.push(Math.round(14 + Math.random() * Math.max(24, w - actorW - 28)));
+        } else {
+          const base = usableMin + (span * i) / Math.max(1, count - 1);
+          const jitter = (Math.random() - 0.5) * Math.min(20, span / (count * 2.5));
+          laneStops.push(Math.round(Math.max(usableMin, Math.min(usableMax, base + jitter))));
+        }
+      }
+      for (let i = laneStops.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [laneStops[i], laneStops[j]] = [laneStops[j], laneStops[i]];
+      }
 
-      let curSrc = "";
-      const setSrc = (s) => { if (s && curSrc !== s) { curSrc = s; img.src = s; } };
-      const applyRunSprite = (stride) => {
-        if (goRight) {
-          if (prof.id === "kijitora") {
-            if (stride === 0 && prof.runR1) { setSrc(prof.runR1); return 1; }
-            setSrc(prof.runL1 || prof.runL2 || prof.runR1); return -1;
-          }
-          setSrc(stride === 0 ? (prof.runR1 || prof.runR2) : (prof.runR2 || prof.runR1));
-          return 1;
-        }
-        if (prof.hasLeftArt) {
-          setSrc(stride === 0 ? (prof.runL1 || prof.runL2) : (prof.runL2 || prof.runL1));
-          return 1;
-        }
-        setSrc(stride === 0 ? (prof.runR1 || prof.runR2) : (prof.runR2 || prof.runR1));
-        return -1;
-      };
-      let lastDustTs = 0;
-      const spawnDust = (xPos) => {
+      const spawnDust = (xPos, goRight) => {
         const d = document.createElement("div");
         d.className = "chibi-dust-puff";
         d.style.left = `${(xPos + actorW * 0.5).toFixed(0)}px`;
@@ -11859,137 +12549,233 @@ const APP_VERSION = "v2026.12.22-r8.87";
         });
       };
 
-      const runDist = Math.abs(stopX - startX);
-      const exitDist = Math.abs(exitX - stopX);
-      const RUN_MS = Math.max(1500, Math.min(4200, Math.round(runDist / 0.088)));
-      const ACT_COUNT = 2 + Math.floor(Math.random() * 3); // ランダム2〜4回！
-      const ACT_EACH_MS = prof.action === "hop" ? 500 : (prof.action === "drink" ? 720 : (prof.action === "sit" ? 760 : 580));
-      const ACT_TOTAL_MS = ACT_COUNT * ACT_EACH_MS;
-      const EXIT_MS = Math.max(750, Math.min(2400, Math.round(exitDist / 0.115)));
-      const TOTAL_MS = RUN_MS + ACT_TOTAL_MS + EXIT_MS;
+      const runners = selectedIds.map((charId, idx) => {
+        const prof = getChibiRunnerProfile(charId);
+        const goRight = allSameDir ? baseGoRight : (idx % 2 === 0 ? baseGoRight : !baseGoRight);
+        const startX = goRight ? -actorW - 10 : w + 10;
+        const stopX = laneStops[idx];
+        const exitX = goRight ? w + 18 : -actorW - 18;
+        const shadow = document.createElement("div");
+        shadow.className = "chibi-runner-shadow";
+        shadow.style.bottom = `${2 + (idx % 2) * 2}px`;
+        shadow.style.zIndex = String(1 + idx);
+        const actor = document.createElement("div");
+        actor.className = "chibi-runner-actor";
+        actor.style.bottom = `${4 + (idx % 2) * 3}px`;
+        actor.style.zIndex = String(2 + idx);
+        const img = document.createElement("img");
+        img.alt = "走りキャラ";
+        actor.appendChild(img);
+        layer.appendChild(shadow);
+        layer.appendChild(actor);
+
+        const runDist = Math.abs(stopX - startX);
+        const exitDist = Math.abs(exitX - stopX);
+        const runSpeed = count >= 2 ? (0.088 + Math.random() * 0.024) : 0.088;
+        const RUN_MS = Math.max(1450, Math.min(4200, Math.round(runDist / runSpeed)));
+        const ACT_COUNT = 2 + Math.floor(Math.random() * 3);
+        const ACT_EACH_MS = prof.action === "hop" ? 500 : (prof.action === "drink" ? 720 : (prof.action === "sit" ? 760 : 580));
+        const ACT_TOTAL_MS = ACT_COUNT * ACT_EACH_MS;
+        const EXIT_MS = Math.max(750, Math.min(2400, Math.round(exitDist / (count >= 2 ? 0.125 : 0.115))));
+        const delayMs = idx * (170 + Math.random() * 210);
+
+        const rObj = {
+          idx, prof, goRight, startX, stopX, exitX,
+          shadow, actor, img, curSrc: "",
+          lastDustTs: 0, lastGlyphTs: 0, beatSounded: -1,
+          delayMs, RUN_MS, ACT_COUNT, ACT_EACH_MS, ACT_TOTAL_MS, EXIT_MS,
+          TOTAL_MS: RUN_MS + ACT_TOTAL_MS + EXIT_MS,
+          scaleBase, done: false
+        };
+        actor.style.transform = `translate3d(${startX.toFixed(1)}px, 0, 0) scale(${scaleBase.toFixed(2)})`;
+        shadow.style.transform = `translate3d(${(startX + (actorW - 52) * 0.5).toFixed(1)}px, 0, 0) scale(${scaleBase.toFixed(2)})`;
+        return rObj;
+      });
+      chibiRunnerRunners = runners;
+
+      const setRunnerSrc = (r, s) => { if (s && r.curSrc !== s) { r.curSrc = s; r.img.src = s; } };
+      const applyRunSprite = (r, stride) => {
+        const p = r.prof;
+        if (r.goRight) {
+          if (p.id === "kijitora") {
+            if (stride === 0 && p.runR1) { setRunnerSrc(r, p.runR1); return 1; }
+            setRunnerSrc(r, p.runL1 || p.runL2 || p.runR1); return -1;
+          }
+          setRunnerSrc(r, stride === 0 ? (p.runR1 || p.runR2) : (p.runR2 || p.runR1));
+          return 1;
+        }
+        if (p.hasLeftArt) {
+          setRunnerSrc(r, stride === 0 ? (p.runL1 || p.runL2) : (p.runL2 || p.runL1));
+          return 1;
+        }
+        setRunnerSrc(r, stride === 0 ? (p.runR1 || p.runR2) : (p.runR2 || p.runR1));
+        return -1;
+      };
+
+      if (count >= 2) playChibiDotabataSound(count);
       const t0 = performance.now();
-      let runnerStopSpoken = false;
+      let anyStopSpoken = false;
+      let lastActionSfxTs = 0;
+      const allowActionSfx = (now, idx) => {
+        if (count === 1) return true;
+        if (idx === 0 || now - lastActionSfxTs >= 220) {
+          lastActionSfxTs = now;
+          return true;
+        }
+        return false;
+      };
 
       const stepFrame = (now) => {
         if (!chibiRunnerActive) return;
-        const el = now - t0;
-        if (el >= TOTAL_MS) {
+        const globalEl = now - t0;
+        let allDone = true;
+
+        runners.forEach((r) => {
+          if (r.done) return;
+          const el = globalEl - r.delayMs;
+          if (el < 0) { allDone = false; return; }
+          if (el >= r.TOTAL_MS) {
+            r.done = true;
+            r.actor.style.opacity = "0";
+            r.shadow.style.opacity = "0";
+            return;
+          }
+          allDone = false;
+          const prof = r.prof;
+          let x = r.startX, y = 0, scaleX = 1, scaleY = 1, rot = 0, shadowScale = 1;
+          if (el < r.RUN_MS) {
+            const t = el / r.RUN_MS;
+            const ease = t < 0.85 ? (t / 0.85) * 0.92 : 0.92 + (1 - Math.pow(1 - (t - 0.85) / 0.15, 2)) * 0.08;
+            x = r.startX + (r.stopX - r.startX) * ease;
+            const stride = Math.floor(el / (count >= 2 ? 145 : 165)) % 2;
+            scaleX = applyRunSprite(r, stride);
+            const bob = Math.abs(Math.sin((el / (count >= 2 ? 145 : 165)) * Math.PI));
+            y = bob * (count >= 2 ? 11 : 9);
+            rot = (r.goRight ? 3.5 : -3.5) + Math.sin((el / 155) * Math.PI) * (count >= 2 ? 3.2 : 2.0);
+            shadowScale = 1 - bob * 0.20;
+            const dustInt = count >= 2 ? 160 : 230;
+            if (now - r.lastDustTs > dustInt) { r.lastDustTs = now; spawnDust(x, r.goRight); }
+            if (count >= 2 && now - r.lastGlyphTs > 520 + r.idx * 90 && Math.random() < 0.45) {
+              r.lastGlyphTs = now;
+              spawnActionSparkles(x + (r.goRight ? -18 : 18), 6, [Math.random() < 0.5 ? "💨" : "💦"], ["#fff6a1"]);
+            }
+          } else if (el < r.RUN_MS + r.ACT_TOTAL_MS) {
+            x = r.stopX;
+            if (!anyStopSpoken) {
+              anyStopSpoken = true;
+              const isHotNow = state.mode === "BIG" || (state.czRemain || 0) > 0 || state.bonusStock === "BIG" || state.normalStage === "night" || state.normalStage === "milkyway";
+              let line = "";
+              let hotFlag = false;
+              if (count === 4) {
+                line = CHIBI_DOTABATA_SPEECH_ALL4[Math.floor(Math.random() * CHIBI_DOTABATA_SPEECH_ALL4.length)];
+                hotFlag = true;
+              } else if (count >= 2 && Math.random() < 0.55) {
+                line = CHIBI_DOTABATA_SPEECH_MULTI[Math.floor(Math.random() * CHIBI_DOTABATA_SPEECH_MULTI.length)];
+                hotFlag = isHotNow;
+              } else {
+                const ownLines = CHIBI_RUNNER_SPEECH[prof.id] || HEADER_SPEECH_CASUAL;
+                const useOwn = Math.random() < 0.55;
+                const pool = useOwn ? ownLines : (isHotNow && Math.random() < 0.5 ? HEADER_SPEECH_HOT : HEADER_SPEECH_CASUAL);
+                line = pool[Math.floor(Math.random() * pool.length)] || ownLines[0];
+                hotFlag = isHotNow && !useOwn;
+              }
+              showChibiRunnerSpeech(line, r.stopX, actorW, w, hotFlag);
+            }
+            const at = el - r.RUN_MS;
+            const beatIdx = Math.min(r.ACT_COUNT - 1, Math.floor(at / r.ACT_EACH_MS));
+            const bp = (at % r.ACT_EACH_MS) / r.ACT_EACH_MS;
+            scaleX = 1;
+            if (prof.action === "hop") {
+              if (bp < 0.16) {
+                setRunnerSrc(r, prof.act1 || prof.act2);
+                y = 0; scaleY = 0.88; scaleX = 1.09; shadowScale = 1.08;
+              } else if (bp < 0.84) {
+                if (r.beatSounded !== beatIdx) {
+                  r.beatSounded = beatIdx;
+                  if (allowActionSfx(now, r.idx)) playChibiHopSound(beatIdx);
+                  spawnActionSparkles(x, 26, ["✦", "✨", "💖"], ["#fde047", "#ffffff", "#f9a8d4"]);
+                }
+                const airP = (bp - 0.16) / 0.68;
+                const arc = Math.sin(airP * Math.PI);
+                setRunnerSrc(r, prof.act2 || prof.act1);
+                y = arc * 36;
+                scaleY = 1.0 + arc * 0.06;
+                scaleX = 1.0 - arc * 0.03;
+                shadowScale = 1 - arc * 0.45;
+              } else {
+                setRunnerSrc(r, prof.act1 || prof.act2);
+                y = 0; scaleY = 0.92; scaleX = 1.06; shadowScale = 1.05;
+              }
+            } else if (prof.action === "wave") {
+              const isWink = bp >= 0.48;
+              if (r.beatSounded !== beatIdx) {
+                r.beatSounded = beatIdx;
+                if (allowActionSfx(now, r.idx)) playChibiWaveChime(beatIdx);
+                spawnActionSparkles(x, 22, ["💖", "🎵", "✨"], ["#fda4af", "#fde047", "#ffffff"]);
+              }
+              setRunnerSrc(r, isWink ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
+              y = Math.sin(bp * Math.PI) * 9;
+              rot = Math.sin(bp * Math.PI * 2) * 5.0;
+              scaleY = 1 + Math.sin(bp * Math.PI) * 0.04;
+              shadowScale = 1 - (y / 36) * 0.28;
+            } else if (prof.action === "drink") {
+              if (beatIdx === 0 && bp < 0.55) {
+                if (r.beatSounded !== 0) {
+                  r.beatSounded = 0;
+                  if (allowActionSfx(now, r.idx)) playChibiCanPopSound();
+                  spawnActionSparkles(x, 18, ["🍺", "✨", "🫧"], ["#fde047", "#ffffff", "#7dd3fc"]);
+                }
+                setRunnerSrc(r, prof.act1 || prof.act2);
+                y = 0; scaleY = 0.96; scaleX = 1.04; shadowScale = 1.08;
+              } else {
+                const sipPhase = bp >= 0.25 && bp < 0.85;
+                if (r.beatSounded !== beatIdx) {
+                  r.beatSounded = beatIdx;
+                  if (allowActionSfx(now, r.idx)) playChibiSipSound(beatIdx);
+                  spawnActionSparkles(x, 20, ["🍺", "♪", "✨"], ["#fbbf24", "#bae6fd", "#ffffff"]);
+                }
+                setRunnerSrc(r, sipPhase ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
+                y = sipPhase ? 2 : 0;
+                rot = sipPhase ? -2.5 : 0;
+                scaleY = sipPhase ? 1.03 : 0.97;
+                shadowScale = 1.06;
+              }
+            } else {
+              const isSit = bp >= 0.28;
+              if (isSit && r.beatSounded !== beatIdx) {
+                r.beatSounded = beatIdx;
+                if (allowActionSfx(now, r.idx)) playChibiSitPlopSound();
+                spawnActionSparkles(x, 12, ["💜", "✨", "…"], ["#c084fc", "#ffffff", "#e2e8f0"]);
+              }
+              setRunnerSrc(r, isSit ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
+              if (isSit) {
+                const settle = Math.min(1, (bp - 0.28) / 0.16);
+                y = 0;
+                scaleY = 0.90 + settle * 0.10;
+                scaleX = 1.09 - settle * 0.09;
+                shadowScale = 1.12;
+              } else {
+                y = 0; scaleY = 1.0; scaleX = 1.0; shadowScale = 1.0;
+              }
+            }
+          } else {
+            const et = (el - r.RUN_MS - r.ACT_TOTAL_MS) / r.EXIT_MS;
+            x = r.stopX + (r.exitX - r.stopX) * Math.pow(et, 1.25);
+            const stride = Math.floor(el / (count >= 2 ? 130 : 145)) % 2;
+            scaleX = applyRunSprite(r, stride);
+            y = Math.abs(Math.sin((el / 140) * Math.PI)) * (count >= 2 ? 12 : 10);
+            rot = r.goRight ? 5 : -5;
+            shadowScale = 0.9;
+          }
+          r.actor.style.transform = `translate3d(${x.toFixed(1)}px, ${(-y).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${(scaleX * r.scaleBase).toFixed(2)}, ${(scaleY * r.scaleBase).toFixed(2)})`;
+          r.shadow.style.transform = `translate3d(${(x + (actorW - 52) * 0.5).toFixed(1)}px, 0, 0) scale(${(shadowScale * r.scaleBase).toFixed(2)})`;
+          r.shadow.style.opacity = Math.max(0.18, shadowScale).toFixed(2);
+        });
+
+        if (allDone) {
           stopChibiRunner();
           return;
         }
-        let x = startX, y = 0, scaleX = 1, scaleY = 1, rot = 0, shadowScale = 1;
-        if (el < RUN_MS) {
-          const t = el / RUN_MS;
-          const ease = t < 0.85 ? (t / 0.85) * 0.92 : 0.92 + (1 - Math.pow(1 - (t - 0.85) / 0.15, 2)) * 0.08;
-          x = startX + (stopX - startX) * ease;
-          const stride = Math.floor(el / 165) % 2;
-          scaleX = applyRunSprite(stride);
-          const bob = Math.abs(Math.sin((el / 165) * Math.PI));
-          y = bob * 9;
-          rot = (goRight ? 3.5 : -3.5) + Math.sin((el / 165) * Math.PI) * 2.0;
-          shadowScale = 1 - bob * 0.20;
-          if (now - lastDustTs > 230) { lastDustTs = now; spawnDust(x); }
-        } else if (el < RUN_MS + ACT_TOTAL_MS) {
-          x = stopX;
-          if (!runnerStopSpoken) {
-            runnerStopSpoken = true;
-            const isHotNow = state.mode === "BIG" || (state.czRemain || 0) > 0 || state.bonusStock === "BIG" || state.normalStage === "night" || state.normalStage === "milkyway";
-            const ownLines = CHIBI_RUNNER_SPEECH[prof.id] || HEADER_SPEECH_CASUAL;
-            const useOwn = Math.random() < 0.55;
-            const pool = useOwn ? ownLines : (isHotNow && Math.random() < 0.5 ? HEADER_SPEECH_HOT : HEADER_SPEECH_CASUAL);
-            const line = pool[Math.floor(Math.random() * pool.length)] || ownLines[0];
-            showChibiRunnerSpeech(line, stopX, actorW, w, isHotNow && !useOwn);
-          }
-          const at = el - RUN_MS;
-          const beatIdx = Math.min(ACT_COUNT - 1, Math.floor(at / ACT_EACH_MS));
-          const bp = (at % ACT_EACH_MS) / ACT_EACH_MS;
-          scaleX = 1;
-          if (prof.action === "hop") {
-            if (bp < 0.16) {
-              setSrc(prof.act1 || prof.act2);
-              y = 0; scaleY = 0.88; scaleX = 1.09; shadowScale = 1.08;
-            } else if (bp < 0.84) {
-              if (chibiRunnerBeatSounded !== beatIdx) {
-                chibiRunnerBeatSounded = beatIdx;
-                playChibiHopSound(beatIdx);
-                spawnActionSparkles(x, 26, ["✦", "✨", "💖"], ["#fde047", "#ffffff", "#f9a8d4"]);
-              }
-              const airP = (bp - 0.16) / 0.68;
-              const arc = Math.sin(airP * Math.PI);
-              setSrc(prof.act2 || prof.act1);
-              y = arc * 36;
-              scaleY = 1.0 + arc * 0.06;
-              scaleX = 1.0 - arc * 0.03;
-              shadowScale = 1 - arc * 0.45;
-            } else {
-              setSrc(prof.act1 || prof.act2);
-              y = 0; scaleY = 0.92; scaleX = 1.06; shadowScale = 1.05;
-            }
-          } else if (prof.action === "wave") {
-            const isWink = bp >= 0.48;
-            if (chibiRunnerBeatSounded !== beatIdx) {
-              chibiRunnerBeatSounded = beatIdx;
-              playChibiWaveChime(beatIdx);
-              spawnActionSparkles(x, 22, ["💖", "🎵", "✨"], ["#fda4af", "#fde047", "#ffffff"]);
-            }
-            setSrc(isWink ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
-            y = Math.sin(bp * Math.PI) * 9;
-            rot = Math.sin(bp * Math.PI * 2) * 5.0;
-            scaleY = 1 + Math.sin(bp * Math.PI) * 0.04;
-            shadowScale = 1 - (y / 36) * 0.28;
-          } else if (prof.action === "drink") {
-            if (beatIdx === 0 && bp < 0.55) {
-              if (chibiRunnerBeatSounded !== 0) {
-                chibiRunnerBeatSounded = 0;
-                playChibiCanPopSound();
-                spawnActionSparkles(x, 18, ["🍺", "✨", "🫧"], ["#fde047", "#ffffff", "#7dd3fc"]);
-              }
-              setSrc(prof.act1 || prof.act2);
-              y = 0; scaleY = 0.96; scaleX = 1.04; shadowScale = 1.08;
-            } else {
-              const sipPhase = bp >= 0.25 && bp < 0.85;
-              if (chibiRunnerBeatSounded !== beatIdx) {
-                chibiRunnerBeatSounded = beatIdx;
-                playChibiSipSound(beatIdx);
-                spawnActionSparkles(x, 20, ["🍺", "♪", "✨"], ["#fbbf24", "#bae6fd", "#ffffff"]);
-              }
-              setSrc(sipPhase ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
-              y = sipPhase ? 2 : 0;
-              rot = sipPhase ? -2.5 : 0;
-              scaleY = sipPhase ? 1.03 : 0.97;
-              shadowScale = 1.06;
-            }
-          } else {
-            // ぷぺーちゃん: じーっ正面立ち ↔ ぺたんっお座り
-            const isSit = bp >= 0.28;
-            if (isSit && chibiRunnerBeatSounded !== beatIdx) {
-              chibiRunnerBeatSounded = beatIdx;
-              playChibiSitPlopSound();
-              spawnActionSparkles(x, 12, ["💜", "✨", "…"], ["#c084fc", "#ffffff", "#e2e8f0"]);
-            }
-            setSrc(isSit ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
-            if (isSit) {
-              const settle = Math.min(1, (bp - 0.28) / 0.16);
-              y = 0;
-              scaleY = 0.90 + settle * 0.10;
-              scaleX = 1.09 - settle * 0.09;
-              shadowScale = 1.12;
-            } else {
-              y = 0; scaleY = 1.0; scaleX = 1.0; shadowScale = 1.0;
-            }
-          }
-        } else {
-          const et = (el - RUN_MS - ACT_TOTAL_MS) / EXIT_MS;
-          x = stopX + (exitX - stopX) * Math.pow(et, 1.25);
-          const stride = Math.floor(el / 145) % 2;
-          scaleX = applyRunSprite(stride);
-          y = Math.abs(Math.sin((el / 145) * Math.PI)) * 10;
-          rot = goRight ? 5 : -5;
-          shadowScale = 0.9;
-        }
-        actor.style.transform = `translate3d(${x.toFixed(1)}px, ${(-y).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${scaleX.toFixed(2)}, ${scaleY.toFixed(2)})`;
-        shadow.style.transform = `translate3d(${(x + (actorW - 52) * 0.5).toFixed(1)}px, 0, 0) scale(${shadowScale.toFixed(2)})`;
-        shadow.style.opacity = Math.max(0.18, shadowScale).toFixed(2);
         chibiRunnerRaf = requestAnimationFrame(stepFrame);
       };
       chibiRunnerRaf = requestAnimationFrame(stepFrame);
@@ -12008,7 +12794,16 @@ const APP_VERSION = "v2026.12.22-r8.87";
       bindLeverLongPress();
       [0, 1, 2].forEach((r) => {
         document.getElementById(`stop${r}`).addEventListener("click", () => stopReel(r));
-        document.getElementById(`cinemaStop${r}`).addEventListener("click", () => stopGoldRedBlueReel(r));
+        const cStopBtn = document.getElementById(`cinemaStop${r}`);
+        cStopBtn.addEventListener("pointerdown", (e) => {
+          if (!state.meoshiActive) return;
+          e.preventDefault();
+          stopMeoshiReel(r);
+        });
+        cStopBtn.addEventListener("click", (e) => {
+          if (state.goldRedBlueActive) { stopGoldRedBlueReel(r); return; }
+          if (e.detail === 0 && state.meoshiActive) stopMeoshiReel(r);
+        });
       });
       [0, 1, 2].forEach((i) => {
         document.getElementById(`barChoice${i}`)?.addEventListener("click", () => handleBarMiniGameChoice(i));
@@ -12422,6 +13217,10 @@ const APP_VERSION = "v2026.12.22-r8.87";
         document.getElementById("floatingDebugPanel")?.classList.add("collapsed");
         triggerChibiRunner(true, null);
       });
+      document.getElementById("debugDotabataBtn")?.addEventListener("click", () => {
+        document.getElementById("floatingDebugPanel")?.classList.add("collapsed");
+        triggerChibiRunner(true, null, 4);
+      });
       document.querySelectorAll(".debug-runner-btn[data-runner]").forEach((btn) => btn.addEventListener("click", () => {
         document.getElementById("floatingDebugPanel")?.classList.add("collapsed");
         triggerChibiRunner(true, btn.dataset.runner);
@@ -12499,6 +13298,8 @@ const APP_VERSION = "v2026.12.22-r8.87";
         clearReelDimOverlay();
         clearReelJudgeMarks();
         hideWinMaiPopup();
+        forceExitCinemaImmediate();
+        unlockViewportFx();
         stopChibiRunner();
         hideChibiRunnerSpeech();
         stopMilkyWayTwinkles();
@@ -12727,7 +13528,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           clone.querySelector(`#${id}`)?.classList.remove("open");
         });
         clone.querySelector("#titleScreen")?.classList.remove("hidden");
-        ["cutin", "flashOverlay", "blackoutStage", "gagoonBanner", "directExclaimBanner", "bigAnnounceOverlay", "tripleSevenBanner", "starBoomBanner", "rescueMsgOverlay", "aimSevenWinOverlay", "leverIconFloodCanvas", "numStyleToast", "lastChanceBanner", "barPickBanner", "aimSevenBanner", "question3Banner", "winMaiPopup", "bellNavi", "cinemaStopDock", "shatterStage", "cinemaRainbowAura"].forEach((id) => {
+        ["cutin", "flashOverlay", "blackoutStage", "gagoonBanner", "directExclaimBanner", "bigAnnounceOverlay", "tripleSevenBanner", "starBoomBanner", "rescueMsgOverlay", "aimSevenWinOverlay", "leverIconFloodCanvas", "numStyleToast", "lastChanceBanner", "barPickBanner", "aimSevenBanner", "question3Banner", "winMaiPopup", "bellNavi", "cinemaStopDock", "meoshiBanner", "shatterStage", "cinemaRainbowAura"].forEach((id) => {
           clone.querySelector(`#${id}`)?.classList.remove("show", "active", "q3-centered", "mode-grow", "mode-pop", "sticky-tap", "chance-wedge", "aim-seven-mode", "last-chance-mode", "long", "boost-result-rise", "countdown-line", "last-chance-lose-grow", "last-chance-line", "last-bet-big", "single-line-fit", "wm-boost-two-line", "hold-until-lever", "special-hold-big", "notice-hold-big", "bar-judge-mark", "bar-judge-ok", "bar-judge-ng", "bar-medals-big", "bar-result-big", "donmai-fit");
         });
         clone.querySelector("#distancePopup")?.classList.remove("open");
