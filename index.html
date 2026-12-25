@@ -1724,6 +1724,49 @@
       0%   { filter: brightness(1); transform: translateX(-50%) scale(0.99); }
       100% { filter: brightness(1.16); transform: translateX(-50%) scale(1.02); }
     }
+    .meoshi-intro-overlay {
+      position: fixed; inset: 0; z-index: 145;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(9, 11, 18, 0.42);
+      backdrop-filter: blur(2px); cursor: pointer;
+      touch-action: manipulation;
+    }
+    .meoshi-intro-overlay.active {
+      display: flex;
+      animation: meoshiIntroPop 0.28s cubic-bezier(0.18, 1.25, 0.35, 1) forwards;
+    }
+    @keyframes meoshiIntroPop {
+      0%   { opacity: 0; transform: scale(0.76); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .meoshi-intro-card {
+      max-width: min(92vw, 390px); width: 100%;
+      padding: 18px 20px; border-radius: 22px; text-align: center;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.96), rgba(180, 83, 9, 0.97), rgba(153, 27, 27, 0.96));
+      border: 3px solid #fde047;
+      box-shadow: 0 0 36px rgba(250, 204, 21, 0.92), 0 12px 32px rgba(0, 0, 0, 0.82);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .meoshi-intro-title {
+      font-size: clamp(1.15rem, 5.2vw, 1.48rem); font-weight: 900; line-height: 1.22;
+      color: #fff6a1;
+      text-shadow: -2px -2px 0 #7f1d1d, 2px -2px 0 #7f1d1d, -2px 2px 0 #7f1d1d, 2px 2px 0 #7f1d1d;
+    }
+    .meoshi-intro-target {
+      font-size: clamp(1.28rem, 5.8vw, 1.65rem); font-weight: 900; line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(253, 224, 71, 0.95), 0 2px 6px rgba(0, 0, 0, 0.92);
+    }
+    .meoshi-intro-rule {
+      font-size: clamp(0.82rem, 3.6vw, 0.98rem); font-weight: 900; line-height: 1.3;
+      color: #fef08a; padding: 6px 10px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.52); border: 1px solid rgba(253, 224, 71, 0.45);
+    }
+    .meoshi-intro-hint {
+      font-size: clamp(0.72rem, 3.1vw, 0.82rem); font-weight: 800;
+      color: rgba(248, 250, 252, 0.92);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+    }
 
     .cinema-stop-dock {
       position: fixed; left: 0; right: 0; bottom: 18px; z-index: 135;
@@ -1884,7 +1927,7 @@
     .top-bezel::before { content: ""; position: absolute; inset: -12px; background: repeating-radial-gradient(circle at 20% 50%, rgba(255,255,255,0.34) 0px, rgba(255,255,255,0.08) 10px, rgba(30,41,59,0.24) 20px, rgba(255,255,255,0.28) 30px); filter: url(#silverRipple) blur(0.6px); opacity: 0.72; pointer-events: none; z-index: 0; }
     .top-bezel.big-orbit::before { filter: none; }
     .top-bezel, .reel-stage, .cabinet-deck { isolation: isolate; backface-visibility: hidden; }
-    .top-bezel > *:not(.border-spark-svg):not(.stage-bg-photo):not(.stage-bg-photo-prev):not(.milkyway-twinkle-layer) { position: relative; z-index: 1; }
+    .top-bezel > *:not(.border-spark-svg):not(.stage-bg-photo):not(.stage-bg-photo-prev):not(.milkyway-twinkle-layer) { position: relative; z-index: 2; }
 
     .header-row { position: relative; display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; gap: 6px; }
     .header-speech-bubble {
@@ -2735,7 +2778,7 @@
     @keyframes lampPulse { 0% { transform: scale(0.98); } 100% { transform: scale(1.06); } }
 
     .cabinet-deck { position: relative; border-radius: 18px 18px 14px 14px; padding: 6px 8px 8px; overflow: hidden; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 4px), linear-gradient(180deg, rgba(43, 48, 61, 0.64) 0%, rgba(26, 30, 40, 0.70) 38%, rgba(17, 20, 28, 0.78) 100%); backdrop-filter: blur(4px); border-top: 2px solid rgba(255,255,255,0.26); border-left: 1px solid rgba(255,255,255,0.10); border-right: 1px solid rgba(255,255,255,0.10); box-shadow: 0 10px 24px rgba(0,0,0,0.55), inset 0 2px 6px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 5px; transition: border-color 0.5s ease, box-shadow 0.5s ease, transform 0.68s ease, opacity 0.55s ease; }
-    .cabinet-deck > *:not(.border-spark-svg):not(.stage-bg-photo):not(.stage-bg-photo-prev):not(.milkyway-twinkle-layer) { position: relative; z-index: 1; }
+    .cabinet-deck > *:not(.border-spark-svg):not(.stage-bg-photo):not(.stage-bg-photo-prev):not(.milkyway-twinkle-layer) { position: relative; z-index: 2; }
     .cabinet-deck > .meter-stack { z-index: 20; }
     .cabinet-deck.star-overflow-open { overflow: visible !important; z-index: 55 !important; }
     .cabinet-deck.star-overflow-open > .meter-stack { z-index: 200 !important; }
@@ -2798,19 +2841,26 @@
       background-image: var(--stage-bg-img);
       background-size: cover; background-position: center; background-repeat: no-repeat;
       filter: brightness(var(--stage-bg-brightness, 1));
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      transform-origin: center center;
       transition: filter 0.12s ease;
     }
     .stage-bg-photo-prev {
+      z-index: 1 !important;
       background-image: var(--stage-bg-prev-img);
-      opacity: 0; transition: opacity 3.8s ease-in-out;
+      opacity: 0;
+    }
+    .stage-bg-photo-prev::before {
+      content: ""; position: absolute; inset: -18%; pointer-events: none; z-index: 1;
+      background: linear-gradient(108deg, transparent 25%, rgba(255, 250, 220, 0.34) 48%, rgba(186, 230, 253, 0.28) 54%, transparent 75%);
+      transform: translate3d(var(--wave-sweep, -120%), 0, 0);
+      opacity: var(--wave-sheen-op, 0);
+      will-change: transform, opacity;
     }
     .stage-bg-photo-prev.is-fading { display: block; opacity: 1; }
-    .stage-bg-photo-prev.is-fading.go-out { opacity: 0; }
     .stage-bg-photo.stage-bg-waving, .stage-bg-photo-prev.stage-bg-waving {
-      filter: brightness(var(--stage-bg-brightness, 1)) url(#stageWaveFilter);
-      transform: scale(1.09);
-      transform-origin: center center;
-      will-change: filter, opacity, transform;
+      will-change: transform, opacity;
     }
     .stage-bg-photo::after, .stage-bg-photo-prev::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -2819,7 +2869,7 @@
     .top-bezel.has-stage-img > .stage-bg-photo,
     .cabinet-deck.has-stage-img > .stage-bg-photo { display: block; }
     .milkyway-twinkle-layer {
-      position: absolute !important; inset: 0; z-index: 0 !important;
+      position: absolute !important; inset: 0; z-index: 1 !important;
       border-radius: inherit; overflow: hidden; pointer-events: none;
     }
     .milkyway-star-dot {
@@ -2890,7 +2940,8 @@
     .viewport-fit.cinema-full .reel-runner-speech-layer { display: none; }
     .chibi-runner-speech {
       position: absolute;
-      bottom: 34px;
+      bottom: 108px;
+      max-width: min(88%, 312px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -2933,6 +2984,16 @@
     .chibi-runner-speech.tail-right::before { right: -12px; border-left-color: #f59e0b; }
     .chibi-runner-speech.hot.tail-left::before { border-right-color: #fde047; }
     .chibi-runner-speech.hot.tail-right::before { border-left-color: #fde047; }
+    .chibi-runner-speech.tail-down::before {
+      content: "";
+      position: absolute;
+      left: var(--tail-x, 50%);
+      transform: translateX(-50%);
+      bottom: -12px;
+      border: 6px solid transparent;
+      border-top-color: #f59e0b;
+    }
+    .chibi-runner-speech.hot.tail-down::before { border-top-color: #fde047; }
     .chibi-runner-actor {
       position: absolute; left: 0; bottom: 4px; width: 88px; height: 92px;
       pointer-events: none; will-change: transform; transform-origin: center bottom;
@@ -4088,6 +4149,15 @@
     <div class="meoshi-banner-sub" id="meoshiBannerSub">左・中・右 どの順でもOK！</div>
   </div>
 
+  <div class="meoshi-intro-overlay" id="meoshiIntroOverlay" role="dialog" aria-live="polite">
+    <div class="meoshi-intro-card">
+      <div class="meoshi-intro-title" id="meoshiIntroTitle">🎯 実力目押しチャレンジ！！</div>
+      <div class="meoshi-intro-target" id="meoshiIntroTarget">きじとらー 7×2 を狙え！！</div>
+      <div class="meoshi-intro-rule" id="meoshiIntroRule">1ライン777 → BIG突入 ／ 2ライン → W777！！</div>
+      <div class="meoshi-intro-hint">タップで閉じる（もうすぐストップ有効！）</div>
+    </div>
+  </div>
+
   <div class="cinema-stop-dock" id="cinemaStopDock">
     <div class="stop-socket" id="cinemaSocket0"><button class="stop-btn" id="cinemaStop0" disabled>STOP</button></div>
     <div class="stop-socket" id="cinemaSocket1"><button class="stop-btn" id="cinemaStop1" disabled>STOP</button></div>
@@ -4486,7 +4556,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
     const EMBEDDED_IMAGES = {
       "big": "./assets/big.webp",
       "reg": "./assets/reg.png",
-      "bell": "./assets/bell.jpg",
+      "bell": "./assets/bell.jpg?v=2",
       "rep": "./assets/rep.jpg",
       "cherry": "./assets/cherry.jpg",
       "watermelon": "./assets/watermelon.jpg",
@@ -4757,7 +4827,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       goldRedBlueActive: false, goldRedBlueStep: 0, goldRedBlueHitCells: [null, null, null],
       goldRedBlueHoldAfter: false,
       meoshiActive: false, meoshiStrips: null, meoshiTargetSym: null, meoshiCharType: null,
-      meoshiOriginMode: "NORMAL", meoshiResultLocked: false, meoshiReelHits: [0, 0, 0],
+      meoshiOriginMode: "NORMAL", meoshiResultLocked: false, meoshiStopLocked: false, meoshiReelHits: [0, 0, 0],
       teaserSpinActive: false, certainBigActive: false, certainFxEnabled: false, chanceCutinActive: false,
       certainReelBlackout: [false, false, false], lockedReachLine: null, targetPayline: null,
       spinning: [false, false, false], positions: [0, 0, 0], speed: [0, 0, 0], targetSpeed: [0, 0, 0],
@@ -6001,6 +6071,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         }
       });
       if (merged.runnerParuRunR2 === "./assets/runnerParuRunR2.webp") merged.runnerParuRunR2 = "./assets/runnerParuRunR2.webp?v=2";
+      if (merged.bell === "./assets/bell.jpg") merged.bell = "./assets/bell.jpg?v=2";
       return merged;
     }
     function probeImage(url) { return new Promise((resolve) => { const img = new Image(); img.onload = () => resolve(url); img.onerror = () => resolve(null); img.src = url; }); }
@@ -6895,59 +6966,95 @@ const APP_VERSION = "v2026.12.22-r8.87";
     function triggerStageBgWaveTransition(prevTopUrl, prevBotUrl) {
       if (stageWaveRaf) { cancelAnimationFrame(stageWaveRaf); stageWaveRaf = null; }
       if (stageWaveEndTimer) { clearTimeout(stageWaveEndTimer); stageWaveEndTimer = null; }
-      const disp = document.getElementById("stageWaveDisp");
-      const turb = document.getElementById("stageWaveTurb");
       const pairs = [
         [document.getElementById("topBezel"), prevTopUrl],
         [document.getElementById("cabinetDeck"), prevBotUrl]
       ];
+      const resetPanels = () => {
+        pairs.forEach(([panel]) => {
+          if (!panel) return;
+          const curEl = panel.querySelector(".stage-bg-photo");
+          const prevEl = panel.querySelector(".stage-bg-photo-prev");
+          if (curEl) {
+            curEl.classList.remove("stage-bg-waving");
+            curEl.style.transform = "";
+          }
+          if (prevEl) {
+            prevEl.classList.remove("is-fading", "go-out", "stage-bg-waving");
+            prevEl.style.opacity = "";
+            prevEl.style.transform = "";
+            prevEl.style.removeProperty("--wave-sweep");
+            prevEl.style.removeProperty("--wave-sheen-op");
+          }
+        });
+      };
       pairs.forEach(([panel, pUrl]) => {
         if (!panel) return;
         const prevEl = panel.querySelector(".stage-bg-photo-prev");
         const curEl = panel.querySelector(".stage-bg-photo");
         if (prevEl && pUrl) {
           prevEl.style.setProperty("--stage-bg-prev-img", `url("${pUrl.replace(/"/g, '\"')}")`);
+          prevEl.style.opacity = "1";
+          prevEl.style.setProperty("--wave-sweep", "-110%");
+          prevEl.style.setProperty("--wave-sheen-op", "0");
           prevEl.classList.remove("go-out");
           prevEl.classList.add("is-fading", "stage-bg-waving");
-          void prevEl.offsetWidth;
-          prevEl.classList.add("go-out");
         }
-        if (curEl) curEl.classList.add("stage-bg-waving");
+        if (curEl) {
+          curEl.style.transform = "translate3d(0, 0, 0)";
+          curEl.classList.add("stage-bg-waving");
+        }
       });
       const startTs = performance.now();
-      const DUR = 3800;
+      const DUR = 3200;
       const stepWave = (now) => {
         const t = Math.min(1, (now - startTs) / DUR);
-        const env = Math.pow(Math.sin(t * Math.PI), 0.72);
-        const scale = env * 115;
-        if (disp) disp.setAttribute("scale", scale.toFixed(1));
-        if (turb) {
-          const bfX = 0.006 + Math.sin(t * Math.PI * 2.2) * 0.0032;
-          const bfY = 0.018 + Math.cos(t * Math.PI * 2.5) * 0.0075;
-          turb.setAttribute("baseFrequency", `${bfX.toFixed(4)} ${bfY.toFixed(4)}`);
-        }
+        const env = Math.sin(t * Math.PI);
+        const fade = 0.5 - 0.5 * Math.cos(t * Math.PI);
+        const sweep = (-110 + t * 220).toFixed(2);
+        const sheenOp = (env * 0.95).toFixed(3);
+        pairs.forEach(([panel], idx) => {
+          if (!panel) return;
+          const dir = idx === 0 ? 1 : -1;
+          const phase = t * Math.PI * 3.0;
+          const curEl = panel.querySelector(".stage-bg-photo");
+          const prevEl = panel.querySelector(".stage-bg-photo-prev");
+          if (curEl) {
+            const tx = Math.sin(phase) * env * 12 * dir;
+            const ty = Math.cos(phase * 0.85) * env * 5;
+            const sx = 1 + env * 0.11 + Math.sin(phase * 1.15) * env * 0.025;
+            const sy = 1 + env * 0.09 + Math.cos(phase * 1.15) * env * 0.025;
+            const skX = Math.sin(phase * 0.9) * env * 5.2 * dir;
+            const skY = Math.cos(phase * 0.7) * env * 1.4;
+            curEl.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) skew(${skX.toFixed(2)}deg, ${skY.toFixed(2)}deg)`;
+          }
+          if (prevEl && prevEl.classList.contains("is-fading")) {
+            const pPhase = phase + 0.9;
+            const ptx = Math.sin(pPhase) * env * 14 * (-dir);
+            const pty = Math.cos(pPhase * 0.85) * env * 6;
+            const psx = 1 + env * 0.12 + Math.sin(pPhase * 1.15) * env * 0.028;
+            const psy = 1 + env * 0.10 + Math.cos(pPhase * 1.15) * env * 0.028;
+            const pskX = Math.sin(pPhase * 0.9) * env * 6.0 * (-dir);
+            const pskY = Math.cos(pPhase * 0.7) * env * 1.6;
+            prevEl.style.opacity = (1 - fade).toFixed(4);
+            prevEl.style.transform = `translate3d(${ptx.toFixed(2)}px, ${pty.toFixed(2)}px, 0) scale(${psx.toFixed(4)}, ${psy.toFixed(4)}) skew(${pskX.toFixed(2)}deg, ${pskY.toFixed(2)}deg)`;
+            prevEl.style.setProperty("--wave-sweep", `${sweep}%`);
+            prevEl.style.setProperty("--wave-sheen-op", sheenOp);
+          }
+        });
         if (t < 1) {
           stageWaveRaf = requestAnimationFrame(stepWave);
         } else {
           stageWaveRaf = null;
-          if (disp) disp.setAttribute("scale", "0");
-          if (turb) turb.setAttribute("baseFrequency", "0.006 0.018");
-          pairs.forEach(([panel]) => {
-            if (!panel) return;
-            panel.querySelector(".stage-bg-photo")?.classList.remove("stage-bg-waving");
-            const prevEl = panel.querySelector(".stage-bg-photo-prev");
-            if (prevEl) prevEl.classList.remove("is-fading", "go-out", "stage-bg-waving");
-          });
+          if (stageWaveEndTimer) { clearTimeout(stageWaveEndTimer); stageWaveEndTimer = null; }
+          resetPanels();
         }
       };
       stageWaveRaf = requestAnimationFrame(stepWave);
       stageWaveEndTimer = setTimeout(() => {
         stageWaveEndTimer = null;
-        if (disp) disp.setAttribute("scale", "0");
-        pairs.forEach(([panel]) => {
-          panel?.querySelector(".stage-bg-photo")?.classList.remove("stage-bg-waving");
-          panel?.querySelector(".stage-bg-photo-prev")?.classList.remove("is-fading", "go-out", "stage-bg-waving");
-        });
+        if (stageWaveRaf) { cancelAnimationFrame(stageWaveRaf); stageWaveRaf = null; }
+        resetPanels();
       }, DUR + 120);
     }
     function showStageChangeBanner(prevStage, nextStage) {
@@ -7108,7 +7215,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "タイトル文字を押すと虫めがね🔍",
       "スイカそろったら高確率チャンス🍉",
       "リプレイ3連で高確率くるかも！？",
-      "消灯したら最後までドキドキだね…！",
+      "消灯したら最後までドキドキだね⋯⋯！",
       "アイコンどっさり降ってきたら激アツ✨",
       "メダルショップに秘蔵コレクションあるよ🛍️",
       "劇薬チケット、5,000枚で売ってるぷぺーw",
@@ -7116,110 +7223,184 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "たまには深呼吸して、ぽちっとな♪",
       "夕方→夜→天の川って上がるほどアツいよ🌌",
       "ねこパンチで777ひきよせるにゃ🐾",
-      "ぷぺー…ねむくないぷぺー…(うとうと)"
+      "ぷぺー⋯⋯ねむくないぷぺー⋯⋯(うとうとかっくん)"
     ];
     const HEADER_SPEECH_HOT = [
-      "……おっ？なんか来る気配！",
+      "⋯⋯おっ？なんか来る気配！",
       "ちょっとアツいかもぷぺー！？",
-      "ドキドキしてきたにゃ…！🔥",
+      "ドキドキしてきたにゃ⋯⋯！🔥",
       "今のは見逃せないやつかも！",
       "チャンスの予感がするよーっ！",
       "狙ってこー！キテるよ〜っ✨"
     ];
     const CHIBI_RUNNER_SPEECH = {
       kijitora: [
-        "ぴょんぴょんっ！きじとらー見参にゃー！⚡",
-        "わーい！いっぱい回してねっ🌟",
-        "ぴょーん！なんか良いことありそー！✨",
-        "ねこパワー充電中〜っ！⚡",
-        "きじとらーも応援してるよーっ！🔥"
+        "ぴょんぴょんっ！きじとらー！！(クソデカボイス)🌟",
+        "わーい！いっぱい回せー！！🌟",
+        "ぴょーん！なんか良いことあるでー！✨",
+        "くろみっちゃんパワー充電中〜っ！(クソデカボイス)",
+        "きじとらーも応援してるよーっ！🌟",
+        "いけいけー！ごーごー！(クソデカボイス)",
+        "ぶははははw",
+        "やるでーーー！！(クソデカボイス)",
+        "(*´艸｀*)",
+        "( •ㅅ•)やるのだ！！🌟",
+        "うはははは🌟(クソデカボイス)",
+        "(｡>﹏<｡)うはーーーー！！！！",
+        "乁( ˙ω˙ )厂乁(　　　)厂彡ｸﾙｯｸﾙｯ彡",
+        "(*´∀｀*)よきよき🌟",
+        "(・ⅹ・）(焼くぞこら⋯⋯w)",
+        "(｀･ω･´)ゞマナーのある山賊です！",
+        "(*´艸｀*)ふふふ🌟",
+        "ヽ(๑δヮδ๑)ﾉうふふ🌟(クソデカボイス)",
+        "ヽ(๑òωó๑)ﾉうぇーい🌟",
+        "(｢・ω・)｢ がおぴ🌟",
+        "_( ˙꒳˙ _ )ﾁｮｺﾝ⋯⋯",
+        "くろみっちゃんー！！(クソデカボイス)",
+        "ぱるるんー！(クソデカボイス)",
+        "ゆのみーーん！(クソデカボイス)",
+        "よしもっちー！(クソデカボイス)",
+        "シニカルー！くえー！！(クソデカボイス)",
+        "ウィッチレッタ🌟(クソデカボイス)",
+        "退屈の魔女⋯⋯",
+        "･*･:≡(　    ε:)🌟🍣🌟🍣🌟🍣"
       ],
       kuromitsu: [
         "やっほー♪ くろみっちゃん参上〜💖",
-        "おつかれさまっ！スイーツ休憩しよ🍰",
+        "おつかれさまっ！スイーツ休憩したいー！🍰",
         "ふふっ、見ててね〜？ウィンクっ✨",
-        "今日もキマってるでしょ〜♪💖",
-        "甘いもの食べたら大当たりかも〜🍰✨"
+        "今日もかわいいっしょー！🌟🍣",
+        "甘いもの食べたら大当たりかも〜🍰✨",
+        "ヽ(๑δヮδ๑)ﾉだっしゃー！おらーー🌟",
+        "(*´艸｀*)",
+        "(*´艸｀*)たのしー！",
+        "( •ㅅ•)完食なのだ！🌟",
+        "(๑•̀ㅂ•́)وがんばる！🌟",
+        "(*´艸｀*)うふふ",
+        "きじにゃーーー🌟",
+        "すちすち🌟",
+        "ぱるるんー！",
+        "ゆのみーーん！！",
+        "よしもっちーー！",
+        "しーーちゃんー！！",
+        "あれ？いまの？？？",
+        "(*´▽｀*)ありがとーーー！！！",
+        "(手を振ってる🌟)"
       ],
       parurun: [
-        "ぷしゅっ…ふぅ、一杯やろっか🍺",
-        "ごくごく…うまっ！さ、回そーっ🍺✨",
+        "ぷしゅっ⋯⋯ふぅ、一杯やろっか🍺",
+        "ごくごく⋯⋯うまっ！さ、回そーっ🍺",
         "ちょっと一息いれてくね〜♪",
         "カンパーイ！大当たりに乾杯っ🍺🔥",
-        "おつかれっ！のど潤してから勝負だね✨"
+        "おつかれっ！のど潤してから勝負だね🌟",
+        "くろみっちゃんーー♡",
+        "好き好きー♡",
+        "きじとらーちゃん🌟",
+        "よちもりー🌟",
+        "飲もっっっ♡",
+        "ゆーのーみーーーん♡",
+        "シニカルーーーw",
+        "プシュ！！！",
+        "プシュ！(三本目)"
       ],
       pupe: [
-        "ぷぺー…ここに座るぷぺー…💜",
-        "じーっ…当たるところ見てるぷぺー✨",
-        "ぺたんっ…おやつの時間まだぷぺー？💜",
+        "ぷぺー",
+        "じーっ⋯⋯当たるところ見てるぷぺー✨",
+        "ぺたんっ⋯⋯おやつの時間まだぷぺー？💜",
         "ぷぺーも一緒に応援してるぷぺー🌟",
-        "のんびり回していいぷぺー…♪"
+        "のんびり回していいぷぺー⋯⋯♪",
+        "みんながんばるぷぺー(棒読み)",
+        "(っ﹏-) .｡ねーむーーい！ぷぺー！",
+        "どこーーぷぺー！？？？",
+        "ゆのみーーーん、ぷぺー🌟",
+        "よしもっちーー！！ぷへー！",
+        "しーちゃんーーーー！！ぷぺー！"
       ],
       yunomin: [
         "いらっしゃいませ。王城のメイド、ゆのみんです✨",
         "今日も良い当たりが来ますように、お祈りしていますよ🌟",
         "ぺこり。いつも楽しく遊んでくださって感謝です💖",
-        "お疲れさまです。紅茶でも淹れてきましょうか？☕",
-        "お掃除の合間に応援しに来ましたよ〜！🧹✨",
+        "お疲れさまです。紅茶でも淹れてきましょうか？",
+        "お掃除の合間に応援しに来ましたよ〜！🧹",
         "なんだか空気があたたかいですね。チャンスですよ！",
         "エプロンが揺れるくらい、元気いっぱい走りますよ♪",
         "ゆっくり深呼吸して、ぽちっと押すのがおすすめです✨",
         "お城のみんなも、こちらを応援していますよ🌸",
         "鍵をじゃらじゃら鳴らしながら参りました〜♪",
         "今日もすてきな一日になりますように、ですよ！🌟",
-        "おや、いい波が来ている気がしますよ…！✨",
+        "おや、いい波が来ている気がしますよ⋯⋯！✨",
         "無理せず、ご自身のペースで楽しんでくださいね☕",
-        "よちもりさん、また夜勤前にお酒飲んでますよ…💦",
-        "シニカル執事、いつもありがとうございますですよ！",
+        "よちもちーさん、また夜勤前にお酒飲んでますよ⋯⋯💦",
+        "シニカル、いつもありがとうございますですよ！",
         "777が揃ったら、お祝いのケーキをご用意しますね🍰",
-        "お城の廊下では走らない約束なのですが…今日だけです！",
+        "お城の廊下では走らない約束なのですが、今日だけです！",
         "エルフの耳もぴくぴくするくらい、ワクワクですよ✨",
         "またいつでもお呼びくださいね。ぺこり。🎀",
-        "大当たり、きっとすぐそこですよ！応援してます！🔥"
+        "大当たり、きっとすぐそこですよ！応援してます！🔥",
+        "うふふ。",
+        "ぱるるんー！",
+        "きじとらーちゃん！！",
+        "そろそろお時間ですわ♡",
+        "いつもの3人組ですわ！"
       ],
       yochimori: [
-        "ふぁ〜…夜勤おわりぃ…シマエナガ妖精のよちもりだよ〜",
-        "ぷしゅっ…夜勤あけの一杯が最高なんだよねぇ🍺",
-        "パタパタ飛んできたけど…走った方がはやーい！💨",
-        "あれぇ…地面がちょっとふわふわしてる〜…かも？",
-        "銀髪ショートに羽根ピコピコ、かわいーでしょ〜♪",
-        "ひっく…飲んでないよ？いや、ちょっとだけ…🍺",
-        "夜勤ばっかりだから、おひさま眩しい〜✨",
-        "と…飛ぶより走る方が3倍はやいって気づいたよ！",
-        "おつかれー！いまから一緒にぐいっと行こー？🍶",
-        "ちっちゃいけど、応援パワーはおっきいんだぞ〜！",
-        "夜ふかし組の仲間だ〜！よろしくね〜🌟",
-        "あっ、またゆのみんに怒られるやつだ…隠れよ💦",
+        "ふぁ〜⋯⋯、夜勤おわりぃ⋯⋯、シマエナガ妖精のよちもりだよ〜",
+        "ぷしゅっ！！ 夜勤あけの一杯が最高なんだよねぇ⋯⋯🍺",
+        "パタパタ飛んできたけど、走った方がはやーい！💨",
+        "あれぇ？？地面がちょっとふわふわしてる〜？？",
+        "銀髪ショート、かわいーでしょ〜♪",
+        "ひっく⋯⋯、飲んでないよ？いや、ちょっとだけだから⋯⋯🍺",
+        "夜勤ばっかりだから、おひさま眩しいもり〜✨",
+        "と、飛ぶより走る方が3倍はやいって気づいたよ！",
+        "おつかれー！いまから一緒にぐいっと行くもりーー！！",
+        "ちっちゃいけど、応援パワーはおっきいよー！！！",
+        "夜ふかし組の仲間だ〜！ よろしくね〜🌟",
+        "いつもの3人組w",
         "ほろ酔いで回したら777出ちゃったりして〜！✨",
         "羽根がもふもふでしょ〜？触ってもいいよ〜♪",
-        "眠いけど…当たるとこは見たいから起きてる〜！",
-        "トコトコ…着地成功！えらい！ほめてほめて〜！",
+        "眠いけど⋯⋯、(っ﹏-) .｡眠いよ⋯⋯",
+        "トコトコ！着地成功！えらい！ほめてほめてもり〜！",
         "夜勤シフト表？シニカルさんにお願いしたから平気〜",
         "おつまみ持って応援しに来たよーっ！乾杯〜🍺",
         "もふっと丸まって、大当たり祈願してるよ〜🌟",
-        "ふぅ〜っ…なんだか今、超アツい気がするぅ〜！🔥"
+        "ふぅ〜っ⋯⋯なんだか今、超アツい気がするぅ〜！🔥",
+        "ぷしゅっ🌟",
+        "ぷしゅっ！！！",
+        "ぷしゅっ♡",
+        "やるもりーー！！！(クソデカボイス)",
+        "飲めもりーー！",
+        "ゆーーのーーみん♡",
+        "ぱるーーるん♡",
+        "くろみちゅーー♡",
+        "きーーちゃーーーん♡",
+        "うう、世界がぐるぐるしてる⋯⋯⋯⋯"
       ],
       cynical: [
         "ごきげんよう。王城の執事、シニカルでございます。",
-        "そうですね…そろそろ良い流れが来るかもしれません。",
+        "そうですね⋯⋯そろそろ良い流れが来るかもしれません。",
         "それは、いいかもしれません。ぜひお試しください。",
-        "お嬢様方がまた賑やかに…ふぅ、ふぁいとー🌟",
+        "お嬢様方がまた賑やかに⋯⋯、⋯⋯⋯⋯ふぅ。",
         "お茶のご用意からスロットの応援まで、何でも承ります。",
-        "器用貧乏と呼ばれましても、皆様のためなら本望です。",
-        "6人に振り回される日々ですが、不思議と退屈しませんね。",
-        "よちもり殿…勤務中はお酒を控えていただけますと…",
+        "日々忙しいですが、皆様のためなら本望です。",
+        "仕事と女性陣に振り回される日々ですが、不思議と退屈しませんね。",
+        "よちもりさん、⋯⋯勤務中はお酒を控えていただけますと⋯⋯。",
         "そうですね、焦らず丁寧に押すのが一番かと存じます。",
-        "おっと、書類が…いえ、今は応援を優先いたします。",
+        "おっと、書類が⋯⋯いえ、今は応援を優先いたします。",
         "それは、いいかもしれませんね。私も大賛成です✨",
-        "ゆのみん、廊下は走らないようにと…ああ、もう遅いか。",
-        "眼鏡の位置を整えまして…はい、準備万端です。",
-        "たまには私も休みたいのですが…まぁ、ふぁいとー🌟",
+        "ゆのみんさん、廊下は走らないようにと⋯⋯ああ、もう遅かった⋯⋯。",
+        "眼鏡の位置を整えまして⋯⋯、はい、準備万端です。",
+        "たまには私も休みたいのですが⋯⋯、まぁ⋯⋯。",
         "皆様の笑顔が見られるなら、苦労のしがいもあります。",
-        "今の気配…そうですね、見逃さない方がよろしいかと🔥",
-        "器用貧乏なりに、幸運の手助けをさせていただきます。",
-        "おや、全員集合の気配ですか…？これは騒がしくなりますね。",
-        "ご無理はなさらず。それではご武運を、一礼。🎩",
-        "ええ、良い結果になると思いますよ。ふぁいとー🌟"
+        "今の気配⋯⋯、そうですね、見逃さない方がよろしいかと⋯⋯。",
+        "私なりに幸運の手助けをさせていただきます。",
+        "おや、全員集合の気配ですか？ これは騒がしくなりますね。",
+        "ご無理はなさらず。それではご武運を。",
+        "ええ、良い結果になると思います。",
+        "きじとらーちゃん⋯⋯。",
+        "PARMさん⋯⋯。",
+        "よちもりさん⋯⋯。",
+        "ああ！ カララクせんせぇーーー！！",
+        "おっと、シャワータイムでございます♡"
       ]
     };
     const CHIBI_DOTABATA_SPEECH_MULTI = [
@@ -7235,7 +7416,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       "7人全員大集合ー！！超アツいかも！？🔥",
       "王城もカフェも全員ドタバタパレード！！🌟",
       "7人大行進だぷぺー！！大チャンス！？✨",
-      "シニカル大変！全員集合で大騒ぎ！！🔥"
+      "シニカル涙目！！！全員集合で大騒ぎ！！"
     ];
     let headerSpeechDismissOnTap = false;
     let headerSpeechShownAt = 0;
@@ -7424,6 +7605,28 @@ const APP_VERSION = "v2026.12.22-r8.87";
 
     let meoshiStartTimer = null;
     let meoshiEndTimer = null;
+    let meoshiIntroTimer = null;
+    let meoshiUnlockTimer = null;
+    let meoshiIntroShownAt = 0;
+    function dismissMeoshiIntro(immediate = false) {
+      if (meoshiIntroTimer) { clearTimeout(meoshiIntroTimer); meoshiIntroTimer = null; }
+      const ov = document.getElementById("meoshiIntroOverlay");
+      if (ov) ov.classList.remove("active");
+      if (immediate || !state.meoshiActive) {
+        if (meoshiUnlockTimer) { clearTimeout(meoshiUnlockTimer); meoshiUnlockTimer = null; }
+        state.meoshiStopLocked = false;
+        return;
+      }
+      if (!state.meoshiStopLocked) return;
+      if (meoshiUnlockTimer) clearTimeout(meoshiUnlockTimer);
+      meoshiUnlockTimer = setTimeout(() => {
+        meoshiUnlockTimer = null;
+        if (!state.meoshiActive) return;
+        state.meoshiStopLocked = false;
+        updateMeoshiCinemaButtons();
+        playTone(880, 0.06, "triangle", 0.05);
+      }, 320);
+    }
     function enterCinemaMode(mode = "goldRedBlue") {
       stopChibiRunner();
       hideChibiRunnerSpeech();
@@ -7442,6 +7645,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
     function forceExitCinemaImmediate() {
       if (meoshiStartTimer) { clearTimeout(meoshiStartTimer); meoshiStartTimer = null; }
       if (meoshiEndTimer) { clearTimeout(meoshiEndTimer); meoshiEndTimer = null; }
+      dismissMeoshiIntro(true);
       state.goldRedBlueActive = false;
       state.goldRedBlueStep = 0;
       state.goldRedBlueHitCells = [null, null, null];
@@ -7450,6 +7654,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       state.meoshiTargetSym = null;
       state.meoshiCharType = null;
       state.meoshiResultLocked = false;
+      state.meoshiStopLocked = false;
       state.meoshiReelHits = [0, 0, 0];
       const mb = document.getElementById("meoshiBanner");
       if (mb) mb.classList.remove("active", "is-reach", "is-w777");
@@ -8186,6 +8391,19 @@ const APP_VERSION = "v2026.12.22-r8.87";
     let cutinOpenedAt = 0;
     let cutinLoadSeq = 0;
     const cutinPreloadedSet = new Set();
+    const stageImgPreloadedSet = new Set();
+    function preloadAllStageImages() {
+      const keys = ["stageMorningTop", "stageMorningBottom", "stageNoonTop", "stageNoonBottom", "stageEveningTop", "stageEveningBottom", "stageNightTop", "stageNightBottom", "stageMilkyWayTop", "stageMilkyWayBottom"];
+      keys.forEach((k) => {
+        const u = state.images && state.images[k];
+        if (typeof u !== "string" || !u || stageImgPreloadedSet.has(u)) return;
+        stageImgPreloadedSet.add(u);
+        const im = new Image();
+        im.decoding = "async";
+        im.onload = () => { if (typeof im.decode === "function") im.decode().catch(() => {}); };
+        im.src = u;
+      });
+    }
     function preloadAllCutinsQuietly() {
       const keys = ["cutinChance", "cutinAimKijitora", "cutinAimKuromitsu", "cutinAimParurun", "cutinBigKijitora", "cutinBigKuromitsu", "cutinBigParurun", "cutinReg"];
       const urls = [];
@@ -8706,7 +8924,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       for (let r = 0; r < 3; r++) {
         const btn = document.getElementById(`cinemaStop${r}`);
         if (!btn) continue;
-        const canStop = !!state.spinning[r] && !state.meoshiResultLocked;
+        const canStop = !!state.spinning[r] && !state.meoshiResultLocked && !state.meoshiStopLocked;
         btn.disabled = !canStop;
         btn.classList.toggle("navi-lit", canStop);
         btn.classList.toggle("navi-dimmed", !canStop);
@@ -8734,6 +8952,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       state.meoshiCharType = charType;
       state.meoshiOriginMode = originMode;
       state.meoshiResultLocked = false;
+      state.meoshiStopLocked = true;
       state.meoshiReelHits = [0, 0, 0];
       state.positions = [
         (2 + Math.random() * 1.5) % 12,
@@ -8751,10 +8970,24 @@ const APP_VERSION = "v2026.12.22-r8.87";
       playAimSevenAppearSound();
       triggerFlash("rgba(255, 224, 102, 0.88)");
       forceVibrate([120, 45, 180]);
+      const ruleTxt = `1ライン777→${originMode === "BIG" ? "1G連確定" : "BIG突入"} ／ 2ライン→W777！！`;
       updateMeoshiBanner(
         `🎯 実力目押しチャレンジ！ ${cfg.badge}×2 を狙え！`,
-        `1ライン777→${originMode === "BIG" ? "1G連確定" : "BIG突入"} ／ 2ライン→W777！！`
+        ruleTxt
       );
+      const introOv = document.getElementById("meoshiIntroOverlay");
+      const introTgt = document.getElementById("meoshiIntroTarget");
+      const introRule = document.getElementById("meoshiIntroRule");
+      if (introTgt) introTgt.textContent = `${cfg.badge}×2 を狙え！！`;
+      if (introRule) introRule.textContent = ruleTxt;
+      if (introOv) {
+        introOv.classList.remove("active");
+        void introOv.offsetWidth;
+        introOv.classList.add("active");
+      }
+      meoshiIntroShownAt = performance.now();
+      if (meoshiIntroTimer) clearTimeout(meoshiIntroTimer);
+      meoshiIntroTimer = setTimeout(() => dismissMeoshiIntro(false), 2600);
       enterCinemaMode("meoshi");
       if (meoshiStartTimer) clearTimeout(meoshiStartTimer);
       meoshiStartTimer = setTimeout(() => {
@@ -8776,7 +9009,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }, 420);
     }
     function stopMeoshiReel(r) {
-      if (!state.meoshiActive || state.meoshiResultLocked || !state.spinning[r]) return;
+      if (!state.meoshiActive || state.meoshiResultLocked || state.meoshiStopLocked || !state.spinning[r]) return;
       const btn = document.getElementById(`cinemaStop${r}`);
       if (btn) { btn.classList.add("pressed"); setTimeout(() => btn.classList.remove("pressed"), 140); }
       const len = getActiveReelStrip(r).length;
@@ -9080,7 +9313,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
         }
         const histRole = hitReelCount >= 2 ? "🎯目押し2〇" : (hitReelCount === 1 ? "🎯目押し1〇" : "🎯目押し×");
         recordSpinHistory(histRole, winPay, winPay > 0 ? "gold" : "miss");
-        let msg = "惜しい！7が揃わなかった…";
+        let msg = "惜しい！7が揃わなかった⋯⋯";
         if (originMode === "NORMAL") {
           if (hitReelCount >= 2) {
             state.czRemain = (state.czRemain || 0) + 10;
@@ -9331,7 +9564,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
             state.bigType = "parurun";
             applyBigTheme();
             state.currentFlag = "MISS";
-            showHeaderSpeechBubble("……っ！？三段階の予感がするぷぺー！！", "left", true, 2600);
+            showHeaderSpeechBubble("⋯⋯っ！？三段階の予感がするぷぺー！！", "left", true, 2600);
             showCutin("", BIG_TYPES.parurun.cutinKey, "", 2200, true, false, true, pickThreeStepCutinSrc("parurun"));
             startSpinningReels([24, 27, 21]);
             return;
@@ -10256,7 +10489,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           if (!state.bonusStock && Math.random() < 0.06) {
             state.bonusStock = "BIG";
             state.bigType = pickRandomBigType();
-            showHeaderSpeechBubble("……っ！？今のチェリー、超アツいかも！？🔥", "right", true, 3200);
+            showHeaderSpeechBubble("⋯⋯っ！？今のチェリー、超アツいかも！？🔥", "right", true, 3200);
             triggerFlash("rgba(255, 209, 102, 0.85)");
           }
         } else if (!czAddedNow && state.czRemain > 0 && !regHitNow && !bigHitNow) {
@@ -12357,34 +12590,27 @@ const APP_VERSION = "v2026.12.22-r8.87";
     function hideChibiRunnerSpeech() {
       chibiSpeechVisible = false;
       const b = document.getElementById("chibiRunnerSpeech");
-      if (b) b.classList.remove("show", "hot", "tail-left", "tail-right");
+      if (b) b.classList.remove("show", "hot", "tail-left", "tail-right", "tail-down");
     }
     function showChibiRunnerSpeech(text, stopX, actorW, layerW, isHot = false) {
       const b = document.getElementById("chibiRunnerSpeech");
       if (!b || !text) return;
       positionChibiRunnerLayer();
       const centerX = stopX + actorW * 0.5;
-      const placeRight = centerX < layerW * 0.52;
       b.textContent = text;
-      b.classList.remove("show", "hot", "tail-left", "tail-right");
-      if (placeRight) {
-        const leftPx = Math.max(8, Math.min(layerW - 126, Math.round(stopX + actorW - 6)));
-        const maxW = Math.max(118, Math.round(layerW - leftPx - 6));
-        b.style.left = `${leftPx}px`;
-        b.style.right = "auto";
-        b.style.maxWidth = `${maxW}px`;
-        b.classList.add("tail-left");
-      } else {
-        const rightPx = Math.max(8, Math.min(layerW - 126, Math.round(layerW - stopX - 6)));
-        const maxW = Math.max(118, Math.round(layerW - rightPx - 6));
-        b.style.right = `${rightPx}px`;
-        b.style.left = "auto";
-        b.style.maxWidth = `${maxW}px`;
-        b.classList.add("tail-right");
-      }
+      b.classList.remove("show", "hot", "tail-left", "tail-right", "tail-down");
+      b.style.right = "auto";
+      b.style.left = "8px";
+      b.style.maxWidth = `${Math.max(180, Math.min(312, layerW - 16))}px`;
+      b.classList.add("tail-down");
       if (isHot) b.classList.add("hot");
       void b.offsetWidth;
       b.classList.add("show");
+      const bw = b.offsetWidth || 200;
+      const clampedLeft = Math.max(8, Math.min(Math.max(8, layerW - bw - 8), Math.round(centerX - bw * 0.5)));
+      b.style.left = `${clampedLeft}px`;
+      const tailX = Math.max(14, Math.min(bw - 14, Math.round(centerX - clampedLeft)));
+      b.style.setProperty("--tail-x", `${tailX}px`);
       chibiSpeechVisible = true;
       chibiSpeechShownAt = performance.now();
     }
@@ -12959,8 +13185,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
                 hotFlag = isHotNow;
               } else {
                 const ownLines = CHIBI_RUNNER_SPEECH[prof.id] || HEADER_SPEECH_CASUAL;
-                const isNewChar = prof.id === "yunomin" || prof.id === "yochimori" || prof.id === "cynical";
-                const useOwn = Math.random() < (isNewChar ? 0.78 : 0.55);
+                const useOwn = Math.random() < 0.85;
                 const pool = useOwn ? ownLines : (isHotNow && Math.random() < 0.5 ? HEADER_SPEECH_HOT : HEADER_SPEECH_CASUAL);
                 line = pool[Math.floor(Math.random() * pool.length)] || ownLines[0];
                 hotFlag = isHotNow && !useOwn;
@@ -13031,7 +13256,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
               if (isSit && r.beatSounded !== beatIdx) {
                 r.beatSounded = beatIdx;
                 if (allowActionSfx(now, r.idx)) playChibiSitPlopSound();
-                spawnActionSparkles(x, 12, ["💜", "✨", "…"], ["#c084fc", "#ffffff", "#e2e8f0"]);
+                spawnActionSparkles(x, 12, ["💜", "✨", "⋯⋯"], ["#c084fc", "#ffffff", "#e2e8f0"]);
               }
               setRunnerSrc(r, isSit ? (prof.act2 || prof.act1) : (prof.act1 || prof.act2));
               if (isSit) {
@@ -13157,6 +13382,12 @@ const APP_VERSION = "v2026.12.22-r8.87";
           if (state.goldRedBlueActive) { stopGoldRedBlueReel(r); return; }
           if (e.detail === 0 && state.meoshiActive) stopMeoshiReel(r);
         });
+      });
+      document.getElementById("meoshiIntroOverlay")?.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (performance.now() - meoshiIntroShownAt < 550) return;
+        dismissMeoshiIntro(false);
       });
       [0, 1, 2].forEach((i) => {
         document.getElementById(`barChoice${i}`)?.addEventListener("click", () => handleBarMiniGameChoice(i));
@@ -13790,7 +14021,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           persistBundleToStorage(); updateHUD(); renderSaveSlots(); renderShopModal();
           document.getElementById("shopConfirmModal").classList.remove("open");
           const keeperMsg = document.getElementById("keeperMsg");
-          if (keeperMsg) keeperMsg.textContent = "毎度ありぷぺー…！\n次の1回目のレバーで金赤青777が来るぷぺー🌈";
+          if (keeperMsg) keeperMsg.textContent = "毎度ありぷぺー⋯⋯！\n次の1回目のレバーで金赤青777が来るぷぺー🌈";
           playKyuinSound();
           forceVibrate([120, 40, 200]);
           return;
@@ -13881,7 +14112,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
           clone.querySelector(`#${id}`)?.classList.remove("open");
         });
         clone.querySelector("#titleScreen")?.classList.remove("hidden");
-        ["cutin", "flashOverlay", "blackoutStage", "gagoonBanner", "directExclaimBanner", "bigAnnounceOverlay", "tripleSevenBanner", "starBoomBanner", "rescueMsgOverlay", "aimSevenWinOverlay", "leverIconFloodCanvas", "numStyleToast", "lastChanceBanner", "barPickBanner", "aimSevenBanner", "question3Banner", "winMaiPopup", "bellNavi", "cinemaStopDock", "meoshiBanner", "shatterStage", "cinemaRainbowAura"].forEach((id) => {
+        ["cutin", "flashOverlay", "blackoutStage", "gagoonBanner", "directExclaimBanner", "bigAnnounceOverlay", "tripleSevenBanner", "starBoomBanner", "rescueMsgOverlay", "aimSevenWinOverlay", "leverIconFloodCanvas", "numStyleToast", "lastChanceBanner", "barPickBanner", "aimSevenBanner", "question3Banner", "winMaiPopup", "bellNavi", "cinemaStopDock", "meoshiBanner", "meoshiIntroOverlay", "shatterStage", "cinemaRainbowAura"].forEach((id) => {
           clone.querySelector(`#${id}`)?.classList.remove("show", "active", "q3-centered", "mode-grow", "mode-pop", "sticky-tap", "chance-wedge", "aim-seven-mode", "last-chance-mode", "long", "boost-result-rise", "countdown-line", "last-chance-lose-grow", "last-chance-line", "last-bet-big", "single-line-fit", "wm-boost-two-line", "hold-until-lever", "special-hold-big", "notice-hold-big", "bar-judge-mark", "bar-judge-ok", "bar-judge-ng", "bar-medals-big", "bar-result-big", "donmai-fit");
         });
         clone.querySelector("#distancePopup")?.classList.remove("open");
@@ -14429,6 +14660,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       }
       requestAnimationFrame(() => { measureSymbolHeight(); renderReels(); requestAnimationFrame(() => { measureSymbolHeight(); renderReels(); }); });
       requestAnimationFrame(tick);
+      setTimeout(preloadAllStageImages, 600);
       setTimeout(preloadAllCutinsQuietly, 1500);
     }
     initApp();
