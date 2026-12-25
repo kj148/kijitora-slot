@@ -7981,16 +7981,19 @@ const APP_VERSION = "v2026.12.22-r8.87";
         if (state.spinning[r]) {
           if (state.reelDelayUntil[r] && now < state.reelDelayUntil[r]) continue;
           const kickElapsed = state.reelLaunchStartAt[r] ? (now - state.reelLaunchStartAt[r]) : 999;
-          if (kickElapsed >= 0 && kickElapsed < 180) {
-            state.launchOffset[r] = Math.sin((kickElapsed / 180) * Math.PI) * 0.24;
+          if (state.reelLaunchStartAt[r] && kickElapsed >= 0 && kickElapsed < 115) {
+            state.launchOffset[r] = -Math.sin((kickElapsed / 115) * Math.PI) * 0.20;
           } else {
             state.launchOffset[r] = 0;
           }
-          const target = state.targetSpeed[r] || state.speed[r];
-          if (state.speed[r] < target) {
-            state.speed[r] = Math.min(target, state.speed[r] + (target - state.speed[r]) * 3.8 * dt + 8 * dt);
+          if (!state.reelLaunchStartAt[r] || kickElapsed >= 65) {
+            const target = state.targetSpeed[r] || state.speed[r];
+            if (state.speed[r] < target) {
+              state.speed[r] = Math.min(target, state.speed[r] + (target - state.speed[r]) * 3.8 * dt + 8 * dt);
+            }
+            const len = getActiveReelStrip(r).length;
+            state.positions[r] = (((state.positions[r] - state.speed[r] * dt) % len) + len) % len;
           }
-          state.positions[r] += state.speed[r] * dt;
           moved = true;
         }
       }
@@ -8645,7 +8648,7 @@ const APP_VERSION = "v2026.12.22-r8.87";
       const btn = document.getElementById(`cinemaStop${r}`);
       if (btn) { btn.classList.add("pressed"); setTimeout(() => btn.classList.remove("pressed"), 140); }
       const len = getActiveReelStrip(r).length;
-      state.positions[r] = ((Math.round(state.positions[r]) % len) + len) % len;
+      state.positions[r] = ((Math.floor(state.positions[r]) % len) + len) % len;
       state.spinning[r] = false;
       state.speed[r] = 0;
       state.targetSpeed[r] = 0;
