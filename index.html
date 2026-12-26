@@ -1420,6 +1420,16 @@
       content: ""; position: absolute; inset: 0;
       background: radial-gradient(circle at 50% 24%, rgba(9, 11, 18, 0.16), rgba(9, 11, 18, 0.72) 82%);
     }
+    .surprise-reveal-bg {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      opacity: 0; visibility: hidden; background: #070a14;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .surprise-reveal-bg.active { opacity: 1; visibility: visible; }
+    .surprise-reveal-bg img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+      display: block;
+    }
 
     .shatter-stage { position: fixed; inset: 0; z-index: 98; pointer-events: none; display: none; overflow: hidden; }
     .shatter-stage.active { display: block; }
@@ -2942,6 +2952,9 @@
       position: absolute; left: 0; right: 0; top: 0; height: 152px;
       z-index: 46; pointer-events: none; overflow: visible;
     }
+    .reel-runner-layer.is-giant-run,
+    .reel-runner-speech-layer.is-giant-run { height: 276px; }
+    .reel-runner-speech-layer.is-giant-run .chibi-runner-speech { bottom: 204px; }
     .viewport-fit.cinema-full .reel-runner-layer,
     .viewport-fit.cinema-full .reel-runner-speech-layer { display: none; }
     .chibi-runner-speech {
@@ -4550,10 +4563,93 @@
       filter: drop-shadow(0 0 10px rgba(255, 246, 161, 0.95));
       transform: scaleX(var(--m-flip, 1)) rotate(var(--m-tilt, 0deg));
     }
+
+    /* --- r8.95: BIG中も下側パネルだけ通常時と同じ広いパネルへ（上パネル・リールは従来のまま） --- */
+    .viewport-fit:not(.normal-wide-panels):not(.cinema-full) {
+      padding-bottom: 0;
+    }
+    .viewport-fit:not(.normal-wide-panels):not(.cinema-full) .cabinet-deck {
+      width: calc(100% + 16px);
+      margin-left: -8px;
+      margin-right: -8px;
+      border-radius: 18px 18px 0 0;
+      border-left-width: 0;
+      border-right-width: 0;
+      border-bottom-width: 0;
+      padding: 10px 10px calc(16px + env(safe-area-inset-bottom, 0px));
+      gap: 7px;
+    }
+    .viewport-fit.cannon-blasted > #topBezel {
+      transform: translate3d(-40px, -135vh, 0) rotate(-32deg) scale(0.85) !important;
+      opacity: 0 !important;
+      transition: transform 0.62s cubic-bezier(0.22, 0.85, 0.32, 1), opacity 0.55s ease !important;
+    }
+    .viewport-fit.cannon-blasted > #reelStage {
+      transform: translate3d(34px, -110vh, 0) rotate(24deg) scale(0.75) !important;
+      opacity: 0 !important;
+      transition: transform 0.56s cubic-bezier(0.22, 0.85, 0.32, 1), opacity 0.50s ease !important;
+    }
+    .viewport-fit.cannon-blasted > #cabinetDeck {
+      transform: translate3d(0, 125vh, 0) rotate(18deg) scale(0.82) !important;
+      opacity: 0 !important;
+      transition: transform 0.64s cubic-bezier(0.22, 0.85, 0.32, 1), opacity 0.55s ease !important;
+    }
+
+    /* --- r8.95: 真ん中STOP長押し「よちもりカッター！」 --- */
+    .yochi-cutter-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      z-index: 118; pointer-events: none; display: none; touch-action: none;
+    }
+    .yochi-cutter-canvas.active { display: block; }
+    .yochi-cutter-canvas.cutting { pointer-events: auto; }
+    .yochi-cutter-hud {
+      position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px));
+      transform: translateX(-50%); z-index: 121;
+      display: none; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(8, 15, 30, 0.88);
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55), 0 4px 14px rgba(0, 0, 0, 0.65);
+      color: #f0f9ff; font-size: 0.78rem; font-weight: 900;
+      white-space: nowrap; backdrop-filter: blur(5px);
+    }
+    .yochi-cutter-hud.active { display: flex; }
+    .yochi-cutter-close {
+      padding: 4px 10px; border-radius: 999px; border: 1.5px solid #fde047;
+      background: linear-gradient(180deg, #f59e0b, #b45309);
+      color: #fff; font-size: 0.74rem; font-weight: 900; cursor: pointer;
+    }
+
+    /* --- r8.95: 右STOP長押し「5段階チャージ大砲」 --- */
+    .cannon-fx-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      z-index: 119; pointer-events: none; display: none; touch-action: none;
+    }
+    .cannon-fx-canvas.active { display: block; }
+    .cannon-fx-canvas.interactive { pointer-events: auto; }
+    .cannon-hud {
+      position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top, 0px));
+      transform: translateX(-50%); z-index: 121;
+      display: none; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(24, 8, 8, 0.90);
+      border: 2px solid #fb923c;
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.65), 0 4px 14px rgba(0, 0, 0, 0.72);
+      color: #fff7ed; font-size: 0.82rem; font-weight: 900;
+      white-space: nowrap; backdrop-filter: blur(5px);
+    }
+    .cannon-hud.active { display: flex; }
+    .cannon-hud.is-max {
+      border-color: #fde047;
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.96), rgba(217, 119, 6, 0.96), rgba(153, 27, 27, 0.96));
+      color: #fff6a1;
+      box-shadow: 0 0 26px rgba(253, 224, 71, 0.92), 0 0 44px rgba(239, 68, 68, 0.85);
+    }
   </style>
 </head>
 <body>
   <div class="screen-bg-layer" id="screenBgLayer"></div>
+  <div class="surprise-reveal-bg" id="surpriseRevealBg" aria-hidden="true"><img id="surpriseRevealBgImg" alt="" /></div>
   <div class="shatter-stage" id="shatterStage" aria-hidden="true"></div>
   <div class="cinema-rainbow-aura" id="cinemaRainbowAura" aria-hidden="true"></div>
 
@@ -4609,7 +4705,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.94</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.95</div>
     </div>
   </div>
 
@@ -4677,7 +4773,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.94</div>
+        <div class="title-version-badge" id="titleVersionBadge">r8.95</div>
       </div>
     </div>
   </section>
@@ -4747,6 +4843,13 @@
     <div class="laser-meter-readout" id="laserMeterPct">00%</div>
   </div>
   <div class="laser-drag-guide" id="laserDragGuide" aria-hidden="true"><span class="laser-arrow">←</span><span class="laser-knob">〇</span><span class="laser-arrow">→</span></div>
+  <canvas class="yochi-cutter-canvas" id="yochiCutterCanvas" aria-hidden="true"></canvas>
+  <div class="yochi-cutter-hud" id="yochiCutterHud" aria-live="polite">
+    <span id="yochiCutterHudText">🌪️ よちもりカッター！</span>
+    <button type="button" class="yochi-cutter-close" id="yochiCutterCloseBtn">✕ もどす</button>
+  </div>
+  <canvas class="cannon-fx-canvas" id="cannonFxCanvas" aria-hidden="true"></canvas>
+  <div class="cannon-hud" id="cannonHud" aria-live="polite">💣 パワーチャージ中⋯⋯</div>
   <div class="secret-trace-dot" id="secretTraceDot" aria-hidden="true"></div>
 
   <div class="meoshi-banner" id="meoshiBanner" aria-live="polite">
@@ -5196,7 +5299,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.26-r8.94";
+const APP_VERSION = "v2026.12.26-r8.95";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -7273,6 +7376,16 @@ const APP_VERSION = "v2026.12.26-r8.94";
       { id: "hall_yunomin_rare_bunny",     name: "ゆのみん（黒バニーレア）",        price: 10000, src: "./assets/hall/yunomin_rare_bunny.webp",     isHallDealer: true, isRareHallCard: true  },
       { id: "hall_yunomin_rare_bunny_2",   name: "ゆのみん（白バニーレア）",        price: 10000, src: "./assets/hall/yunomin_rare_bunny_2.webp",   isHallDealer: true, isRareHallCard: true  }
     ];
+    const BIG_PANEL_CUSTOM_SRCS = Array.from({ length: 46 }, (_, i) => `./assets/big_panels/bp_${String(i + 1).padStart(2, "0")}.webp`);
+    function getBigPanelShopItems() {
+      return BIG_PANEL_CUSTOM_SRCS.map((src, i) => ({
+        id: `big_panel_art_${String(i + 1).padStart(3, "0")}`,
+        name: `BIG下パネルイラスト #${String(i + 1).padStart(2, "0")}`,
+        price: Math.max(1000, Math.round(calcShopItemPrice(i, 131) / 3)),
+        src,
+        isBigPanelShopItem: true
+      }));
+    }
     function getResultShopItems() {
       const list = (typeof getResultGalleryList === "function") ? getResultGalleryList() : [];
       return list.map((src, i) => ({
@@ -7287,8 +7400,9 @@ const APP_VERSION = "v2026.12.26-r8.94";
       const map = new Map();
       const hallOwnedOrUnlocked = new Set([...(state.unlockedHallShopIds || []), ...(state.ownedShopIds || [])]);
       const hallItems = HALL_DEALER_SHOP_CATALOG.filter((it) => hallOwnedOrUnlocked.has(it.id));
+      const bigPanelItems = getBigPanelShopItems();
       const resultItems = getResultShopItems();
-      [...hallItems, ...(state.shopCatalog || []), ...(state.pickedShopItems || []), ...resultItems].forEach((it) => {
+      [...hallItems, ...(state.shopCatalog || []), ...(state.pickedShopItems || []), ...bigPanelItems, ...resultItems].forEach((it) => {
         if (it && it.id && !map.has(it.id)) map.set(it.id, it);
       });
       return Array.from(map.values());
@@ -7717,6 +7831,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
       const unlockedHallSet = new Set(state.unlockedHallShopIds || []);
       const ownedIdSet = new Set(state.ownedShopIds || []);
       const unlockedHallItems = HALL_DEALER_SHOP_CATALOG.filter((it) => unlockedHallSet.has(it.id) && !ownedIdSet.has(it.id));
+      const unownedBigPanelItems = getBigPanelShopItems().filter((it) => !ownedIdSet.has(it.id));
       const unownedResultItems = getResultShopItems().filter((it) => !ownedIdSet.has(it.id));
       const ownedList = getOwnedShopItems();
       const allOutfits = getAllKeeperOutfits();
@@ -7731,7 +7846,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
       const isAlbum = state.shopTab === "album";
       const buyTabBtn = document.getElementById("shopTabBuyBtn");
       const albumTabBtn = document.getElementById("shopTabAlbumBtn");
-      if (buyTabBtn) { buyTabBtn.textContent = `🛍️ ショップ (${unlockedHallItems.length + available.length + unownedResultItems.length + unownedOutfits.length})`; buyTabBtn.classList.toggle("active", !isAlbum); }
+      if (buyTabBtn) { buyTabBtn.textContent = `🛍️ ショップ (${unlockedHallItems.length + available.length + unownedBigPanelItems.length + unownedResultItems.length + unownedOutfits.length})`; buyTabBtn.classList.toggle("active", !isAlbum); }
       if (albumTabBtn) { albumTabBtn.textContent = `📖 アルバム (${ownedList.length + ownedOutfits.length})`; albumTabBtn.classList.toggle("active", isAlbum); }
       const keeperMsg = document.getElementById("keeperMsg");
       if (keeperMsg) {
@@ -7828,6 +7943,31 @@ const APP_VERSION = "v2026.12.26-r8.94";
         });
       }
       // リザルトイラスト（通常価格の1/3）
+      if (unownedBigPanelItems.length > 0) {
+        const bpHead = document.createElement("div");
+        bpHead.className = "shop-section-divider";
+        bpHead.textContent = `🎰 BIG下パネルイラスト（1/3価格！ 残り${unownedBigPanelItems.length}枚）`;
+        grid.appendChild(bpHead);
+        unownedBigPanelItems.forEach((item) => {
+          const price = item.price;
+          const card = document.createElement("div"); card.className = "shop-item";
+          card.appendChild(createLazyShopThumb(item, false));
+          const badge = document.createElement("div"); badge.className = "shop-result-badge"; badge.textContent = "🎰 1/3特価";
+          const nameEl = document.createElement("div"); nameEl.className = "shop-item-name"; nameEl.textContent = item.name;
+          const priceEl = document.createElement("div"); priceEl.className = "shop-item-price"; priceEl.textContent = `${price.toLocaleString()} 枚`;
+          const btn = document.createElement("button"); btn.className = "shop-item-btn"; btn.textContent = "購入する";
+          btn.addEventListener("click", () => {
+            if (state.credit < price) { showShopNotice("メダルがたりないぷぺー⋯⋯"); return; }
+            state.shopBuyConfirmStage = 0;
+            state.pendingBuyItem = { ...item, price };
+            document.getElementById("shopConfirmText").textContent = `「${item.name}」を ${price.toLocaleString()} 枚で買うのか？ぷぺー`;
+            document.getElementById("confirmShopBuyBtn").textContent = "✅ 購入する";
+            document.getElementById("shopConfirmModal").classList.add("open");
+          });
+          card.appendChild(badge); card.appendChild(nameEl); card.appendChild(priceEl); card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
       if (unownedResultItems.length > 0) {
         const resHead = document.createElement("div");
         resHead.className = "shop-section-banner";
@@ -8169,7 +8309,6 @@ const APP_VERSION = "v2026.12.26-r8.94";
       if (lbl) lbl.textContent = `${pct}%`;
     }
     const BIG_PANEL_CHANGE_INTERVAL = 7;
-    const BIG_PANEL_CUSTOM_SRCS = Array.from({ length: 46 }, (_, i) => `./assets/big_panels/bp_${String(i + 1).padStart(2, "0")}.webp`);
     const bigDeckPanelState = { src: "", pos: "50% 24%", size: "114% auto", spinsSinceChange: 0, nextEntry: null, recentSrcs: [] };
     let bigDeckWaveRaf = null, bigDeckWaveEndTimer = null;
     function rollBigDeckFraming(isResult) {
@@ -8186,7 +8325,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
     }
     function pickNextBigDeckEntry() {
       const resultPool = (typeof getResultGalleryList === "function")
-        ? getResultGalleryList().map((x) => x && x.src).filter(Boolean)
+        ? getResultGalleryList().map((x) => (typeof x === "string" ? x : (x && x.src))).filter(Boolean)
         : [];
       const useResult = resultPool.length > 0 && Math.random() < 0.30;
       const pool = useResult ? resultPool : BIG_PANEL_CUSTOM_SRCS;
@@ -12255,7 +12394,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
       const deck = document.getElementById("cabinetDeck");
       const floodCanvas = document.getElementById("leverIconFloodCanvas");
       if (!lever || !deck) return;
-      let holdTimer = null, isLongPress = false, rafId = null, startTs = 0, angle = 0, burstAcc = 0;
+      let holdTimer = null, holdActive = false, isLongPress = false, rafId = null, startTs = 0, angle = 0, burstAcc = 0;
       let floodPoints = [], floodDrawnCount = 0, floodCtx = null, waterfallRaf = null;
       const cancelWaterfall = () => {
         if (waterfallRaf) { cancelAnimationFrame(waterfallRaf); waterfallRaf = null; }
@@ -12549,6 +12688,8 @@ const APP_VERSION = "v2026.12.26-r8.94";
         rafId = requestAnimationFrame(stepHold);
       };
       const endHold = (triggerPull, skipWaterfall = false) => {
+        if (!holdActive && !skipWaterfall) return;
+        holdActive = false;
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         deck.style.removeProperty("--screw-rot");
@@ -12561,7 +12702,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
           floodPoints = [];
           floodDrawnCount = 0;
           startFloodWaterfall(ptsCopy, countCopy, isFull);
-        } else {
+        } else if (skipWaterfall || !waterfallRaf) {
           clearFloodCanvas();
         }
         clearNormalFx();
@@ -12576,6 +12717,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
         if (holdTimer) clearTimeout(holdTimer);
         clearFloodCanvas();
         clearNormalFx();
+        holdActive = true;
         isLongPress = false;
         lever.classList.add("pressed");
         holdTimer = setTimeout(() => {
@@ -12699,7 +12841,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.94"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.95"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -12728,7 +12870,119 @@ const APP_VERSION = "v2026.12.26-r8.94";
     // MAX BET 長押し「レーザー破壊ギミック」
     // =========================================================
     let laserLongPressConsumed = false;
+    let stop1LongPressConsumed = false;
+    let stop2LongPressConsumed = false;
     let laserActivePhase = "idle"; // "idle" | "charging" | "firing"
+    let yochiCutterPhase = "idle"; // "idle" | "charging" | "cutting"
+    let cannonPhase = "idle"; // "idle" | "charging" | "firing" | "aftermath"
+    function isAnySecretDestructionActive() {
+      return laserActivePhase !== "idle" || yochiCutterPhase !== "idle" || cannonPhase !== "idle" || phoneCrumbleActive;
+    }
+
+    // --- r8.95: スロット破壊／消滅系ギミック共通サプライズ背景（リザルト77＋ディーラー39＋BIG下パネル46＝全162枚） ---
+    const surpriseRevealRecent = [];
+    let surprisePrefetchedSrc = "";
+    let surprisePrefetchedImg = null;
+    function getSurpriseRevealPool() {
+      const results = (typeof getResultGalleryList === "function")
+        ? getResultGalleryList().map((x) => (typeof x === "string" ? x : (x && x.src))).filter(Boolean)
+        : [];
+      const dealers = (typeof HALL_DEALER_SHOP_CATALOG !== "undefined" && Array.isArray(HALL_DEALER_SHOP_CATALOG))
+        ? HALL_DEALER_SHOP_CATALOG.map((x) => x && x.src).filter(Boolean)
+        : [];
+      const panels = (typeof BIG_PANEL_CUSTOM_SRCS !== "undefined" && Array.isArray(BIG_PANEL_CUSTOM_SRCS))
+        ? BIG_PANEL_CUSTOM_SRCS.slice()
+        : [];
+      return [...results, ...dealers, ...panels];
+    }
+    function pickSurpriseRevealSrc() {
+      const pool = getSurpriseRevealPool();
+      if (!pool.length) return "";
+      const recent = new Set(surpriseRevealRecent);
+      const fresh = pool.filter((s) => !recent.has(s));
+      const pickFrom = fresh.length ? fresh : pool;
+      const src = pickFrom[Math.floor(Math.random() * pickFrom.length)] || pool[0];
+      surpriseRevealRecent.push(src);
+      if (surpriseRevealRecent.length > 12) surpriseRevealRecent.shift();
+      return src;
+    }
+    function primeNextSurpriseReveal() {
+      const src = pickSurpriseRevealSrc();
+      if (!src) return;
+      surprisePrefetchedSrc = src;
+      const im = new Image();
+      im.decoding = "async";
+      im.src = src;
+      surprisePrefetchedImg = im;
+    }
+    function consumeSurpriseRevealSrc() {
+      const src = surprisePrefetchedSrc || pickSurpriseRevealSrc();
+      const img = surprisePrefetchedImg;
+      surprisePrefetchedSrc = "";
+      surprisePrefetchedImg = null;
+      setTimeout(primeNextSurpriseReveal, 300);
+      return { src, preloadedImg: img };
+    }
+    function showSurpriseRevealDom(forcedSrc = "") {
+      const wrap = document.getElementById("surpriseRevealBg");
+      const imgEl = document.getElementById("surpriseRevealBgImg");
+      if (!wrap || !imgEl) return "";
+      const src = forcedSrc || consumeSurpriseRevealSrc().src;
+      if (!src) return "";
+      imgEl.src = src;
+      wrap.classList.add("active");
+      return src;
+    }
+    function hideSurpriseRevealDom() {
+      document.getElementById("surpriseRevealBg")?.classList.remove("active");
+    }
+    function loadSurprisePixelBuffer(w, h, onReady) {
+      const { src, preloadedImg } = consumeSurpriseRevealSrc();
+      const makeFallbackBuf = () => {
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const g = c.getContext("2d");
+        const gr = g.createLinearGradient(0, 0, w, h);
+        gr.addColorStop(0, "#1e1b4b"); gr.addColorStop(0.5, "#831843"); gr.addColorStop(1, "#0f172a");
+        g.fillStyle = gr; g.fillRect(0, 0, w, h);
+        return { buf32: new Uint32Array(g.getImageData(0, 0, w, h).data.buffer), src };
+      };
+      if (!src) { onReady(makeFallbackBuf()); return src; }
+      const renderFromImg = (im) => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const g = c.getContext("2d");
+          g.fillStyle = "#070a14";
+          g.fillRect(0, 0, w, h);
+          const iw = im.naturalWidth || im.width || 1;
+          const ih = im.naturalHeight || im.height || 1;
+          const scale = Math.max(w / iw, h / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          const ox = (w - dw) * 0.5;
+          const oy = (h - dh) * 0.18;
+          g.drawImage(im, ox, oy, dw, dh);
+          const buf32 = new Uint32Array(g.getImageData(0, 0, w, h).data.buffer);
+          onReady({ buf32, src });
+        } catch (_) {
+          onReady(makeFallbackBuf());
+        }
+      };
+      if (preloadedImg && preloadedImg.complete && preloadedImg.naturalWidth > 0) {
+        renderFromImg(preloadedImg);
+        return src;
+      }
+      const im = preloadedImg || new Image();
+      im.decoding = "async";
+      const done = () => renderFromImg(im);
+      im.addEventListener("load", done, { once: true });
+      im.addEventListener("error", () => onReady(makeFallbackBuf()), { once: true });
+      if (!im.src) im.src = src;
+      if (im.complete && im.naturalWidth > 0) renderFromImg(im);
+      return src;
+    }
+
     function bindMaxBetLaser() {
       const betBtn = document.getElementById("betBtn");
       const canvas = document.getElementById("laserFxCanvas");
@@ -12750,6 +13004,12 @@ const APP_VERSION = "v2026.12.26-r8.94";
       const packRGBA = (r, g, b, a) => new Uint32Array(new Uint8ClampedArray([r, g, b, a]).buffer)[0];
       const COL_VOID_A = packRGBA(4, 6, 13, 255);
       const COL_VOID_B = packRGBA(7, 11, 22, 255);
+      let laserSurpriseBuf32 = null;
+      let laserSurpriseReqId = 0;
+      const laserRevealPixel = (idx, gx, gy) => {
+        if (laserSurpriseBuf32 && idx < laserSurpriseBuf32.length) return laserSurpriseBuf32[idx];
+        return ((gx + gy) & 1) === 0 ? COL_VOID_A : COL_VOID_B;
+      };
       const COL_SCORCH_A = packRGBA(249, 115, 22, 255);
       const COL_SCORCH_B = packRGBA(253, 224, 71, 255);
       const COL_SCORCH_C = packRGBA(239, 68, 68, 255);
@@ -13009,6 +13269,8 @@ const APP_VERSION = "v2026.12.26-r8.94";
         colFront = null;
         erodeImgData = null;
         erodeBuf32 = null;
+        laserSurpriseBuf32 = null;
+        laserSurpriseReqId++;
         colorZones = [];
         hardSpots = [];
         shatterFlashes = [];
@@ -13138,6 +13400,22 @@ const APP_VERSION = "v2026.12.26-r8.94";
         glowEl.classList.remove("active", "is-max");
         glowEl.style.opacity = "";
         sizeCanvases();
+        if (!laserSurpriseBuf32 || laserSurpriseBuf32.length !== gridCols * gridRows) {
+          const reqId = ++laserSurpriseReqId;
+          const gw = gridCols, gh = gridRows;
+          loadSurprisePixelBuffer(gw, gh, ({ buf32 }) => {
+            if (reqId !== laserSurpriseReqId || laserActivePhase !== "firing") return;
+            if (buf32.length !== gridCols * gridRows) return;
+            laserSurpriseBuf32 = buf32;
+            if (hpGrid && erodeBuf32 && erodeImgData) {
+              let changed = false;
+              for (let i = 0; i < hpGrid.length; i++) {
+                if (hpGrid[i] === 0) { erodeBuf32[i] = buf32[i]; changed = true; }
+              }
+              if (changed) erodeCtx.putImageData(erodeImgData, 0, 0);
+            }
+          });
+        }
         canvas.classList.add("active", "firing");
         beamX = window.innerWidth * 0.5;
         startWidth = 8; // 最初は極細レーザー！
@@ -13233,7 +13511,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
                     });
                   }
                 } else {
-                  erodeBuf32[idx] = ((gx + gyUse) & 1) === 0 ? COL_VOID_A : COL_VOID_B;
+                  erodeBuf32[idx] = laserRevealPixel(idx, gx, gyUse);
                   const spot = hardSpots[spotId - 1];
                   if (spot && !spot.broken) {
                     spot.remainPx = Math.max(0, spot.remainPx - 1);
@@ -13246,7 +13524,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
                           const sIdx = rb + sx2;
                           if (hardMask[sIdx] === spotId && hpGrid[sIdx] > 0) {
                             hpGrid[sIdx] = 0;
-                            erodeBuf32[sIdx] = ((sx2 + sy2) & 1) === 0 ? COL_VOID_A : COL_VOID_B;
+                            erodeBuf32[sIdx] = laserRevealPixel(sIdx, sx2, sy2);
                             if (sx2 < dirtyMinX) dirtyMinX = sx2;
                             if (sx2 > dirtyMaxX) dirtyMaxX = sx2;
                             if (sy2 < dirtyMinY) dirtyMinY = sy2;
@@ -13301,7 +13579,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
                 } else if (nextHp === 1) {
                   erodeBuf32[idx] = COL_SCORCH_C;
                 } else {
-                  erodeBuf32[idx] = ((gx + gyUse) & 1) === 0 ? COL_VOID_A : COL_VOID_B;
+                  erodeBuf32[idx] = laserRevealPixel(idx, gx, gyUse);
                   if (particles.length < 460 && Math.random() < 0.055) {
                     const col = pickDotColorAt(gx, gyUse);
                     const dir = gx < beamX ? -1 : 1;
@@ -13445,8 +13723,18 @@ const APP_VERSION = "v2026.12.26-r8.94";
       };
 
       const startCharge = () => {
-        if (laserActivePhase !== "idle" || isBlockedByOverlay()) return;
+        if (isAnySecretDestructionActive() || isBlockedByOverlay()) return;
         laserActivePhase = "charging";
+        {
+          const reqId = ++laserSurpriseReqId;
+          const gw = Math.max(1, Math.floor(window.innerWidth));
+          const gh = Math.max(1, Math.floor(window.innerHeight));
+          laserSurpriseBuf32 = null;
+          loadSurprisePixelBuffer(gw, gh, ({ buf32 }) => {
+            if (reqId !== laserSurpriseReqId) return;
+            laserSurpriseBuf32 = buf32;
+          });
+        }
         laserLongPressConsumed = true;
         chargeStartTs = performance.now();
         chargeRatio = 0;
@@ -13508,7 +13796,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
       };
 
       const onPressStart = (ev) => {
-        if (laserActivePhase !== "idle" || isBlockedByOverlay()) return;
+        if (isAnySecretDestructionActive() || isBlockedByOverlay()) return;
         if (ev.type === "mousedown" && ev.button !== 0) return;
         laserLongPressConsumed = false;
         if (holdTimer) clearTimeout(holdTimer);
@@ -13567,6 +13855,973 @@ const APP_VERSION = "v2026.12.26-r8.94";
     // =========================================================
     // スマホシェイク「画面バラバラ崩落ギミック」
     // =========================================================
+    function bindYochimoriCutter() {
+      const stop1Btn = document.getElementById("stop1");
+      const canvas = document.getElementById("yochiCutterCanvas");
+      const hudEl = document.getElementById("yochiCutterHud");
+      const hudText = document.getElementById("yochiCutterHudText");
+      const closeBtn = document.getElementById("yochiCutterCloseBtn");
+      if (!stop1Btn || !canvas || !hudEl) return;
+      const ctx2d = canvas.getContext("2d");
+      const erodeCanvas = document.createElement("canvas");
+      const erodeCtx = erodeCanvas.getContext("2d");
+
+      const HOLD_TRIGGER_MS = 680;
+      const FULL_CHARGE_MS = 9000;
+      let holdTimer = null, chargeRaf = null, cutRaf = null;
+      let chargeStartTs = 0, chargePct = 0, lastVibeTs = 0;
+      let gridCols = 1, gridRows = 1;
+      let erodeImgData = null, erodeBuf32 = null, cutGrid = null;
+      let surpriseBuf32 = null, surpriseReqId = 0;
+      let yochiImg1 = null, yochiImg2 = null;
+      let cutterX = 180, cutterY = 360, targetX = 180, targetY = 360, prevX = 180, prevY = 360;
+      let spinAngle = 0, spinVel = 0.25, cutterRadius = 32;
+      let remainMs = 0, totalElapsedMs = 0, lastTs = 0, carvedPx = 0, totalPx = 1;
+      let dragging = false, activePointerId = null, lastCrunchTs = 0, lastCutVibeTs = 0, completeAnnounced = false;
+      let particles = [];
+      let humOsc = null, humOsc2 = null, humGain = null;
+
+      const isBlocked = () => {
+        if (isAnySecretDestructionActive()) return true;
+        if (state.spinning.some(Boolean)) return true;
+        if (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || state.goldRedBlueActive || state.meoshiActive) return true;
+        const title = document.getElementById("titleScreen");
+        if (title && !title.classList.contains("hidden")) return true;
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open");
+      };
+      const loadYochiSprites = () => {
+        const s1 = (state.images && state.images.runnerYochiFly1) || EMBEDDED_IMAGES.runnerYochiFly1 || "";
+        const s2 = (state.images && state.images.runnerYochiFly2) || EMBEDDED_IMAGES.runnerYochiFly2 || s1;
+        if (s1 && (!yochiImg1 || yochiImg1.dataset?.src !== s1)) {
+          const im = new Image(); im.decoding = "async"; im.dataset.src = s1; im.src = s1; yochiImg1 = im;
+        }
+        if (s2 && (!yochiImg2 || yochiImg2.dataset?.src !== s2)) {
+          const im = new Image(); im.decoding = "async"; im.dataset.src = s2; im.src = s2; yochiImg2 = im;
+        }
+      };
+      const stopHumSound = () => {
+        try { if (humOsc) { humOsc.stop(); humOsc.disconnect(); } } catch (_) {}
+        try { if (humOsc2) { humOsc2.stop(); humOsc2.disconnect(); } } catch (_) {}
+        try { if (humGain) humGain.disconnect(); } catch (_) {}
+        humOsc = null; humOsc2 = null; humGain = null;
+      };
+      const startHumSound = (baseFreq, gainPeak) => {
+        stopHumSound();
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          humOsc = ac.createOscillator();
+          humOsc2 = ac.createOscillator();
+          humGain = ac.createGain();
+          humOsc.type = "sawtooth";
+          humOsc2.type = "triangle";
+          humOsc.frequency.setValueAtTime(baseFreq, now);
+          humOsc2.frequency.setValueAtTime(baseFreq * 1.5, now);
+          humGain.gain.setValueAtTime(0.001, now);
+          humGain.gain.linearRampToValueAtTime(gainPeak, now + 0.12);
+          humOsc.connect(humGain); humOsc2.connect(humGain); humGain.connect(ac.destination);
+          humOsc.start(now); humOsc2.start(now);
+        } catch (_) {}
+      };
+      const playCutTick = (fastRatio) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const osc = ac.createOscillator(), g = ac.createGain();
+          osc.type = "sawtooth";
+          const f = 320 + fastRatio * 640 + Math.random() * 140;
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.45, now + 0.045);
+          g.gain.setValueAtTime(0.036, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(g); g.connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.055);
+        } catch (_) {}
+      };
+      const sizeCanvas = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth, h = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        gridCols = Math.max(1, Math.floor(w));
+        gridRows = Math.max(1, Math.floor(h));
+        erodeCanvas.width = gridCols;
+        erodeCanvas.height = gridRows;
+        erodeImgData = erodeCtx.createImageData(gridCols, gridRows);
+        erodeBuf32 = new Uint32Array(erodeImgData.data.buffer);
+        totalPx = gridCols * gridRows;
+        cutGrid = new Uint8Array(totalPx);
+        carvedPx = 0;
+      };
+      const cleanupCutter = () => {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (chargeRaf) { cancelAnimationFrame(chargeRaf); chargeRaf = null; }
+        if (cutRaf) { cancelAnimationFrame(cutRaf); cutRaf = null; }
+        stopHumSound();
+        yochiCutterPhase = "idle";
+        dragging = false;
+        activePointerId = null;
+        surpriseBuf32 = null;
+        surpriseReqId++;
+        erodeImgData = null; erodeBuf32 = null; cutGrid = null;
+        particles = [];
+        canvas.classList.remove("active", "cutting");
+        hudEl.classList.remove("active");
+        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        erodeCtx.clearRect(0, 0, erodeCanvas.width, erodeCanvas.height);
+      };
+      const drawYochiSprite = (x, y, sz, angle, flapIdx, glowAlpha, spinSpeedRatio) => {
+        ctx2d.save();
+        ctx2d.translate(x, y);
+        // 回転ブレード光輪
+        if (spinSpeedRatio > 0.02) {
+          const ringR = sz * 0.56;
+          const rg = ctx2d.createRadialGradient(0, 0, ringR * 0.3, 0, 0, ringR * 1.25);
+          rg.addColorStop(0, `rgba(255, 255, 255, ${(0.22 + spinSpeedRatio * 0.28).toFixed(2)})`);
+          rg.addColorStop(0.55, `rgba(125, 211, 252, ${(0.35 + spinSpeedRatio * 0.45).toFixed(2)})`);
+          rg.addColorStop(0.82, `rgba(253, 224, 71, ${(0.28 + spinSpeedRatio * 0.5).toFixed(2)})`);
+          rg.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx2d.fillStyle = rg;
+          ctx2d.beginPath(); ctx2d.arc(0, 0, ringR * 1.25, 0, Math.PI * 2); ctx2d.fill();
+          // 6枚カッター刃の軌跡
+          ctx2d.save();
+          ctx2d.rotate(angle);
+          ctx2d.strokeStyle = spinSpeedRatio > 0.65 ? "#fff6a1" : "#bae6fd";
+          ctx2d.lineWidth = 2.2 + spinSpeedRatio * 2.2;
+          for (let b = 0; b < 6; b++) {
+            const a0 = (Math.PI * 2 * b) / 6;
+            ctx2d.beginPath();
+            ctx2d.arc(0, 0, ringR * 0.96, a0, a0 + 0.42 + spinSpeedRatio * 0.35);
+            ctx2d.stroke();
+          }
+          ctx2d.restore();
+        } else if (glowAlpha > 0) {
+          const rg = ctx2d.createRadialGradient(0, 0, sz * 0.1, 0, 0, sz * 0.85);
+          rg.addColorStop(0, `rgba(255, 246, 161, ${(glowAlpha * 0.55).toFixed(2)})`);
+          rg.addColorStop(0.6, `rgba(125, 211, 252, ${(glowAlpha * 0.45).toFixed(2)})`);
+          rg.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx2d.fillStyle = rg;
+          ctx2d.beginPath(); ctx2d.arc(0, 0, sz * 0.85, 0, Math.PI * 2); ctx2d.fill();
+        }
+        ctx2d.rotate(angle);
+        const im = flapIdx === 0 ? yochiImg1 : (yochiImg2 || yochiImg1);
+        if (im && im.complete && im.naturalWidth > 0) {
+          const ratio = im.naturalWidth / Math.max(1, im.naturalHeight);
+          const dw = ratio >= 1 ? sz : sz * ratio;
+          const dh = ratio >= 1 ? sz / ratio : sz;
+          ctx2d.drawImage(im, -dw * 0.5, -dh * 0.5, dw, dh);
+        } else {
+          ctx2d.font = `${Math.round(sz * 0.72)}px sans-serif`;
+          ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+          ctx2d.fillText("🐦", 0, 0);
+        }
+        ctx2d.restore();
+      };
+      const startCharge = () => {
+        if (isBlocked()) return;
+        loadYochiSprites();
+        yochiCutterPhase = "charging";
+        stop1LongPressConsumed = true;
+        chargeStartTs = performance.now();
+        chargePct = 0;
+        lastVibeTs = 0;
+        const w = window.innerWidth, h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.classList.add("active");
+        hudEl.classList.add("active");
+        if (hudText) hudText.textContent = "🐦 よちもりチャージ中⋯⋯ 0%";
+        if (closeBtn) closeBtn.style.display = "none";
+        const reqId = ++surpriseReqId;
+        surpriseBuf32 = null;
+        loadSurprisePixelBuffer(Math.max(1, Math.floor(w)), Math.max(1, Math.floor(h)), ({ buf32 }) => {
+          if (reqId !== surpriseReqId) return;
+          surpriseBuf32 = buf32;
+        });
+        forceVibrate([40, 25, 55]);
+        startHumSound(180, 0.055);
+        const stepCharge = (now) => {
+          if (yochiCutterPhase !== "charging") return;
+          const el = now - chargeStartTs;
+          chargePct = Math.min(1, el / FULL_CHARGE_MS);
+          const wNow = window.innerWidth, hNow = window.innerHeight;
+          ctx2d.clearRect(0, 0, wNow, hNow);
+          const cx = wNow * 0.5;
+          const cy = hNow * 0.45;
+          const sz = 44 + chargePct * 142;
+          const tremor = chargePct > 0.25 ? (chargePct * chargePct * 5.5) : 0;
+          const jx = (Math.random() - 0.5) * tremor;
+          const jy = (Math.random() - 0.5) * tremor;
+          const windupAng = Math.sin(el * (0.008 + chargePct * 0.025)) * (0.14 + chargePct * 0.35);
+          const flap = Math.floor(el / Math.max(70, 230 - chargePct * 160)) % 2;
+          drawYochiSprite(cx + jx, cy + jy, sz, windupAng, flap, 0.3 + chargePct * 0.7, chargePct * 0.25);
+          // 足元ゲージバー
+          const bw = Math.min(240, wNow * 0.64), bh = 12;
+          const bx = cx - bw * 0.5, by = cy + sz * 0.58 + 14;
+          ctx2d.fillStyle = "rgba(9, 13, 24, 0.85)";
+          ctx2d.strokeStyle = chargePct >= 0.99 ? "#fde047" : "#7dd3fc";
+          ctx2d.lineWidth = 2;
+          ctx2d.beginPath(); ctx2d.roundRect(bx, by, bw, bh, 6); ctx2d.fill(); ctx2d.stroke();
+          const fg = ctx2d.createLinearGradient(bx, by, bx + bw, by);
+          fg.addColorStop(0, "#38bdf8"); fg.addColorStop(0.65, "#fde047"); fg.addColorStop(1, "#f43f5e");
+          ctx2d.fillStyle = fg;
+          ctx2d.beginPath(); ctx2d.roundRect(bx + 2, by + 2, Math.max(0, (bw - 4) * chargePct), bh - 4, 4); ctx2d.fill();
+          if (hudText) {
+            hudText.textContent = chargePct >= 0.99
+              ? "🌪️ MAX！！指を離してよちもりカッター発進！！"
+              : `🐦 よちもり巨大化中⋯⋯ ${Math.round(chargePct * 100)}%`;
+          }
+          if (humOsc && humOsc2) {
+            const ac = getAudioCtx();
+            if (ac) {
+              const freq = 180 + chargePct * 520;
+              humOsc.frequency.setTargetAtTime(freq, ac.currentTime, 0.05);
+              humOsc2.frequency.setTargetAtTime(freq * 1.5, ac.currentTime, 0.05);
+            }
+          }
+          const vibeInt = Math.max(95, 420 - chargePct * 320);
+          if (now - lastVibeTs >= vibeInt) {
+            lastVibeTs = now;
+            vibrate(Math.round(10 + chargePct * 24));
+          }
+          chargeRaf = requestAnimationFrame(stepCharge);
+        };
+        chargeRaf = requestAnimationFrame(stepCharge);
+      };
+      const carveAtPoint = (cx, cy, rad, ang, dirty) => {
+        if (!cutGrid || !erodeBuf32) return 0;
+        const rMax = rad + 6;
+        const x0 = Math.max(0, Math.floor(cx - rMax));
+        const x1 = Math.min(gridCols - 1, Math.ceil(cx + rMax));
+        const y0 = Math.max(0, Math.floor(cy - rMax));
+        const y1 = Math.min(gridRows - 1, Math.ceil(cy + rMax));
+        const rBase2 = rad * rad;
+        let newlyCut = 0;
+        for (let gy = y0; gy <= y1; gy++) {
+          const dy = gy - cy;
+          const dy2 = dy * dy;
+          const rowBase = gy * gridCols;
+          for (let gx = x0; gx <= x1; gx++) {
+            const idx = rowBase + gx;
+            if (cutGrid[idx]) continue;
+            const dx = gx - cx;
+            const d2 = dx * dx + dy2;
+            if (d2 > rMax * rMax) continue;
+            // ギザギザ6枚カッター刃で1px単位にバリバリ削る！
+            const theta = Math.atan2(dy, dx) - ang;
+            const tooth = 1 + 0.14 * Math.sin(theta * 6);
+            if (d2 <= rBase2 * tooth * tooth) {
+              cutGrid[idx] = 1;
+              erodeBuf32[idx] = (surpriseBuf32 && idx < surpriseBuf32.length) ? surpriseBuf32[idx] : 0xff140a07;
+              carvedPx++;
+              newlyCut++;
+              if (gx < dirty.minX) dirty.minX = gx;
+              if (gx > dirty.maxX) dirty.maxX = gx;
+              if (gy < dirty.minY) dirty.minY = gy;
+              if (gy > dirty.maxY) dirty.maxY = gy;
+            }
+          }
+        }
+        return newlyCut;
+      };
+      const startCutting = (finalCharge) => {
+        if (chargeRaf) { cancelAnimationFrame(chargeRaf); chargeRaf = null; }
+        yochiCutterPhase = "cutting";
+        sizeCanvas();
+        const w = window.innerWidth, h = window.innerHeight;
+        if (!surpriseBuf32 || surpriseBuf32.length !== gridCols * gridRows) {
+          const reqId = ++surpriseReqId;
+          loadSurprisePixelBuffer(gridCols, gridRows, ({ buf32 }) => {
+            if (reqId !== surpriseReqId || yochiCutterPhase !== "cutting") return;
+            if (buf32.length !== gridCols * gridRows) return;
+            surpriseBuf32 = buf32;
+            if (cutGrid && erodeBuf32 && erodeImgData) {
+              let changed = false;
+              for (let i = 0; i < cutGrid.length; i++) {
+                if (cutGrid[i]) { erodeBuf32[i] = buf32[i]; changed = true; }
+              }
+              if (changed) erodeCtx.putImageData(erodeImgData, 0, 0);
+            }
+          });
+        }
+        cutterX = w * 0.5; cutterY = h * 0.45;
+        targetX = cutterX; targetY = cutterY;
+        prevX = cutterX; prevY = cutterY;
+        spinAngle = 0;
+        // 長押し時間によって回転速度がめっちゃ変わる！（爆速回転！）
+        spinVel = 0.18 + Math.pow(finalCharge, 1.35) * 1.12;
+        cutterRadius = Math.round(28 + finalCharge * 38);
+        remainMs = 22000 + finalCharge * 45000;
+        totalElapsedMs = 0;
+        lastTs = performance.now();
+        dragging = false;
+        completeAnnounced = false;
+        particles = [];
+        canvas.classList.add("active", "cutting");
+        hudEl.classList.add("active");
+        if (closeBtn) closeBtn.style.display = "inline-flex";
+        if (hudText) hudText.textContent = "🌪️ 指で動かしてバリバリ削ろう！ 0%";
+        forceVibrate([70, 30, 120]);
+        startHumSound(240 + finalCharge * 420, 0.065);
+
+        const stepCut = (now) => {
+          if (yochiCutterPhase !== "cutting" || !cutGrid || !erodeBuf32 || !erodeImgData) return;
+          const dt = Math.min(50, Math.max(0, now - lastTs));
+          lastTs = now;
+          totalElapsedMs += dt;
+          remainMs -= dragging ? dt * 0.25 : dt;
+          if (remainMs <= 0 || totalElapsedMs > 150000) {
+            cleanupCutter();
+            return;
+          }
+          const dtScale = dt / 16.67;
+          spinAngle += spinVel * dtScale;
+          prevX = cutterX; prevY = cutterY;
+          const follow = dragging ? 0.48 : 0.18;
+          cutterX += (targetX - cutterX) * follow;
+          cutterY += (targetY - cutterY) * follow;
+
+          const distMove = Math.hypot(cutterX - prevX, cutterY - prevY);
+          const steps = Math.max(1, Math.min(10, Math.ceil(distMove / Math.max(8, cutterRadius * 0.35))));
+          const dirty = { minX: gridCols, minY: gridRows, maxX: -1, maxY: -1 };
+          let cutThisFrame = 0;
+          for (let s = 1; s <= steps; s++) {
+            const t = s / steps;
+            const ix = prevX + (cutterX - prevX) * t;
+            const iy = prevY + (cutterY - prevY) * t;
+            cutThisFrame += carveAtPoint(ix, iy, cutterRadius, spinAngle + t * spinVel, dirty);
+          }
+          if (dirty.maxX >= dirty.minX && dirty.maxY >= dirty.minY) {
+            const dW = dirty.maxX - dirty.minX + 1;
+            const dH = dirty.maxY - dirty.minY + 1;
+            erodeCtx.putImageData(erodeImgData, 0, 0, dirty.minX, dirty.minY, dW, dH);
+          }
+          if (cutThisFrame > 0) {
+            const spCnt = Math.min(18, 3 + Math.floor(cutThisFrame / 90));
+            const spColors = ["#ffffff", "#fde047", "#7dd3fc", "#f9a8d4", "#fb923c"];
+            for (let k = 0; k < spCnt; k++) {
+              if (particles.length >= 420) break;
+              const a = Math.random() * Math.PI * 2;
+              const spd = 2.6 + Math.random() * (4.5 + finalCharge * 5.5);
+              particles.push({
+                x: cutterX + Math.cos(a) * cutterRadius * 0.85,
+                y: cutterY + Math.sin(a) * cutterRadius * 0.85,
+                vx: Math.cos(a) * spd,
+                vy: Math.sin(a) * spd - 1.5,
+                size: 1.5 + Math.random() * 2.8,
+                color: spColors[Math.floor(Math.random() * spColors.length)],
+                alpha: 1
+              });
+            }
+            if (now - lastCrunchTs > Math.max(38, 80 - finalCharge * 40)) {
+              lastCrunchTs = now;
+              playCutTick(finalCharge);
+            }
+            if (now - lastCutVibeTs > 85) {
+              lastCutVibeTs = now;
+              vibrate(10 + Math.round(finalCharge * 10));
+            }
+          }
+          const pct = Math.min(100, Math.round((carvedPx / Math.max(1, totalPx)) * 100));
+          if (pct >= 92 && !completeAnnounced) {
+            completeAnnounced = true;
+            playSevenAlignFanfare();
+            forceVibrate([80, 35, 130]);
+          }
+          if (hudText) {
+            hudText.textContent = pct >= 92
+              ? `✨ ピカピカ完クリ ${pct}%！！見えたー！！ ✨`
+              : `🌪️ よちもりカッター！ ${pct}% 削ったよ！`;
+          }
+          const wNow = window.innerWidth, hNow = window.innerHeight;
+          ctx2d.clearRect(0, 0, wNow, hNow);
+          ctx2d.drawImage(erodeCanvas, 0, 0, wNow, hNow);
+          const drawSz = cutterRadius * 2.2;
+          drawYochiSprite(cutterX, cutterY, drawSz, spinAngle, Math.floor(now / 65) % 2, 0.8, 0.25 + finalCharge * 0.75);
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx * dtScale;
+            p.y += p.vy * dtScale;
+            p.vy += 0.26 * dtScale;
+            p.alpha -= 0.036 * dtScale;
+            if (p.alpha <= 0.02) { particles.splice(i, 1); continue; }
+            ctx2d.globalAlpha = Math.max(0, p.alpha);
+            ctx2d.fillStyle = p.color;
+            ctx2d.fillRect(p.x, p.y, p.size, p.size);
+          }
+          ctx2d.globalAlpha = 1;
+          cutRaf = requestAnimationFrame(stepCut);
+        };
+        cutRaf = requestAnimationFrame(stepCut);
+      };
+
+      const onStop1Down = (ev) => {
+        if (isBlocked()) return;
+        stop1LongPressConsumed = false;
+        if (holdTimer) clearTimeout(holdTimer);
+        try { stop1Btn.setPointerCapture?.(ev.pointerId); } catch (_) {}
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          startCharge();
+        }, HOLD_TRIGGER_MS);
+      };
+      const onStop1Release = () => {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (yochiCutterPhase === "charging") {
+          startCutting(chargePct);
+        }
+      };
+      stop1Btn.addEventListener("pointerdown", onStop1Down);
+      stop1Btn.addEventListener("pointerup", onStop1Release);
+      stop1Btn.addEventListener("pointercancel", onStop1Release);
+      stop1Btn.addEventListener("lostpointercapture", onStop1Release);
+      stop1Btn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      canvas.addEventListener("pointerdown", (ev) => {
+        if (yochiCutterPhase !== "cutting") return;
+        ev.preventDefault();
+        dragging = true;
+        activePointerId = ev.pointerId;
+        targetX = ev.clientX; targetY = ev.clientY;
+        try { canvas.setPointerCapture?.(ev.pointerId); } catch (_) {}
+      });
+      canvas.addEventListener("pointermove", (ev) => {
+        if (yochiCutterPhase !== "cutting" || !dragging) return;
+        ev.preventDefault();
+        targetX = ev.clientX; targetY = ev.clientY;
+      });
+      const endDrag = (ev) => {
+        if (activePointerId !== null && ev.pointerId !== activePointerId) return;
+        dragging = false;
+        activePointerId = null;
+      };
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+      closeBtn?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        cleanupCutter();
+        playPlasticClick(1);
+      });
+      window._cancelYochiCutter = cleanupCutter;
+    }
+
+    function bindRightStopCannon() {
+      const stop2Btn = document.getElementById("stop2");
+      const canvas = document.getElementById("cannonFxCanvas");
+      const hudEl = document.getElementById("cannonHud");
+      if (!stop2Btn || !canvas || !hudEl) return;
+      const ctx2d = canvas.getContext("2d");
+      const erodeCanvas = document.createElement("canvas");
+      const erodeCtx = erodeCanvas.getContext("2d");
+
+      const HOLD_TRIGGER_MS = 680;
+      const FULL_CHARGE_MS = 9200; // レーザーメーターと同じ約9.2秒の超ゆっくり5段階チャージ！
+      const LEVEL_NAMES = ["", "LV.1 小砲弾", "LV.2 中砲弾", "LV.3 大砲弾", "LV.4 特大砲弾", "LV.5 MAX 超巨大砲弾！！"];
+      let holdTimer = null, rafId = null, restoreTimer = null;
+      let chargeStartTs = 0, chargePct = 0, curLevel = 1, prevLevel = 0, lastVibeTs = 0;
+      let gridCols = 1, gridRows = 1;
+      let erodeImgData = null, erodeBuf32 = null;
+      let surpriseBuf32 = null, surpriseSrc = "", surpriseReqId = 0;
+      let sparks = [], smokes = [], rings = [], shards = [];
+      let chargeOsc = null, chargeGain = null;
+
+      const isBlocked = () => {
+        if (isAnySecretDestructionActive()) return true;
+        if (state.spinning.some(Boolean)) return true;
+        if (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || state.goldRedBlueActive || state.meoshiActive) return true;
+        const title = document.getElementById("titleScreen");
+        if (title && !title.classList.contains("hidden")) return true;
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open");
+      };
+      const stopChargeAudio = () => {
+        try { if (chargeOsc) { chargeOsc.stop(); chargeOsc.disconnect(); } } catch (_) {}
+        try { if (chargeGain) chargeGain.disconnect(); } catch (_) {}
+        chargeOsc = null; chargeGain = null;
+      };
+      const startChargeAudio = () => {
+        stopChargeAudio();
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          chargeOsc = ac.createOscillator();
+          chargeGain = ac.createGain();
+          chargeOsc.type = "sawtooth";
+          chargeOsc.frequency.setValueAtTime(68, now);
+          chargeGain.gain.setValueAtTime(0.001, now);
+          chargeGain.gain.linearRampToValueAtTime(0.05, now + 0.25);
+          chargeOsc.connect(chargeGain); chargeGain.connect(ac.destination);
+          chargeOsc.start(now);
+        } catch (_) {}
+      };
+      const playCannonBoom = (lv, isImpact = false) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const dur = (isImpact ? 0.85 : 0.65) + lv * 0.16;
+          const len = Math.floor(ac.sampleRate * dur);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.34));
+          const src = ac.createBufferSource(); src.buffer = buf;
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass";
+          lp.frequency.setValueAtTime(isImpact ? (650 + lv * 220) : (480 + lv * 140), now);
+          lp.frequency.exponentialRampToValueAtTime(65, now + dur);
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.24 + lv * 0.06, now);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          src.connect(lp); lp.connect(ng); ng.connect(ac.destination);
+          src.start(now);
+          const sub = ac.createOscillator(), sg = ac.createGain();
+          sub.type = "sine";
+          sub.frequency.setValueAtTime(isImpact ? (110 + lv * 12) : 135, now);
+          sub.frequency.exponentialRampToValueAtTime(24, now + 0.42 + lv * 0.09);
+          sg.gain.setValueAtTime(0.28 + lv * 0.05, now);
+          sg.gain.exponentialRampToValueAtTime(0.001, now + 0.48 + lv * 0.09);
+          sub.connect(sg); sg.connect(ac.destination);
+          sub.start(now); sub.stop(now + 0.52 + lv * 0.1);
+        } catch (_) {}
+      };
+      const cleanupCannon = () => {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (restoreTimer) { clearTimeout(restoreTimer); restoreTimer = null; }
+        stopChargeAudio();
+        cannonPhase = "idle";
+        surpriseBuf32 = null; surpriseSrc = ""; surpriseReqId++;
+        erodeImgData = null; erodeBuf32 = null;
+        sparks = []; smokes = []; rings = []; shards = [];
+        document.getElementById("viewportFit")?.classList.remove("cannon-blasted");
+        hideSurpriseRevealDom();
+        canvas.classList.remove("active", "interactive");
+        hudEl.classList.remove("active", "is-max");
+        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        erodeCtx.clearRect(0, 0, erodeCanvas.width, erodeCanvas.height);
+      };
+      const drawBarrel = (w, h, riseP, heatP, recoilPx, jx, jy) => {
+        const bw = 62 + heatP * 26;
+        const bh = 138 + heatP * 24;
+        const bx = w * 0.5 + jx;
+        const by = h + 28 - riseP * (bh * 0.88) + recoilPx + jy;
+        ctx2d.save();
+        ctx2d.translate(bx, by);
+        // 筒本体の赤熱グラデーション
+        const redAmt = Math.round(35 + heatP * 220);
+        const greenAmt = Math.round(35 + Math.pow(heatP, 2.2) * 165);
+        const blueAmt = Math.round(45 + Math.pow(heatP, 3.6) * 140);
+        const g = ctx2d.createLinearGradient(-bw * 0.5, 0, bw * 0.5, 0);
+        g.addColorStop(0, `rgb(${Math.round(redAmt * 0.42)}, ${Math.round(greenAmt * 0.35)}, ${Math.round(blueAmt * 0.4)})`);
+        g.addColorStop(0.32, `rgb(${redAmt}, ${greenAmt}, ${blueAmt})`);
+        g.addColorStop(0.55, `rgb(${Math.min(255, redAmt + 45)}, ${Math.min(255, greenAmt + 45)}, ${Math.min(255, blueAmt + 35)})`);
+        g.addColorStop(1, `rgb(${Math.round(redAmt * 0.35)}, ${Math.round(greenAmt * 0.28)}, ${Math.round(blueAmt * 0.35)})`);
+        ctx2d.fillStyle = g;
+        ctx2d.strokeStyle = heatP > 0.8 ? "#fff6a1" : "#f59e0b";
+        ctx2d.lineWidth = 2.6;
+        ctx2d.beginPath();
+        ctx2d.moveTo(-bw * 0.46, 0);
+        ctx2d.lineTo(bw * 0.46, 0);
+        ctx2d.lineTo(bw * 0.58, bh);
+        ctx2d.lineTo(-bw * 0.58, bh);
+        ctx2d.closePath();
+        ctx2d.fill(); ctx2d.stroke();
+        // 金色リング補強帯
+        ctx2d.fillStyle = heatP > 0.8 ? "#fde047" : "#d97706";
+        ctx2d.fillRect(-bw * 0.52, bh * 0.24, bw * 1.04, 10);
+        ctx2d.fillRect(-bw * 0.56, bh * 0.56, bw * 1.12, 12);
+        // 砲口の灼熱コア
+        const mg = ctx2d.createRadialGradient(0, 2, 2, 0, 2, bw * 0.58);
+        mg.addColorStop(0, `rgba(255, 255, 255, ${(0.25 + heatP * 0.75).toFixed(2)})`);
+        mg.addColorStop(0.45, `rgba(255, 160, 40, ${(0.2 + heatP * 0.75).toFixed(2)})`);
+        mg.addColorStop(1, "rgba(239, 68, 68, 0)");
+        ctx2d.fillStyle = mg;
+        ctx2d.beginPath(); ctx2d.ellipse(0, 2, bw * 0.56, 18 + heatP * 14, 0, 0, Math.PI * 2); ctx2d.fill();
+        ctx2d.fillStyle = "#090b12";
+        ctx2d.beginPath(); ctx2d.ellipse(0, 2, bw * 0.36, 9, 0, 0, Math.PI * 2); ctx2d.fill();
+        if (heatP > 0.15) {
+          ctx2d.fillStyle = `rgba(255, ${Math.round(230 - (1 - heatP) * 140)}, ${Math.round(heatP * 180)}, ${(heatP * 0.92).toFixed(2)})`;
+          ctx2d.beginPath(); ctx2d.ellipse(0, 2, bw * 0.28 * heatP, 6.5 * heatP, 0, 0, Math.PI * 2); ctx2d.fill();
+        }
+        ctx2d.restore();
+        return { muzzleX: bx, muzzleY: by };
+      };
+      const drawFiveStageMeter = (w, h, pct, lv) => {
+        const mw = 22, mh = Math.min(240, h * 0.36);
+        const mx = w - mw - 14, my = h * 0.44 - mh * 0.5;
+        ctx2d.save();
+        ctx2d.fillStyle = "rgba(10, 12, 22, 0.86)";
+        ctx2d.strokeStyle = lv >= 5 ? "#fde047" : "rgba(251, 146, 60, 0.85)";
+        ctx2d.lineWidth = 2;
+        ctx2d.beginPath(); ctx2d.roundRect(mx - 4, my - 4, mw + 8, mh + 8, 10); ctx2d.fill(); ctx2d.stroke();
+        const segGap = 4;
+        const segH = (mh - segGap * 4) / 5;
+        for (let s = 0; s < 5; s++) {
+          const sy = my + mh - (s + 1) * segH - s * segGap;
+          const segStart = s * 0.2, segEnd = (s + 1) * 0.2;
+          const fillP = Math.max(0, Math.min(1, (pct - segStart) / (segEnd - segStart)));
+          ctx2d.fillStyle = "rgba(255, 255, 255, 0.08)";
+          ctx2d.beginPath(); ctx2d.roundRect(mx, sy, mw, segH, 4); ctx2d.fill();
+          if (fillP > 0) {
+            const cols = ["#fbbf24", "#f97316", "#ef4444", "#ec4899", "#fff6a1"];
+            ctx2d.fillStyle = cols[s];
+            const fh = segH * fillP;
+            ctx2d.beginPath(); ctx2d.roundRect(mx, sy + segH - fh, mw, fh, 4); ctx2d.fill();
+          }
+        }
+        ctx2d.font = "900 11px system-ui, sans-serif";
+        ctx2d.textAlign = "center";
+        ctx2d.fillStyle = lv >= 5 ? "#fff6a1" : "#fed7aa";
+        ctx2d.fillText(`LV.${lv}`, mx + mw * 0.5, my - 10);
+        ctx2d.restore();
+      };
+      const startCharge = () => {
+        if (isBlocked()) return;
+        cannonPhase = "charging";
+        stop2LongPressConsumed = true;
+        chargeStartTs = performance.now();
+        chargePct = 0; curLevel = 1; prevLevel = 0; lastVibeTs = 0;
+        sparks = []; smokes = []; rings = []; shards = [];
+        const w = window.innerWidth, h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        gridCols = Math.max(1, Math.floor(w));
+        gridRows = Math.max(1, Math.floor(h));
+        erodeCanvas.width = gridCols;
+        erodeCanvas.height = gridRows;
+        erodeImgData = erodeCtx.createImageData(gridCols, gridRows);
+        erodeBuf32 = new Uint32Array(erodeImgData.data.buffer);
+        const reqId = ++surpriseReqId;
+        surpriseBuf32 = null;
+        surpriseSrc = loadSurprisePixelBuffer(gridCols, gridRows, ({ buf32, src }) => {
+          if (reqId !== surpriseReqId) return;
+          surpriseBuf32 = buf32;
+          surpriseSrc = src;
+        });
+        canvas.classList.add("active");
+        hudEl.classList.add("active");
+        hudEl.classList.remove("is-max");
+        hudEl.textContent = "💣 大砲展開⋯⋯ LV.1 小砲弾";
+        startChargeAudio();
+        forceVibrate([50, 30, 70]);
+
+        const stepCharge = (now) => {
+          if (cannonPhase !== "charging") return;
+          const el = now - chargeStartTs;
+          chargePct = Math.min(1, el / FULL_CHARGE_MS);
+          curLevel = Math.min(5, 1 + Math.floor(chargePct * 4.999));
+          if (curLevel !== prevLevel) {
+            prevLevel = curLevel;
+            playTone(220 + curLevel * 120, 0.12, "triangle", 0.1);
+            forceVibrate(curLevel === 5 ? [110, 40, 180] : [40 + curLevel * 12]);
+          }
+          const wNow = window.innerWidth, hNow = window.innerHeight;
+          ctx2d.clearRect(0, 0, wNow, hNow);
+          const riseP = Math.min(1, el / 520);
+          const easeRise = 1 - Math.pow(1 - riseP, 3);
+          const shakeAmp = curLevel === 5 ? 8.5 : (0.8 + chargePct * 5.2);
+          const jx = (Math.random() - 0.5) * shakeAmp * 2;
+          const jy = (Math.random() - 0.5) * shakeAmp * 1.4;
+          const { muzzleX, muzzleY } = drawBarrel(wNow, hNow, easeRise, chargePct, 0, jx, jy);
+          drawFiveStageMeter(wNow, hNow, chargePct, curLevel);
+
+          // バチバチ火花
+          const sparkRate = 1 + curLevel;
+          for (let s = 0; s < sparkRate; s++) {
+            if (Math.random() < 0.45 + chargePct * 0.5 && sparks.length < 240) {
+              const a = -Math.PI * (0.15 + Math.random() * 0.7);
+              const spd = 2.2 + Math.random() * (3.5 + curLevel * 1.6);
+              sparks.push({
+                x: muzzleX + (Math.random() - 0.5) * (36 + curLevel * 8),
+                y: muzzleY + (Math.random() - 0.5) * 14,
+                vx: Math.cos(a) * spd,
+                vy: Math.sin(a) * spd,
+                size: 2 + Math.random() * (1.8 + curLevel * 0.5),
+                color: curLevel >= 5 ? (Math.random() < 0.5 ? "#ffffff" : "#fde047") : (Math.random() < 0.5 ? "#fb923c" : "#fde047"),
+                alpha: 1
+              });
+            }
+          }
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const sp = sparks[i];
+            sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.22; sp.alpha -= 0.04;
+            if (sp.alpha <= 0.02) { sparks.splice(i, 1); continue; }
+            ctx2d.globalAlpha = sp.alpha;
+            ctx2d.fillStyle = sp.color;
+            ctx2d.fillRect(sp.x, sp.y, sp.size, sp.size);
+          }
+          ctx2d.globalAlpha = 1;
+
+          hudEl.textContent = curLevel >= 5
+            ? `🔥 ${LEVEL_NAMES[5]}（離して発射！）`
+            : `💣 ${LEVEL_NAMES[curLevel]}（${Math.round(chargePct * 100)}%）`;
+          hudEl.classList.toggle("is-max", curLevel >= 5);
+          if (chargeOsc) {
+            const ac = getAudioCtx();
+            if (ac) chargeOsc.frequency.setTargetAtTime(68 + chargePct * 240, ac.currentTime, 0.06);
+          }
+          const vibeInt = Math.max(85, 420 - curLevel * 65);
+          if (now - lastVibeTs >= vibeInt) {
+            lastVibeTs = now;
+            vibrate(14 + curLevel * 9);
+          }
+          rafId = requestAnimationFrame(stepCharge);
+        };
+        rafId = requestAnimationFrame(stepCharge);
+      };
+
+      const blastCraterIntoBuffer = (cx, cy, rad) => {
+        if (!erodeBuf32 || !erodeImgData) return;
+        const outer = rad + 18;
+        const x0 = Math.max(0, Math.floor(cx - outer));
+        const x1 = Math.min(gridCols - 1, Math.ceil(cx + outer));
+        const y0 = Math.max(0, Math.floor(cy - outer));
+        const y1 = Math.min(gridRows - 1, Math.ceil(cy + outer));
+        const scorchCol = 0xff11192e; // 焦げ縁
+        const emberCol = 0xff1673f9;  // オレンジ火の粉縁
+        for (let gy = y0; gy <= y1; gy++) {
+          const dy = gy - cy;
+          const rowBase = gy * gridCols;
+          for (let gx = x0; gx <= x1; gx++) {
+            const dx = gx - cx;
+            const d = Math.hypot(dx, dy);
+            if (d > outer) continue;
+            const ang = Math.atan2(dy, dx);
+            const jag = Math.sin(ang * 9) * 8 + Math.cos(ang * 15) * 5;
+            const rEdge = rad + jag;
+            const idx = rowBase + gx;
+            if (d <= rEdge) {
+              erodeBuf32[idx] = (surpriseBuf32 && idx < surpriseBuf32.length) ? surpriseBuf32[idx] : 0xff0d0806;
+            } else if (d <= rEdge + 4) {
+              erodeBuf32[idx] = emberCol;
+            } else if (d <= rEdge + 11) {
+              erodeBuf32[idx] = scorchCol;
+            }
+          }
+        }
+        erodeCtx.putImageData(erodeImgData, 0, 0);
+      };
+
+      const fireCannon = (lv, pct) => {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        stopChargeAudio();
+        cannonPhase = "firing";
+        const w = window.innerWidth, h = window.innerHeight;
+        // 砲弾サイズ：Lv.1 小(16px) 〜 Lv.5 MAX(画面幅の約3分の1！！)
+        const ballRadii = [0, 16, 28, 44, 64, Math.round(Math.min(w, h) * 0.175)];
+        const ballR = ballRadii[lv] || 20;
+        const craterRadii = [0, 78, 128, 188, 255, Math.ceil(Math.hypot(w, h))];
+        const craterR = craterRadii[lv] || 90;
+        const startX = w * 0.5;
+        const startY = h - 115;
+        const targetX = w * 0.5;
+        const targetY = h * 0.44;
+        const flightMs = lv >= 5 ? 390 : 310;
+        const fireStartTs = performance.now();
+        let detonated = false, detonateTs = 0;
+        const holdAfterMs = lv >= 5 ? 6400 : (3600 + lv * 350);
+
+        playCannonBoom(lv, false);
+        forceVibrate([100 + lv * 20, 30, 140 + lv * 30]);
+        hudEl.textContent = lv >= 5 ? "💥 ドーーーーーーン！！！！ MAX発射！！ 💥" : `💣 ${LEVEL_NAMES[lv]} 発射！！`;
+
+        // 砲口からの白煙＆火花
+        for (let k = 0; k < 16 + lv * 8; k++) {
+          const a = -Math.PI * (0.1 + Math.random() * 0.8);
+          const spd = 2.5 + Math.random() * (6 + lv * 2.5);
+          smokes.push({ x: startX + (Math.random() - 0.5) * 34, y: startY, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 12 + Math.random() * (14 + lv * 5), alpha: 0.78 });
+        }
+
+        const stepFire = (now) => {
+          if (cannonPhase !== "firing" && cannonPhase !== "aftermath") return;
+          const el = now - fireStartTs;
+          const wNow = window.innerWidth, hNow = window.innerHeight;
+          ctx2d.clearRect(0, 0, wNow, hNow);
+
+          if (detonated && lv < 5) {
+            ctx2d.drawImage(erodeCanvas, 0, 0, wNow, hNow);
+          }
+
+          // 反動で引っ込む大砲の筒
+          const barrelFade = Math.max(0, 1 - el / 950);
+          if (barrelFade > 0.02) {
+            const recoil = Math.sin(Math.min(1, el / 220) * Math.PI) * (24 + lv * 8);
+            ctx2d.save();
+            ctx2d.globalAlpha = barrelFade;
+            drawBarrel(wNow, hNow, barrelFade, pct * barrelFade, recoil, 0, 0);
+            ctx2d.restore();
+          }
+
+          if (!detonated) {
+            const ft = Math.min(1, el / flightMs);
+            const easeFt = 1 - Math.pow(1 - ft, 2);
+            const bx = startX + (targetX - startX) * easeFt;
+            const by = startY + (targetY - startY) * easeFt;
+            // 砲弾の尾の炎
+            const tg = ctx2d.createLinearGradient(bx, by, bx, by + ballR * 2.6);
+            tg.addColorStop(0, "rgba(255, 250, 200, 0.96)");
+            tg.addColorStop(0.45, "rgba(249, 115, 22, 0.78)");
+            tg.addColorStop(1, "rgba(239, 68, 68, 0)");
+            ctx2d.fillStyle = tg;
+            ctx2d.beginPath();
+            ctx2d.moveTo(bx - ballR * 0.78, by);
+            ctx2d.lineTo(bx + ballR * 0.78, by);
+            ctx2d.lineTo(bx, by + ballR * 2.7);
+            ctx2d.closePath();
+            ctx2d.fill();
+            // 巨大鉄球（＋高レベルは赤熱光沢！）
+            const bg = ctx2d.createRadialGradient(bx - ballR * 0.3, by - ballR * 0.3, ballR * 0.1, bx, by, ballR);
+            if (lv >= 5) {
+              bg.addColorStop(0, "#ffffff");
+              bg.addColorStop(0.28, "#fde047");
+              bg.addColorStop(0.62, "#dc2626");
+              bg.addColorStop(1, "#1e090a");
+            } else {
+              bg.addColorStop(0, "#f1f5f9");
+              bg.addColorStop(0.32, "#64748b");
+              bg.addColorStop(0.75, "#1e293b");
+              bg.addColorStop(1, "#020617");
+            }
+            ctx2d.fillStyle = bg;
+            ctx2d.beginPath(); ctx2d.arc(bx, by, ballR, 0, Math.PI * 2); ctx2d.fill();
+            ctx2d.strokeStyle = lv >= 4 ? "#fde047" : "#fb923c";
+            ctx2d.lineWidth = 2 + lv * 0.6;
+            ctx2d.stroke();
+
+            if (ft >= 1) {
+              detonated = true;
+              detonateTs = now;
+              cannonPhase = "aftermath";
+              canvas.classList.add("interactive");
+              playCannonBoom(lv, true);
+              triggerFlash(lv >= 5 ? "rgba(255, 250, 210, 0.99)" : "rgba(255, 190, 90, 0.92)");
+              triggerBigShake();
+              if (lv >= 3) triggerCertainStopShakeAndVibe(1);
+              forceVibrate(lv >= 5 ? [240, 45, 340, 45, 280] : [140, 35, 210]);
+              if (lv >= 5) {
+                showSurpriseRevealDom(surpriseSrc);
+                document.getElementById("viewportFit")?.classList.add("cannon-blasted");
+                hudEl.textContent = "💥 どがーーーーん！！スロット完全爆破！！（タップで戻る）";
+              } else {
+                blastCraterIntoBuffer(targetX, targetY, craterR);
+                hudEl.textContent = `💥 どがーーん！！ ${LEVEL_NAMES[lv]} 命中！！（タップで戻る）`;
+              }
+              for (let r = 0; r < 2 + lv; r++) {
+                rings.push({ x: targetX, y: targetY, r: 10 + r * 14, vr: 7 + lv * 3.2 - r * 1.4, alpha: 1, color: r % 2 === 0 ? "#fff6a1" : "#f97316", lw: 3 + lv });
+              }
+              const shardColors = ["#ffffff", "#fde047", "#f97316", "#ef4444", "#38bdf8", "#334155"];
+              for (let sh = 0; sh < 28 + lv * 22; sh++) {
+                const a = Math.random() * Math.PI * 2;
+                const spd = 3.5 + Math.random() * (8 + lv * 4.5);
+                shards.push({
+                  x: targetX + (Math.random() - 0.5) * ballR,
+                  y: targetY + (Math.random() - 0.5) * ballR,
+                  vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 3.5,
+                  sz: 3 + Math.random() * (4 + lv * 1.8),
+                  rot: Math.random() * Math.PI * 2,
+                  vrot: (Math.random() - 0.5) * 0.35,
+                  color: shardColors[sh % shardColors.length],
+                  alpha: 1
+                });
+              }
+              for (let sm = 0; sm < 16 + lv * 8; sm++) {
+                const a = Math.random() * Math.PI * 2;
+                const spd = 1.2 + Math.random() * (3.2 + lv * 1.2);
+                smokes.push({
+                  x: targetX + (Math.random() - 0.5) * craterR * 0.45,
+                  y: targetY + (Math.random() - 0.5) * craterR * 0.45,
+                  vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 1.2,
+                  r: 18 + Math.random() * (22 + lv * 10),
+                  alpha: 0.72
+                });
+              }
+              restoreTimer = setTimeout(cleanupCannon, holdAfterMs);
+            }
+          } else {
+            // 着弾直後の巨大火球フラッシュ
+            const boomEl = now - detonateTs;
+            if (boomEl < 680) {
+              const bp = boomEl / 680;
+              const fbR = (craterR * 0.85) * (0.45 + bp * 0.85);
+              const fg = ctx2d.createRadialGradient(targetX, targetY, 4, targetX, targetY, Math.max(20, fbR));
+              fg.addColorStop(0, `rgba(255, 255, 255, ${((1 - bp) * 0.96).toFixed(2)})`);
+              fg.addColorStop(0.35, `rgba(253, 224, 71, ${((1 - bp) * 0.88).toFixed(2)})`);
+              fg.addColorStop(0.72, `rgba(249, 115, 22, ${((1 - bp) * 0.58).toFixed(2)})`);
+              fg.addColorStop(1, "rgba(220, 38, 38, 0)");
+              ctx2d.fillStyle = fg;
+              ctx2d.beginPath(); ctx2d.arc(targetX, targetY, Math.max(20, fbR), 0, Math.PI * 2); ctx2d.fill();
+            }
+          }
+
+          // 衝撃波リング
+          for (let i = rings.length - 1; i >= 0; i--) {
+            const rg = rings[i];
+            rg.r += rg.vr; rg.alpha -= 0.032;
+            if (rg.alpha <= 0.02) { rings.splice(i, 1); continue; }
+            ctx2d.globalAlpha = rg.alpha;
+            ctx2d.strokeStyle = rg.color; ctx2d.lineWidth = rg.lw;
+            ctx2d.beginPath(); ctx2d.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx2d.stroke();
+          }
+          // 爆煙
+          for (let i = smokes.length - 1; i >= 0; i--) {
+            const sm = smokes[i];
+            sm.x += sm.vx; sm.y += sm.vy; sm.r += 0.65; sm.alpha -= 0.014;
+            if (sm.alpha <= 0.02) { smokes.splice(i, 1); continue; }
+            ctx2d.globalAlpha = sm.alpha;
+            ctx2d.fillStyle = "rgba(30, 34, 46, 0.72)";
+            ctx2d.beginPath(); ctx2d.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2); ctx2d.fill();
+          }
+          // 吹っ飛ぶ破片
+          for (let i = shards.length - 1; i >= 0; i--) {
+            const sh = shards[i];
+            sh.x += sh.vx; sh.y += sh.vy; sh.vy += 0.34; sh.rot += sh.vrot; sh.alpha -= 0.015;
+            if (sh.alpha <= 0.02 || sh.y > hNow + 60) { shards.splice(i, 1); continue; }
+            ctx2d.save();
+            ctx2d.globalAlpha = sh.alpha;
+            ctx2d.translate(sh.x, sh.y); ctx2d.rotate(sh.rot);
+            ctx2d.fillStyle = sh.color;
+            ctx2d.fillRect(-sh.sz * 0.5, -sh.sz * 0.5, sh.sz, sh.sz * 0.72);
+            ctx2d.restore();
+          }
+          ctx2d.globalAlpha = 1;
+          rafId = requestAnimationFrame(stepFire);
+        };
+        rafId = requestAnimationFrame(stepFire);
+      };
+
+      const onStop2Down = (ev) => {
+        if (isBlocked()) return;
+        stop2LongPressConsumed = false;
+        if (holdTimer) clearTimeout(holdTimer);
+        try { stop2Btn.setPointerCapture?.(ev.pointerId); } catch (_) {}
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          startCharge();
+        }, HOLD_TRIGGER_MS);
+      };
+      const onStop2Release = () => {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (cannonPhase === "charging") {
+          fireCannon(curLevel, chargePct);
+        }
+      };
+      stop2Btn.addEventListener("pointerdown", onStop2Down);
+      stop2Btn.addEventListener("pointerup", onStop2Release);
+      stop2Btn.addEventListener("pointercancel", onStop2Release);
+      stop2Btn.addEventListener("lostpointercapture", onStop2Release);
+      stop2Btn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      canvas.addEventListener("pointerdown", (ev) => {
+        if (cannonPhase !== "aftermath") return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        cleanupCannon();
+      });
+      window._cancelRightCannon = cleanupCannon;
+    }
+
     let phoneCrumbleActive = false;
     function bindPhoneShakeCrumble() {
       let lastX = null, lastY = null, lastZ = null;
@@ -13593,6 +14848,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
       const restoreShakeCrumble = () => {
         if (!phoneCrumbleActive) return;
         phoneCrumbleActive = false;
+        hideSurpriseRevealDom();
         if (restoreTimer) { clearTimeout(restoreTimer); restoreTimer = null; }
         window.removeEventListener("pointerdown", onRestoreTap, true);
         crumbledEls.forEach((el) => {
@@ -13899,7 +15155,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
         titleSandRestoreTimer = setTimeout(restoreTitleSandCrumble, 8200);
       };
       const triggerShakeCrumble = () => {
-        if (phoneCrumbleActive || titleSandActive || laserActivePhase !== "idle") return;
+        if (isAnySecretDestructionActive() || titleSandActive) return;
         if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open")) return;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) {
@@ -13907,18 +15163,23 @@ const APP_VERSION = "v2026.12.26-r8.94";
           return;
         }
         phoneCrumbleActive = true;
+        showSurpriseRevealDom();
         playCrumbleSound();
         forceVibrate([70, 30, 95, 30, 120]);
+        const isBigModeNow = state.mode === "BIG";
         const nodes = document.querySelectorAll(".chibi-face, .header, .counter-side, .bonus-lcd, .big-summary-card, .symbol, .meter-box, .lamp-cluster, .stop-socket, .bet-socket, .lever-socket, #topBezel, #reelStage, #cabinetDeck");
         const vh = window.innerHeight || 800;
         crumbledEls = [];
         nodes.forEach((el) => {
+          const isDeckInBig = isBigModeNow && el.id === "cabinetDeck";
           const isShell = el.id === "topBezel" || el.id === "reelStage" || el.id === "cabinetDeck";
           const dx = Math.round((Math.random() - 0.5) * (isShell ? 90 : 180));
           const dy = Math.round(vh + 160 + Math.random() * 220);
-          const rot = Math.round((Math.random() - 0.5) * (isShell ? 48 : 260));
-          const delay = isShell ? (850 + Math.floor(Math.random() * 650)) : Math.floor(Math.random() * 750);
-          const dur = (isShell ? (5.4 + Math.random() * 1.6) : (4.8 + Math.random() * 2.0)).toFixed(2) + "s";
+          const rot = Math.round((Math.random() - 0.5) * (isDeckInBig ? 22 : (isShell ? 48 : 260)));
+          const delay = isDeckInBig
+            ? 3600
+            : (isShell ? (850 + Math.floor(Math.random() * 650)) : Math.floor(Math.random() * 750));
+          const dur = (isDeckInBig ? 4.8 : (isShell ? (5.4 + Math.random() * 1.6) : (4.8 + Math.random() * 2.0))).toFixed(2) + "s";
           el.style.setProperty("--crumble-x", `${dx}px`);
           el.style.setProperty("--crumble-y", `${dy}px`);
           el.style.setProperty("--crumble-r", `${rot}deg`);
@@ -13930,11 +15191,11 @@ const APP_VERSION = "v2026.12.26-r8.94";
         setTimeout(() => {
           if (phoneCrumbleActive) window.addEventListener("pointerdown", onRestoreTap, true);
         }, 120);
-        restoreTimer = setTimeout(restoreShakeCrumble, 8600);
+        restoreTimer = setTimeout(restoreShakeCrumble, isBigModeNow ? 10800 : 8600);
       };
 
       const onMotion = (ev) => {
-        if (phoneCrumbleActive || titleSandActive || laserActivePhase !== "idle") return;
+        if (isAnySecretDestructionActive() || titleSandActive) return;
         const acc = ev.accelerationIncludingGravity || ev.acceleration;
         if (!acc) return;
         const x = Number(acc.x || 0), y = Number(acc.y || 0), z = Number(acc.z || 0);
@@ -14104,7 +15365,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
         return { x: ev.clientX, y: ev.clientY };
       };
       const onStart = (ev) => {
-        if (laserActivePhase !== "idle" || phoneCrumbleActive) return;
+        if (isAnySecretDestructionActive()) return;
         if (ev.target && ev.target.closest && ev.target.closest(".modal, .shop-viewer, input, textarea")) return;
         const w = window.innerWidth, h = window.innerHeight;
         const { x, y } = getPt(ev);
@@ -14653,7 +15914,10 @@ const APP_VERSION = "v2026.12.26-r8.94";
       chibiRunnerBeatSounded = -1;
       chibiRunnerRunners = [];
       const layer = document.getElementById("reelRunnerLayer");
-      if (layer) layer.innerHTML = "";
+      const speechLayer = document.getElementById("reelRunnerSpeechLayer");
+      if (layer) { layer.innerHTML = ""; layer.classList.remove("is-giant-run"); }
+      if (speechLayer) speechLayer.classList.remove("is-giant-run");
+      positionChibiRunnerLayer();
     }
     function triggerChibiRunner(force = false, forcedChar = null, forcedCount = null) {
       if (chibiRunnerActive) {
@@ -14715,14 +15979,22 @@ const APP_VERSION = "v2026.12.26-r8.94";
       chibiRunnerBeatSounded = -1;
       layer.innerHTML = "";
 
+      // たまーーーに画面に出るちびキャラ全員を統一して2倍サイズに！（通常サイズとは絶対に混ざらない）
+      const isGiantRun = Math.random() < (force ? 0.25 : 0.10);
+      const giantMult = isGiantRun ? 2.0 : 1.0;
+      const speechLayerEl = document.getElementById("reelRunnerSpeechLayer");
+      layer.classList.toggle("is-giant-run", isGiantRun);
+      if (speechLayerEl) speechLayerEl.classList.toggle("is-giant-run", isGiantRun);
+      positionChibiRunnerLayer();
+
       const w = Math.max(260, layer.clientWidth || document.getElementById("cabinetDeck")?.clientWidth || 360);
       const actorW = 88;
       const allSameDir = count === 1 || Math.random() < 0.65;
       const baseGoRight = Math.random() < 0.5;
-      const scaleBase = count >= 7 ? 0.72 : (count >= 5 ? 0.78 : (count === 4 ? 0.84 : (count === 3 ? 0.90 : (count === 2 ? 0.96 : 1.0))));
+      const scaleBase = (count >= 7 ? 0.72 : (count >= 5 ? 0.78 : (count === 4 ? 0.84 : (count === 3 ? 0.90 : (count === 2 ? 0.96 : 1.0))))) * giantMult;
 
-      const usableMin = 10;
-      const usableMax = Math.max(usableMin + 12, w - actorW - 10);
+      const usableMin = isGiantRun ? 28 : 10;
+      const usableMax = Math.max(usableMin + 12, w - actorW - (isGiantRun ? 28 : 10));
       const span = usableMax - usableMin;
       const laneStops = [];
       for (let i = 0; i < count; i++) {
@@ -14763,12 +16035,13 @@ const APP_VERSION = "v2026.12.26-r8.94";
         });
       };
 
+      const offPad = isGiantRun ? Math.round(actorW * 0.95) : 14;
       const runners = selectedIds.map((charId, idx) => {
         const prof = getChibiRunnerProfile(charId);
         const goRight = allSameDir ? baseGoRight : (idx % 2 === 0 ? baseGoRight : !baseGoRight);
-        const startX = goRight ? -actorW - 10 : w + 10;
+        const startX = goRight ? -actorW - offPad : w + offPad;
         const stopX = laneStops[idx];
-        const exitX = goRight ? w + 18 : -actorW - 18;
+        const exitX = goRight ? w + offPad + 8 : -actorW - offPad - 8;
         const shadow = document.createElement("div");
         shadow.className = "chibi-runner-shadow";
         const depthRow = idx % 3;
@@ -16207,6 +17480,8 @@ const APP_VERSION = "v2026.12.26-r8.94";
         betMax();
       });
       bindMaxBetLaser();
+      bindYochimoriCutter();
+      bindRightStopCannon();
       bindPhoneShakeCrumble();
       bindTitleMenuRubStretch();
       initTitleSnowfall();
@@ -16215,7 +17490,11 @@ const APP_VERSION = "v2026.12.26-r8.94";
       initDebugPinAndDrag();
       bindLeverLongPress();
       [0, 1, 2].forEach((r) => {
-        document.getElementById(`stop${r}`).addEventListener("click", () => stopReel(r));
+        document.getElementById(`stop${r}`).addEventListener("click", () => {
+          if (r === 1 && stop1LongPressConsumed) { stop1LongPressConsumed = false; return; }
+          if (r === 2 && stop2LongPressConsumed) { stop2LongPressConsumed = false; return; }
+          stopReel(r);
+        });
         const cStopBtn = document.getElementById(`cinemaStop${r}`);
         cStopBtn.addEventListener("pointerdown", (e) => {
           if (!state.meoshiActive) return;
@@ -16449,11 +17728,11 @@ const APP_VERSION = "v2026.12.26-r8.94";
           vibrate(20);
         }
       };
-      [0, 1, 2].forEach((r) => {
+      [0].forEach((r) => {
         const b = document.getElementById(`stop${r}`);
         if (!b) return;
         b.addEventListener("pointerdown", (e) => {
-          if (state.spinning[r] || state.bet > 0 || activeLastChanceGame || activeBarMiniGame || barMiniGamePending) return;
+          if (isAnySecretDestructionActive() || state.spinning[r] || state.bet > 0 || activeLastChanceGame || activeBarMiniGame || barMiniGamePending) return;
           try { b.setPointerCapture?.(e.pointerId); } catch (_) {}
           if (peekTimer) clearTimeout(peekTimer);
           peekTimer = setTimeout(() => {
@@ -16999,7 +18278,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
           clone.querySelector(`#${id}`)?.classList.remove("open");
         });
         clone.querySelector("#titleScreen")?.classList.remove("hidden");
-        ["cutin", "flashOverlay", "blackoutStage", "gagoonBanner", "directExclaimBanner", "bigAnnounceOverlay", "tripleSevenBanner", "starBoomBanner", "rescueMsgOverlay", "aimSevenWinOverlay", "leverIconFloodCanvas", "numStyleToast", "lastChanceBanner", "barPickBanner", "aimSevenBanner", "question3Banner", "winMaiPopup", "bellNavi", "cinemaStopDock", "meoshiBanner", "meoshiIntroOverlay", "shatterStage", "cinemaRainbowAura"].forEach((id) => {
+        ["cutin", "flashOverlay", "blackoutStage", "gagoonBanner", "directExclaimBanner", "bigAnnounceOverlay", "tripleSevenBanner", "starBoomBanner", "rescueMsgOverlay", "aimSevenWinOverlay", "leverIconFloodCanvas", "numStyleToast", "lastChanceBanner", "barPickBanner", "aimSevenBanner", "question3Banner", "winMaiPopup", "bellNavi", "cinemaStopDock", "meoshiBanner", "meoshiIntroOverlay", "shatterStage", "cinemaRainbowAura", "surpriseRevealBg", "yochiCutterCanvas", "yochiCutterHud", "cannonFxCanvas", "cannonHud"].forEach((id) => {
           clone.querySelector(`#${id}`)?.classList.remove("show", "active", "q3-centered", "mode-grow", "mode-pop", "sticky-tap", "chance-wedge", "aim-seven-mode", "last-chance-mode", "long", "boost-result-rise", "countdown-line", "last-chance-lose-grow", "last-chance-line", "last-bet-big", "single-line-fit", "wm-boost-two-line", "hold-until-lever", "special-hold-big", "notice-hold-big", "bar-judge-mark", "bar-judge-ok", "bar-judge-ng", "bar-medals-big", "bar-result-big", "donmai-fit");
         });
         clone.querySelector("#distancePopup")?.classList.remove("open");
@@ -17027,7 +18306,9 @@ const APP_VERSION = "v2026.12.26-r8.94";
         clone.querySelector("#stageWaveDisp")?.setAttribute("scale", "0");
         const clonedHeader = clone.querySelector("#mainHeaderTitle");
         if (clonedHeader) { clonedHeader.textContent = "きじとらーすろっと🌟"; clonedHeader.classList.remove("is-ren-stock"); }
-        clone.querySelector("#viewportFit")?.classList.remove("bar-minigame-theme");
+        clone.querySelector("#viewportFit")?.classList.remove("bar-minigame-theme", "cannon-blasted");
+        clone.querySelector("#reelRunnerLayer")?.classList.remove("is-giant-run");
+        clone.querySelector("#reelRunnerSpeechLayer")?.classList.remove("is-giant-run");
         clone.querySelector("#reelStage")?.classList.remove("bar-minigame-active");
         clone.querySelector("#betBtn")?.classList.remove("is-betted");
         clone.querySelector("#floatingDebug")?.classList.add("secret-hidden");
@@ -17052,7 +18333,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.94"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.95"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
@@ -17563,6 +18844,7 @@ const APP_VERSION = "v2026.12.26-r8.94";
       requestAnimationFrame(tick);
       setTimeout(preloadAllStageImages, 600);
       setTimeout(primeHallInitialDealer, 900);
+      setTimeout(primeNextSurpriseReveal, 1200);
       setTimeout(preloadAllCutinsQuietly, 1500);
     }
     initApp();
