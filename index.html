@@ -2935,11 +2935,11 @@
     .stg-c-night { color: #c084fc; text-shadow: 0 0 10px rgba(192, 132, 252, 0.9), 0 2px 5px rgba(0, 0, 0, 0.96); }
     .stg-c-milkyway { color: #fde047; text-shadow: 0 0 12px rgba(253, 224, 71, 0.95), 0 0 22px rgba(56, 189, 248, 0.95), 0 2px 5px rgba(0, 0, 0, 0.96); }
     .reel-runner-layer {
-      position: absolute; left: 8px; right: 8px; top: 0; height: 152px;
+      position: absolute; left: 0; right: 0; top: 0; height: 152px;
       z-index: 44; pointer-events: none; overflow: hidden;
     }
     .reel-runner-speech-layer {
-      position: absolute; left: 8px; right: 8px; top: 0; height: 152px;
+      position: absolute; left: 0; right: 0; top: 0; height: 152px;
       z-index: 46; pointer-events: none; overflow: visible;
     }
     .viewport-fit.cinema-full .reel-runner-layer,
@@ -3627,6 +3627,21 @@
     .shop-hall-badge.is-rare {
       background: linear-gradient(90deg, #fde047, #f9a8d4, #fde047);
     }
+    .shop-section-banner {
+      grid-column: span 2;
+      padding: 6px 10px; border-radius: 10px; text-align: center;
+      font-size: 0.78rem; font-weight: 900; color: #fff6a1;
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.52), rgba(76, 29, 149, 0.56), rgba(14, 116, 144, 0.52));
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      margin-top: 4px;
+    }
+    .shop-result-badge {
+      align-self: flex-start;
+      padding: 2px 7px; border-radius: 999px;
+      font-size: 0.63rem; font-weight: 900;
+      color: #082f49;
+      background: linear-gradient(90deg, #67e8f9, #a5f3fc);
+    }
     .shop-item.outfit-card {
       background: linear-gradient(160deg, rgba(42, 16, 46, 0.96), rgba(14, 18, 34, 0.96));
       border: 1.5px solid rgba(244, 114, 182, 0.72);
@@ -3949,7 +3964,18 @@
     .hall-close-btn:disabled { opacity: 0.42; cursor: default; }
 
     .hall-lobby-view {
+      position: relative;
       flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hall-dim-curtain {
+      position: absolute; inset: 0; z-index: 7; pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(8, 3, 18, 0.34), rgba(2, 0, 10, 0.66) 84%);
+      opacity: 0;
+      transition: opacity 1.35s ease-out;
+    }
+    .hall-dim-curtain.active {
+      opacity: 1;
+      transition: opacity 0.28s ease-out;
     }
     #hallShell.is-spinning .hall-topbar { display: none; }
     .hall-dealer-stage {
@@ -3961,14 +3987,17 @@
     }
     .hall-dealer-img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 14%;
-      display: block; transition: filter 0.25s ease, transform 0.35s ease;
+      display: block; transition: filter 1.35s ease, transform 0.35s ease;
     }
     .hall-dealer-img.is-pop { animation: hallDealerPop 0.36s cubic-bezier(0.18, 1.25, 0.35, 1); }
     @keyframes hallDealerPop {
       0% { transform: scale(1.06); filter: brightness(1.3); }
       100% { transform: scale(1); filter: brightness(1); }
     }
-    .hall-dealer-stage.is-lost .hall-dealer-img { filter: grayscale(0.45) brightness(0.68); }
+    .hall-dealer-stage.is-dimmed .hall-dealer-img {
+      filter: brightness(0.58) saturate(0.76);
+      transition: filter 0.35s ease;
+    }
     .hall-rare-badge {
       position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
       display: none; padding: 4px 12px; border-radius: 999px;
@@ -4437,7 +4466,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.91</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.92</div>
     </div>
   </div>
 
@@ -4504,7 +4533,7 @@
     <div class="title-bottom-area">
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.91</div>
+        <div class="title-version-badge" id="titleVersionBadge">r8.92</div>
       </div>
     </div>
   </section>
@@ -4817,6 +4846,7 @@
           </div>
         </div>
         <div class="hall-action-deck" id="hallActionDeck"></div>
+        <div class="hall-dim-curtain" id="hallDimCurtain" aria-hidden="true"></div>
       </div>
       <div class="hall-reel-view" id="hallReelView">
         <div class="hall-reel-stage" id="hallReelStage">
@@ -5017,7 +5047,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.26-r8.91";
+const APP_VERSION = "v2026.12.26-r8.92";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -7004,7 +7034,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
     }
 
     function getMaxMedalForShop() { return Math.max(state.credit, loadSaves().reduce((m, s) => Math.max(m, s?.credit || 0), 0)); }
-    function syncShopButtonVisibility() { const wrap = document.getElementById("titleShopWrap"); if (wrap) wrap.style.display = (getMaxMedalForShop() >= GOLD_RED_BLUE_TICKET_PRICE || !!state.pendingGoldRedBlueTicket || ((state.unlockedHallShopIds || []).length > 0)) ? "flex" : "none"; }
+    function syncShopButtonVisibility() { const wrap = document.getElementById("titleShopWrap"); if (wrap) wrap.style.display = (getMaxMedalForShop() >= Math.min(1600, GOLD_RED_BLUE_TICKET_PRICE) || !!state.pendingGoldRedBlueTicket || ((state.unlockedHallShopIds || []).length > 0)) ? "flex" : "none"; }
     function resolveShopSlotIndex(slots) {
       const has0 = !!slots[0], has1 = !!slots[1];
       if (!has0 && !has1) return null;
@@ -7049,24 +7079,67 @@ const APP_VERSION = "v2026.12.26-r8.91";
     let shopThumbObserver = null;
     let shopCachedBuyOrder = [];
     const HALL_DEALER_SHOP_CATALOG = [
-      { id: "hall_kijitora_normal_1",     name: "きじとらー（ディーラー）",        price: 5000,  src: "./assets/hall/kijitora_normal_1.webp",     isHallDealer: true, isRareHallCard: false },
-      { id: "hall_kijitora_rare_cat",     name: "きじとらー（猫ちゃんレア）",      price: 10000, src: "./assets/hall/kijitora_rare_cat.webp",     isHallDealer: true, isRareHallCard: true  },
-      { id: "hall_kuromitsu_normal_1",    name: "くろみっちゃん（ディーラー）",    price: 5000,  src: "./assets/hall/kuromitsu_normal_1.webp",    isHallDealer: true, isRareHallCard: false },
-      { id: "hall_kuromitsu_rare_bunny",  name: "くろみっちゃん（バニーレア）",    price: 10000, src: "./assets/hall/kuromitsu_rare_bunny.webp",  isHallDealer: true, isRareHallCard: true  },
-      { id: "hall_parurun_normal_1",      name: "ぱるるん（ディーラー①）",        price: 5000,  src: "./assets/hall/parurun_normal_1.webp",      isHallDealer: true, isRareHallCard: false },
-      { id: "hall_parurun_normal_2",      name: "ぱるるん（ディーラー②）",        price: 5000,  src: "./assets/hall/parurun_normal_2.webp",      isHallDealer: true, isRareHallCard: false },
-      { id: "hall_yochimori_normal_1",    name: "よちもり（ディーラー①）",        price: 5000,  src: "./assets/hall/yochimori_normal_1.webp",    isHallDealer: true, isRareHallCard: false },
-      { id: "hall_yochimori_normal_2",    name: "よちもり（ディーラー②）",        price: 5000,  src: "./assets/hall/yochimori_normal_2.webp",    isHallDealer: true, isRareHallCard: false },
-      { id: "hall_yochimori_rare_bunny",  name: "よちもり（バニーレア）",          price: 10000, src: "./assets/hall/yochimori_rare_bunny.webp",  isHallDealer: true, isRareHallCard: true  },
-      { id: "hall_yunomin_normal_1",      name: "ゆのみん（ディーラー①）",        price: 5000,  src: "./assets/hall/yunomin_normal_1.webp",      isHallDealer: true, isRareHallCard: false },
-      { id: "hall_yunomin_normal_2",      name: "ゆのみん（ディーラー②）",        price: 5000,  src: "./assets/hall/yunomin_normal_2.webp",      isHallDealer: true, isRareHallCard: false },
-      { id: "hall_yunomin_rare_bunny",    name: "ゆのみん（バニーレア）",          price: 10000, src: "./assets/hall/yunomin_rare_bunny.webp",    isHallDealer: true, isRareHallCard: true  }
+      // きじとらー（通常3 + レア猫1）
+      { id: "hall_kijitora_normal_1",      name: "きじとらー（ディーラー①）",        price: 5000,  src: "./assets/hall/kijitora_normal_1.webp",      isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kijitora_normal_2",      name: "きじとらー（ディーラー②）",        price: 5000,  src: "./assets/hall/kijitora_normal_2.webp",      isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kijitora_normal_3",      name: "きじとらー（ディーラー③）",        price: 5000,  src: "./assets/hall/kijitora_normal_3.webp",      isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kijitora_rare_cat",      name: "きじとらー（猫ちゃんレア）",      price: 10000, src: "./assets/hall/kijitora_rare_cat.webp",      isHallDealer: true, isRareHallCard: true  },
+      // くろみっちゃん（通常6 + レアバニー2）
+      { id: "hall_kuromitsu_normal_1",     name: "くろみっちゃん（ディーラー①）",    price: 5000,  src: "./assets/hall/kuromitsu_normal_1.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kuromitsu_normal_2",     name: "くろみっちゃん（ディーラー②）",    price: 5000,  src: "./assets/hall/kuromitsu_normal_2.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kuromitsu_normal_3",     name: "くろみっちゃん（ディーラー③）",    price: 5000,  src: "./assets/hall/kuromitsu_normal_3.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kuromitsu_normal_4",     name: "くろみっちゃん（ディーラー④）",    price: 5000,  src: "./assets/hall/kuromitsu_normal_4.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kuromitsu_normal_5",     name: "くろみっちゃん（ディーラー⑤）",    price: 5000,  src: "./assets/hall/kuromitsu_normal_5.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kuromitsu_normal_6",     name: "くろみっちゃん（ディーラー⑥）",    price: 5000,  src: "./assets/hall/kuromitsu_normal_6.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kuromitsu_rare_bunny",   name: "くろみっちゃん（黒バニーレア）",  price: 10000, src: "./assets/hall/kuromitsu_rare_bunny.webp",   isHallDealer: true, isRareHallCard: true  },
+      { id: "hall_kuromitsu_rare_bunny_2", name: "くろみっちゃん（赤バニーレア）",  price: 10000, src: "./assets/hall/kuromitsu_rare_bunny_2.webp", isHallDealer: true, isRareHallCard: true  },
+      // ぱるるん（通常7 + レアバニー2）
+      { id: "hall_parurun_normal_1",       name: "ぱるるん（ディーラー①）",          price: 5000,  src: "./assets/hall/parurun_normal_1.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_parurun_normal_2",       name: "ぱるるん（ディーラー②）",          price: 5000,  src: "./assets/hall/parurun_normal_2.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_parurun_normal_3",       name: "ぱるるん（ディーラー③）",          price: 5000,  src: "./assets/hall/parurun_normal_3.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_parurun_normal_4",       name: "ぱるるん（ディーラー④）",          price: 5000,  src: "./assets/hall/parurun_normal_4.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_parurun_normal_5",       name: "ぱるるん（ディーラー⑤）",          price: 5000,  src: "./assets/hall/parurun_normal_5.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_parurun_normal_6",       name: "ぱるるん（ディーラー⑥）",          price: 5000,  src: "./assets/hall/parurun_normal_6.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_parurun_normal_7",       name: "ぱるるん（ディーラー⑦）",          price: 5000,  src: "./assets/hall/parurun_normal_7.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_parurun_rare_bunny_1",   name: "ぱるるん（青バニーレア①）",        price: 10000, src: "./assets/hall/parurun_rare_bunny_1.webp",   isHallDealer: true, isRareHallCard: true  },
+      { id: "hall_parurun_rare_bunny_2",   name: "ぱるるん（青バニーレア②）",        price: 10000, src: "./assets/hall/parurun_rare_bunny_2.webp",   isHallDealer: true, isRareHallCard: true  },
+      // よちもり（通常7 + レアバニー3）
+      { id: "hall_yochimori_normal_1",     name: "よちもり（ディーラー①）",          price: 5000,  src: "./assets/hall/yochimori_normal_1.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_normal_2",     name: "よちもり（ディーラー②）",          price: 5000,  src: "./assets/hall/yochimori_normal_2.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_normal_3",     name: "よちもり（ディーラー③）",          price: 5000,  src: "./assets/hall/yochimori_normal_3.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_normal_4",     name: "よちもり（ディーラー④）",          price: 5000,  src: "./assets/hall/yochimori_normal_4.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_normal_5",     name: "よちもり（ディーラー⑤）",          price: 5000,  src: "./assets/hall/yochimori_normal_5.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_normal_6",     name: "よちもり（ディーラー⑥）",          price: 5000,  src: "./assets/hall/yochimori_normal_6.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_normal_7",     name: "よちもり（ディーラー⑦）",          price: 5000,  src: "./assets/hall/yochimori_normal_7.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_rare_bunny",   name: "よちもり（黒バニーレア）",        price: 10000, src: "./assets/hall/yochimori_rare_bunny.webp",   isHallDealer: true, isRareHallCard: true  },
+      { id: "hall_yochimori_rare_bunny_2", name: "よちもり（白バニーレア①）",        price: 10000, src: "./assets/hall/yochimori_rare_bunny_2.webp", isHallDealer: true, isRareHallCard: true  },
+      { id: "hall_yochimori_rare_bunny_3", name: "よちもり（白バニーレア②）",        price: 10000, src: "./assets/hall/yochimori_rare_bunny_3.webp", isHallDealer: true, isRareHallCard: true  },
+      // ゆのみん（通常6 + レアバニー2）
+      { id: "hall_yunomin_normal_1",       name: "ゆのみん（ディーラー①）",          price: 5000,  src: "./assets/hall/yunomin_normal_1.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yunomin_normal_2",       name: "ゆのみん（ディーラー②）",          price: 5000,  src: "./assets/hall/yunomin_normal_2.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yunomin_normal_3",       name: "ゆのみん（ディーラー③）",          price: 5000,  src: "./assets/hall/yunomin_normal_3.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yunomin_normal_4",       name: "ゆのみん（ディーラー④）",          price: 5000,  src: "./assets/hall/yunomin_normal_4.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yunomin_normal_5",       name: "ゆのみん（ディーラー⑤）",          price: 5000,  src: "./assets/hall/yunomin_normal_5.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yunomin_normal_6",       name: "ゆのみん（ディーラー⑥）",          price: 5000,  src: "./assets/hall/yunomin_normal_6.webp",       isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yunomin_rare_bunny",     name: "ゆのみん（黒バニーレア）",        price: 10000, src: "./assets/hall/yunomin_rare_bunny.webp",     isHallDealer: true, isRareHallCard: true  },
+      { id: "hall_yunomin_rare_bunny_2",   name: "ゆのみん（白バニーレア）",        price: 10000, src: "./assets/hall/yunomin_rare_bunny_2.webp",   isHallDealer: true, isRareHallCard: true  }
     ];
+    function getResultShopItems() {
+      const list = (typeof getResultGalleryList === "function") ? getResultGalleryList() : [];
+      return list.map((src, i) => ({
+        id: `result_art_${String(i + 1).padStart(3, "0")}`,
+        name: `リザルトイラスト #${String(i + 1).padStart(2, "0")}`,
+        price: Math.max(1000, Math.round(calcShopItemPrice(i, 97) / 3)),
+        src,
+        isResultShopItem: true
+      }));
+    }
     function getAllShopCatalogItems() {
       const map = new Map();
       const hallOwnedOrUnlocked = new Set([...(state.unlockedHallShopIds || []), ...(state.ownedShopIds || [])]);
       const hallItems = HALL_DEALER_SHOP_CATALOG.filter((it) => hallOwnedOrUnlocked.has(it.id));
-      [...hallItems, ...(state.shopCatalog || []), ...(state.pickedShopItems || [])].forEach((it) => {
+      const resultItems = getResultShopItems();
+      [...hallItems, ...(state.shopCatalog || []), ...(state.pickedShopItems || []), ...resultItems].forEach((it) => {
         if (it && it.id && !map.has(it.id)) map.set(it.id, it);
       });
       return Array.from(map.values());
@@ -7245,6 +7318,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
       const unlockedHallSet = new Set(state.unlockedHallShopIds || []);
       const ownedIdSet = new Set(state.ownedShopIds || []);
       const unlockedHallItems = HALL_DEALER_SHOP_CATALOG.filter((it) => unlockedHallSet.has(it.id) && !ownedIdSet.has(it.id));
+      const unownedResultItems = getResultShopItems().filter((it) => !ownedIdSet.has(it.id));
       const ownedList = getOwnedShopItems();
       const allOutfits = getAllKeeperOutfits();
       const ownedOutfitSet = new Set(state.ownedKeeperOutfits || []);
@@ -7258,7 +7332,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
       const isAlbum = state.shopTab === "album";
       const buyTabBtn = document.getElementById("shopTabBuyBtn");
       const albumTabBtn = document.getElementById("shopTabAlbumBtn");
-      if (buyTabBtn) { buyTabBtn.textContent = `🛍️ ショップ (${unlockedHallItems.length + available.length + unownedOutfits.length})`; buyTabBtn.classList.toggle("active", !isAlbum); }
+      if (buyTabBtn) { buyTabBtn.textContent = `🛍️ ショップ (${unlockedHallItems.length + available.length + unownedResultItems.length + unownedOutfits.length})`; buyTabBtn.classList.toggle("active", !isAlbum); }
       if (albumTabBtn) { albumTabBtn.textContent = `📖 アルバム (${ownedList.length + ownedOutfits.length})`; albumTabBtn.classList.toggle("active", isAlbum); }
       const keeperMsg = document.getElementById("keeperMsg");
       if (keeperMsg) {
@@ -7331,7 +7405,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
           grid.appendChild(card);
         });
       }
-      if (!available.length && !unlockedHallItems.length) {
+      if (!available.length && !unlockedHallItems.length && !unownedResultItems.length) {
         const e = document.createElement("div"); e.className = "shop-empty";
         e.textContent = `イラストアイテムはありません（${activeShopDir}/item_xxx 未検出）`;
         grid.appendChild(e);
@@ -7352,6 +7426,32 @@ const APP_VERSION = "v2026.12.26-r8.91";
             document.getElementById("shopConfirmModal").classList.add("open");
           });
           card.appendChild(nameEl); card.appendChild(priceEl); card.appendChild(btn); grid.appendChild(card);
+        });
+      }
+      // リザルトイラスト（通常価格の1/3）
+      if (unownedResultItems.length > 0) {
+        const resHead = document.createElement("div");
+        resHead.className = "shop-section-banner";
+        resHead.textContent = `🖼️ リザルトイラスト（通常価格の1/3！・残り${unownedResultItems.length}枚）`;
+        grid.appendChild(resHead);
+        unownedResultItems.forEach((item) => {
+          const price = item.price;
+          const card = document.createElement("div"); card.className = "shop-item";
+          card.appendChild(createLazyShopThumb(item, false));
+          const badge = document.createElement("div"); badge.className = "shop-result-badge"; badge.textContent = "🖼️ 1/3特価";
+          const nameEl = document.createElement("div"); nameEl.className = "shop-item-name"; nameEl.textContent = item.name;
+          const priceEl = document.createElement("div"); priceEl.className = "shop-item-price"; priceEl.textContent = `${price.toLocaleString()} 枚`;
+          const btn = document.createElement("button"); btn.className = "shop-item-btn"; btn.textContent = "購入する";
+          btn.addEventListener("click", () => {
+            if (state.credit < price) { showShopNotice("メダルがたりないぷぺー⋯⋯"); return; }
+            state.shopBuyConfirmStage = 0;
+            state.pendingBuyItem = { ...item, price };
+            document.getElementById("shopConfirmText").textContent = `「${item.name}」を ${price.toLocaleString()} 枚で買うのか？ぷぺー`;
+            document.getElementById("confirmShopBuyBtn").textContent = "✅ 購入する";
+            document.getElementById("shopConfirmModal").classList.add("open");
+          });
+          card.appendChild(badge); card.appendChild(nameEl); card.appendChild(priceEl); card.appendChild(btn);
+          grid.appendChild(card);
         });
       }
       // 円窓デザイン: 店主のお着替えアイテム（基本5,000枚〜20,000枚）
@@ -11877,7 +11977,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.91"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.92"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -13899,13 +13999,13 @@ const APP_VERSION = "v2026.12.26-r8.91";
       const baseGoRight = Math.random() < 0.5;
       const scaleBase = count >= 7 ? 0.72 : (count >= 5 ? 0.78 : (count === 4 ? 0.84 : (count === 3 ? 0.90 : (count === 2 ? 0.96 : 1.0))));
 
-      const usableMin = 4;
-      const usableMax = Math.max(usableMin + 12, w - actorW - 4);
+      const usableMin = 10;
+      const usableMax = Math.max(usableMin + 12, w - actorW - 10);
       const span = usableMax - usableMin;
       const laneStops = [];
       for (let i = 0; i < count; i++) {
         if (count === 1) {
-          laneStops.push(Math.round(14 + Math.random() * Math.max(24, w - actorW - 28)));
+          laneStops.push(Math.round(18 + Math.random() * Math.max(24, w - actorW - 36)));
         } else {
           const base = usableMin + (span * i) / Math.max(1, count - 1);
           const jitter = (Math.random() - 0.5) * Math.min(20, span / (count * 2.5));
@@ -14405,6 +14505,28 @@ const APP_VERSION = "v2026.12.26-r8.91";
         loseLine: "あーーっ！全額没収⋯⋯！でももう1回やるっしょ！？",
         cashoutLine: "ナイス勝ち逃げーー！おめでとう🌟",
         fiveStreakLine: "うはー！！ しゃーねーなー、ショップにいってみてーー🌟(クソデカボイス)",
+        extraLines: [
+          "いけいけー！倍々チャンスだでー！！(クソデカボイス)",
+          "ぶははははw ビタ押し見せてもらうのだ！！🌟",
+          "やるでーーー！！100枚から万枚コースや！！(クソデカボイス)",
+          "( •ㅅ•)目押し力、ためすのだ！！🌟",
+          "乁( ˙ω˙ )厂彡ｸﾙｯｸﾙｯ彡 さあ止めるのだ！",
+          "ここで全額いったら伝説やでー！！🔥",
+          "(｀･ω･´)ゞマナーのあるディーラーです！",
+          "5連勝したらショップにいいモン置いたるでー✨",
+          "(・ⅹ・）(ビビったら焼くぞこら⋯⋯w)",
+          "ヽ(๑òωó๑)ﾉうぇーい🌟 勝負勝負ー！！",
+          "(*´艸｀*)ふふふ🌟 どきどきしてきたっしょ？",
+          "くろみっちゃんに負けないぐらい盛り上げるでー！！(クソデカボイス)",
+          "寿司🍣よりうまい倍々メダル、食うてくか！？",
+          "(｢・ω・)｢ がおぴ🌟 7をビシッと狙うのだ！",
+          "3連7が出たらもう勝ち確みたいなもんやでー✨",
+          "_( ˙꒳˙ _ )ﾁｮｺﾝ⋯⋯(勝負待ち中)",
+          "(*´∀｀*)よきよき🌟 いい目つきしてるやん！",
+          "半額確保もアリやけど⋯⋯全額がロマンやろ！？🔥",
+          "ヽ(๑δヮδ๑)ﾉうふふ🌟 さて、何連勝いくかなー？",
+          "･*･:≡(　    ε:)🌟🍣 目押し勝負、開幕やー！！"
+        ],
         sevenSym: "big"
       },
       kuromitsu: {
@@ -14414,6 +14536,28 @@ const APP_VERSION = "v2026.12.26-r8.91";
         loseLine: "ざわ⋯⋯ざわ⋯⋯。残念、すべて没収だよ⋯⋯。",
         cashoutLine: "賢明な判断だね✨ また遊びにおいで〜！",
         fiveStreakLine: "おめでとうございます、ショップにいってみてください！",
+        extraLines: [
+          "ふふっ、今夜のディーラーはくろみっちゃんだよ〜💖",
+          "ざわ⋯⋯ざわ⋯⋯。いい度胸してるじゃん？✨",
+          "100枚が2倍、4倍、8倍⋯⋯夢がふくらむねぇ🌟",
+          "ヽ(๑δヮδ๑)ﾉだっしゃー！おらーー🌟 ビタッと止めな！",
+          "勝ったらスイーツ🍰おごってくれる？なんてね♪",
+          "(*´艸｀*)たのしー！ヒリヒリするの最高っしょ？",
+          "ここで降りる？ それとも⋯⋯まだ進む？✨",
+          "5連勝できたら、特別にショップで待ってるよ💖",
+          "( •ㅅ•)全部もってくのだ！🌟",
+          "(๑•̀ㅂ•́)وがんばる！キミの目押し、見届けるよ🌟",
+          "きじにゃーより厳しくチェックしちゃうからね〜？w",
+          "半分だけ確保するなんて⋯⋯ふふっ、策士だねぇ✨",
+          "(*´艸｀*)うふふ、7が光る瞬間、見逃さないでね！",
+          "あれ？いまの⋯⋯ちょっと手が震えてない？w",
+          "今日もかわいいディーラーの前で、かっこよく決めてね🌟🍣",
+          "3リール全部3コマの奇跡、引けたらすごいよ〜✨",
+          "さあ、運命のストップボタン⋯⋯押してみる？",
+          "負けたら容赦なく全額没収だよ？それでもいく？🔥",
+          "すちすち🌟 応援はしてるよ、一応ねっ♪",
+          "(*´▽｀*)来てくれてありがとーーー！！！さあ勝負っ！"
+        ],
         sevenSym: "sevenKuromitsu"
       },
       parurun: {
@@ -14423,6 +14567,28 @@ const APP_VERSION = "v2026.12.26-r8.91";
         loseLine: "うわあ容赦なし⋯⋯！全額没収だ！リベンジするだろ！？",
         cashoutLine: "よし、乾杯だ🍺 ちゃんと持って帰りな！",
         fiveStreakLine: "おお？！ すげーな、ショップいってみな、イラストあるぜ！",
+        extraLines: [
+          "ぷしゅっ⋯⋯🍺 よし、景気よく一発勝負いこうぜ！",
+          "100枚からどこまで伸ばせるか、見ものだな🔥",
+          "びびってんじゃねーぞ？倍々でブチ抜こうぜ！！",
+          "カンパーイ！勝利の美酒は5連勝のあとだな🍺✨",
+          "目押しは気合とリズムだ！ほら、構えな！",
+          "半額キープも悪くねぇが、男なら全額勝負だろ！？",
+          "おっ、いい顔してんじゃねぇか。さっそく始めるぜ🌟",
+          "5連勝してみせろよ、ショップに俺のイラスト並べてやる！",
+          "プシュ！！(二本目) まだまだ夜はこれからだぜ🍺",
+          "外したら全額没収だ。そのスリルがたまんねぇんだよな！",
+          "焦るなよ、7が光って降りてくるのをしっかり見ろ！",
+          "くろみっちゃんも見てるかもしれねぇぞ？カッコつけな♡",
+          "激アツの全3コマ、引けたら一気に倍増チャンスだぜ🔥",
+          "ちょっと一息入れたら、またテーブルに戻ってきな♪",
+          "ぐだぐだ考えても始まんねぇ！まずは100枚置けって！",
+          "よーし、今夜はとことん付き合ってやるよ🌟",
+          "リールは嘘つかねぇ。純粋な実力勝負だぜ！",
+          "飲もっっっ♡ ⋯⋯いや、勝負が先だったなw",
+          "ほらほら、連勝記録ぶち壊していこうぜ！！🔥",
+          "プシュ！！！ さあ、最高のビタ押しを見せてくれよ！"
+        ],
         sevenSym: "sevenParurun"
       },
       yochimori: {
@@ -14432,6 +14598,28 @@ const APP_VERSION = "v2026.12.26-r8.91";
         loseLine: "ひゃっ！溶けちゃったぁ⋯⋯！もう一杯飲んでやり直そっ！",
         cashoutLine: "え〜もう降りちゃうの〜？でも勝ちはおめでとーっ！",
         fiveStreakLine: "おお？！ ショップいっちゃうー？？",
+        extraLines: [
+          "夜勤あけのディーラー、よちもりだよ〜！さあ張った張った🍺",
+          "ぷしゅっ！！ ほろ酔いだけど目押し判定はガチもり〜✨",
+          "半額とかケチくさいこと言わずに、全額いこーよー！！🔥",
+          "ひっく⋯⋯リールが2重に見える？それはキミのせいだもり〜w",
+          "100枚→200枚→400枚→⋯⋯うわぁ計算ぐるぐるするぅ！",
+          "やるもりーー！！！(クソデカボイス) さあ勝負だぁ！",
+          "5連勝したらショップに遊びにきてねーっ🌟",
+          "羽根もふもふ触りたい？3連勝したら考えてあげるもり〜♪",
+          "銀髪ショートのかわいいディーラーだよ〜、見とれてミスんなよ〜✨",
+          "(っ﹏-) .｡眠いけど⋯⋯キミが溶かす瞬間は見たいもり〜w",
+          "飲めもりーー！ 勝ったら朝まで打ち上げだぁ🍺",
+          "あれぇ？？全3コマ出たら、よちもりでも揃えられるかも〜！",
+          "ゆのみんに怒られる前に、サクッと大勝負しちゃおーぜ！",
+          "ぷしゅっ🌟 さあ、運命の3ボタンをポチッとね〜！",
+          "夜ふかし組の意地、ここで見せてみなもりーー！！🔥",
+          "ちっちゃいけど、館のルールは容赦ないんだぞ〜！全額没収〜！",
+          "おつまみ食べながら観戦してるから、どーんと行ってきて〜🍺",
+          "うう、世界がぐるぐるしてる⋯⋯⋯⋯でも7はちゃんと見えるよ！",
+          "シニカルさんには内緒で、今夜は特別テーブルだよ〜✨",
+          "ぷしゅっ♡ ほらほら、ビシッと揃えてほめてほめてもり〜！"
+        ],
         sevenSym: null
       },
       yunomin: {
@@ -14441,21 +14629,83 @@ const APP_VERSION = "v2026.12.26-r8.91";
         loseLine: "お気の毒ですが、すべて没収でございます⋯⋯。",
         cashoutLine: "お見事な引き際です。またのお越しをお待ちしております。",
         fiveStreakLine: "ほんと、お強いですね、感心いたします。 どうぞショップにて、お買い求めください",
+        extraLines: [
+          "いらっしゃいませ。今宵のテーブルはゆのみんが担当いたします✨",
+          "紅茶でも召し上がりながら、落ち着いて狙ってくださいね☕",
+          "ぺこり。まずは100枚から、お手並みを拝見いたしますわ♡",
+          "焦りは禁物ですよ。深呼吸して、7をしっかり見極めてくださいね。",
+          "失敗すれば全額没収⋯⋯王城の掟よりも厳しいかもしれませんね。",
+          "うふふ。どこまで連勝を伸ばされるか、楽しみにしておりますよ🌟",
+          "5連勝されましたら、ショップにて特別なご案内がございますわ✨",
+          "半額を確保なさるのも、立派な戦略ですよ。ご判断はお任せします。",
+          "全額ベットを選ばれるのでしたら⋯⋯ふふ、応援いたしますよ🔥",
+          "よちもりさん、テーブルの上でお酒をこぼさないでください⋯⋯💦",
+          "そろそろお時間ですわ♡ さあ、リールを止めましょうか。",
+          "エルフの耳もぴくぴくするほど、緊迫した勝負ですね✨",
+          "シニカルには内緒で、今夜だけディーラーを務めておりますの。",
+          "全リール3連7の好機が訪れましたら、どうぞ逃さずお掴みください！",
+          "お見事な目押しでしたら、お祝いのケーキをご用意しますね🍰",
+          "いつもの3人組も、どこかでこの勝負を見守っておりますわ！",
+          "欲張りすぎると、すべてを失ってしまいますよ⋯⋯うふふ。",
+          "丁寧なビタ押しこそ、勝利へのいちばんの近道ですよ✨",
+          "さあ、ご準備はよろしいですか？ ぺこり。🎀",
+          "それでは参りましょう。幸運の女神が微笑みますように🌟"
+        ],
         sevenSym: null
       }
     };
     const HALL_NORMAL_DEALERS = {
-      kijitora:  ["./assets/hall/kijitora_normal_1.webp"],
-      kuromitsu: ["./assets/hall/kuromitsu_normal_1.webp"],
-      parurun:   ["./assets/hall/parurun_normal_1.webp", "./assets/hall/parurun_normal_2.webp"],
-      yochimori: ["./assets/hall/yochimori_normal_1.webp", "./assets/hall/yochimori_normal_2.webp"],
-      yunomin:   ["./assets/hall/yunomin_normal_1.webp", "./assets/hall/yunomin_normal_2.webp"]
+      kijitora: [
+        "./assets/hall/kijitora_normal_1.webp",
+        "./assets/hall/kijitora_normal_2.webp",
+        "./assets/hall/kijitora_normal_3.webp"
+      ],
+      kuromitsu: [
+        "./assets/hall/kuromitsu_normal_1.webp",
+        "./assets/hall/kuromitsu_normal_2.webp",
+        "./assets/hall/kuromitsu_normal_3.webp",
+        "./assets/hall/kuromitsu_normal_4.webp",
+        "./assets/hall/kuromitsu_normal_5.webp",
+        "./assets/hall/kuromitsu_normal_6.webp"
+      ],
+      parurun: [
+        "./assets/hall/parurun_normal_1.webp",
+        "./assets/hall/parurun_normal_2.webp",
+        "./assets/hall/parurun_normal_3.webp",
+        "./assets/hall/parurun_normal_4.webp",
+        "./assets/hall/parurun_normal_5.webp",
+        "./assets/hall/parurun_normal_6.webp",
+        "./assets/hall/parurun_normal_7.webp"
+      ],
+      yochimori: [
+        "./assets/hall/yochimori_normal_1.webp",
+        "./assets/hall/yochimori_normal_2.webp",
+        "./assets/hall/yochimori_normal_3.webp",
+        "./assets/hall/yochimori_normal_4.webp",
+        "./assets/hall/yochimori_normal_5.webp",
+        "./assets/hall/yochimori_normal_6.webp",
+        "./assets/hall/yochimori_normal_7.webp"
+      ],
+      yunomin: [
+        "./assets/hall/yunomin_normal_1.webp",
+        "./assets/hall/yunomin_normal_2.webp",
+        "./assets/hall/yunomin_normal_3.webp",
+        "./assets/hall/yunomin_normal_4.webp",
+        "./assets/hall/yunomin_normal_5.webp",
+        "./assets/hall/yunomin_normal_6.webp"
+      ]
     };
     const HALL_RARE_DEALERS = [
-      { charId: "kijitora",  src: "./assets/hall/kijitora_rare_cat.webp",    rareTag: "🐱 RARE 猫きじとらー" },
-      { charId: "kuromitsu", src: "./assets/hall/kuromitsu_rare_bunny.webp", rareTag: "🐰 RARE バニー" },
-      { charId: "yochimori", src: "./assets/hall/yochimori_rare_bunny.webp", rareTag: "🐰 RARE バニー" },
-      { charId: "yunomin",   src: "./assets/hall/yunomin_rare_bunny.webp",   rareTag: "🐰 RARE バニー" }
+      { charId: "kijitora",  src: "./assets/hall/kijitora_rare_cat.webp",       rareTag: "🐱 RARE 猫きじとらー" },
+      { charId: "kuromitsu", src: "./assets/hall/kuromitsu_rare_bunny.webp",    rareTag: "🐰 RARE 黒バニー" },
+      { charId: "kuromitsu", src: "./assets/hall/kuromitsu_rare_bunny_2.webp",  rareTag: "🐰 RARE 赤バニー" },
+      { charId: "parurun",   src: "./assets/hall/parurun_rare_bunny_1.webp",    rareTag: "🐰 RARE 青バニー" },
+      { charId: "parurun",   src: "./assets/hall/parurun_rare_bunny_2.webp",    rareTag: "🐰 RARE 青バニー" },
+      { charId: "yochimori", src: "./assets/hall/yochimori_rare_bunny.webp",    rareTag: "🐰 RARE 黒バニー" },
+      { charId: "yochimori", src: "./assets/hall/yochimori_rare_bunny_2.webp",  rareTag: "🐰 RARE 白バニー" },
+      { charId: "yochimori", src: "./assets/hall/yochimori_rare_bunny_3.webp",  rareTag: "🐰 RARE 白バニー" },
+      { charId: "yunomin",   src: "./assets/hall/yunomin_rare_bunny.webp",      rareTag: "🐰 RARE 黒バニー" },
+      { charId: "yunomin",   src: "./assets/hall/yunomin_rare_bunny_2.webp",    rareTag: "🐰 RARE 白バニー" }
     ];
     const HALL_CHAR_IDS = ["kijitora", "kuromitsu", "parurun", "yochimori", "yunomin"];
 
@@ -14481,6 +14731,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
       justUnlockedDealerShop: false,
       speechText: "",
       speechSpooky: false,
+      dimActive: false,
       symH: 108,
       rafId: null,
       lastTs: 0,
@@ -14490,24 +14741,43 @@ const APP_VERSION = "v2026.12.26-r8.91";
       introShownAt: 0
     };
 
+    function setHallDim(active) {
+      hallState.dimActive = !!active;
+      document.getElementById("hallDimCurtain")?.classList.toggle("active", hallState.dimActive);
+      document.getElementById("hallDealerStage")?.classList.toggle("is-dimmed", hallState.dimActive);
+    }
+
     function assignHallSpeech(kind) {
       const d = hallState.dealer;
       if (!d || !d.meta) return;
       if (kind === "fiveStreak") {
         hallState.speechText = d.meta.fiveStreakLine;
         hallState.speechSpooky = false;
+        hallState.dimActive = false;
         return;
       }
       if (Math.random() < 0.07) {
         hallState.speechText = HALL_SPOOKY_SHARED_LINES[Math.floor(Math.random() * HALL_SPOOKY_SHARED_LINES.length)];
         hallState.speechSpooky = true;
+        hallState.dimActive = true;
         return;
       }
       hallState.speechSpooky = false;
-      if (kind === "won") hallState.speechText = d.meta.winLine;
-      else if (kind === "lost") hallState.speechText = d.meta.loseLine;
-      else if (kind === "cashout") hallState.speechText = d.meta.cashoutLine;
-      else hallState.speechText = d.meta.greeting;
+      const extras = Array.isArray(d.meta.extraLines) ? d.meta.extraLines : [];
+      if (kind === "won") {
+        hallState.speechText = (extras.length && Math.random() < 0.55)
+          ? extras[Math.floor(Math.random() * extras.length)]
+          : d.meta.winLine;
+      } else if (kind === "lost") {
+        hallState.speechText = d.meta.loseLine;
+      } else if (kind === "cashout") {
+        hallState.speechText = d.meta.cashoutLine;
+      } else {
+        hallState.speechText = (extras.length && Math.random() < 0.75)
+          ? extras[Math.floor(Math.random() * extras.length)]
+          : d.meta.greeting;
+      }
+      hallState.dimActive = (kind === "lost");
     }
 
     function findHallShopIdBySrc(src) {
@@ -14516,8 +14786,8 @@ const APP_VERSION = "v2026.12.26-r8.91";
     }
 
     function pickRandomHallDealer() {
-      // 低確率レア枠（猫きじとらー1 + バニー3 = 計4枚）：合計1%
-      if (Math.random() < 0.01) {
+      // 低確率レア枠（猫きじとらー1 + バニー9 = 計10枚）：合計3%
+      if (Math.random() < 0.03) {
         const picked = HALL_RARE_DEALERS[Math.floor(Math.random() * HALL_RARE_DEALERS.length)];
         const meta = HALL_DEALERS[picked.charId];
         return { charId: picked.charId, name: meta.name, src: picked.src, shopId: findHallShopIdBySrc(picked.src), isRare: true, rareTag: picked.rareTag, meta };
@@ -14696,8 +14966,8 @@ const APP_VERSION = "v2026.12.26-r8.91";
       }
       if (stage) {
         stage.classList.toggle("is-rare", !!d.isRare);
-        stage.classList.toggle("is-lost", hallState.phase === "lost");
       }
+      setHallDim(hallState.dimActive);
       if (rare) {
         rare.textContent = d.isRare ? `✨ ${d.rareTag} ✨` : "";
         rare.classList.toggle("show", !!d.isRare);
@@ -14916,6 +15186,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
       const introKm = document.getElementById("hallIntroKoma");
       const flash = document.getElementById("hallResultFlash");
 
+      setHallDim(false);
       document.getElementById("hallShell")?.classList.add("is-spinning");
       if (lobby) lobby.style.display = "none";
       if (reelV) reelV.classList.add("active");
@@ -15106,6 +15377,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
       clearHallTimers();
       hallState.open = false;
       hallState.phase = "idle";
+      setHallDim(false);
       document.getElementById("hallShell")?.classList.remove("is-spinning");
       document.getElementById("hallDealerLightbox")?.classList.remove("open");
       document.getElementById("meoshiHallModal")?.classList.remove("open");
@@ -15114,7 +15386,11 @@ const APP_VERSION = "v2026.12.26-r8.91";
     function bindMeoshiHallEvents() {
       document.getElementById("openHallBtn")?.addEventListener("click", openMeoshiHall);
       document.getElementById("closeHallBtn")?.addEventListener("click", closeMeoshiHall);
+      document.getElementById("hallActionDeck")?.addEventListener("pointerdown", () => {
+        if (hallState.dimActive) setHallDim(false);
+      });
       document.getElementById("hallDealerStage")?.addEventListener("click", () => {
+        if (hallState.dimActive) { setHallDim(false); return; }
         if (!hallState.dealer || !hallState.dealer.src) return;
         const lb = document.getElementById("hallDealerLightbox");
         const lbImg = document.getElementById("hallDealerLightboxImg");
@@ -15943,7 +16219,7 @@ const APP_VERSION = "v2026.12.26-r8.91";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.91"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.92"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
