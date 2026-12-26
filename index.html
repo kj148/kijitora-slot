@@ -3538,6 +3538,31 @@
     .result-btn.next { background: linear-gradient(180deg, #ff6fb1, #db2777); border: none; }
 
     .shop-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    #shopModal { padding: 0; align-items: stretch; justify-content: center; background: rgba(6, 9, 18, 0.92); }
+    #shopModal .modal {
+      max-width: 480px; width: 100%; height: 100dvh; max-height: 100dvh;
+      border-radius: 0; border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0; gap: 0; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    #shopModal .shop-sticky-top {
+      flex-shrink: 0;
+      padding: calc(max(8px, env(safe-area-inset-top))) 12px 8px;
+      background: linear-gradient(180deg, #1b2238 0%, #121728 100%);
+      border-bottom: 1.5px solid rgba(255, 209, 102, 0.42);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column; gap: 7px; z-index: 5;
+    }
+    #shopModal .shop-scroll-body {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 10px 12px calc(max(14px, env(safe-area-inset-bottom)) + 10px);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    #shopModal .keeper-box { padding: 6px; }
+    #shopModal .keeper-avatar,
+    #shopModal .keeper-fallback { height: 45dvh; min-height: 270px; max-height: 440px; }
     .shop-title-block { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .shop-title-main { font-weight: 900; font-size: 1.02rem; color: var(--gold); line-height: 1.25; }
     .shop-title-sub { font-weight: 800; font-size: 0.86rem; color: #6ef7c8; font-variant-numeric: tabular-nums; line-height: 1.25; }
@@ -3803,10 +3828,20 @@
     }
     .title-screen.maid-hero-title .save-slot { position: relative; z-index: 2; }
     .title-screen.maid-hero-title .slot-btns { position: relative; z-index: 3; }
-    .title-screen.maid-hero-title .maid-menu-board .title-shop-wrap {
+    .title-screen.maid-hero-title .title-menu-actions {
       margin-top: auto;
       padding-top: 2px;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .title-screen.maid-hero-title .maid-menu-board .title-shop-wrap,
+    .title-screen.maid-hero-title .maid-menu-board .title-hall-wrap {
+      margin-top: 0;
+      padding-top: 0;
+      width: 100%;
+      display: flex;
     }
     .title-screen.maid-hero-title .maid-menu-board .title-btn.shop {
       max-width: none;
@@ -3816,6 +3851,320 @@
       border-radius: 9px;
       box-shadow: 0 3px 0 #075985;
     }
+    .title-screen.maid-hero-title .maid-menu-board .title-btn.hall {
+      max-width: none;
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 52%, #1e1b4b 100%);
+      color: #fde047;
+      border: 1.5px solid rgba(253, 224, 71, 0.78);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 3px 0 #2e0707, 0 0 10px rgba(244, 63, 94, 0.28);
+    }
+    .title-snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* --- r8.89: 目押しの館（無限倍々チャレンジ） --- */
+    .meoshi-hall-modal {
+      position: fixed; inset: 0; z-index: 142;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(5, 3, 8, 0.96);
+      color: #fff;
+      overflow: hidden;
+    }
+    .meoshi-hall-modal.open { display: flex; }
+    .hall-shell {
+      width: 100%; height: 100dvh; max-width: 520px;
+      display: flex; flex-direction: column;
+      background: radial-gradient(circle at 50% 18%, #340c1d 0%, #120612 58%, #070309 100%);
+      position: relative; overflow: hidden;
+      --hall-sym-h: 108px;
+    }
+    .hall-topbar {
+      flex-shrink: 0;
+      padding: calc(max(8px, env(safe-area-inset-top))) 12px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: linear-gradient(180deg, rgba(28, 8, 18, 0.96), rgba(14, 5, 12, 0.92));
+      border-bottom: 1.5px solid rgba(253, 224, 71, 0.42);
+      z-index: 10;
+    }
+    .hall-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .hall-title {
+      font-size: clamp(0.95rem, 4.1vw, 1.12rem); font-weight: 900; color: #fde047;
+      text-shadow: 0 0 12px rgba(250, 204, 21, 0.52), 0 2px 4px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+    .hall-streak-pill {
+      display: none; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 900; color: #fff6a1;
+      background: linear-gradient(90deg, #b91c1c, #d97706);
+      border: 1px solid #fde047; white-space: nowrap;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+    }
+    .hall-streak-pill.show { display: inline-flex; align-items: center; }
+    .hall-top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .hall-credit-pill {
+      font-size: 0.78rem; font-weight: 900; color: #6ef7c8;
+      background: rgba(9, 13, 24, 0.85);
+      border: 1px solid rgba(110, 247, 200, 0.42);
+      padding: 4px 8px; border-radius: 999px;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .hall-close-btn {
+      padding: 5px 10px; border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(30, 41, 59, 0.86); color: #f8fafc;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .hall-close-btn:disabled { opacity: 0.42; cursor: default; }
+
+    .hall-lobby-view {
+      flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hall-dealer-stage {
+      position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
+      overflow: hidden; background: #0b040a;
+    }
+    .hall-dealer-stage.is-rare {
+      box-shadow: inset 0 0 0 3px #fde047, inset 0 0 36px rgba(244, 114, 182, 0.52);
+    }
+    .hall-dealer-img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 14%;
+      display: block; transition: filter 0.25s ease, transform 0.35s ease;
+    }
+    .hall-dealer-img.is-pop { animation: hallDealerPop 0.36s cubic-bezier(0.18, 1.25, 0.35, 1); }
+    @keyframes hallDealerPop {
+      0% { transform: scale(1.06); filter: brightness(1.3); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    .hall-dealer-stage.is-lost .hall-dealer-img { filter: grayscale(0.45) brightness(0.68); }
+    .hall-rare-badge {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      display: none; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em;
+      color: #451a03;
+      background: linear-gradient(90deg, #fde047, #f9a8d4, #fde047);
+      border: 1.5px solid #fff;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.9), 0 4px 10px rgba(0, 0, 0, 0.65);
+      white-space: nowrap; z-index: 4;
+    }
+    .hall-rare-badge.show { display: inline-flex; align-items: center; }
+    .hall-dealer-overlay {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 44px 12px 10px;
+      background: linear-gradient(180deg, rgba(10, 4, 10, 0) 0%, rgba(10, 4, 10, 0.80) 56%, rgba(10, 4, 10, 0.96) 100%);
+      display: flex; flex-direction: column; gap: 5px; z-index: 3;
+    }
+    .hall-dealer-name {
+      align-self: flex-start;
+      padding: 2px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 900; color: #fff6a1;
+      background: linear-gradient(90deg, rgba(159, 18, 57, 0.92), rgba(180, 83, 9, 0.92));
+      border: 1px solid rgba(253, 224, 71, 0.72);
+    }
+    .hall-dealer-speech {
+      background: rgba(15, 10, 22, 0.88);
+      border: 1.5px solid rgba(253, 224, 71, 0.68);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: clamp(0.86rem, 3.6vw, 1.0rem); font-weight: 900; line-height: 1.38;
+      color: #fff8e7; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      white-space: pre-line;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .hall-action-deck {
+      flex-shrink: 0;
+      padding: 10px 12px calc(max(12px, env(safe-area-inset-bottom)) + 4px);
+      background: linear-gradient(180deg, #160711 0%, #090308 100%);
+      border-top: 1.5px solid rgba(253, 224, 71, 0.35);
+      display: flex; flex-direction: column; gap: 7px; z-index: 6;
+    }
+    .hall-status-box {
+      padding: 8px 10px; border-radius: 12px; text-align: center;
+      font-weight: 900; font-size: 0.82rem; line-height: 1.35;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      color: #fde68a; white-space: pre-line;
+    }
+    .hall-status-box.is-won {
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.36), rgba(190, 24, 93, 0.34));
+      border-color: #fde047; color: #fff6a1;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.28);
+    }
+    .hall-status-box.is-lost {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.56), rgba(30, 10, 18, 0.86));
+      border-color: #f43f5e; color: #fecdd3;
+    }
+    .hall-pot-big {
+      font-size: clamp(1.18rem, 5.2vw, 1.48rem); color: #fff6a1;
+      text-shadow: 0 0 14px rgba(250, 204, 21, 0.72);
+      font-variant-numeric: tabular-nums;
+    }
+    .hall-btn {
+      width: 100%; padding: 11px 10px; border-radius: 12px; border: none;
+      font-weight: 900; font-size: 0.88rem; cursor: pointer;
+      transition: transform 80ms ease, filter 0.14s ease;
+    }
+    .hall-btn:active:not(:disabled) { transform: translateY(2px) scale(0.99); }
+    .hall-btn:disabled { opacity: 0.45; cursor: default; filter: grayscale(0.45); }
+    .hall-btn-primary {
+      background: linear-gradient(90deg, #dc2626, #f59e0b, #dc2626);
+      color: #fff; border: 1.5px solid #fde047;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.82);
+      box-shadow: 0 4px 0 #7f1d1d, 0 0 16px rgba(245, 158, 11, 0.35);
+    }
+    .hall-btn-half {
+      background: linear-gradient(90deg, #7e22ce, #db2777);
+      color: #fff; border: 1.5px solid #f9a8d4;
+      box-shadow: 0 3px 0 #4a044e;
+      font-size: 0.8rem; padding: 9px 10px;
+    }
+    .hall-btn-cashout {
+      background: linear-gradient(180deg, #10b981, #047857);
+      color: #ecfdf5; border: 1.5px solid #6ee7b7;
+      box-shadow: 0 3px 0 #064e3b;
+      font-size: 0.84rem; padding: 9px 10px;
+    }
+    .hall-btn-ghost {
+      background: rgba(30, 41, 59, 0.72); color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.76rem; padding: 7px 10px;
+    }
+    .hall-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+    .hall-reel-view {
+      flex: 1 1 auto; min-height: 0; display: none; flex-direction: column;
+      padding: 10px 10px calc(max(14px, env(safe-area-inset-bottom)) + 6px);
+      gap: 10px; position: relative; overflow: hidden;
+    }
+    .hall-reel-view.active { display: flex; }
+    .hall-reel-banner {
+      flex-shrink: 0; padding: 8px 10px; border-radius: 14px; text-align: center;
+      background: linear-gradient(90deg, rgba(127, 29, 29, 0.94), rgba(180, 83, 9, 0.94), rgba(127, 29, 29, 0.94));
+      border: 2px solid #fde047;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.48);
+    }
+    .hall-reel-banner.is-super3 {
+      background: linear-gradient(90deg, #b45309, #db2777, #0284c7, #b45309);
+      border-color: #fff6a1;
+      box-shadow: 0 0 26px rgba(255, 246, 161, 0.85);
+    }
+    .hall-reel-banner.is-reach {
+      background: linear-gradient(90deg, #be123c, #ea580c, #be123c);
+      box-shadow: 0 0 26px rgba(244, 63, 94, 0.88);
+    }
+    .hall-reel-banner.is-lose {
+      background: linear-gradient(90deg, #450a0a, #1e1b24, #450a0a);
+      border-color: #f43f5e;
+    }
+    .hall-reel-banner-main {
+      font-size: clamp(0.88rem, 3.9vw, 1.08rem); font-weight: 900; color: #fff6a1;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+    .hall-reel-banner-sub {
+      font-size: 0.72rem; font-weight: 800; color: #f8fafc; margin-top: 2px;
+    }
+    .hall-reel-stage {
+      flex: 1 1 auto; min-height: 0; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(16, 6, 16, 0.94), rgba(8, 4, 12, 0.96));
+      border: 2px solid rgba(253, 224, 71, 0.55);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.78), 0 0 20px rgba(190, 18, 60, 0.35);
+      overflow: hidden; padding: 8px 6px;
+    }
+    .hall-reel-stage.hall-shake { animation: meoshiZugagaShake 0.86s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hall-reels {
+      width: 100%; height: calc(var(--hall-sym-h) * 3 + 4px);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      position: relative; z-index: 1;
+    }
+    .hall-reel {
+      position: relative; height: 100%; overflow: hidden; border-radius: 10px;
+      background: rgba(9, 11, 18, 0.65);
+      border: 1.5px solid rgba(253, 224, 71, 0.42);
+      box-shadow: inset 0 12px 18px rgba(0, 0, 0, 0.58), inset 0 -12px 18px rgba(0, 0, 0, 0.58);
+    }
+    .hall-strip { display: flex; flex-direction: column; will-change: transform; }
+    .hall-symbol {
+      height: var(--hall-sym-h); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 2px;
+      font-weight: 900; font-size: 0.9rem; color: #fff;
+    }
+    .hall-symbol img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; }
+    .hall-symbol.meoshi-target-7 {
+      filter: brightness(1.18) saturate(1.22);
+      box-shadow: inset 0 0 22px rgba(255, 246, 161, 0.88);
+      outline: 2px solid rgba(253, 224, 71, 0.95);
+      z-index: 2;
+    }
+    .hall-symbol.meoshi-non-target { filter: brightness(0.54) saturate(0.72); }
+    .hall-symbol.win-glow {
+      z-index: 5;
+      outline: 3px solid #fff6a1 !important;
+      box-shadow: inset 0 0 28px rgba(255, 240, 120, 0.98), 0 0 22px rgba(250, 204, 21, 0.95) !important;
+      animation: winCellPulse 0.34s ease-in-out infinite alternate !important;
+    }
+    .hall-symbol.reach-glow {
+      z-index: 4;
+      outline: 2.5px solid #fb7185 !important;
+      box-shadow: inset 0 0 24px rgba(244, 63, 94, 0.85), 0 0 18px rgba(251, 113, 133, 0.85) !important;
+    }
+    .hall-stop-dock {
+      flex-shrink: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 2px 4px;
+    }
+    .hall-stop-btn {
+      height: 50px; border-radius: 999px;
+      border: 2px solid #fff;
+      background: radial-gradient(circle at 35% 28%, #ffffff 0%, #e2e8f0 46%, #94a3b8 88%, #475569 100%);
+      color: #0f172a; font-size: 0.92rem; font-weight: 900; letter-spacing: 0.08em;
+      cursor: pointer; box-shadow: 0 4px 0 #334155, 0 0 14px rgba(255, 255, 255, 0.45);
+      touch-action: manipulation;
+    }
+    .hall-stop-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #334155; }
+    .hall-stop-btn:disabled {
+      opacity: 0.38; cursor: default;
+      background: #1e293b; color: #64748b; border-color: rgba(148, 163, 184, 0.3);
+      box-shadow: none;
+    }
+    .hall-intro-overlay {
+      position: absolute; inset: 0; z-index: 12;
+      display: none; align-items: center; justify-content: center;
+      padding: 18px; background: rgba(6, 3, 10, 0.56);
+      backdrop-filter: blur(2px); cursor: pointer; touch-action: manipulation;
+    }
+    .hall-intro-overlay.active { display: flex; animation: meoshiIntroPop 0.24s cubic-bezier(0.18, 1.25, 0.35, 1) forwards; }
+    .hall-intro-card {
+      width: 100%; max-width: 340px; padding: 16px 14px; border-radius: 18px; text-align: center;
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.96), rgba(180, 83, 9, 0.96));
+      border: 2.5px solid #fde047;
+      box-shadow: 0 0 32px rgba(250, 204, 21, 0.85), 0 12px 26px rgba(0, 0, 0, 0.82);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .hall-intro-overlay.is-super3 .hall-intro-card {
+      background: linear-gradient(135deg, #9a3412, #be185d, #0369a1);
+      border-color: #fff6a1;
+    }
+    .hall-intro-title { font-size: 1.15rem; font-weight: 900; color: #fff6a1; }
+    .hall-intro-stake { font-size: 1.28rem; font-weight: 900; color: #fff; text-shadow: 0 0 12px rgba(253, 224, 71, 0.85); }
+    .hall-intro-koma { font-size: 0.86rem; font-weight: 900; color: #fef08a; background: rgba(0,0,0,0.35); border-radius: 10px; padding: 5px 8px; }
+    .hall-intro-hint { font-size: 0.72rem; font-weight: 800; color: rgba(248, 250, 252, 0.9); }
+    .hall-result-flash {
+      position: absolute; inset: 0; pointer-events: none; z-index: 15; opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    .hall-result-flash.show { opacity: 1; }
     .title-screen.maid-hero-title .title-gag-toast {
       position: absolute;
       bottom: calc(max(10px, env(safe-area-inset-bottom)) + 52px);
@@ -4021,7 +4370,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.88</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.89</div>
     </div>
   </div>
 
@@ -4074,15 +4423,21 @@
         <span>カフェ・キジトラー</span>
       </div>
       <div class="slot-list" id="saveSlotList"></div>
-      <div class="title-shop-wrap" id="titleShopWrap" style="display:none;">
-        <button class="title-btn shop" id="openShopBtn">🛍️ メダルショップ</button>
+      <div class="title-menu-actions" id="titleMenuActions">
+        <div class="title-shop-wrap" id="titleShopWrap" style="display:none;">
+          <button class="title-btn shop" id="openShopBtn">🛍️ メダルショップ</button>
+        </div>
+        <div class="title-hall-wrap" id="titleHallWrap">
+          <button class="title-btn hall" id="openHallBtn" type="button">🃏 目押しの館</button>
+        </div>
       </div>
       <button class="secondary-btn" id="titleImageBtn">🖼️ 画像設定・JSON・Base64保存</button>
     </div>
+    <canvas class="title-snow-canvas" id="titleSnowCanvas" aria-hidden="true"></canvas>
     <div class="title-bottom-area">
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.88</div>
+        <div class="title-version-badge" id="titleVersionBadge">r8.89</div>
       </div>
     </div>
   </section>
@@ -4342,27 +4697,84 @@
 
   <div class="modal-backdrop" id="shopModal">
     <div class="modal">
-      <div class="shop-header-bar">
-        <div class="shop-title-block">
-          <div class="shop-title-main">🛍️ メダルショップ</div>
-          <div class="shop-title-sub">所持: <span id="shopCreditVal">0</span>枚</div>
+      <div class="shop-sticky-top">
+        <div class="shop-header-bar">
+          <div class="shop-title-block">
+            <div class="shop-title-main">🛍️ メダルショップぷぺー</div>
+            <div class="shop-title-sub">所持: <span id="shopCreditVal">0</span>枚</div>
+          </div>
+          <button class="secondary-btn" id="closeShopTopBtn" style="padding:7px 12px;font-size:0.8rem;">閉じる</button>
         </div>
-        <button class="secondary-btn" id="closeShopTopBtn" style="padding:7px 12px;font-size:0.8rem;">閉じる</button>
+        <div class="shop-tabs" role="tablist">
+          <button class="shop-tab-btn active" id="shopTabBuyBtn" type="button">🛍️ ショップ</button>
+          <button class="shop-tab-btn" id="shopTabAlbumBtn" type="button">📖 アルバム (0)</button>
+        </div>
       </div>
-      <div class="shop-tabs" role="tablist">
-        <button class="shop-tab-btn active" id="shopTabBuyBtn" type="button">🛍️ ショップ</button>
-        <button class="shop-tab-btn" id="shopTabAlbumBtn" type="button">📖 アルバム (0)</button>
-      </div>
-      <div class="keeper-box" id="keeperBox">
-        <img class="keeper-avatar" id="keeperAvatar" alt="店主イラスト" style="display:none;" />
-        <div class="keeper-fallback" id="keeperFallback">🛍️<span>店主イラスト（画像設定から変更可）</span></div>
-        <div class="keeper-msg" id="keeperMsg">いらっしゃいぷぺー
+      <div class="shop-scroll-body">
+        <div class="keeper-box" id="keeperBox">
+          <img class="keeper-avatar" id="keeperAvatar" alt="店主イラスト" style="display:none;" />
+          <div class="keeper-fallback" id="keeperFallback">🛍️<span>店主イラスト（画像設定から変更可）</span></div>
+          <div class="keeper-msg" id="keeperMsg">いらっしゃいぷぺー
 メダルとイラストを交換するぷぺー！</div>
-        <div class="keeper-outfit-switch" id="keeperOutfitSwitchBar"></div>
+          <div class="keeper-outfit-switch" id="keeperOutfitSwitchBar"></div>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="closeShopBtn" style="flex:1;">閉じる</button>
+        </div>
       </div>
-      <div class="shop-grid" id="shopGrid"></div>
-      <div class="modal-actions">
-        <button class="secondary-btn" id="closeShopBtn" style="flex:1;">閉じる</button>
+    </div>
+  </div>
+
+  <div class="meoshi-hall-modal" id="meoshiHallModal" role="dialog" aria-modal="true" aria-label="目押しの館">
+    <div class="hall-shell" id="hallShell">
+      <div class="hall-topbar">
+        <div class="hall-title-wrap">
+          <div class="hall-title">🃏 目押しの館</div>
+          <span class="hall-streak-pill" id="hallStreakPill">🔥 0連勝</span>
+        </div>
+        <div class="hall-top-right">
+          <div class="hall-credit-pill">所持: <span id="hallCreditVal">0</span>枚</div>
+          <button class="hall-close-btn" id="closeHallBtn" type="button">館を出る</button>
+        </div>
+      </div>
+      <div class="hall-lobby-view" id="hallLobbyView">
+        <div class="hall-dealer-stage" id="hallDealerStage">
+          <img class="hall-dealer-img" id="hallDealerImg" alt="目押しの館 ディーラー" />
+          <div class="hall-rare-badge" id="hallRareBadge">✨ RARE DEALER ✨</div>
+          <div class="hall-dealer-overlay">
+            <div class="hall-dealer-name" id="hallDealerName">ぱるるん</div>
+            <div class="hall-dealer-speech" id="hallDealerSpeech">よし！ よく来たな！ やろーぜー！</div>
+          </div>
+        </div>
+        <div class="hall-action-deck" id="hallActionDeck"></div>
+      </div>
+      <div class="hall-reel-view" id="hallReelView">
+        <div class="hall-reel-banner" id="hallReelBanner">
+          <div class="hall-reel-banner-main" id="hallReelBannerMain">賭け金 100枚 → 200枚！</div>
+          <div class="hall-reel-banner-sub" id="hallReelBannerSub">左・中・右 どの順でもOK！</div>
+        </div>
+        <div class="hall-reel-stage" id="hallReelStage">
+          <div class="hall-reels" id="hallReels">
+            <div class="hall-reel"><div class="hall-strip" id="hallStrip0"></div></div>
+            <div class="hall-reel"><div class="hall-strip" id="hallStrip1"></div></div>
+            <div class="hall-reel"><div class="hall-strip" id="hallStrip2"></div></div>
+          </div>
+          <div class="hall-intro-overlay" id="hallIntroOverlay" role="presentation">
+            <div class="hall-intro-card">
+              <div class="hall-intro-title" id="hallIntroTitle">🃏 倍々目押し勝負！！</div>
+              <div class="hall-intro-stake" id="hallIntroStake">100枚 → 200枚！！</div>
+              <div class="hall-intro-koma" id="hallIntroKoma">7配置：左1・中1・右1</div>
+              <div class="hall-intro-hint">タップで開始（失敗で0枚没収⋯⋯）</div>
+            </div>
+          </div>
+          <div class="hall-result-flash" id="hallResultFlash"></div>
+        </div>
+        <div class="hall-stop-dock">
+          <button class="hall-stop-btn" id="hallStop0" type="button" disabled>STOP</button>
+          <button class="hall-stop-btn" id="hallStop1" type="button" disabled>STOP</button>
+          <button class="hall-stop-btn" id="hallStop2" type="button" disabled>STOP</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4536,7 +4948,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.26-r8.88";
+const APP_VERSION = "v2026.12.26-r8.89";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -6722,7 +7134,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
     function renderShopModal() {
       document.getElementById("shopCreditVal").textContent = state.credit.toLocaleString(); updateShopKeeperAvatar();
       if (shopThumbObserver) { shopThumbObserver.disconnect(); shopThumbObserver = null; }
-      const modalScroller = document.querySelector("#shopModal .modal");
+      const modalScroller = document.querySelector("#shopModal .shop-scroll-body") || document.querySelector("#shopModal .modal");
       if ("IntersectionObserver" in window) {
         shopThumbObserver = new IntersectionObserver((entries, obs) => {
           entries.forEach((ent) => {
@@ -8975,13 +9387,10 @@ const APP_VERSION = "v2026.12.26-r8.88";
       let variant = "normal2color";
       if (forcedVariant === "superW") {
         variant = "superW";
-      } else if (forcedVariant === "normal") {
-        variant = Math.random() < 0.50 ? "normal2color" : "normal1koma";
-      } else if (forcedVariant === "normal2color" || forcedVariant === "normal1koma") {
-        variant = forcedVariant;
+      } else if (forcedVariant === "normal" || forcedVariant === "normal1koma" || forcedVariant === "normal2color") {
+        variant = "normal1koma";
       } else {
-        const rv = Math.random();
-        variant = rv < 0.18 ? "superW" : (rv < 0.52 ? "normal1koma" : "normal2color");
+        variant = Math.random() < 0.18 ? "superW" : "normal1koma";
       }
       const chars = ["kijitora", "kuromitsu", "parurun"];
       const charType = (forcedCharType && BIG_TYPES[forcedCharType])
@@ -9053,7 +9462,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
       } else if (variant === "normal1koma") {
         introTitleTxt = "🎯 目押しチャレンジ！！";
         introTargetTxt = `${charLabelA}777を狙え！\n(クソデカボイス)`;
-        ruleTxt = originMode === "BIG" ? `777 or 光る${subMeta.shortLabel}揃いで+10G＆高確率（50%で1G連！）` : `777 or 光る${subMeta.shortLabel}揃いでBIG！両方なら役もゲット！`;
+        ruleTxt = originMode === "BIG" ? `777→+10G＆高確率！ ${subMeta.shortLabel}→役ゲット！両方ならWゲット！` : `777→BIG！ ${subMeta.shortLabel}→その役に当選！両方ならWゲット！`;
         bannerMainTxt = `🎯 目押しチャレンジ！！ ${charLabelA}777＆${subMeta.shortLabel}を狙え！`;
         playAimSevenAppearSound();
         triggerFlash("rgba(255, 224, 102, 0.88)");
@@ -9325,9 +9734,231 @@ const APP_VERSION = "v2026.12.26-r8.88";
         const hasSevenWin = matchedSevenOnlyLines.length >= 1;
         const hasSubWin = matchedSubLines.length >= 1 && !!subMeta;
         const hasBothSevenAndSub = hasSevenWin && hasSubWin;
+
+        // Option A: 2コマ目の役だけがビタッと揃った場合は「その役だけに当選」！
+        if (!hasSevenWin && hasSubWin) {
+          const subLine = [matchedSubLines[0].line];
+          subLine.forEach((line) => {
+            [0, 1, 2].forEach((ri) => {
+              const cell = getReelCellAt(ri, line.rows[ri]);
+              if (cell) cell.classList.add("win-glow");
+            });
+          });
+          drawWinLinesAndStars(subLine, [], { doubleW: false, useExactReelRect: true });
+          if (subSym === "reg") {
+            triggerFlash("rgba(255, 209, 102, 0.92)");
+            playBarAlignFanfare();
+            forceVibrate([120, 40, 140]);
+            updateMeoshiBanner("🎰 BAR揃い！！ BARミニゲーム突入！！ 🎰", "ビタッとナイス目押し！！3択ミニゲームへ！！", "is-reach");
+          } else if (subSym === "watermelon") {
+            triggerFlash("rgba(74, 222, 128, 0.85)");
+            playSpecialComboSound();
+            forceVibrate([90, 35, 130]);
+            updateMeoshiBanner("🍉 スイカ揃い！！ 高確率チャンス！！ 🍉", originMode === "BIG" ? "5枚＆高確率＋1ゲーム獲得！！" : "5枚＆高確率＋10ゲーム！！");
+          } else if (subSym === "bell") {
+            triggerFlash("rgba(255, 224, 102, 0.82)");
+            playPinPonSound();
+            vibrate(85);
+            updateMeoshiBanner(`🔔 ベル揃い！！ ${originMode === "BIG" ? 15 : 7}枚ゲット！！ 🔔`, "ビタッとナイス目押し！！");
+          } else if (subSym === "cherry") {
+            triggerFlash("rgba(244, 114, 182, 0.82)");
+            playPinPonSound();
+            vibrate(95);
+            updateMeoshiBanner("🍒 チェリー揃い！！ 6枚＆チャンス抽選！！ 🍒", "ビタッとナイス目押し！！");
+          } else {
+            triggerFlash("rgba(96, 165, 250, 0.78)");
+            playTone(720, 0.14, "triangle", 0.10);
+            vibrate(75);
+            updateMeoshiBanner("🔄 リプレイ揃い！！ 🔄", "ビタッとナイス目押し！！3枚ゲット！");
+          }
+          if (meoshiEndTimer) clearTimeout(meoshiEndTimer);
+          meoshiEndTimer = setTimeout(() => {
+            meoshiEndTimer = null;
+            exitMeoshiCinema();
+            if (subSym === "reg") {
+              state.payout = 0; state.bet = 0;
+              if (originMode === "NORMAL") {
+                state.regCount += 1;
+                if (state.stats) {
+                  state.stats.bonusLog.push({ type: "REG", games: state.stats.sinceBonusSpins + 1, spinAt: state.totalSpins, pay: 0 });
+                  if (state.stats.bonusLog.length > 50) state.stats.bonusLog.shift();
+                  state.stats.sinceBonusSpins = 0;
+                  pushSlumpPoint();
+                }
+              } else {
+                state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1) + 10;
+              }
+              showWinMai(0, false, originMode === "BIG" ? "🎰 BARミニゲーム & +10ゲーム！" : "🎰 BARミニゲーム！");
+              document.getElementById("winMaiPopup")?.classList.add("single-line-fit");
+              applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+              if (barMiniGameCutinTimer) { clearTimeout(barMiniGameCutinTimer); barMiniGameCutinTimer = null; }
+              if (barMiniGameStartTimer) { clearTimeout(barMiniGameStartTimer); barMiniGameStartTimer = null; }
+              barMiniGamePending = true;
+              const launchBarMini = () => {
+                barMiniGamePending = false;
+                startBarMiniGame((barMedals, correctCount) => {
+                  state.payout = barMedals;
+                  state.credit = Math.min(99999999, state.credit + barMedals);
+                  state.diffCount += barMedals;
+                  if (barMedals > state.maxWin) state.maxWin = barMedals;
+                  if (originMode === "BIG") {
+                    state.bigTotalPay += barMedals;
+                    syncBigRemainDisplay(false);
+                  }
+                  if (state.stats) {
+                    state.stats.totalPayMedals += barMedals;
+                    const lastB = state.stats.bonusLog[state.stats.bonusLog.length - 1];
+                    if (lastB && lastB.type === "REG" && lastB.pay === 0) lastB.pay = barMedals;
+                    pushSlumpPoint();
+                  }
+                  recordSpinHistory("BAR", barMedals, "bar");
+                  showWinMai(barMedals, false, originMode === "BIG" ? `🎰 BAR ${correctCount}/3 +${barMedals}枚 & +10ゲーム！` : `🎰 BAR ${correctCount}/3 +${barMedals}枚！`);
+                  document.getElementById("winMaiPopup")?.classList.add("bar-result-big");
+                  updateHUD();
+                  autoSaveActiveSlot();
+                  startPayoutTransfer(barMedals);
+                });
+              };
+              barMiniGameCutinTimer = setTimeout(() => {
+                barMiniGameCutinTimer = null;
+                hideWinMaiPopup();
+                const barCutinSrc = pickImageFromKey("cutinReg", state.images.reg || "");
+                if (barCutinSrc) {
+                  showCutin("", "cutinReg", "", 1900, false, true, true, barCutinSrc, launchBarMini);
+                } else {
+                  launchBarMini();
+                }
+              }, 650);
+              return;
+            }
+            if (subSym === "watermelon") {
+              const wmPay = 5;
+              state.payout = wmPay; state.credit = Math.min(99999999, state.credit + wmPay); state.diffCount += wmPay; state.bet = 0;
+              if (wmPay > state.maxWin) state.maxWin = wmPay;
+              if (state.stats) {
+                state.stats.totalPayMedals += wmPay;
+                state.stats.wmCount += 1;
+                if (originMode === "NORMAL") state.stats.sinceBonusSpins += 1;
+                pushSlumpPoint();
+              }
+              recordSpinHistory("🎯🍉スイカ", wmPay, "wm");
+              if (originMode === "NORMAL") {
+                const prevCz = state.czRemain || 0;
+                state.czRemain = prevCz + CZ_GAMES;
+                if (Math.random() < 0.65) stepUpNormalStage(true);
+                showWinMai(wmPay, true, prevCz > 0 ? `高確率！ ＋10ゲーム！\n（残り${state.czRemain}ゲーム！）` : "高確率！ 10ゲーム！");
+                document.getElementById("winMaiPopup")?.classList.add("notice-hold-big", "hold-until-lever");
+                applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+                startPayoutTransfer(wmPay);
+              } else {
+                state.bigTotalPay += wmPay;
+                state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1);
+                state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1;
+                syncHighProbLamp();
+                showWinMai(wmPay, true, "🍉 目押しスイカ！ 高確率＋1ゲーム！");
+                applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+                runBigFinishIfNeeded(wmPay);
+              }
+              return;
+            }
+            if (subSym === "bell") {
+              const bellPay = originMode === "BIG" ? 15 : 7;
+              state.payout = bellPay; state.credit = Math.min(99999999, state.credit + bellPay); state.diffCount += bellPay; state.bet = 0;
+              if (bellPay > state.maxWin) state.maxWin = bellPay;
+              if (state.stats) {
+                state.stats.totalPayMedals += bellPay;
+                state.stats.bellCount += 1;
+                if (originMode === "NORMAL") state.stats.sinceBonusSpins += 1;
+                pushSlumpPoint();
+              }
+              recordSpinHistory("🎯🔔ベル", bellPay, "bell");
+              if (originMode === "BIG") {
+                state.bigTotalPay += bellPay;
+                state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1);
+              }
+              showWinMai(bellPay, false, `🔔 目押しベル ${bellPay}枚！`);
+              applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+              runBigFinishIfNeeded(bellPay);
+              return;
+            }
+            if (subSym === "cherry") {
+              const chPay = 6;
+              state.payout = chPay; state.credit = Math.min(99999999, state.credit + chPay); state.diffCount += chPay; state.bet = 0;
+              if (chPay > state.maxWin) state.maxWin = chPay;
+              if (state.stats) {
+                state.stats.totalPayMedals += chPay;
+                state.stats.cherryCount += 1;
+                if (originMode === "NORMAL") state.stats.sinceBonusSpins += 1;
+                pushSlumpPoint();
+              }
+              recordSpinHistory("🎯🍒チェリー", chPay, "cherry");
+              if (originMode === "NORMAL") {
+                if (Math.random() < 0.45) stepUpNormalStage(true);
+                if (Math.random() < 0.30) {
+                  const prevCzCh = state.czRemain || 0;
+                  state.czRemain = prevCzCh + CZ_GAMES;
+                  showWinMai(chPay, true, prevCzCh > 0 ? `🍒 チェリーから\n🌟 高確率 ＋10ゲーム！（計${state.czRemain}ゲーム） 🌟` : "🍒 チェリーから\n🌟 高確率 10ゲーム！ 🌟");
+                  document.getElementById("winMaiPopup")?.classList.add("notice-hold-big", "hold-until-lever");
+                  triggerFlash("rgba(244, 114, 182, 0.72)");
+                } else if (!state.bonusStock && Math.random() < 0.12) {
+                  state.bonusStock = "BIG";
+                  state.bigType = pickRandomBigType();
+                  showHeaderSpeechBubble("⋯⋯っ！？今のチェリー、超アツいかも！？🔥", "right", true, 3200);
+                  triggerFlash("rgba(255, 209, 102, 0.85)");
+                  showWinMai(chPay, false, "🍒 目押しチェリー 6枚！");
+                } else {
+                  showWinMai(chPay, false, "🍒 目押しチェリー 6枚！");
+                }
+              } else {
+                state.bigTotalPay += chPay;
+                state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1);
+                if (Math.random() < 0.35) {
+                  state.bigRemain += 5;
+                  showWinMai(chPay, false, "🍒 目押しチェリー 6枚＆+5G！");
+                } else {
+                  showWinMai(chPay, false, "🍒 目押しチェリー 6枚！");
+                }
+              }
+              applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+              runBigFinishIfNeeded(chPay);
+              return;
+            }
+            // rep
+            const repPay = 3;
+            state.payout = repPay; state.credit = Math.min(99999999, state.credit + repPay); state.diffCount += repPay; state.bet = 3;
+            if (repPay > state.maxWin) state.maxWin = repPay;
+            if (state.stats) {
+              state.stats.totalPayMedals += repPay;
+              state.stats.repCount += 1;
+              if (originMode === "NORMAL") state.stats.sinceBonusSpins += 1;
+              pushSlumpPoint();
+            }
+            recordSpinHistory("🎯🔄リプレイ", repPay, "rep");
+            if (originMode === "NORMAL") {
+              state.repStreak = (state.repStreak || 0) + 1;
+              if (state.repStreak === 3) {
+                const prevCzRep = state.czRemain || 0;
+                state.czRemain = prevCzRep + CZ_GAMES;
+                stepUpNormalStage(true);
+                showWinMai(repPay, true, prevCzRep > 0 ? `🔄 リプレイ3連！\n🌟 高確率 ＋10ゲーム！（計${state.czRemain}ゲーム） 🌟` : "🔄 リプレイ3連！\n🌟 高確率 10ゲーム突入！ 🌟");
+                document.getElementById("winMaiPopup")?.classList.add("notice-hold-big", "hold-until-lever");
+              } else {
+                showWinMai(repPay, false, "🔄 目押しリプレイ！");
+              }
+            } else {
+              state.bigTotalPay += repPay;
+              state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1);
+              showWinMai(repPay, false, "🔄 目押しリプレイ！");
+            }
+            applyBigTheme(); updateHUD(); autoSaveActiveSlot();
+            runBigFinishIfNeeded(repPay);
+          }, 1500);
+          return;
+        }
+
         const displayLines = hasBothSevenAndSub
           ? [matchedSevenOnlyLines[0].line, matchedSubLines[0].line]
-          : (hasSevenWin ? [matchedSevenOnlyLines[0].line] : [matchedSubLines[0].line]);
+          : [matchedSevenOnlyLines[0].line];
         displayLines.forEach((line) => {
           [0, 1, 2].forEach((ri) => {
             const cell = getReelCellAt(ri, line.rows[ri]);
@@ -9347,10 +9978,8 @@ const APP_VERSION = "v2026.12.26-r8.88";
         const winPay = basePay + subBonusPay;
         const bannerWinMain = hasBothSevenAndSub
           ? `🔥 777＋${subMeta.shortLabel} Wゲット！！ 🔥`
-          : (hasSubWin
-              ? `🔥 光る${subMeta.shortLabel}揃い！！ 当たり！！ 🔥`
-              : (originMode === "NORMAL" ? "🔥 777揃い！！ BIG突入！！ 🔥" : (isSuperW ? "🔥 777揃い！！ 1G連確定！！ 🔥" : "🔥 777揃い！！ +10G＆高確率！！ 🔥")));
-        const bannerWinSub = hasSubWin
+          : (originMode === "NORMAL" ? "🔥 777揃い！！ BIG突入！！ 🔥" : (isSuperW ? "🔥 777揃い！！ 1G連確定！！ 🔥" : "🔥 777揃い！！ +10G＆高確率！！ 🔥"));
+        const bannerWinSub = hasBothSevenAndSub
           ? (originMode === "NORMAL" ? `BIG突入＆${subMeta.shortLabel}(+${subBonusPay}枚)ゲット！！` : `+10G＆高確率＆${subMeta.shortLabel}(+${subBonusPay}枚)ゲット！！`)
           : "ナイス目押し！！ズガガッ！！";
         updateMeoshiBanner(bannerWinMain, bannerWinSub, "is-reach");
@@ -9375,7 +10004,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
             }
             pushSlumpPoint();
           }
-          const winHistLabel = hasBothSevenAndSub ? `🎯777+${subMeta.shortLabel}` : (hasSubWin ? `🎯目押し${subMeta.shortLabel}` : "🎯目押し777");
+          const winHistLabel = hasBothSevenAndSub ? `🎯777+${subMeta.shortLabel}` : "🎯目押し777";
           recordSpinHistory(winHistLabel, winPay, "gold");
           if (originMode === "NORMAL") {
             state.bigType = wonCharType;
@@ -9384,14 +10013,12 @@ const APP_VERSION = "v2026.12.26-r8.88";
             state.lastResultBigCount = state.bigSessionCount;
             state.bonusStock = null; state.certainBigActive = false; state.ceilingSpins = 0;
             startBigBonus();
-            if (hasSubWin && subSym === "watermelon") {
+            if (hasBothSevenAndSub && subSym === "watermelon") {
               state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1;
               syncHighProbLamp();
             }
             applyBigTheme(); updateHUD(); autoSaveActiveSlot();
-            const normalTitle = hasBothSevenAndSub
-              ? `🔥 777＋${subMeta.shortLabel} BIG！！ 🔥`
-              : (hasSubWin ? `🔥 ${subMeta.shortLabel}揃い BIG！！ 🔥` : "");
+            const normalTitle = hasBothSevenAndSub ? `🔥 777＋${subMeta.shortLabel} BIG！！ 🔥` : "";
             scheduleBonusStartAfterSevenBanner(BIG_GAMES, normalTitle, 450);
             startPayoutTransfer(winPay);
           } else if (isSuperW) {
@@ -9414,7 +10041,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
           } else {
             state.bigTotalPay += winPay;
             state.bigRemain = Math.max(0, (Number(state.bigRemain) || 0) - 1) + 10;
-            const wmExtraBoost = (hasSubWin && subSym === "watermelon") ? 1 : 0;
+            const wmExtraBoost = (hasBothSevenAndSub && subSym === "watermelon") ? 1 : 0;
             state.bigAddBoostPending = normalizeBoostStock(state.bigAddBoostPending) + 1 + wmExtraBoost;
             syncHighProbLamp();
             const wmBoostNote = wmExtraBoost ? "＆高確率+1G" : "";
@@ -9431,22 +10058,16 @@ const APP_VERSION = "v2026.12.26-r8.88";
               const renOverlayText = nextStock === 1
                 ? (hasBothSevenAndSub
                     ? `🔥 777＋${subMeta.shortLabel}ゲット！！\n${winPay}枚＆+10G＆高確率${wmBoostNote}＆1G連確定！！ 🔥`
-                    : (hasSubWin
-                        ? `🔥 ${subMeta.shortLabel}揃い成功！！\n${winPay}枚＆+10G＆高確率${wmBoostNote}＆1G連確定！！ 🔥`
-                        : "🔥 目押し777成功！！\n+10G＆高確率＆さらに1G連確定！！ 🔥"))
+                    : "🔥 目押し777成功！！\n+10G＆高確率＆さらに1G連確定！！ 🔥")
                 : (hasBothSevenAndSub
                     ? `🔥おかわり777＋${subMeta.shortLabel}！\n${winPay}枚＆+10G${wmBoostNote}＆うわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`
-                    : (hasSubWin
-                        ? `🔥おかわり${subMeta.shortLabel}！\n${winPay}枚＆+10G${wmBoostNote}＆うわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`
-                        : `🔥おかわり777！\n+10G＆うわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`));
+                    : `🔥おかわり777！\n+10G＆うわのせ${nextStock}ゲームだー！！\n(クソデカボイス)🔥`);
               showAimSevenWinOverlay(renOverlayText, 3600);
             } else {
               applyBigTheme(); updateHUD(); autoSaveActiveSlot();
               const noRenOverlayText = hasBothSevenAndSub
                 ? `🔥 777＋${subMeta.shortLabel}ゲット！！\n${winPay}枚＆+10G＆高確率${wmBoostNote}獲得！！ 🔥`
-                : (hasSubWin
-                    ? `🔥 ${subMeta.shortLabel}揃い成功！！\n${winPay}枚＆+10G＆高確率${wmBoostNote}獲得！！ 🔥`
-                    : "🔥 目押し777成功！！\n30枚＆+10G＆高確率1G獲得！！ 🔥");
+                : "🔥 目押し777成功！！\n30枚＆+10G＆高確率1G獲得！！ 🔥";
               showAimSevenWinOverlay(noRenOverlayText, 3200);
             }
             startPayoutTransfer(winPay);
@@ -11139,7 +11760,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.88"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.89"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -11211,7 +11832,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
       const isBlockedByOverlay = () => {
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open");
       };
       const stopLaserSounds = () => {
         try { if (chargeOsc) { chargeOsc.stop(); chargeOsc.disconnect(); } } catch (_) {}
@@ -12203,6 +12824,14 @@ const APP_VERSION = "v2026.12.26-r8.88";
               c.lineWidth = 1.5; c.strokeStyle = "#ffffff"; c.stroke();
               drawTextLines(shopBtn, "#ffffff");
             }
+            const hallBtn = document.getElementById("openHallBtn");
+            if (hallBtn && hallBtn.offsetWidth > 0 && hallBtn.offsetHeight > 0) {
+              const hbr = hallBtn.getBoundingClientRect();
+              roundRectPath(c, hbr.left, hbr.top, hbr.width, hbr.height, 9);
+              c.fillStyle = "#7f1d1d"; c.fill();
+              c.lineWidth = 1.5; c.strokeStyle = "#fde047"; c.stroke();
+              drawTextLines(hallBtn, "#fde047");
+            }
             c.restore();
           }
         }
@@ -12332,7 +12961,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
       };
       const triggerShakeCrumble = () => {
         if (phoneCrumbleActive || titleSandActive || laserActivePhase !== "idle") return;
-        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open")) return;
+        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open")) return;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) {
           triggerTitleSandCrumble();
@@ -13540,6 +14169,803 @@ const APP_VERSION = "v2026.12.26-r8.88";
       chibiRunnerRaf = requestAnimationFrame(stepFrame);
     }
 
+    // =========================================================
+    // タイトル画面：ゆっくり舞う雪アニメーション（r8.89）
+    // =========================================================
+    function initTitleSnowfall() {
+      const canvas = document.getElementById("titleSnowCanvas");
+      const titleEl = document.getElementById("titleScreen");
+      if (!canvas || !titleEl) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const FLAKES = 52;
+      let W = 0, H = 0, dpr = 1;
+      let flakes = [];
+      let rafId = null;
+      let lastTs = 0;
+
+      const makeFlake = (randomY = false) => ({
+        x: Math.random() * (W || window.innerWidth || 390),
+        y: randomY ? Math.random() * (H || window.innerHeight || 844) : -12 - Math.random() * 40,
+        r: 1.2 + Math.random() * 2.8,
+        vy: 14 + Math.random() * 22,
+        vxAmp: 6 + Math.random() * 14,
+        freq: 0.35 + Math.random() * 0.65,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.42 + Math.random() * 0.50
+      });
+
+      const resize = () => {
+        const rect = titleEl.getBoundingClientRect();
+        W = Math.max(1, Math.round(rect.width || window.innerWidth || 390));
+        H = Math.max(1, Math.round(rect.height || window.innerHeight || 844));
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!flakes.length) {
+          flakes = Array.from({ length: FLAKES }, () => makeFlake(true));
+        }
+      };
+
+      const shouldRun = () => {
+        if (document.hidden) return false;
+        if (titleEl.classList.contains("hidden")) return false;
+        if (document.getElementById("meoshiHallModal")?.classList.contains("open")) return false;
+        if (document.getElementById("shopModal")?.classList.contains("open")) return false;
+        return true;
+      };
+
+      const step = (ts) => {
+        rafId = null;
+        if (!shouldRun()) return;
+        const dt = lastTs ? Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000)) : 0.016;
+        lastTs = ts;
+        const sec = ts * 0.001;
+        ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy * dt;
+          f.x += Math.sin(sec * f.freq + f.phase) * f.vxAmp * dt;
+          if (f.y > H + 10) {
+            flakes[i] = makeFlake(false);
+            continue;
+          }
+          if (f.x < -12) f.x = W + 8;
+          else if (f.x > W + 12) f.x = -8;
+          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.45);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`);
+          grad.addColorStop(1, "rgba(224, 242, 254, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(step);
+      };
+
+      const syncLoop = () => {
+        if (shouldRun()) {
+          if (!W || !H) resize();
+          if (rafId === null) {
+            lastTs = 0;
+            rafId = requestAnimationFrame(step);
+          }
+        } else if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+
+      resize();
+      window.addEventListener("resize", () => { if (shouldRun()) resize(); });
+      document.addEventListener("visibilitychange", syncLoop);
+      const obs = new MutationObserver(syncLoop);
+      obs.observe(titleEl, { attributes: true, attributeFilter: ["class"] });
+      const hallEl = document.getElementById("meoshiHallModal");
+      const shopEl = document.getElementById("shopModal");
+      if (hallEl) obs.observe(hallEl, { attributes: true, attributeFilter: ["class"] });
+      if (shopEl) obs.observe(shopEl, { attributes: true, attributeFilter: ["class"] });
+      syncLoop();
+    }
+
+    // =========================================================
+    // 目押しの館：12ディーラー・無限倍々目押しチャレンジ（r8.89）
+    // =========================================================
+    const HALL_START_BET = 100;
+    const HALL_DEALERS = {
+      kijitora: {
+        name: "きじとらー",
+        greeting: "うはははは🌟(クソデカボイス)",
+        winLine: "うはははは！すげぇぇ！！次も倍にしちゃえー！！",
+        loseLine: "あーーっ！0枚没収⋯⋯！でももう1回やるっしょ！？",
+        cashoutLine: "ナイス勝ち逃げーー！おめでとう🌟",
+        sevenSym: "big"
+      },
+      kuromitsu: {
+        name: "くろみっちゃん",
+        greeting: "ようこそ、エスポワールの館へ(しゃらーん✨)",
+        winLine: "お見事⋯⋯！さあ、さらなる深みへ進むかい？",
+        loseLine: "ざわ⋯⋯ざわ⋯⋯。残念、すべて没収だよ⋯⋯。",
+        cashoutLine: "賢明な判断だね✨ また遊びにおいで〜！",
+        sevenSym: "sevenKuromitsu"
+      },
+      parurun: {
+        name: "ぱるるん",
+        greeting: "よし！ よく来たな！ やろーぜー！",
+        winLine: "おっしゃあ！！倍だ倍！！まだ行けるよな！？",
+        loseLine: "うわあ容赦なし⋯⋯！0枚だ！リベンジするだろ！？",
+        cashoutLine: "よし、乾杯だ🍺 ちゃんと持って帰りな！",
+        sevenSym: "sevenParurun"
+      },
+      yochimori: {
+        name: "よちもり",
+        greeting: "あははは、全額ベットしかないでしょーー！！",
+        winLine: "きゃーーっ！当たったぁ！次も全額ぶっぱでしょーー！！",
+        loseLine: "ひゃっ！溶けちゃったぁ⋯⋯！もう一杯飲んでやり直そっ！",
+        cashoutLine: "え〜もう降りちゃうの〜？でも勝ちはおめでとーっ！",
+        sevenSym: null
+      },
+      yunomin: {
+        name: "ゆのみん",
+        greeting: "さあ、始めましょう",
+        winLine: "素晴らしい目押しです。次の勝負へ参りましょうか。",
+        loseLine: "お気の毒ですが、すべて没収でございます⋯⋯。",
+        cashoutLine: "お見事な引き際です。またのお越しをお待ちしております。",
+        sevenSym: null
+      }
+    };
+    const HALL_NORMAL_DEALERS = {
+      kijitora:  ["./assets/hall/kijitora_normal_1.webp"],
+      kuromitsu: ["./assets/hall/kuromitsu_normal_1.webp"],
+      parurun:   ["./assets/hall/parurun_normal_1.webp", "./assets/hall/parurun_normal_2.webp"],
+      yochimori: ["./assets/hall/yochimori_normal_1.webp", "./assets/hall/yochimori_normal_2.webp"],
+      yunomin:   ["./assets/hall/yunomin_normal_1.webp", "./assets/hall/yunomin_normal_2.webp"]
+    };
+    const HALL_RARE_DEALERS = [
+      { charId: "kijitora",  src: "./assets/hall/kijitora_rare_cat.webp",    rareTag: "🐱 RARE 猫きじとらー" },
+      { charId: "kuromitsu", src: "./assets/hall/kuromitsu_rare_bunny.webp", rareTag: "🐰 RARE バニー" },
+      { charId: "yochimori", src: "./assets/hall/yochimori_rare_bunny.webp", rareTag: "🐰 RARE バニー" },
+      { charId: "yunomin",   src: "./assets/hall/yunomin_rare_bunny.webp",   rareTag: "🐰 RARE バニー" }
+    ];
+    const HALL_CHAR_IDS = ["kijitora", "kuromitsu", "parurun", "yochimori", "yunomin"];
+
+    const hallState = {
+      open: false,
+      phase: "idle", // idle | spinning | won | lost
+      dealer: null,
+      stake: 0,
+      pot: 0,
+      streak: 0,
+      bankedThisRun: 0,
+      lastLostStake: 0,
+      targetSeven: "big",
+      sevenCounts: [1, 1, 1],
+      strips: [[], [], []],
+      positions: [0, 0, 0],
+      speed: [0, 0, 0],
+      spinning: [false, false, false],
+      stopLocked: false,
+      resultLocked: false,
+      isSuper3: false,
+      symH: 108,
+      rafId: null,
+      lastTs: 0,
+      introTimer: null,
+      unlockTimer: null,
+      endTimer: null,
+      introShownAt: 0
+    };
+
+    function pickRandomHallDealer() {
+      // 低確率レア枠（猫きじとらー1 + バニー3 = 計4枚）：合計12%
+      if (Math.random() < 0.12) {
+        const picked = HALL_RARE_DEALERS[Math.floor(Math.random() * HALL_RARE_DEALERS.length)];
+        const meta = HALL_DEALERS[picked.charId];
+        return { charId: picked.charId, name: meta.name, src: picked.src, isRare: true, rareTag: picked.rareTag, meta };
+      }
+      const charId = HALL_CHAR_IDS[Math.floor(Math.random() * HALL_CHAR_IDS.length)];
+      const pool = HALL_NORMAL_DEALERS[charId] || HALL_NORMAL_DEALERS.parurun;
+      const src = pool[Math.floor(Math.random() * pool.length)];
+      const meta = HALL_DEALERS[charId];
+      return { charId, name: meta.name, src, isRare: false, rareTag: "", meta };
+    }
+
+    function persistHallCredit() {
+      state.credit = Math.max(0, Math.min(99999999, Math.floor(state.credit || 0)));
+      state.displayedCredit = state.credit;
+      const slots = loadSaves();
+      const targetIdx = resolveShopSlotIndex(slots);
+      if (targetIdx !== null && slots[targetIdx]) {
+        slots[targetIdx] = { ...slots[targetIdx], credit: state.credit };
+        writeSaves(slots);
+        state.activeSlot = targetIdx;
+      }
+      persistBundleToStorage();
+      updateHUD();
+      renderSaveSlots();
+      syncShopButtonVisibility();
+      const cv = document.getElementById("hallCreditVal");
+      if (cv) cv.textContent = state.credit.toLocaleString();
+    }
+
+    function clearHallTimers() {
+      if (hallState.rafId !== null) { cancelAnimationFrame(hallState.rafId); hallState.rafId = null; }
+      if (hallState.introTimer) { clearTimeout(hallState.introTimer); hallState.introTimer = null; }
+      if (hallState.unlockTimer) { clearTimeout(hallState.unlockTimer); hallState.unlockTimer = null; }
+      if (hallState.endTimer) { clearTimeout(hallState.endTimer); hallState.endTimer = null; }
+    }
+
+    function measureHallSymH() {
+      const stage = document.getElementById("hallReelStage");
+      const avail = stage && stage.clientHeight > 120 ? stage.clientHeight - 24 : (window.innerHeight - 250);
+      hallState.symH = Math.max(82, Math.min(136, Math.floor(avail / 3)));
+      document.getElementById("hallShell")?.style.setProperty("--hall-sym-h", `${hallState.symH}px`);
+    }
+
+    function rollHallSevenCounts() {
+      const r = Math.random();
+      // 低確率（8%）で3リールすべて7が3コマ！
+      if (r < 0.08) return [3, 3, 3];
+      // 確率（42%）で1〜3コマ混在（最低1リールは2コマ以上）
+      if (r < 0.50) {
+        const pool = [1, 1, 2, 2, 3];
+        let arr = [pool[Math.floor(Math.random() * pool.length)], pool[Math.floor(Math.random() * pool.length)], pool[Math.floor(Math.random() * pool.length)]];
+        if (Math.max(...arr) < 2) arr[Math.floor(Math.random() * 3)] = Math.random() < 0.4 ? 3 : 2;
+        if (arr.every((v) => v === 3)) arr[Math.floor(Math.random() * 3)] = 2;
+        return arr;
+      }
+      // 基本（50%）：容赦なしの1コマ勝負
+      return [1, 1, 1];
+    }
+
+    function buildHallStrips() {
+      const allSevens = ["big", "sevenKuromitsu", "sevenParurun"];
+      const chosen = (hallState.dealer && hallState.dealer.meta && hallState.dealer.meta.sevenSym)
+        ? hallState.dealer.meta.sevenSym
+        : allSevens[Math.floor(Math.random() * allSevens.length)];
+      hallState.targetSeven = chosen;
+      hallState.sevenCounts = rollHallSevenCounts();
+      hallState.isSuper3 = hallState.sevenCounts.every((v) => v === 3);
+      const baseFillers = ["cherry", "bell", "rep", "watermelon", "sleepMiss", "reg"];
+      hallState.strips = [0, 1, 2].map((r) => {
+        const cnt = hallState.sevenCounts[r];
+        const fillLen = 16 - cnt;
+        const fillers = [];
+        for (let i = 0; i < fillLen; i++) {
+          fillers.push(baseFillers[(i + r * 2) % baseFillers.length]);
+        }
+        return [...Array(cnt).fill(chosen), ...fillers];
+      });
+
+      const makeCell = (sym) => {
+        const cell = document.createElement("div");
+        const isTarget = sym === chosen;
+        cell.className = `hall-symbol ${isTarget ? "meoshi-target-7" : "meoshi-non-target"}`;
+        const spec = getSymbolVisualSpec(sym);
+        if (spec.src) {
+          const img = document.createElement("img");
+          img.src = spec.src;
+          img.alt = spec.badge || sym;
+          img.decoding = "async";
+          cell.appendChild(img);
+        } else {
+          cell.textContent = spec.badge || sym;
+        }
+        return cell;
+      };
+
+      for (let r = 0; r < 3; r++) {
+        const stripEl = document.getElementById(`hallStrip${r}`);
+        if (!stripEl) continue;
+        stripEl.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        for (let copy = 0; copy < 3; copy++) {
+          hallState.strips[r].forEach((sym) => frag.appendChild(makeCell(sym)));
+        }
+        stripEl.appendChild(frag);
+      }
+    }
+
+    function getHallSymbolAt(r, row) {
+      const arr = hallState.strips[r];
+      const len = arr.length;
+      return arr[(Math.floor(hallState.positions[r]) + row + len) % len];
+    }
+
+    function getHallCellAt(r, row) {
+      const stripEl = document.getElementById(`hallStrip${r}`);
+      if (!stripEl) return null;
+      const len = hallState.strips[r].length;
+      const idx = len + ((Math.floor(hallState.positions[r]) + row + len) % len);
+      return stripEl.children[idx] || null;
+    }
+
+    function clearHallReelHighlights() {
+      document.querySelectorAll("#hallReels .hall-symbol.win-glow, #hallReels .hall-symbol.reach-glow").forEach((el) => {
+        el.classList.remove("win-glow", "reach-glow");
+      });
+    }
+
+    function renderHallReels() {
+      for (let r = 0; r < 3; r++) {
+        const stripEl = document.getElementById(`hallStrip${r}`);
+        const len = hallState.strips[r].length || 16;
+        if (!stripEl) continue;
+        const wrapped = ((hallState.positions[r] % len) + len) % len;
+        stripEl.style.transform = `translate3d(0, ${(-((wrapped + len) * hallState.symH)).toFixed(2)}px, 0)`;
+      }
+    }
+
+    function updateHallStopButtons() {
+      for (let r = 0; r < 3; r++) {
+        const btn = document.getElementById(`hallStop${r}`);
+        if (!btn) continue;
+        btn.disabled = !hallState.spinning[r] || hallState.stopLocked || hallState.resultLocked;
+      }
+    }
+
+    function dismissHallIntro(immediate = false) {
+      if (hallState.introTimer) { clearTimeout(hallState.introTimer); hallState.introTimer = null; }
+      document.getElementById("hallIntroOverlay")?.classList.remove("active");
+      if (immediate || hallState.phase !== "spinning") {
+        if (hallState.unlockTimer) { clearTimeout(hallState.unlockTimer); hallState.unlockTimer = null; }
+        hallState.stopLocked = false;
+        updateHallStopButtons();
+        return;
+      }
+      if (!hallState.stopLocked) return;
+      if (hallState.unlockTimer) clearTimeout(hallState.unlockTimer);
+      hallState.unlockTimer = setTimeout(() => {
+        hallState.unlockTimer = null;
+        if (hallState.phase !== "spinning") return;
+        hallState.stopLocked = false;
+        updateHallStopButtons();
+        playTone(880, 0.06, "triangle", 0.05);
+      }, 220);
+    }
+
+    function renderHallDealer(withPop = false) {
+      if (!hallState.dealer) hallState.dealer = pickRandomHallDealer();
+      const d = hallState.dealer;
+      const stage = document.getElementById("hallDealerStage");
+      const img = document.getElementById("hallDealerImg");
+      const rare = document.getElementById("hallRareBadge");
+      const nm = document.getElementById("hallDealerName");
+      const sp = document.getElementById("hallDealerSpeech");
+      if (img) {
+        img.src = d.src;
+        if (withPop) { img.classList.remove("is-pop"); void img.offsetWidth; img.classList.add("is-pop"); }
+      }
+      if (stage) {
+        stage.classList.toggle("is-rare", !!d.isRare);
+        stage.classList.toggle("is-lost", hallState.phase === "lost");
+      }
+      if (rare) {
+        rare.textContent = d.isRare ? `✨ ${d.rareTag} ✨` : "";
+        rare.classList.toggle("show", !!d.isRare);
+      }
+      if (nm) nm.textContent = d.isRare ? `${d.name}（レア衣装）` : d.name;
+      if (sp) {
+        if (hallState.phase === "won") sp.textContent = d.meta.winLine;
+        else if (hallState.phase === "lost") sp.textContent = d.meta.loseLine;
+        else sp.textContent = d.meta.greeting;
+      }
+    }
+
+    function renderHallLobby() {
+      const lobby = document.getElementById("hallLobbyView");
+      const reelV = document.getElementById("hallReelView");
+      const closeBtn = document.getElementById("closeHallBtn");
+      const streakPill = document.getElementById("hallStreakPill");
+      const deck = document.getElementById("hallActionDeck");
+      const cv = document.getElementById("hallCreditVal");
+      if (cv) cv.textContent = state.credit.toLocaleString();
+      if (lobby) lobby.style.display = "flex";
+      if (reelV) reelV.classList.remove("active");
+      if (closeBtn) closeBtn.disabled = false;
+      if (streakPill) {
+        streakPill.textContent = `🔥 ${hallState.streak}連勝！`;
+        streakPill.classList.toggle("show", hallState.streak > 0);
+      }
+      renderHallDealer(false);
+      if (!deck) return;
+      deck.innerHTML = "";
+
+      if (hallState.phase === "idle") {
+        const info = document.createElement("div");
+        info.className = "hall-status-box";
+        info.textContent = "100枚スタート → 目押し成功で2倍！\n失敗したら容赦なく0枚没収⋯⋯";
+        deck.appendChild(info);
+
+        const startBtn = document.createElement("button");
+        startBtn.type = "button";
+        startBtn.className = "hall-btn hall-btn-primary";
+        const canAfford = state.credit >= HALL_START_BET;
+        startBtn.disabled = !canAfford;
+        startBtn.textContent = canAfford ? `🔥 ${HALL_START_BET}枚で目押しチャレンジ！！` : `メダルが${HALL_START_BET}枚以上必要だよ！`;
+        startBtn.addEventListener("click", () => startHallRun());
+        deck.appendChild(startBtn);
+
+        const swapBtn = document.createElement("button");
+        swapBtn.type = "button";
+        swapBtn.className = "hall-btn hall-btn-ghost";
+        swapBtn.textContent = "🔄 別のディーラーを呼ぶ";
+        swapBtn.addEventListener("click", () => {
+          hallState.dealer = pickRandomHallDealer();
+          playTone(hallState.dealer.isRare ? 988 : 660, 0.1, "triangle", 0.08);
+          if (hallState.dealer.isRare) vibrate([50, 30, 80]);
+          renderHallDealer(true);
+        });
+        deck.appendChild(swapBtn);
+      } else if (hallState.phase === "won") {
+        const pot = hallState.pot;
+        const nextAll = pot * 2;
+        const halfBet = Math.floor(pot / 2);
+        const halfKeep = pot - halfBet;
+
+        const info = document.createElement("div");
+        info.className = "hall-status-box is-won";
+        info.innerHTML = `🏆 成功！！ ${hallState.streak}連勝中！<div class="hall-pot-big">現在の獲得：${pot.toLocaleString()}枚</div>` + (hallState.bankedThisRun > 0 ? `<div style="font-size:0.72rem;color:#6ef7c8;">（途中確保済み：+${hallState.bankedThisRun.toLocaleString()}枚）</div>` : "");
+        deck.appendChild(info);
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "hall-btn hall-btn-primary";
+        allBtn.textContent = `🔥 全額 ${pot.toLocaleString()}枚 で2倍へ！！（勝→${nextAll.toLocaleString()}枚）`;
+        allBtn.addEventListener("click", () => startHallRound(pot));
+        deck.appendChild(allBtn);
+
+        const row = document.createElement("div");
+        row.className = "hall-btn-row";
+        const halfBtn = document.createElement("button");
+        halfBtn.type = "button";
+        halfBtn.className = "hall-btn hall-btn-half";
+        halfBtn.disabled = pot < 2;
+        halfBtn.textContent = `⚖️ 半額 ${halfKeep.toLocaleString()}枚確保\n＆${halfBet.toLocaleString()}枚で続行`;
+        halfBtn.addEventListener("click", () => {
+          if (hallState.pot < 2) return;
+          state.credit += halfKeep;
+          hallState.bankedThisRun += halfKeep;
+          persistHallCredit();
+          playPinPonSound();
+          startHallRound(halfBet);
+        });
+        row.appendChild(halfBtn);
+
+        const outBtn = document.createElement("button");
+        outBtn.type = "button";
+        outBtn.className = "hall-btn hall-btn-cashout";
+        outBtn.textContent = `💰 ${pot.toLocaleString()}枚ゲット\nしてやめる`;
+        outBtn.addEventListener("click", () => cashoutHall());
+        row.appendChild(outBtn);
+        deck.appendChild(row);
+      } else if (hallState.phase === "lost") {
+        const info = document.createElement("div");
+        info.className = "hall-status-box is-lost";
+        info.textContent = `💀 目押し失敗⋯⋯ 0枚没収！！\n（-${hallState.lastLostStake.toLocaleString()}枚）` + (hallState.bankedThisRun > 0 ? `\n※途中確保分 +${hallState.bankedThisRun.toLocaleString()}枚 は無事！` : "");
+        deck.appendChild(info);
+
+        const row = document.createElement("div");
+        row.className = "hall-btn-row";
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "hall-btn hall-btn-primary";
+        retryBtn.disabled = state.credit < HALL_START_BET;
+        retryBtn.textContent = state.credit >= HALL_START_BET ? `🔥 もう1回 100枚！` : "メダル不足⋯⋯";
+        retryBtn.addEventListener("click", () => {
+          hallState.dealer = pickRandomHallDealer();
+          startHallRun();
+        });
+        row.appendChild(retryBtn);
+
+        const leaveBtn = document.createElement("button");
+        leaveBtn.type = "button";
+        leaveBtn.className = "hall-btn hall-btn-ghost";
+        leaveBtn.textContent = "🚪 館を出る";
+        leaveBtn.addEventListener("click", () => closeMeoshiHall());
+        row.appendChild(leaveBtn);
+        deck.appendChild(row);
+      }
+    }
+
+    function cashoutHall(silentClose = false) {
+      if (hallState.phase === "won" && hallState.pot > 0) {
+        const amt = hallState.pot;
+        state.credit += amt;
+        hallState.bankedThisRun += amt;
+        hallState.pot = 0;
+        hallState.streak = 0;
+        persistHallCredit();
+        if (!silentClose) {
+          playSevenAlignFanfare();
+          const sp = document.getElementById("hallDealerSpeech");
+          hallState.phase = "idle";
+          renderHallLobby();
+          if (sp && hallState.dealer) sp.textContent = `${hallState.dealer.meta.cashoutLine}\n（+${amt.toLocaleString()}枚 獲得！）`;
+          return;
+        }
+      }
+      hallState.phase = "idle";
+      hallState.pot = 0;
+      hallState.streak = 0;
+    }
+
+    function startHallRun() {
+      if (state.credit < HALL_START_BET) return;
+      state.credit -= HALL_START_BET;
+      hallState.streak = 0;
+      hallState.bankedThisRun = 0;
+      hallState.pot = 0;
+      persistHallCredit();
+      startHallRound(HALL_START_BET);
+    }
+
+    function stepHallReels(ts) {
+      hallState.rafId = null;
+      if (!hallState.open || hallState.phase !== "spinning") return;
+      const dt = hallState.lastTs ? Math.min(0.05, Math.max(0.001, (ts - hallState.lastTs) / 1000)) : 0.016;
+      hallState.lastTs = ts;
+      let anySpin = false;
+      for (let r = 0; r < 3; r++) {
+        if (!hallState.spinning[r]) continue;
+        anySpin = true;
+        const len = hallState.strips[r].length || 16;
+        // Authentic top-to-bottom forward spin matching main reels
+        hallState.positions[r] = (((hallState.positions[r] - hallState.speed[r] * dt) % len) + len) % len;
+      }
+      renderHallReels();
+      if (anySpin) hallState.rafId = requestAnimationFrame(stepHallReels);
+    }
+
+    function startHallRound(stakeAmount) {
+      clearHallTimers();
+      hallState.phase = "spinning";
+      hallState.stake = stakeAmount;
+      hallState.pot = 0;
+      hallState.stopLocked = true;
+      hallState.resultLocked = false;
+      hallState.spinning = [true, true, true];
+      hallState.speed = [14.8, 14.8, 14.8];
+      hallState.positions = [
+        (3 + Math.random() * 2.5) % 16,
+        (8 + Math.random() * 2.5) % 16,
+        (13 + Math.random() * 2.5) % 16
+      ];
+
+      const lobby = document.getElementById("hallLobbyView");
+      const reelV = document.getElementById("hallReelView");
+      const closeBtn = document.getElementById("closeHallBtn");
+      const banner = document.getElementById("hallReelBanner");
+      const bMain = document.getElementById("hallReelBannerMain");
+      const bSub = document.getElementById("hallReelBannerSub");
+      const introOv = document.getElementById("hallIntroOverlay");
+      const introTit = document.getElementById("hallIntroTitle");
+      const introStk = document.getElementById("hallIntroStake");
+      const introKm = document.getElementById("hallIntroKoma");
+      const flash = document.getElementById("hallResultFlash");
+
+      if (lobby) lobby.style.display = "none";
+      if (reelV) reelV.classList.add("active");
+      if (closeBtn) closeBtn.disabled = true;
+      if (flash) { flash.classList.remove("show"); flash.style.background = ""; }
+
+      measureHallSymH();
+      buildHallStrips();
+      clearHallReelHighlights();
+      renderHallReels();
+      updateHallStopButtons();
+
+      const komaTxt = `7配置：左${hallState.sevenCounts[0]}・中${hallState.sevenCounts[1]}・右${hallState.sevenCounts[2]}`;
+      if (banner) banner.className = `hall-reel-banner${hallState.isSuper3 ? " is-super3" : ""}`;
+      if (bMain) bMain.textContent = hallState.isSuper3
+        ? `🌈 全リール3連7大チャンス！！ ${stakeAmount.toLocaleString()} → ${(stakeAmount * 2).toLocaleString()}枚！！`
+        : `賭け金 ${stakeAmount.toLocaleString()}枚 → 成功で ${(stakeAmount * 2).toLocaleString()}枚！！`;
+      if (bSub) bSub.textContent = `${komaTxt} ／ 失敗で0枚没収`;
+
+      if (introOv) introOv.classList.toggle("is-super3", hallState.isSuper3);
+      if (introTit) introTit.textContent = hallState.isSuper3 ? "🌈 激アツ！全3コマ出現！！ 🌈" : "🃏 倍々目押し勝負！！";
+      if (introStk) introStk.textContent = `${stakeAmount.toLocaleString()}枚 → ${(stakeAmount * 2).toLocaleString()}枚！！`;
+      if (introKm) introKm.textContent = komaTxt;
+      if (introOv) {
+        introOv.classList.remove("active");
+        void introOv.offsetWidth;
+        introOv.classList.add("active");
+      }
+      hallState.introShownAt = performance.now();
+      hallState.introTimer = setTimeout(() => dismissHallIntro(false), 1600);
+
+      if (hallState.isSuper3) {
+        playKyuinSound();
+        forceVibrate([100, 40, 180]);
+      } else {
+        playAimSevenAppearSound();
+        vibrate(80);
+      }
+
+      hallState.lastTs = 0;
+      hallState.rafId = requestAnimationFrame(stepHallReels);
+    }
+
+    function stopHallReel(r) {
+      if (!hallState.open || hallState.phase !== "spinning" || hallState.stopLocked || hallState.resultLocked || !hallState.spinning[r]) return;
+      const len = hallState.strips[r].length || 16;
+      hallState.positions[r] = ((Math.floor(hallState.positions[r]) % len) + len) % len;
+      hallState.spinning[r] = false;
+      hallState.speed[r] = 0;
+      renderHallReels();
+      playPlasticClick(r);
+
+      let hitCnt = 0;
+      for (let row = 0; row < 3; row++) {
+        if (getHallSymbolAt(r, row) === hallState.targetSeven) {
+          hitCnt++;
+          getHallCellAt(r, row)?.classList.add("win-glow");
+        }
+      }
+      if (hitCnt > 0) {
+        playTone(784 + hitCnt * 90, 0.12, "triangle", 0.09);
+        vibrate(55);
+      } else {
+        playTone(165, 0.12, "triangle", 0.08);
+        vibrate(25);
+      }
+
+      updateHallStopButtons();
+      const stopped = [0, 1, 2].filter((idx) => !hallState.spinning[idx]);
+      if (stopped.length === 2) {
+        let reachLines = 0;
+        PAYLINES.forEach((line) => {
+          const s0 = getHallSymbolAt(stopped[0], line.rows[stopped[0]]);
+          const s1 = getHallSymbolAt(stopped[1], line.rows[stopped[1]]);
+          if (s0 === hallState.targetSeven && s1 === hallState.targetSeven) {
+            reachLines++;
+            getHallCellAt(stopped[0], line.rows[stopped[0]])?.classList.add("reach-glow");
+            getHallCellAt(stopped[1], line.rows[stopped[1]])?.classList.add("reach-glow");
+          }
+        });
+        if (reachLines > 0) {
+          playSevenReachShakiinSound();
+          forceVibrate([95, 35, 130]);
+          const banner = document.getElementById("hallReelBanner");
+          const bMain = document.getElementById("hallReelBannerMain");
+          if (banner) banner.className = "hall-reel-banner is-reach";
+          if (bMain) bMain.textContent = `⚡ リーチ！！ 決めれば ${(hallState.stake * 2).toLocaleString()}枚！！ ⚡`;
+        }
+      }
+
+      if (!hallState.spinning.some(Boolean)) {
+        hallState.resultLocked = true;
+        if (hallState.rafId !== null) { cancelAnimationFrame(hallState.rafId); hallState.rafId = null; }
+        finishHallRound();
+      }
+    }
+
+    function finishHallRound() {
+      const wonLines = [];
+      PAYLINES.forEach((line) => {
+        const s0 = getHallSymbolAt(0, line.rows[0]);
+        const s1 = getHallSymbolAt(1, line.rows[1]);
+        const s2 = getHallSymbolAt(2, line.rows[2]);
+        if (s0 === hallState.targetSeven && s1 === hallState.targetSeven && s2 === hallState.targetSeven) {
+          wonLines.push(line);
+        }
+      });
+      const stage = document.getElementById("hallReelStage");
+      const banner = document.getElementById("hallReelBanner");
+      const bMain = document.getElementById("hallReelBannerMain");
+      const bSub = document.getElementById("hallReelBannerSub");
+      const flash = document.getElementById("hallResultFlash");
+
+      if (wonLines.length > 0) {
+        clearHallReelHighlights();
+        wonLines.forEach((line) => {
+          [0, 1, 2].forEach((ri) => getHallCellAt(ri, line.rows[ri])?.classList.add("win-glow"));
+        });
+        if (stage) { stage.classList.remove("hall-shake"); void stage.offsetWidth; stage.classList.add("hall-shake"); }
+        if (flash) {
+          flash.style.background = "radial-gradient(circle, rgba(255,246,161,0.75), rgba(245,158,11,0.35) 60%, transparent)";
+          flash.classList.add("show");
+          setTimeout(() => flash.classList.remove("show"), 320);
+        }
+        playMeoshiZugagaSound();
+        playSevenAlignFanfare();
+        forceVibrate([140, 40, 200, 40, 260]);
+        hallState.pot = hallState.stake * 2;
+        hallState.streak += 1;
+        if (banner) banner.className = "hall-reel-banner is-super3";
+        if (bMain) bMain.textContent = `👑 目押し成功！！ ${hallState.pot.toLocaleString()}枚 獲得！！ 👑`;
+        if (bSub) bSub.textContent = `${hallState.streak}連勝！！ 次で2倍にするか、受け取って帰るか選べ！`;
+        hallState.endTimer = setTimeout(() => {
+          hallState.endTimer = null;
+          hallState.phase = "won";
+          renderHallLobby();
+        }, 1450);
+      } else {
+        if (flash) {
+          flash.style.background = "radial-gradient(circle, rgba(220,38,38,0.68), rgba(69,10,10,0.65) 70%, rgba(0,0,0,0.4))";
+          flash.classList.add("show");
+          setTimeout(() => flash.classList.remove("show"), 380);
+        }
+        playTone(115, 0.36, "sawtooth", 0.14);
+        setTimeout(() => playTone(82, 0.45, "triangle", 0.14), 120);
+        forceVibrate([120, 40, 220]);
+        hallState.lastLostStake = hallState.stake;
+        hallState.pot = 0;
+        hallState.streak = 0;
+        if (banner) banner.className = "hall-reel-banner is-lose";
+        if (bMain) bMain.textContent = "💀 目押し失敗⋯⋯ 0枚没収！！ 💀";
+        if (bSub) bSub.textContent = `容赦なく -${hallState.lastLostStake.toLocaleString()}枚⋯⋯`;
+        hallState.endTimer = setTimeout(() => {
+          hallState.endTimer = null;
+          hallState.phase = "lost";
+          renderHallLobby();
+        }, 1400);
+      }
+    }
+
+    function openMeoshiHall() {
+      syncCreditForTitleShop();
+      clearHallTimers();
+      hallState.open = true;
+      hallState.phase = "idle";
+      hallState.stake = 0;
+      hallState.pot = 0;
+      hallState.streak = 0;
+      hallState.bankedThisRun = 0;
+      hallState.lastLostStake = 0;
+      hallState.dealer = pickRandomHallDealer();
+      document.getElementById("meoshiHallModal")?.classList.add("open");
+      if (hallState.dealer.isRare) {
+        playKyuinSound();
+        forceVibrate([60, 35, 110]);
+      } else {
+        playTone(520, 0.12, "triangle", 0.08);
+      }
+      renderHallLobby();
+    }
+
+    function closeMeoshiHall() {
+      if (hallState.phase === "spinning") return;
+      if (hallState.phase === "won" && hallState.pot > 0) {
+        cashoutHall(true);
+      }
+      clearHallTimers();
+      hallState.open = false;
+      hallState.phase = "idle";
+      document.getElementById("meoshiHallModal")?.classList.remove("open");
+    }
+
+    function bindMeoshiHallEvents() {
+      document.getElementById("openHallBtn")?.addEventListener("click", openMeoshiHall);
+      document.getElementById("closeHallBtn")?.addEventListener("click", closeMeoshiHall);
+      document.getElementById("hallIntroOverlay")?.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (performance.now() - hallState.introShownAt < 350) return;
+        dismissHallIntro(false);
+      });
+      [0, 1, 2].forEach((r) => {
+        const btn = document.getElementById(`hallStop${r}`);
+        if (!btn) return;
+        btn.addEventListener("pointerdown", (e) => {
+          if (hallState.phase !== "spinning") return;
+          e.preventDefault();
+          stopHallReel(r);
+        });
+        btn.addEventListener("click", (e) => {
+          if (e.detail === 0 && hallState.phase === "spinning") stopHallReel(r);
+        });
+      });
+      window.addEventListener("resize", () => {
+        if (hallState.open && hallState.phase === "spinning") {
+          measureHallSymH();
+          renderHallReels();
+        }
+      });
+    }
+
     function bindEvents() {
       document.getElementById("betBtn").addEventListener("click", () => {
         if (laserLongPressConsumed) { laserLongPressConsumed = false; return; }
@@ -13548,6 +14974,8 @@ const APP_VERSION = "v2026.12.26-r8.88";
       bindMaxBetLaser();
       bindPhoneShakeCrumble();
       bindTitleMenuRubStretch();
+      initTitleSnowfall();
+      bindMeoshiHallEvents();
       bindSecretDebugPerimeterGesture();
       initDebugPinAndDrag();
       bindLeverLongPress();
@@ -14289,7 +15717,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
       document.getElementById("importJsonInput").addEventListener("change", (e) => { importJsonBundleFile(e.target.files?.[0]); e.target.value = ""; });
       document.getElementById("exportHtmlBtn").addEventListener("click", () => {
         const clone = document.documentElement.cloneNode(true);
-        ["modalBackdrop", "cropModalBackdrop", "shopModal", "shopConfirmModal", "shopNoticeModal", "deleteConfirmModal", "exitTitleModal", "resultScreen", "shopViewer", "barMinigameModal", "gameLoupe", "debugPinModal", "diffHistoryRail", "dataCounterScreen", "imgPreviewLightbox"].forEach((id) => {
+        ["modalBackdrop", "cropModalBackdrop", "shopModal", "meoshiHallModal", "shopConfirmModal", "shopNoticeModal", "deleteConfirmModal", "exitTitleModal", "resultScreen", "shopViewer", "barMinigameModal", "gameLoupe", "debugPinModal", "diffHistoryRail", "dataCounterScreen", "imgPreviewLightbox"].forEach((id) => {
           clone.querySelector(`#${id}`)?.classList.remove("open");
         });
         clone.querySelector("#titleScreen")?.classList.remove("hidden");
@@ -14332,7 +15760,7 @@ const APP_VERSION = "v2026.12.26-r8.88";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.88"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.89"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
