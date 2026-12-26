@@ -4370,7 +4370,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.89</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.90</div>
     </div>
   </div>
 
@@ -4437,7 +4437,7 @@
     <div class="title-bottom-area">
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.89</div>
+        <div class="title-version-badge" id="titleVersionBadge">r8.90</div>
       </div>
     </div>
   </section>
@@ -4948,7 +4948,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.26-r8.89";
+const APP_VERSION = "v2026.12.26-r8.90";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -11760,7 +11760,7 @@ const APP_VERSION = "v2026.12.26-r8.89";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.89"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.90"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -14359,8 +14359,8 @@ const APP_VERSION = "v2026.12.26-r8.89";
     };
 
     function pickRandomHallDealer() {
-      // 低確率レア枠（猫きじとらー1 + バニー3 = 計4枚）：合計12%
-      if (Math.random() < 0.12) {
+      // 低確率レア枠（猫きじとらー1 + バニー3 = 計4枚）：合計1%
+      if (Math.random() < 0.01) {
         const picked = HALL_RARE_DEALERS[Math.floor(Math.random() * HALL_RARE_DEALERS.length)];
         const meta = HALL_DEALERS[picked.charId];
         return { charId: picked.charId, name: meta.name, src: picked.src, isRare: true, rareTag: picked.rareTag, meta };
@@ -15760,7 +15760,7 @@ const APP_VERSION = "v2026.12.26-r8.89";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.89"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.90"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
