@@ -3606,6 +3606,27 @@
     .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .shop-item { background: #0c101b; border: 1px solid rgba(255,209,102,0.35); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
     .shop-item.album-card { border-color: rgba(110, 247, 200, 0.5); cursor: pointer; }
+    .shop-item.hall-dealer-card {
+      border: 1.5px solid #fde047;
+      background: linear-gradient(160deg, rgba(69, 10, 10, 0.94), rgba(15, 18, 34, 0.96));
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
+    }
+    .shop-item.hall-dealer-card.is-rare {
+      border-color: #f472b6;
+      box-shadow: 0 0 16px rgba(244, 114, 182, 0.35);
+    }
+    .shop-item.hall-dealer-card .shop-thumb-wrap,
+    .shop-item.hall-dealer-card .shop-thumb-wrap img { aspect-ratio: 3 / 4; object-position: center 14%; }
+    .shop-hall-badge {
+      align-self: flex-start;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 0.65rem; font-weight: 900;
+      color: #451a03;
+      background: linear-gradient(90deg, #fde047, #f59e0b);
+    }
+    .shop-hall-badge.is-rare {
+      background: linear-gradient(90deg, #fde047, #f9a8d4, #fde047);
+    }
     .shop-item.outfit-card {
       background: linear-gradient(160deg, rgba(42, 16, 46, 0.96), rgba(14, 18, 34, 0.96));
       border: 1.5px solid rgba(244, 114, 182, 0.72);
@@ -3930,9 +3951,10 @@
     .hall-lobby-view {
       flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
     }
+    #hallShell.is-spinning .hall-topbar { display: none; }
     .hall-dealer-stage {
       position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
-      overflow: hidden; background: #0b040a;
+      overflow: hidden; background: #0b040a; cursor: pointer;
     }
     .hall-dealer-stage.is-rare {
       box-shadow: inset 0 0 0 3px #fde047, inset 0 0 36px rgba(244, 114, 182, 0.52);
@@ -3971,6 +3993,31 @@
       background: linear-gradient(90deg, rgba(159, 18, 57, 0.92), rgba(180, 83, 9, 0.92));
       border: 1px solid rgba(253, 224, 71, 0.72);
     }
+    .hall-win-floating {
+      display: none;
+      padding: 7px 12px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.90), rgba(180, 83, 9, 0.90));
+      border: 1.5px solid #fde047;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.55), 0 4px 14px rgba(0, 0, 0, 0.72);
+      text-align: center; margin-bottom: 4px;
+      font-weight: 900; font-size: 0.84rem; color: #fde68a; line-height: 1.3;
+    }
+    .hall-win-floating.show {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .hall-win-unlock-pill {
+      padding: 2px 9px; border-radius: 999px;
+      background: linear-gradient(90deg, #fde047, #f9a8d4, #fde047);
+      color: #451a03; font-size: 0.72rem; font-weight: 900; margin-top: 2px;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.75);
+    }
+    .hall-dealer-tap-hint {
+      position: absolute; top: 8px; right: 10px; z-index: 4;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(9, 11, 18, 0.56); color: rgba(255, 246, 161, 0.92);
+      font-size: 0.64rem; font-weight: 800; pointer-events: none;
+      border: 1px solid rgba(253, 224, 71, 0.35);
+    }
     .hall-dealer-speech {
       background: rgba(15, 10, 22, 0.88);
       border: 1.5px solid rgba(253, 224, 71, 0.68);
@@ -3980,6 +4027,27 @@
       color: #fff8e7; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       white-space: pre-line;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+    .hall-dealer-speech.is-spooky {
+      border-color: rgba(192, 132, 252, 0.82);
+      background: rgba(10, 4, 18, 0.94);
+      color: #f3e8ff;
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.45), 0 6px 18px rgba(0, 0, 0, 0.75);
+    }
+    .hall-dealer-lightbox {
+      position: fixed; inset: 0; z-index: 152;
+      background: rgba(0, 0, 0, 0.95);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; padding: 12px; cursor: pointer;
+    }
+    .hall-dealer-lightbox.open { display: flex; }
+    .hall-dealer-lightbox img {
+      max-width: 100%; max-height: 90dvh; object-fit: contain;
+      border-radius: 12px; border: 1.5px solid rgba(253, 224, 71, 0.65);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.28);
+    }
+    .hall-dealer-lightbox-hint {
+      font-size: 0.78rem; font-weight: 800; color: rgba(248, 250, 252, 0.82);
     }
 
     .hall-action-deck {
@@ -4044,8 +4112,7 @@
 
     .hall-reel-view {
       flex: 1 1 auto; min-height: 0; display: none; flex-direction: column;
-      padding: 10px 10px calc(max(14px, env(safe-area-inset-bottom)) + 6px);
-      gap: 10px; position: relative; overflow: hidden;
+      padding: 0; gap: 0; position: relative; overflow: hidden;
     }
     .hall-reel-view.active { display: flex; }
     .hall-reel-banner {
@@ -4077,16 +4144,15 @@
     .hall-reel-stage {
       flex: 1 1 auto; min-height: 0; position: relative;
       display: flex; align-items: center; justify-content: center;
-      border-radius: 16px;
-      background: linear-gradient(180deg, rgba(16, 6, 16, 0.94), rgba(8, 4, 12, 0.96));
-      border: 2px solid rgba(253, 224, 71, 0.55);
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.78), 0 0 20px rgba(190, 18, 60, 0.35);
-      overflow: hidden; padding: 8px 6px;
+      border-radius: 0; border: none;
+      background: radial-gradient(circle at 50% 48%, rgba(253, 224, 71, 0.20), rgba(15, 10, 24, 0.92) 78%);
+      box-shadow: 0 0 0 4px #fde047, inset 0 0 60px rgba(250, 204, 21, 0.35);
+      overflow: hidden; padding: 14px 8px 92px;
     }
     .hall-reel-stage.hall-shake { animation: meoshiZugagaShake 0.86s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .hall-reels {
       width: 100%; height: calc(var(--hall-sym-h) * 3 + 4px);
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
       position: relative; z-index: 1;
     }
     .hall-reel {
@@ -4122,7 +4188,8 @@
       box-shadow: inset 0 0 24px rgba(244, 63, 94, 0.85), 0 0 18px rgba(251, 113, 133, 0.85) !important;
     }
     .hall-stop-dock {
-      flex-shrink: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 2px 4px;
+      position: absolute; left: 0; right: 0; bottom: 18px; z-index: 10;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 14px;
     }
     .hall-stop-btn {
       height: 50px; border-radius: 999px;
@@ -4370,7 +4437,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.90</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.91</div>
     </div>
   </div>
 
@@ -4437,7 +4504,7 @@
     <div class="title-bottom-area">
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.90</div>
+        <div class="title-version-badge" id="titleVersionBadge">r8.91</div>
       </div>
     </div>
   </section>
@@ -4739,10 +4806,12 @@
         </div>
       </div>
       <div class="hall-lobby-view" id="hallLobbyView">
-        <div class="hall-dealer-stage" id="hallDealerStage">
+        <div class="hall-dealer-stage" id="hallDealerStage" title="タップでイラストを拡大表示">
           <img class="hall-dealer-img" id="hallDealerImg" alt="目押しの館 ディーラー" />
           <div class="hall-rare-badge" id="hallRareBadge">✨ RARE DEALER ✨</div>
+          <div class="hall-dealer-tap-hint">タップで拡大</div>
           <div class="hall-dealer-overlay">
+            <div class="hall-win-floating" id="hallWinFloating"></div>
             <div class="hall-dealer-name" id="hallDealerName">ぱるるん</div>
             <div class="hall-dealer-speech" id="hallDealerSpeech">よし！ よく来たな！ やろーぜー！</div>
           </div>
@@ -4750,10 +4819,6 @@
         <div class="hall-action-deck" id="hallActionDeck"></div>
       </div>
       <div class="hall-reel-view" id="hallReelView">
-        <div class="hall-reel-banner" id="hallReelBanner">
-          <div class="hall-reel-banner-main" id="hallReelBannerMain">賭け金 100枚 → 200枚！</div>
-          <div class="hall-reel-banner-sub" id="hallReelBannerSub">左・中・右 どの順でもOK！</div>
-        </div>
         <div class="hall-reel-stage" id="hallReelStage">
           <div class="hall-reels" id="hallReels">
             <div class="hall-reel"><div class="hall-strip" id="hallStrip0"></div></div>
@@ -4765,7 +4830,7 @@
               <div class="hall-intro-title" id="hallIntroTitle">🃏 倍々目押し勝負！！</div>
               <div class="hall-intro-stake" id="hallIntroStake">100枚 → 200枚！！</div>
               <div class="hall-intro-koma" id="hallIntroKoma">7配置：左1・中1・右1</div>
-              <div class="hall-intro-hint">タップで開始（失敗で0枚没収⋯⋯）</div>
+              <div class="hall-intro-hint">タップで開始（失敗で全額没収⋯⋯）</div>
             </div>
           </div>
           <div class="hall-result-flash" id="hallResultFlash"></div>
@@ -4777,6 +4842,10 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="hall-dealer-lightbox" id="hallDealerLightbox" role="dialog" aria-modal="true" aria-label="ディーラーイラスト拡大">
+    <img id="hallDealerLightboxImg" alt="ディーラーイラスト拡大" />
+    <div class="hall-dealer-lightbox-hint">タップで閉じる</div>
   </div>
 
   <div class="modal-backdrop" id="shopConfirmModal" style="z-index: 145;">
@@ -4948,7 +5017,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.26-r8.90";
+const APP_VERSION = "v2026.12.26-r8.91";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -5254,7 +5323,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
       spinning: [false, false, false], positions: [0, 0, 0], speed: [0, 0, 0], targetSpeed: [0, 0, 0],
       launchOffset: [0, 0, 0], reelDelayUntil: [0, 0, 0], reelLaunchStartAt: [0, 0, 0],
       currentFlag: "MISS", bonusStock: null, resultIndex: 0, lastResultPay: 0,
-      ownedShopIds: [], ownedKeeperOutfits: [], activeKeeperOutfit: "", shopCatalog: [], shopOutfitCatalog: [], pickedShopItems: [], currentViewer: null, pendingBuyItem: null,
+      ownedShopIds: [], unlockedHallShopIds: [], ownedKeeperOutfits: [], activeKeeperOutfit: "", shopCatalog: [], shopOutfitCatalog: [], pickedShopItems: [], currentViewer: null, pendingBuyItem: null,
       panelBgBrightness: 100,
       shopTab: "buy", shopViewerList: [], shopViewerIdx: 0,
       blackoutStepPlan: 0, blackoutStepDone: 0,
@@ -6671,7 +6740,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
           activeSlot: state.activeSlot, soundOn: state.soundOn, vibeOn: state.vibeOn,
           bigType: state.bigType, mode: state.mode, bigRemain: state.bigRemain, bigTotalPay: state.bigTotalPay,
           czRemain: state.czRemain, ceilingSpins: state.ceilingSpins, bigAddBoostPending: normalizeBoostStock(state.bigAddBoostPending), bigAddBoostActive: state.bigAddBoostActive,
-          bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, panelBgBrightness: state.panelBgBrightness, bigNumStyle: state.bigNumStyle, regNumStyle: state.regNumStyle, lifetimeSpins: state.lifetimeSpins, ownedShopIds: state.ownedShopIds, ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit
+          bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, panelBgBrightness: state.panelBgBrightness, bigNumStyle: state.bigNumStyle, regNumStyle: state.regNumStyle, lifetimeSpins: state.lifetimeSpins, ownedShopIds: state.ownedShopIds, unlockedHallShopIds: state.unlockedHallShopIds, ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit
         },
         images: nonEmptyImages
       };
@@ -6718,7 +6787,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
     }
 
     function restoreBundleFromStorage() { try { const raw = JSON.parse(localStorage.getItem(PREF_KEY) || "null"); if (!raw) return; if (raw.images) state.images = normalizeImagesObject(raw.images); if (raw.settings) applySettingsBundle(raw.settings); } catch (_) {} }
-    function applySettingsBundle(s) { if (typeof s.activeSlot === "number") state.activeSlot = (s.activeSlot === 1 ? 1 : 0); if (typeof s.soundOn === "boolean") state.soundOn = s.soundOn; if (typeof s.vibeOn === "boolean") state.vibeOn = s.vibeOn; if (s.bigType && BIG_TYPES[s.bigType]) state.bigType = s.bigType; if (s.mode === "BIG" || s.mode === "NORMAL") state.mode = s.mode; if (typeof s.bigRemain === "number") { state.bigRemain = s.bigRemain; state.displayedBigRemain = s.bigRemain; } if (typeof s.bigTotalPay === "number") state.bigTotalPay = s.bigTotalPay; if (typeof s.czRemain === "number") state.czRemain = s.czRemain; if (typeof s.ceilingSpins === "number") state.ceilingSpins = s.ceilingSpins; state.bigAddBoostPending = normalizeBoostStock(s.bigAddBoostPending); state.bigAddBoostActive = !!s.bigAddBoostActive; state.bonusStock = s.bonusStock || null; state.oneGameRenStock = normalizeRenStockCount(s.oneGameRenStock); state.oneGameRenBigType = (s.oneGameRenBigType && BIG_TYPES[s.oneGameRenBigType]) ? s.oneGameRenBigType : null; state.oneGameRenQueue = Array.isArray(s.oneGameRenQueue) ? s.oneGameRenQueue.filter((t) => BIG_TYPES[t]) : []; while (state.oneGameRenQueue.length < state.oneGameRenStock) state.oneGameRenQueue.push(state.oneGameRenBigType || state.bigType); state.renChainActive = !!s.renChainActive; if (typeof s.pendingGoldRedBlueTicket === "boolean") state.pendingGoldRedBlueTicket = s.pendingGoldRedBlueTicket; if (typeof s.normalStage === "string" && STAGE_META[s.normalStage]) state.normalStage = s.normalStage; if (typeof s.bigNumStyle === "number") state.bigNumStyle = s.bigNumStyle; if (typeof s.regNumStyle === "number") state.regNumStyle = s.regNumStyle; if (typeof s.lifetimeSpins === "number" && s.lifetimeSpins > state.lifetimeSpins) saveLifetimeSpins(s.lifetimeSpins); if (typeof s.panelBgBrightness === "number" && Number.isFinite(s.panelBgBrightness)) state.panelBgBrightness = Math.max(30, Math.min(200, Math.round(s.panelBgBrightness))); if (Array.isArray(s.ownedShopIds)) state.ownedShopIds = s.ownedShopIds; if (Array.isArray(s.ownedKeeperOutfits)) state.ownedKeeperOutfits = s.ownedKeeperOutfits; if (typeof s.activeKeeperOutfit === "string") state.activeKeeperOutfit = s.activeKeeperOutfit; applyPanelBgBrightness(state.panelBgBrightness); document.getElementById("soundBtn").textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; document.getElementById("vibeBtn").textContent = state.vibeOn ? "📳 バイブ: ON" : "📴 バイブ: OFF"; }
+    function applySettingsBundle(s) { if (typeof s.activeSlot === "number") state.activeSlot = (s.activeSlot === 1 ? 1 : 0); if (typeof s.soundOn === "boolean") state.soundOn = s.soundOn; if (typeof s.vibeOn === "boolean") state.vibeOn = s.vibeOn; if (s.bigType && BIG_TYPES[s.bigType]) state.bigType = s.bigType; if (s.mode === "BIG" || s.mode === "NORMAL") state.mode = s.mode; if (typeof s.bigRemain === "number") { state.bigRemain = s.bigRemain; state.displayedBigRemain = s.bigRemain; } if (typeof s.bigTotalPay === "number") state.bigTotalPay = s.bigTotalPay; if (typeof s.czRemain === "number") state.czRemain = s.czRemain; if (typeof s.ceilingSpins === "number") state.ceilingSpins = s.ceilingSpins; state.bigAddBoostPending = normalizeBoostStock(s.bigAddBoostPending); state.bigAddBoostActive = !!s.bigAddBoostActive; state.bonusStock = s.bonusStock || null; state.oneGameRenStock = normalizeRenStockCount(s.oneGameRenStock); state.oneGameRenBigType = (s.oneGameRenBigType && BIG_TYPES[s.oneGameRenBigType]) ? s.oneGameRenBigType : null; state.oneGameRenQueue = Array.isArray(s.oneGameRenQueue) ? s.oneGameRenQueue.filter((t) => BIG_TYPES[t]) : []; while (state.oneGameRenQueue.length < state.oneGameRenStock) state.oneGameRenQueue.push(state.oneGameRenBigType || state.bigType); state.renChainActive = !!s.renChainActive; if (typeof s.pendingGoldRedBlueTicket === "boolean") state.pendingGoldRedBlueTicket = s.pendingGoldRedBlueTicket; if (typeof s.normalStage === "string" && STAGE_META[s.normalStage]) state.normalStage = s.normalStage; if (typeof s.bigNumStyle === "number") state.bigNumStyle = s.bigNumStyle; if (typeof s.regNumStyle === "number") state.regNumStyle = s.regNumStyle; if (typeof s.lifetimeSpins === "number" && s.lifetimeSpins > state.lifetimeSpins) saveLifetimeSpins(s.lifetimeSpins); if (typeof s.panelBgBrightness === "number" && Number.isFinite(s.panelBgBrightness)) state.panelBgBrightness = Math.max(30, Math.min(200, Math.round(s.panelBgBrightness))); if (Array.isArray(s.ownedShopIds)) state.ownedShopIds = s.ownedShopIds; if (Array.isArray(s.unlockedHallShopIds)) state.unlockedHallShopIds = Array.from(new Set([...(state.unlockedHallShopIds || []), ...s.unlockedHallShopIds])); if (Array.isArray(s.ownedKeeperOutfits)) state.ownedKeeperOutfits = s.ownedKeeperOutfits; if (typeof s.activeKeeperOutfit === "string") state.activeKeeperOutfit = s.activeKeeperOutfit; applyPanelBgBrightness(state.panelBgBrightness); document.getElementById("soundBtn").textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; document.getElementById("vibeBtn").textContent = state.vibeOn ? "📳 バイブ: ON" : "📴 バイブ: OFF"; }
     function exportJsonBundle() { persistBundleToStorage(); const blob = new Blob([JSON.stringify({ ...buildConfigBundle(true), images: normalizeImagesObject(state.images) }, null, 2)], { type: "application/json;charset=utf-8" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `きじすろ_${APP_VERSION}_images_settings.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     function importJsonBundleFile(file) { if (!file) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(String(r.result || "")); if (d.images) state.images = normalizeImagesObject(d.images); if (d.settings) applySettingsBundle(d.settings); persistBundleToStorage(true); buildStrips(); renderModalSlots(); renderSaveSlots(); updateHUD(); alert("読み込んだよ！"); } catch (_) { alert("読み込み失敗"); } }; r.readAsText(file); }
 
@@ -6830,7 +6899,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
     function saveToSlot(slotIdx, silent = false) {
       const idx = slotIdx === 1 ? 1 : 0;
       const slots = loadSaves();
-      slots[idx] = { savedAt: new Date().toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }), savedTs: Date.now(), credit: state.credit, totalSpins: state.totalSpins, bigCount: state.bigCount, bigSessionCount: state.bigSessionCount, regCount: state.regCount, oneGameRenCount: state.oneGameRenCount, maxWin: state.maxWin, diffCount: state.diffCount, mode: state.mode, bigType: state.bigType, bigRemain: state.bigRemain, bigTotalPay: state.bigTotalPay, czRemain: state.czRemain, ceilingSpins: state.ceilingSpins, bigAddBoostPending: normalizeBoostStock(state.bigAddBoostPending), bigAddBoostActive: state.bigAddBoostActive, bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, ownedShopIds: state.ownedShopIds, ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit, spinHistory: (state.spinHistory || []).slice(0, 60), stats: state.stats };
+      slots[idx] = { savedAt: new Date().toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }), savedTs: Date.now(), credit: state.credit, totalSpins: state.totalSpins, bigCount: state.bigCount, bigSessionCount: state.bigSessionCount, regCount: state.regCount, oneGameRenCount: state.oneGameRenCount, maxWin: state.maxWin, diffCount: state.diffCount, mode: state.mode, bigType: state.bigType, bigRemain: state.bigRemain, bigTotalPay: state.bigTotalPay, czRemain: state.czRemain, ceilingSpins: state.ceilingSpins, bigAddBoostPending: normalizeBoostStock(state.bigAddBoostPending), bigAddBoostActive: state.bigAddBoostActive, bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, ownedShopIds: state.ownedShopIds, unlockedHallShopIds: (state.unlockedHallShopIds || []).slice(), ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit, spinHistory: (state.spinHistory || []).slice(0, 60), stats: state.stats };
       const ok = writeSaves(slots);
       state.activeSlot = idx;
       try { localStorage.setItem(LAST_SLOT_KEY, String(idx)); } catch (_) {}
@@ -6862,7 +6931,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
     function loadFromSlot(slotIdx) { const idx = slotIdx === 1 ? 1 : 0; const d = loadSaves()[idx]; if (!d) return false; state.activeSlot = idx; try { localStorage.setItem(LAST_SLOT_KEY, String(idx)); } catch (_) {} state.credit = d.credit ?? 50; state.displayedCredit = state.credit; state.totalSpins = d.totalSpins ?? 0; state.bigCount = d.bigCount ?? 0; state.regCount = d.regCount ?? 0; state.oneGameRenCount = d.oneGameRenCount ?? 0; state.maxWin = d.maxWin ?? 0; state.diffCount = d.diffCount ?? 0; state.mode = d.mode || "NORMAL"; state.bigType = d.bigType || "kijitora"; state.bigRemain = d.bigRemain ?? 0; state.displayedBigRemain = state.bigRemain; state.bigTotalPay = d.bigTotalPay ?? 0;
       state.oneGameRenCount = d.oneGameRenCount ?? 0;
       state.maxWin = d.maxWin ?? 0;
-      state.bigSessionCount = d.mode === "BIG" ? Math.max(1, d.bigSessionCount ?? 1) : 0; state.czRemain = d.czRemain ?? 0; state.ceilingSpins = d.ceilingSpins ?? 0; state.bigAddBoostPending = normalizeBoostStock(d.bigAddBoostPending); state.bigAddBoostActive = !!d.bigAddBoostActive; state.bonusStock = d.bonusStock || null; state.oneGameRenStock = normalizeRenStockCount(d.oneGameRenStock); state.oneGameRenBigType = (d.oneGameRenBigType && BIG_TYPES[d.oneGameRenBigType]) ? d.oneGameRenBigType : null; state.oneGameRenQueue = Array.isArray(d.oneGameRenQueue) ? d.oneGameRenQueue.filter((t) => BIG_TYPES[t]) : []; while (state.oneGameRenQueue.length < state.oneGameRenStock) state.oneGameRenQueue.push(state.oneGameRenBigType || state.bigType); state.renChainActive = !!d.renChainActive; if (typeof d.pendingGoldRedBlueTicket === "boolean") state.pendingGoldRedBlueTicket = d.pendingGoldRedBlueTicket; if (typeof d.normalStage === "string" && STAGE_META[d.normalStage]) state.normalStage = d.normalStage; state.oneGameRenLaunching = false; state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null; state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false; state.bigFinishing = false; state.lockedReachLine = null; state.goldRedBlueHoldAfter = false; if (Array.isArray(d.ownedShopIds)) state.ownedShopIds = Array.from(new Set([...(state.ownedShopIds || []), ...d.ownedShopIds])); if (Array.isArray(d.ownedKeeperOutfits)) state.ownedKeeperOutfits = Array.from(new Set([...(state.ownedKeeperOutfits || []), ...d.ownedKeeperOutfits])); if (typeof d.activeKeeperOutfit === "string" && d.activeKeeperOutfit) state.activeKeeperOutfit = d.activeKeeperOutfit; state.spinHistory = Array.isArray(d.spinHistory) ? d.spinHistory.slice(0, 60) : []; state.stats = normalizeStats(d.stats); if (state.stats.slumpPoints.length <= 1 && state.totalSpins > 0) state.stats.slumpPoints = [{ g: 0, diff: 0 }, { g: state.totalSpins, diff: state.diffCount }]; cancelBetAnim(); closeDiffHistoryRail(); state.cockpitTransformed = (state.mode === "BIG"); document.getElementById("topBezel")?.classList.remove("cockpit-eject", "cockpit-dock"); document.getElementById("cabinetDeck")?.classList.remove("cockpit-eject", "cockpit-dock"); state.bet = 0; state.payout = 0; state.remainingPayout = 0; clearCertainReelBlackout(); exitCinemaMode(true); applyBigTheme(); renderDiffHistoryRail(); updateHUD(); return true; }
+      state.bigSessionCount = d.mode === "BIG" ? Math.max(1, d.bigSessionCount ?? 1) : 0; state.czRemain = d.czRemain ?? 0; state.ceilingSpins = d.ceilingSpins ?? 0; state.bigAddBoostPending = normalizeBoostStock(d.bigAddBoostPending); state.bigAddBoostActive = !!d.bigAddBoostActive; state.bonusStock = d.bonusStock || null; state.oneGameRenStock = normalizeRenStockCount(d.oneGameRenStock); state.oneGameRenBigType = (d.oneGameRenBigType && BIG_TYPES[d.oneGameRenBigType]) ? d.oneGameRenBigType : null; state.oneGameRenQueue = Array.isArray(d.oneGameRenQueue) ? d.oneGameRenQueue.filter((t) => BIG_TYPES[t]) : []; while (state.oneGameRenQueue.length < state.oneGameRenStock) state.oneGameRenQueue.push(state.oneGameRenBigType || state.bigType); state.renChainActive = !!d.renChainActive; if (typeof d.pendingGoldRedBlueTicket === "boolean") state.pendingGoldRedBlueTicket = d.pendingGoldRedBlueTicket; if (typeof d.normalStage === "string" && STAGE_META[d.normalStage]) state.normalStage = d.normalStage; state.oneGameRenLaunching = false; state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null; state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false; state.bigFinishing = false; state.lockedReachLine = null; state.goldRedBlueHoldAfter = false; if (Array.isArray(d.ownedShopIds)) state.ownedShopIds = Array.from(new Set([...(state.ownedShopIds || []), ...d.ownedShopIds])); if (Array.isArray(d.unlockedHallShopIds)) state.unlockedHallShopIds = Array.from(new Set([...(state.unlockedHallShopIds || []), ...d.unlockedHallShopIds])); if (Array.isArray(d.ownedKeeperOutfits)) state.ownedKeeperOutfits = Array.from(new Set([...(state.ownedKeeperOutfits || []), ...d.ownedKeeperOutfits])); if (typeof d.activeKeeperOutfit === "string" && d.activeKeeperOutfit) state.activeKeeperOutfit = d.activeKeeperOutfit; state.spinHistory = Array.isArray(d.spinHistory) ? d.spinHistory.slice(0, 60) : []; state.stats = normalizeStats(d.stats); if (state.stats.slumpPoints.length <= 1 && state.totalSpins > 0) state.stats.slumpPoints = [{ g: 0, diff: 0 }, { g: state.totalSpins, diff: state.diffCount }]; cancelBetAnim(); closeDiffHistoryRail(); state.cockpitTransformed = (state.mode === "BIG"); document.getElementById("topBezel")?.classList.remove("cockpit-eject", "cockpit-dock"); document.getElementById("cabinetDeck")?.classList.remove("cockpit-eject", "cockpit-dock"); state.bet = 0; state.payout = 0; state.remainingPayout = 0; clearCertainReelBlackout(); exitCinemaMode(true); applyBigTheme(); renderDiffHistoryRail(); updateHUD(); return true; }
     function deleteSlot(slotIdx) { const idx = slotIdx === 1 ? 1 : 0; const slots = loadSaves(); slots[idx] = null; writeSaves(slots); renderSaveSlots(); syncShopButtonVisibility(); }
     function openDeleteConfirm(slotIdx) {
       const idx = slotIdx === 1 ? 1 : 0;
@@ -6935,7 +7004,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
     }
 
     function getMaxMedalForShop() { return Math.max(state.credit, loadSaves().reduce((m, s) => Math.max(m, s?.credit || 0), 0)); }
-    function syncShopButtonVisibility() { const wrap = document.getElementById("titleShopWrap"); if (wrap) wrap.style.display = (getMaxMedalForShop() >= GOLD_RED_BLUE_TICKET_PRICE || !!state.pendingGoldRedBlueTicket) ? "flex" : "none"; }
+    function syncShopButtonVisibility() { const wrap = document.getElementById("titleShopWrap"); if (wrap) wrap.style.display = (getMaxMedalForShop() >= GOLD_RED_BLUE_TICKET_PRICE || !!state.pendingGoldRedBlueTicket || ((state.unlockedHallShopIds || []).length > 0)) ? "flex" : "none"; }
     function resolveShopSlotIndex(slots) {
       const has0 = !!slots[0], has1 = !!slots[1];
       if (!has0 && !has1) return null;
@@ -6962,6 +7031,9 @@ const APP_VERSION = "v2026.12.26-r8.90";
         if (Array.isArray(slots[idx].ownedShopIds)) {
           state.ownedShopIds = Array.from(new Set([...(state.ownedShopIds || []), ...slots[idx].ownedShopIds]));
         }
+        if (Array.isArray(slots[idx].unlockedHallShopIds)) {
+          state.unlockedHallShopIds = Array.from(new Set([...(state.unlockedHallShopIds || []), ...slots[idx].unlockedHallShopIds]));
+        }
         if (Array.isArray(slots[idx].ownedKeeperOutfits)) {
           state.ownedKeeperOutfits = Array.from(new Set([...(state.ownedKeeperOutfits || []), ...slots[idx].ownedKeeperOutfits]));
         }
@@ -6976,9 +7048,25 @@ const APP_VERSION = "v2026.12.26-r8.90";
     }
     let shopThumbObserver = null;
     let shopCachedBuyOrder = [];
+    const HALL_DEALER_SHOP_CATALOG = [
+      { id: "hall_kijitora_normal_1",     name: "きじとらー（ディーラー）",        price: 5000,  src: "./assets/hall/kijitora_normal_1.webp",     isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kijitora_rare_cat",     name: "きじとらー（猫ちゃんレア）",      price: 10000, src: "./assets/hall/kijitora_rare_cat.webp",     isHallDealer: true, isRareHallCard: true  },
+      { id: "hall_kuromitsu_normal_1",    name: "くろみっちゃん（ディーラー）",    price: 5000,  src: "./assets/hall/kuromitsu_normal_1.webp",    isHallDealer: true, isRareHallCard: false },
+      { id: "hall_kuromitsu_rare_bunny",  name: "くろみっちゃん（バニーレア）",    price: 10000, src: "./assets/hall/kuromitsu_rare_bunny.webp",  isHallDealer: true, isRareHallCard: true  },
+      { id: "hall_parurun_normal_1",      name: "ぱるるん（ディーラー①）",        price: 5000,  src: "./assets/hall/parurun_normal_1.webp",      isHallDealer: true, isRareHallCard: false },
+      { id: "hall_parurun_normal_2",      name: "ぱるるん（ディーラー②）",        price: 5000,  src: "./assets/hall/parurun_normal_2.webp",      isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_normal_1",    name: "よちもり（ディーラー①）",        price: 5000,  src: "./assets/hall/yochimori_normal_1.webp",    isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_normal_2",    name: "よちもり（ディーラー②）",        price: 5000,  src: "./assets/hall/yochimori_normal_2.webp",    isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yochimori_rare_bunny",  name: "よちもり（バニーレア）",          price: 10000, src: "./assets/hall/yochimori_rare_bunny.webp",  isHallDealer: true, isRareHallCard: true  },
+      { id: "hall_yunomin_normal_1",      name: "ゆのみん（ディーラー①）",        price: 5000,  src: "./assets/hall/yunomin_normal_1.webp",      isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yunomin_normal_2",      name: "ゆのみん（ディーラー②）",        price: 5000,  src: "./assets/hall/yunomin_normal_2.webp",      isHallDealer: true, isRareHallCard: false },
+      { id: "hall_yunomin_rare_bunny",    name: "ゆのみん（バニーレア）",          price: 10000, src: "./assets/hall/yunomin_rare_bunny.webp",    isHallDealer: true, isRareHallCard: true  }
+    ];
     function getAllShopCatalogItems() {
       const map = new Map();
-      [...(state.shopCatalog || []), ...(state.pickedShopItems || [])].forEach((it) => {
+      const hallOwnedOrUnlocked = new Set([...(state.unlockedHallShopIds || []), ...(state.ownedShopIds || [])]);
+      const hallItems = HALL_DEALER_SHOP_CATALOG.filter((it) => hallOwnedOrUnlocked.has(it.id));
+      [...hallItems, ...(state.shopCatalog || []), ...(state.pickedShopItems || [])].forEach((it) => {
         if (it && it.id && !map.has(it.id)) map.set(it.id, it);
       });
       return Array.from(map.values());
@@ -7154,6 +7242,9 @@ const APP_VERSION = "v2026.12.26-r8.90";
         }, { root: modalScroller || null, rootMargin: "260px 0px" });
       }
       const unownedPool = (state.pickedShopItems.length > 0 ? state.pickedShopItems : state.shopCatalog).filter((item) => !state.ownedShopIds.includes(item.id));
+      const unlockedHallSet = new Set(state.unlockedHallShopIds || []);
+      const ownedIdSet = new Set(state.ownedShopIds || []);
+      const unlockedHallItems = HALL_DEALER_SHOP_CATALOG.filter((it) => unlockedHallSet.has(it.id) && !ownedIdSet.has(it.id));
       const ownedList = getOwnedShopItems();
       const allOutfits = getAllKeeperOutfits();
       const ownedOutfitSet = new Set(state.ownedKeeperOutfits || []);
@@ -7167,7 +7258,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
       const isAlbum = state.shopTab === "album";
       const buyTabBtn = document.getElementById("shopTabBuyBtn");
       const albumTabBtn = document.getElementById("shopTabAlbumBtn");
-      if (buyTabBtn) { buyTabBtn.textContent = `🛍️ ショップ (${available.length + unownedOutfits.length})`; buyTabBtn.classList.toggle("active", !isAlbum); }
+      if (buyTabBtn) { buyTabBtn.textContent = `🛍️ ショップ (${unlockedHallItems.length + available.length + unownedOutfits.length})`; buyTabBtn.classList.toggle("active", !isAlbum); }
       if (albumTabBtn) { albumTabBtn.textContent = `📖 アルバム (${ownedList.length + ownedOutfits.length})`; albumTabBtn.classList.toggle("active", isAlbum); }
       const keeperMsg = document.getElementById("keeperMsg");
       if (keeperMsg) {
@@ -7214,11 +7305,37 @@ const APP_VERSION = "v2026.12.26-r8.90";
         }
         return;
       }
-      if (!available.length) {
+      if (unlockedHallItems.length > 0) {
+        unlockedHallItems.forEach((item) => {
+          const price = item.price;
+          const card = document.createElement("div");
+          card.className = `shop-item hall-dealer-card${item.isRareHallCard ? " is-rare" : ""}`;
+          const tw = document.createElement("div"); tw.className = "shop-thumb-wrap";
+          const im = document.createElement("img"); im.src = item.src; im.alt = item.name; im.decoding = "async";
+          tw.appendChild(im);
+          const badge = document.createElement("div");
+          badge.className = `shop-hall-badge${item.isRareHallCard ? " is-rare" : ""}`;
+          badge.textContent = item.isRareHallCard ? "✨ 5連勝レア限定" : "🃏 5連勝限定";
+          const nameEl = document.createElement("div"); nameEl.className = "shop-item-name"; nameEl.textContent = item.name;
+          const priceEl = document.createElement("div"); priceEl.className = "shop-item-price"; priceEl.textContent = `${price.toLocaleString()} 枚`;
+          const btn = document.createElement("button"); btn.className = "shop-item-btn"; btn.textContent = "購入する";
+          btn.addEventListener("click", () => {
+            if (state.credit < price) { showShopNotice("メダルがたりないぷぺー⋯⋯"); return; }
+            state.shopBuyConfirmStage = 0;
+            state.pendingBuyItem = { ...item, price };
+            document.getElementById("shopConfirmText").textContent = `「${item.name}」を ${price.toLocaleString()} 枚で買うのか？ぷぺー`;
+            document.getElementById("confirmShopBuyBtn").textContent = "✅ 購入する";
+            document.getElementById("shopConfirmModal").classList.add("open");
+          });
+          card.appendChild(tw); card.appendChild(badge); card.appendChild(nameEl); card.appendChild(priceEl); card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+      if (!available.length && !unlockedHallItems.length) {
         const e = document.createElement("div"); e.className = "shop-empty";
         e.textContent = `イラストアイテムはありません（${activeShopDir}/item_xxx 未検出）`;
         grid.appendChild(e);
-      } else {
+      } else if (available.length > 0) {
         available.forEach((item, idx) => {
           const price = Math.min(20000, item.price);
           const card = document.createElement("div"); card.className = "shop-item";
@@ -11760,7 +11877,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.90"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.91"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -11832,7 +11949,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
       const isBlockedByOverlay = () => {
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open");
       };
       const stopLaserSounds = () => {
         try { if (chargeOsc) { chargeOsc.stop(); chargeOsc.disconnect(); } } catch (_) {}
@@ -12961,7 +13078,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
       };
       const triggerShakeCrumble = () => {
         if (phoneCrumbleActive || titleSandActive || laserActivePhase !== "idle") return;
-        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open")) return;
+        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open")) return;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) {
           triggerTitleSandCrumble();
@@ -14274,13 +14391,20 @@ const APP_VERSION = "v2026.12.26-r8.90";
     // 目押しの館：12ディーラー・無限倍々目押しチャレンジ（r8.89）
     // =========================================================
     const HALL_START_BET = 100;
+    const HALL_SPOOKY_SHARED_LINES = [
+      "メダルが無い場合⋯⋯、どうなるか、おわかりですね⋯⋯",
+      "ここには⋯⋯、地下施設があるそうですよ⋯⋯",
+      "良い意味でも、悪い意味でも、ここには『全て』が揃っておりますので⋯⋯、ご安心を⋯⋯",
+      "「⋯⋯⋯⋯」(無言で見つめている)"
+    ];
     const HALL_DEALERS = {
       kijitora: {
         name: "きじとらー",
         greeting: "うはははは🌟(クソデカボイス)",
         winLine: "うはははは！すげぇぇ！！次も倍にしちゃえー！！",
-        loseLine: "あーーっ！0枚没収⋯⋯！でももう1回やるっしょ！？",
+        loseLine: "あーーっ！全額没収⋯⋯！でももう1回やるっしょ！？",
         cashoutLine: "ナイス勝ち逃げーー！おめでとう🌟",
+        fiveStreakLine: "うはー！！ しゃーねーなー、ショップにいってみてーー🌟(クソデカボイス)",
         sevenSym: "big"
       },
       kuromitsu: {
@@ -14289,14 +14413,16 @@ const APP_VERSION = "v2026.12.26-r8.90";
         winLine: "お見事⋯⋯！さあ、さらなる深みへ進むかい？",
         loseLine: "ざわ⋯⋯ざわ⋯⋯。残念、すべて没収だよ⋯⋯。",
         cashoutLine: "賢明な判断だね✨ また遊びにおいで〜！",
+        fiveStreakLine: "おめでとうございます、ショップにいってみてください！",
         sevenSym: "sevenKuromitsu"
       },
       parurun: {
         name: "ぱるるん",
         greeting: "よし！ よく来たな！ やろーぜー！",
         winLine: "おっしゃあ！！倍だ倍！！まだ行けるよな！？",
-        loseLine: "うわあ容赦なし⋯⋯！0枚だ！リベンジするだろ！？",
+        loseLine: "うわあ容赦なし⋯⋯！全額没収だ！リベンジするだろ！？",
         cashoutLine: "よし、乾杯だ🍺 ちゃんと持って帰りな！",
+        fiveStreakLine: "おお？！ すげーな、ショップいってみな、イラストあるぜ！",
         sevenSym: "sevenParurun"
       },
       yochimori: {
@@ -14305,6 +14431,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
         winLine: "きゃーーっ！当たったぁ！次も全額ぶっぱでしょーー！！",
         loseLine: "ひゃっ！溶けちゃったぁ⋯⋯！もう一杯飲んでやり直そっ！",
         cashoutLine: "え〜もう降りちゃうの〜？でも勝ちはおめでとーっ！",
+        fiveStreakLine: "おお？！ ショップいっちゃうー？？",
         sevenSym: null
       },
       yunomin: {
@@ -14313,6 +14440,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
         winLine: "素晴らしい目押しです。次の勝負へ参りましょうか。",
         loseLine: "お気の毒ですが、すべて没収でございます⋯⋯。",
         cashoutLine: "お見事な引き際です。またのお越しをお待ちしております。",
+        fiveStreakLine: "ほんと、お強いですね、感心いたします。 どうぞショップにて、お買い求めください",
         sevenSym: null
       }
     };
@@ -14349,6 +14477,10 @@ const APP_VERSION = "v2026.12.26-r8.90";
       stopLocked: false,
       resultLocked: false,
       isSuper3: false,
+      justHit5Streak: false,
+      justUnlockedDealerShop: false,
+      speechText: "",
+      speechSpooky: false,
       symH: 108,
       rafId: null,
       lastTs: 0,
@@ -14358,18 +14490,43 @@ const APP_VERSION = "v2026.12.26-r8.90";
       introShownAt: 0
     };
 
+    function assignHallSpeech(kind) {
+      const d = hallState.dealer;
+      if (!d || !d.meta) return;
+      if (kind === "fiveStreak") {
+        hallState.speechText = d.meta.fiveStreakLine;
+        hallState.speechSpooky = false;
+        return;
+      }
+      if (Math.random() < 0.07) {
+        hallState.speechText = HALL_SPOOKY_SHARED_LINES[Math.floor(Math.random() * HALL_SPOOKY_SHARED_LINES.length)];
+        hallState.speechSpooky = true;
+        return;
+      }
+      hallState.speechSpooky = false;
+      if (kind === "won") hallState.speechText = d.meta.winLine;
+      else if (kind === "lost") hallState.speechText = d.meta.loseLine;
+      else if (kind === "cashout") hallState.speechText = d.meta.cashoutLine;
+      else hallState.speechText = d.meta.greeting;
+    }
+
+    function findHallShopIdBySrc(src) {
+      const hit = HALL_DEALER_SHOP_CATALOG.find((it) => it.src === src);
+      return hit ? hit.id : null;
+    }
+
     function pickRandomHallDealer() {
       // 低確率レア枠（猫きじとらー1 + バニー3 = 計4枚）：合計1%
       if (Math.random() < 0.01) {
         const picked = HALL_RARE_DEALERS[Math.floor(Math.random() * HALL_RARE_DEALERS.length)];
         const meta = HALL_DEALERS[picked.charId];
-        return { charId: picked.charId, name: meta.name, src: picked.src, isRare: true, rareTag: picked.rareTag, meta };
+        return { charId: picked.charId, name: meta.name, src: picked.src, shopId: findHallShopIdBySrc(picked.src), isRare: true, rareTag: picked.rareTag, meta };
       }
       const charId = HALL_CHAR_IDS[Math.floor(Math.random() * HALL_CHAR_IDS.length)];
       const pool = HALL_NORMAL_DEALERS[charId] || HALL_NORMAL_DEALERS.parurun;
       const src = pool[Math.floor(Math.random() * pool.length)];
       const meta = HALL_DEALERS[charId];
-      return { charId, name: meta.name, src, isRare: false, rareTag: "", meta };
+      return { charId, name: meta.name, src, shopId: findHallShopIdBySrc(src), isRare: false, rareTag: "", meta };
     }
 
     function persistHallCredit() {
@@ -14378,7 +14535,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
       const slots = loadSaves();
       const targetIdx = resolveShopSlotIndex(slots);
       if (targetIdx !== null && slots[targetIdx]) {
-        slots[targetIdx] = { ...slots[targetIdx], credit: state.credit };
+        slots[targetIdx] = { ...slots[targetIdx], credit: state.credit, unlockedHallShopIds: (state.unlockedHallShopIds || []).slice() };
         writeSaves(slots);
         state.activeSlot = targetIdx;
       }
@@ -14398,9 +14555,8 @@ const APP_VERSION = "v2026.12.26-r8.90";
     }
 
     function measureHallSymH() {
-      const stage = document.getElementById("hallReelStage");
-      const avail = stage && stage.clientHeight > 120 ? stage.clientHeight - 24 : (window.innerHeight - 250);
-      hallState.symH = Math.max(82, Math.min(136, Math.floor(avail / 3)));
+      const h = document.getElementById("hallShell")?.clientHeight || window.innerHeight || 760;
+      hallState.symH = Math.max(112, Math.min(220, Math.floor((h - 124) / 3)));
       document.getElementById("hallShell")?.style.setProperty("--hall-sym-h", `${hallState.symH}px`);
     }
 
@@ -14548,9 +14704,9 @@ const APP_VERSION = "v2026.12.26-r8.90";
       }
       if (nm) nm.textContent = d.isRare ? `${d.name}（レア衣装）` : d.name;
       if (sp) {
-        if (hallState.phase === "won") sp.textContent = d.meta.winLine;
-        else if (hallState.phase === "lost") sp.textContent = d.meta.loseLine;
-        else sp.textContent = d.meta.greeting;
+        if (!hallState.speechText) assignHallSpeech(hallState.phase);
+        sp.textContent = hallState.speechText;
+        sp.classList.toggle("is-spooky", !!hallState.speechSpooky);
       }
     }
 
@@ -14559,8 +14715,10 @@ const APP_VERSION = "v2026.12.26-r8.90";
       const reelV = document.getElementById("hallReelView");
       const closeBtn = document.getElementById("closeHallBtn");
       const streakPill = document.getElementById("hallStreakPill");
+      const winFloat = document.getElementById("hallWinFloating");
       const deck = document.getElementById("hallActionDeck");
       const cv = document.getElementById("hallCreditVal");
+      document.getElementById("hallShell")?.classList.remove("is-spinning");
       if (cv) cv.textContent = state.credit.toLocaleString();
       if (lobby) lobby.style.display = "flex";
       if (reelV) reelV.classList.remove("active");
@@ -14570,13 +14728,27 @@ const APP_VERSION = "v2026.12.26-r8.90";
         streakPill.classList.toggle("show", hallState.streak > 0);
       }
       renderHallDealer(false);
+      if (winFloat) {
+        if (hallState.phase === "won") {
+          const pot = hallState.pot;
+          winFloat.innerHTML =
+            `🏆 成功！！ ${hallState.streak}連勝中！` +
+            `<div class="hall-pot-big">現在の獲得：${pot.toLocaleString()}枚</div>` +
+            (hallState.bankedThisRun > 0 ? `<div style="font-size:0.72rem;color:#6ef7c8;">（途中確保済み：+${hallState.bankedThisRun.toLocaleString()}枚）</div>` : "") +
+            (hallState.justUnlockedDealerShop ? `<div class="hall-win-unlock-pill">🎉 ショップに担当イラストを追加したよ！ 🎉</div>` : "");
+          winFloat.classList.add("show");
+        } else {
+          winFloat.classList.remove("show");
+          winFloat.innerHTML = "";
+        }
+      }
       if (!deck) return;
       deck.innerHTML = "";
 
       if (hallState.phase === "idle") {
         const info = document.createElement("div");
         info.className = "hall-status-box";
-        info.textContent = "100枚スタート → 目押し成功で2倍！\n失敗したら容赦なく0枚没収⋯⋯";
+        info.textContent = "100枚スタート → 目押し成功で2倍！\n失敗したら容赦なく全額没収⋯⋯";
         deck.appendChild(info);
 
         const startBtn = document.createElement("button");
@@ -14594,6 +14766,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
         swapBtn.textContent = "🔄 別のディーラーを呼ぶ";
         swapBtn.addEventListener("click", () => {
           hallState.dealer = pickRandomHallDealer();
+          assignHallSpeech("idle");
           playTone(hallState.dealer.isRare ? 988 : 660, 0.1, "triangle", 0.08);
           if (hallState.dealer.isRare) vibrate([50, 30, 80]);
           renderHallDealer(true);
@@ -14604,11 +14777,6 @@ const APP_VERSION = "v2026.12.26-r8.90";
         const nextAll = pot * 2;
         const halfBet = Math.floor(pot / 2);
         const halfKeep = pot - halfBet;
-
-        const info = document.createElement("div");
-        info.className = "hall-status-box is-won";
-        info.innerHTML = `🏆 成功！！ ${hallState.streak}連勝中！<div class="hall-pot-big">現在の獲得：${pot.toLocaleString()}枚</div>` + (hallState.bankedThisRun > 0 ? `<div style="font-size:0.72rem;color:#6ef7c8;">（途中確保済み：+${hallState.bankedThisRun.toLocaleString()}枚）</div>` : "");
-        deck.appendChild(info);
 
         const allBtn = document.createElement("button");
         allBtn.type = "button";
@@ -14622,8 +14790,9 @@ const APP_VERSION = "v2026.12.26-r8.90";
         const halfBtn = document.createElement("button");
         halfBtn.type = "button";
         halfBtn.className = "hall-btn hall-btn-half";
+        halfBtn.style.whiteSpace = "pre-line";
         halfBtn.disabled = pot < 2;
-        halfBtn.textContent = `⚖️ 半額 ${halfKeep.toLocaleString()}枚確保\n＆${halfBet.toLocaleString()}枚で続行`;
+        halfBtn.textContent = `⚖️ 半額 ${halfKeep.toLocaleString()}枚確保\n${halfBet.toLocaleString()}枚で続行`;
         halfBtn.addEventListener("click", () => {
           if (hallState.pot < 2) return;
           state.credit += halfKeep;
@@ -14637,14 +14806,17 @@ const APP_VERSION = "v2026.12.26-r8.90";
         const outBtn = document.createElement("button");
         outBtn.type = "button";
         outBtn.className = "hall-btn hall-btn-cashout";
-        outBtn.textContent = `💰 ${pot.toLocaleString()}枚ゲット\nしてやめる`;
+        outBtn.style.whiteSpace = "pre-line";
+        outBtn.textContent = `💰 ${pot.toLocaleString()}枚を\nゲットしてやめる`;
         outBtn.addEventListener("click", () => cashoutHall());
         row.appendChild(outBtn);
         deck.appendChild(row);
       } else if (hallState.phase === "lost") {
         const info = document.createElement("div");
         info.className = "hall-status-box is-lost";
-        info.textContent = `💀 目押し失敗⋯⋯ 0枚没収！！\n（-${hallState.lastLostStake.toLocaleString()}枚）` + (hallState.bankedThisRun > 0 ? `\n※途中確保分 +${hallState.bankedThisRun.toLocaleString()}枚 は無事！` : "");
+        info.textContent = hallState.bankedThisRun > 0
+          ? `目押しチャレンジ失敗⋯⋯。\n確保分 ${hallState.bankedThisRun.toLocaleString()}枚ゲット！！`
+          : "目押し失敗、全額没収";
         deck.appendChild(info);
 
         const row = document.createElement("div");
@@ -14655,7 +14827,6 @@ const APP_VERSION = "v2026.12.26-r8.90";
         retryBtn.disabled = state.credit < HALL_START_BET;
         retryBtn.textContent = state.credit >= HALL_START_BET ? `🔥 もう1回 100枚！` : "メダル不足⋯⋯";
         retryBtn.addEventListener("click", () => {
-          hallState.dealer = pickRandomHallDealer();
           startHallRun();
         });
         row.appendChild(retryBtn);
@@ -14680,10 +14851,12 @@ const APP_VERSION = "v2026.12.26-r8.90";
         persistHallCredit();
         if (!silentClose) {
           playSevenAlignFanfare();
-          const sp = document.getElementById("hallDealerSpeech");
           hallState.phase = "idle";
+          hallState.justHit5Streak = false;
+          hallState.justUnlockedDealerShop = false;
+          assignHallSpeech("cashout");
+          hallState.speechText = `${hallState.speechText}\n（+${amt.toLocaleString()}枚 獲得！）`;
           renderHallLobby();
-          if (sp && hallState.dealer) sp.textContent = `${hallState.dealer.meta.cashoutLine}\n（+${amt.toLocaleString()}枚 獲得！）`;
           return;
         }
       }
@@ -14737,15 +14910,13 @@ const APP_VERSION = "v2026.12.26-r8.90";
       const lobby = document.getElementById("hallLobbyView");
       const reelV = document.getElementById("hallReelView");
       const closeBtn = document.getElementById("closeHallBtn");
-      const banner = document.getElementById("hallReelBanner");
-      const bMain = document.getElementById("hallReelBannerMain");
-      const bSub = document.getElementById("hallReelBannerSub");
       const introOv = document.getElementById("hallIntroOverlay");
       const introTit = document.getElementById("hallIntroTitle");
       const introStk = document.getElementById("hallIntroStake");
       const introKm = document.getElementById("hallIntroKoma");
       const flash = document.getElementById("hallResultFlash");
 
+      document.getElementById("hallShell")?.classList.add("is-spinning");
       if (lobby) lobby.style.display = "none";
       if (reelV) reelV.classList.add("active");
       if (closeBtn) closeBtn.disabled = true;
@@ -14758,12 +14929,6 @@ const APP_VERSION = "v2026.12.26-r8.90";
       updateHallStopButtons();
 
       const komaTxt = `7配置：左${hallState.sevenCounts[0]}・中${hallState.sevenCounts[1]}・右${hallState.sevenCounts[2]}`;
-      if (banner) banner.className = `hall-reel-banner${hallState.isSuper3 ? " is-super3" : ""}`;
-      if (bMain) bMain.textContent = hallState.isSuper3
-        ? `🌈 全リール3連7大チャンス！！ ${stakeAmount.toLocaleString()} → ${(stakeAmount * 2).toLocaleString()}枚！！`
-        : `賭け金 ${stakeAmount.toLocaleString()}枚 → 成功で ${(stakeAmount * 2).toLocaleString()}枚！！`;
-      if (bSub) bSub.textContent = `${komaTxt} ／ 失敗で0枚没収`;
-
       if (introOv) introOv.classList.toggle("is-super3", hallState.isSuper3);
       if (introTit) introTit.textContent = hallState.isSuper3 ? "🌈 激アツ！全3コマ出現！！ 🌈" : "🃏 倍々目押し勝負！！";
       if (introStk) introStk.textContent = `${stakeAmount.toLocaleString()}枚 → ${(stakeAmount * 2).toLocaleString()}枚！！`;
@@ -14774,7 +14939,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
         introOv.classList.add("active");
       }
       hallState.introShownAt = performance.now();
-      hallState.introTimer = setTimeout(() => dismissHallIntro(false), 1600);
+      hallState.introTimer = setTimeout(() => dismissHallIntro(false), 3200);
 
       if (hallState.isSuper3) {
         playKyuinSound();
@@ -14828,10 +14993,6 @@ const APP_VERSION = "v2026.12.26-r8.90";
         if (reachLines > 0) {
           playSevenReachShakiinSound();
           forceVibrate([95, 35, 130]);
-          const banner = document.getElementById("hallReelBanner");
-          const bMain = document.getElementById("hallReelBannerMain");
-          if (banner) banner.className = "hall-reel-banner is-reach";
-          if (bMain) bMain.textContent = `⚡ リーチ！！ 決めれば ${(hallState.stake * 2).toLocaleString()}枚！！ ⚡`;
         }
       }
 
@@ -14853,9 +15014,6 @@ const APP_VERSION = "v2026.12.26-r8.90";
         }
       });
       const stage = document.getElementById("hallReelStage");
-      const banner = document.getElementById("hallReelBanner");
-      const bMain = document.getElementById("hallReelBannerMain");
-      const bSub = document.getElementById("hallReelBannerSub");
       const flash = document.getElementById("hallResultFlash");
 
       if (wonLines.length > 0) {
@@ -14874,9 +15032,20 @@ const APP_VERSION = "v2026.12.26-r8.90";
         forceVibrate([140, 40, 200, 40, 260]);
         hallState.pot = hallState.stake * 2;
         hallState.streak += 1;
-        if (banner) banner.className = "hall-reel-banner is-super3";
-        if (bMain) bMain.textContent = `👑 目押し成功！！ ${hallState.pot.toLocaleString()}枚 獲得！！ 👑`;
-        if (bSub) bSub.textContent = `${hallState.streak}連勝！！ 次で2倍にするか、受け取って帰るか選べ！`;
+        hallState.justHit5Streak = (hallState.streak === 5);
+        hallState.justUnlockedDealerShop = false;
+        if (hallState.justHit5Streak) {
+          const sid = hallState.dealer?.shopId;
+          if (!Array.isArray(state.unlockedHallShopIds)) state.unlockedHallShopIds = [];
+          if (sid && !state.unlockedHallShopIds.includes(sid)) {
+            state.unlockedHallShopIds.push(sid);
+            hallState.justUnlockedDealerShop = true;
+            persistHallCredit();
+          }
+          assignHallSpeech("fiveStreak");
+        } else {
+          assignHallSpeech("won");
+        }
         hallState.endTimer = setTimeout(() => {
           hallState.endTimer = null;
           hallState.phase = "won";
@@ -14894,14 +15063,14 @@ const APP_VERSION = "v2026.12.26-r8.90";
         hallState.lastLostStake = hallState.stake;
         hallState.pot = 0;
         hallState.streak = 0;
-        if (banner) banner.className = "hall-reel-banner is-lose";
-        if (bMain) bMain.textContent = "💀 目押し失敗⋯⋯ 0枚没収！！ 💀";
-        if (bSub) bSub.textContent = `容赦なく -${hallState.lastLostStake.toLocaleString()}枚⋯⋯`;
+        hallState.justHit5Streak = false;
+        hallState.justUnlockedDealerShop = false;
+        assignHallSpeech("lost");
         hallState.endTimer = setTimeout(() => {
           hallState.endTimer = null;
           hallState.phase = "lost";
           renderHallLobby();
-        }, 1400);
+        }, 2800);
       }
     }
 
@@ -14915,7 +15084,10 @@ const APP_VERSION = "v2026.12.26-r8.90";
       hallState.streak = 0;
       hallState.bankedThisRun = 0;
       hallState.lastLostStake = 0;
+      hallState.justHit5Streak = false;
+      hallState.justUnlockedDealerShop = false;
       hallState.dealer = pickRandomHallDealer();
+      assignHallSpeech("idle");
       document.getElementById("meoshiHallModal")?.classList.add("open");
       if (hallState.dealer.isRare) {
         playKyuinSound();
@@ -14934,12 +15106,23 @@ const APP_VERSION = "v2026.12.26-r8.90";
       clearHallTimers();
       hallState.open = false;
       hallState.phase = "idle";
+      document.getElementById("hallShell")?.classList.remove("is-spinning");
+      document.getElementById("hallDealerLightbox")?.classList.remove("open");
       document.getElementById("meoshiHallModal")?.classList.remove("open");
     }
 
     function bindMeoshiHallEvents() {
       document.getElementById("openHallBtn")?.addEventListener("click", openMeoshiHall);
       document.getElementById("closeHallBtn")?.addEventListener("click", closeMeoshiHall);
+      document.getElementById("hallDealerStage")?.addEventListener("click", () => {
+        if (!hallState.dealer || !hallState.dealer.src) return;
+        const lb = document.getElementById("hallDealerLightbox");
+        const lbImg = document.getElementById("hallDealerLightboxImg");
+        if (lb && lbImg) { lbImg.src = hallState.dealer.src; lb.classList.add("open"); }
+      });
+      document.getElementById("hallDealerLightbox")?.addEventListener("click", () => {
+        document.getElementById("hallDealerLightbox")?.classList.remove("open");
+      });
       document.getElementById("hallIntroOverlay")?.addEventListener("pointerdown", (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -15717,7 +15900,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
       document.getElementById("importJsonInput").addEventListener("change", (e) => { importJsonBundleFile(e.target.files?.[0]); e.target.value = ""; });
       document.getElementById("exportHtmlBtn").addEventListener("click", () => {
         const clone = document.documentElement.cloneNode(true);
-        ["modalBackdrop", "cropModalBackdrop", "shopModal", "meoshiHallModal", "shopConfirmModal", "shopNoticeModal", "deleteConfirmModal", "exitTitleModal", "resultScreen", "shopViewer", "barMinigameModal", "gameLoupe", "debugPinModal", "diffHistoryRail", "dataCounterScreen", "imgPreviewLightbox"].forEach((id) => {
+        ["modalBackdrop", "cropModalBackdrop", "shopModal", "meoshiHallModal", "hallDealerLightbox", "shopConfirmModal", "shopNoticeModal", "deleteConfirmModal", "exitTitleModal", "resultScreen", "shopViewer", "barMinigameModal", "gameLoupe", "debugPinModal", "diffHistoryRail", "dataCounterScreen", "imgPreviewLightbox"].forEach((id) => {
           clone.querySelector(`#${id}`)?.classList.remove("open");
         });
         clone.querySelector("#titleScreen")?.classList.remove("hidden");
@@ -15760,7 +15943,7 @@ const APP_VERSION = "v2026.12.26-r8.90";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.90"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.91"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
