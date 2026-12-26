@@ -3037,6 +3037,22 @@
       background: #0b1020 !important;
     }
     .top-bezel.has-stage-img::before { opacity: 0.12; }
+    .cabinet-deck.has-big-panel-img {
+      background: #0b1020 !important;
+    }
+    .cabinet-deck.has-big-panel-img > .stage-bg-photo {
+      display: block;
+      background-position: var(--big-panel-pos, 50% 24%);
+      background-size: var(--big-panel-size, 114% auto);
+    }
+    .cabinet-deck.has-big-panel-img > .stage-bg-photo-prev {
+      background-position: var(--big-panel-prev-pos, 50% 24%);
+      background-size: var(--big-panel-prev-size, 114% auto);
+    }
+    .cabinet-deck.has-big-panel-img > .stage-bg-photo::after,
+    .cabinet-deck.has-big-panel-img > .stage-bg-photo-prev::after {
+      background: linear-gradient(180deg, rgba(8, 12, 24, 0.24) 0%, rgba(8, 12, 24, 0.14) 45%, rgba(8, 12, 24, 0.34) 100%);
+    }
 
     .stop-row { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 6px; padding: 0 4px; }
     .stop-socket {
@@ -3994,8 +4010,9 @@
     }
     .hall-dealer-img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 14%;
-      display: block; transition: filter 1.35s ease, transform 0.35s ease;
+      display: block; transition: filter 1.35s ease, transform 0.35s ease, opacity 0.14s ease;
     }
+    .hall-dealer-img.is-loading { opacity: 0.72; transition: opacity 0.14s ease; }
     .hall-dealer-img.is-pop { animation: hallDealerPop 0.36s cubic-bezier(0.18, 1.25, 0.35, 1); }
     @keyframes hallDealerPop {
       0% { transform: scale(1.06); filter: brightness(1.3); }
@@ -4339,9 +4356,29 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 16px);
-      z-index: 4;
+      z-index: 10;
       gap: 5px;
       padding-top: 0;
+    }
+    .title-copy-link-btn {
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid #fff6a1;
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #8b5cf6 100%);
+      color: #fff;
+      font-size: clamp(0.62rem, 2.6vw, 0.75rem);
+      font-weight: 900;
+      line-height: 1.25;
+      cursor: pointer;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 3px 0 #701a75, 0 4px 12px rgba(0, 0, 0, 0.36);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .title-copy-link-btn:active { transform: translateY(2px); }
+    .title-copy-link-btn.copied {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 3px 0 #064e3b;
     }
     .title-screen.maid-hero-title .title-gag-outer-wrap {
       position: relative;
@@ -4434,7 +4471,12 @@
       border-radius: 0;
     }
     .viewport-fit.normal-wide-panels:not(.cinema-full) .reels {
-      padding: 4px 2px;
+      gap: 1.5px;
+      padding: 2px 1.5px;
+    }
+    .viewport-fit.normal-wide-panels:not(.cinema-full) .reel {
+      border-radius: 6px;
+      border-width: 0.5px;
     }
     .viewport-fit.normal-wide-panels:not(.cinema-full) .cabinet-deck {
       border-radius: 18px 18px 0 0;
@@ -4451,6 +4493,62 @@
     .viewport-fit.normal-wide-panels:not(.cinema-full) .cabinet-deck::after {
       top: 9px;
       right: 10px;
+    }
+
+    /* --- r8.94: 高確率中の流れ星＆まれによちもり・ぷぺー飛行 --- */
+    .cz-shooting-star-layer {
+      position: fixed; inset: 0; z-index: 48; pointer-events: none; overflow: hidden;
+    }
+    .cz-meteor {
+      position: absolute; left: 0; top: 0; width: 0; height: 0;
+      will-change: transform, opacity; pointer-events: none;
+      animation: czMeteorFly var(--m-dur, 1.6s) linear forwards;
+    }
+    @keyframes czMeteorFly {
+      0%   { opacity: 0; transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0); }
+      10%  { opacity: 1; }
+      84%  { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(var(--ex, 400px), var(--ey, 200px), 0); }
+    }
+    .cz-meteor-head {
+      position: relative; width: 0; height: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cz-meteor-tail {
+      position: absolute; right: 0; top: 50%;
+      width: var(--m-tail, 145px); height: 4px; border-radius: 999px;
+      transform-origin: right center;
+      transform: translateY(-50%) rotate(var(--m-ang, 25deg));
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(253, 224, 71, 0.45) 45%, rgba(255, 255, 255, 0.96) 100%);
+      filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.92));
+      pointer-events: none;
+    }
+    .cz-meteor.is-pupe .cz-meteor-tail {
+      height: 5px;
+      background: linear-gradient(90deg, rgba(216, 180, 254, 0) 0%, rgba(192, 132, 252, 0.55) 45%, rgba(255, 246, 161, 0.95) 100%);
+      filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.9));
+    }
+    .cz-meteor.is-yochi .cz-meteor-tail {
+      height: 5px;
+      background: linear-gradient(90deg, rgba(186, 230, 253, 0) 0%, rgba(125, 211, 252, 0.55) 45%, rgba(255, 255, 255, 0.96) 100%);
+      filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.9));
+    }
+    .cz-meteor-star {
+      position: relative; z-index: 2;
+      font-size: var(--m-size, 1.65rem); line-height: 1;
+      filter: drop-shadow(0 0 10px #fff6a1) drop-shadow(0 0 20px #f59e0b);
+      animation: czStarSpin 0.85s linear infinite;
+    }
+    @keyframes czStarSpin {
+      0%   { transform: rotate(0deg) scale(0.95); }
+      50%  { transform: rotate(180deg) scale(1.16); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+    .cz-meteor-char {
+      position: relative; z-index: 2;
+      width: 58px; height: 58px; object-fit: contain; display: block;
+      filter: drop-shadow(0 0 10px rgba(255, 246, 161, 0.95));
+      transform: scaleX(var(--m-flip, 1)) rotate(var(--m-tilt, 0deg));
     }
   </style>
 </head>
@@ -4511,7 +4609,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.93</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.94</div>
     </div>
   </div>
 
@@ -4576,9 +4674,10 @@
     </div>
     <canvas class="title-snow-canvas" id="titleSnowCanvas" aria-hidden="true"></canvas>
     <div class="title-bottom-area">
+      <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.93</div>
+        <div class="title-version-badge" id="titleVersionBadge">r8.94</div>
       </div>
     </div>
   </section>
@@ -4609,6 +4708,7 @@
   </section>
 
   <div class="flash-overlay" id="flashOverlay"></div>
+  <div class="cz-shooting-star-layer" id="czShootingStarLayer" aria-hidden="true"></div>
   <div class="blackout-stage" id="blackoutStage">
     <div class="blackout-beam"></div>
     <div class="blackout-word" id="blackoutWord">え？</div>
@@ -5096,7 +5196,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.26-r8.93";
+const APP_VERSION = "v2026.12.26-r8.94";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -5377,7 +5477,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
     const LAST_CHANCE_GAMES = 15;
     const CZ_GAMES = 10;
     const DOUBLE_SEVEN_GATE_PROB = 0.035;
-    const CEILING_SPINS = 1100;
+    const CEILING_SPINS = 200;
     let symbolH = 108;
     let activeShopDir = SHOP_DIR_CANDIDATES[0];
     let autoStopTimer = null;
@@ -8068,6 +8168,160 @@ const APP_VERSION = "v2026.12.26-r8.93";
       const lbl = document.getElementById("panelBgBrightnessVal");
       if (lbl) lbl.textContent = `${pct}%`;
     }
+    const BIG_PANEL_CHANGE_INTERVAL = 7;
+    const BIG_PANEL_CUSTOM_SRCS = Array.from({ length: 46 }, (_, i) => `./assets/big_panels/bp_${String(i + 1).padStart(2, "0")}.webp`);
+    const bigDeckPanelState = { src: "", pos: "50% 24%", size: "114% auto", spinsSinceChange: 0, nextEntry: null, recentSrcs: [] };
+    let bigDeckWaveRaf = null, bigDeckWaveEndTimer = null;
+    function rollBigDeckFraming(isResult) {
+      if (isResult) {
+        const zoom = Math.round(102 + Math.random() * 20);
+        const px = Math.round(18 + Math.random() * 64);
+        const py = Math.round(10 + Math.random() * 26);
+        return { pos: `${px}% ${py}%`, size: `${zoom}% auto` };
+      }
+      const zoom = Math.round(104 + Math.random() * 24);
+      const px = Math.round(18 + Math.random() * 64);
+      const py = Math.round(12 + Math.random() * 34);
+      return { pos: `${px}% ${py}%`, size: `${zoom}% auto` };
+    }
+    function pickNextBigDeckEntry() {
+      const resultPool = (typeof getResultGalleryList === "function")
+        ? getResultGalleryList().map((x) => x && x.src).filter(Boolean)
+        : [];
+      const useResult = resultPool.length > 0 && Math.random() < 0.30;
+      const pool = useResult ? resultPool : BIG_PANEL_CUSTOM_SRCS;
+      const recentSet = new Set(bigDeckPanelState.recentSrcs || []);
+      const filtered = pool.filter((s) => !recentSet.has(s));
+      const pickFrom = filtered.length > 0 ? filtered : pool;
+      const src = pickFrom[Math.floor(Math.random() * pickFrom.length)] || BIG_PANEL_CUSTOM_SRCS[0];
+      bigDeckPanelState.recentSrcs = [...(bigDeckPanelState.recentSrcs || []), src].slice(-8);
+      const frame = rollBigDeckFraming(useResult);
+      const im = new Image();
+      im.decoding = "async";
+      im.src = src;
+      return { src, pos: frame.pos, size: frame.size };
+    }
+    function cancelBigDeckWave() {
+      if (bigDeckWaveRaf) { cancelAnimationFrame(bigDeckWaveRaf); bigDeckWaveRaf = null; }
+      if (bigDeckWaveEndTimer) { clearTimeout(bigDeckWaveEndTimer); bigDeckWaveEndTimer = null; }
+      const cabDeck = document.getElementById("cabinetDeck");
+      if (!cabDeck) return;
+      const curEl = cabDeck.querySelector(".stage-bg-photo");
+      const prevEl = cabDeck.querySelector(".stage-bg-photo-prev");
+      if (curEl) {
+        curEl.classList.remove("stage-bg-waving");
+        curEl.style.transform = "";
+      }
+      if (prevEl) {
+        prevEl.classList.remove("is-fading", "go-out", "stage-bg-waving");
+        prevEl.style.opacity = "";
+        prevEl.style.transform = "";
+        prevEl.style.removeProperty("--stage-bg-prev-img");
+        prevEl.style.removeProperty("--big-panel-prev-pos");
+        prevEl.style.removeProperty("--big-panel-prev-size");
+        prevEl.style.removeProperty("--wave-sweep");
+        prevEl.style.removeProperty("--wave-sheen-op");
+      }
+    }
+    function triggerBigDeckWaveTransition(prevUrl, prevPos, prevSize) {
+      cancelBigDeckWave();
+      const cabDeck = document.getElementById("cabinetDeck");
+      if (!cabDeck || !prevUrl) return;
+      const curEl = cabDeck.querySelector(".stage-bg-photo");
+      const prevEl = cabDeck.querySelector(".stage-bg-photo-prev");
+      if (prevEl) {
+        prevEl.style.setProperty("--stage-bg-prev-img", `url("${prevUrl.replace(/"/g, '\\"')}")`);
+        prevEl.style.setProperty("--big-panel-prev-pos", prevPos || "50% 24%");
+        prevEl.style.setProperty("--big-panel-prev-size", prevSize || "114% auto");
+        prevEl.style.opacity = "1";
+        prevEl.style.setProperty("--wave-sweep", "-110%");
+        prevEl.style.setProperty("--wave-sheen-op", "0");
+        prevEl.classList.remove("go-out");
+        prevEl.classList.add("is-fading", "stage-bg-waving");
+      }
+      if (curEl) {
+        curEl.style.transform = "translate3d(0, 0, 0)";
+        curEl.classList.add("stage-bg-waving");
+      }
+      playStageWaveSound("milkyway");
+      const startTs = performance.now();
+      const DUR = 3200;
+      const stepWave = (now) => {
+        const t = Math.min(1, (now - startTs) / DUR);
+        const env = Math.sin(t * Math.PI);
+        const fade = 0.5 - 0.5 * Math.cos(t * Math.PI);
+        const sweep = (-110 + t * 220).toFixed(2);
+        const sheenOp = (env * 0.95).toFixed(3);
+        const dir = -1;
+        const phase = t * Math.PI * 3.0;
+        if (curEl) {
+          const tx = Math.sin(phase) * env * 12 * dir;
+          const ty = Math.cos(phase * 0.85) * env * 5;
+          const sx = 1 + env * 0.11 + Math.sin(phase * 1.15) * env * 0.025;
+          const sy = 1 + env * 0.09 + Math.cos(phase * 1.15) * env * 0.025;
+          const skX = Math.sin(phase * 0.9) * env * 5.2 * dir;
+          const skY = Math.cos(phase * 0.7) * env * 1.4;
+          curEl.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) skew(${skX.toFixed(2)}deg, ${skY.toFixed(2)}deg)`;
+        }
+        if (prevEl && prevEl.classList.contains("is-fading")) {
+          const pPhase = phase + 0.9;
+          const ptx = Math.sin(pPhase) * env * 14 * (-dir);
+          const pty = Math.cos(pPhase * 0.85) * env * 6;
+          const psx = 1 + env * 0.12 + Math.sin(pPhase * 1.15) * env * 0.028;
+          const psy = 1 + env * 0.10 + Math.cos(pPhase * 1.15) * env * 0.028;
+          const pskX = Math.sin(pPhase * 0.9) * env * 6.0 * (-dir);
+          const pskY = Math.cos(pPhase * 0.7) * env * 1.6;
+          prevEl.style.opacity = (1 - fade).toFixed(4);
+          prevEl.style.transform = `translate3d(${ptx.toFixed(2)}px, ${pty.toFixed(2)}px, 0) scale(${psx.toFixed(4)}, ${psy.toFixed(4)}) skew(${pskX.toFixed(2)}deg, ${pskY.toFixed(2)}deg)`;
+          prevEl.style.setProperty("--wave-sweep", `${sweep}%`);
+          prevEl.style.setProperty("--wave-sheen-op", sheenOp);
+        }
+        if (t < 1) {
+          bigDeckWaveRaf = requestAnimationFrame(stepWave);
+        } else {
+          cancelBigDeckWave();
+        }
+      };
+      bigDeckWaveRaf = requestAnimationFrame(stepWave);
+      bigDeckWaveEndTimer = setTimeout(() => { cancelBigDeckWave(); }, DUR + 120);
+    }
+    function applyBigDeckPanel(forceRotate = false, withWave = false) {
+      const cabDeck = document.getElementById("cabinetDeck");
+      if (!cabDeck) return;
+      if (!bigDeckPanelState.src || forceRotate) {
+        const prevSrc = bigDeckPanelState.src;
+        const prevPos = bigDeckPanelState.pos;
+        const prevSize = bigDeckPanelState.size;
+        const next = bigDeckPanelState.nextEntry || pickNextBigDeckEntry();
+        bigDeckPanelState.src = next.src;
+        bigDeckPanelState.pos = next.pos;
+        bigDeckPanelState.size = next.size;
+        bigDeckPanelState.nextEntry = pickNextBigDeckEntry();
+        cabDeck.style.setProperty("--stage-bg-img", `url("${next.src.replace(/"/g, '\\"')}")`);
+        cabDeck.style.setProperty("--big-panel-pos", next.pos);
+        cabDeck.style.setProperty("--big-panel-size", next.size);
+        cabDeck.classList.add("has-big-panel-img");
+        if (withWave && prevSrc) {
+          triggerBigDeckWaveTransition(prevSrc, prevPos, prevSize);
+        }
+      } else {
+        cabDeck.style.setProperty("--stage-bg-img", `url("${bigDeckPanelState.src.replace(/"/g, '\\"')}")`);
+        cabDeck.style.setProperty("--big-panel-pos", bigDeckPanelState.pos);
+        cabDeck.style.setProperty("--big-panel-size", bigDeckPanelState.size);
+        cabDeck.classList.add("has-big-panel-img");
+      }
+    }
+    function clearBigDeckPanel() {
+      cancelBigDeckWave();
+      const cabDeck = document.getElementById("cabinetDeck");
+      if (cabDeck) {
+        cabDeck.classList.remove("has-big-panel-img");
+        cabDeck.style.removeProperty("--big-panel-pos");
+        cabDeck.style.removeProperty("--big-panel-size");
+      }
+      bigDeckPanelState.src = "";
+      bigDeckPanelState.spinsSinceChange = 0;
+    }
     function applyNormalStageTheme() {
       const topBezel = document.getElementById("topBezel"), cabDeck = document.getElementById("cabinetDeck");
       if (!topBezel || !cabDeck) return;
@@ -8080,7 +8334,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
       cabDeck.classList.remove(...STAGE_CLASS_LIST);
       if (isBigVisual) {
         topBezel.style.removeProperty("--stage-bg-img");
-        cabDeck.style.removeProperty("--stage-bg-img");
+        applyBigDeckPanel(false, false);
         stopMilkyWayTwinkles();
         document.querySelectorAll(".debug-stage-btn[data-stage]").forEach((b) => b.classList.remove("is-active"));
         if (wasNormalWide !== shouldNormalWide) {
@@ -8089,6 +8343,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
         }
         return;
       }
+      clearBigDeckPanel();
       const key = STAGE_META[state.normalStage] ? state.normalStage : "morning";
       const meta = STAGE_META[key];
       topBezel.classList.add(`stage-${key}`);
@@ -8527,6 +8782,117 @@ const APP_VERSION = "v2026.12.26-r8.93";
           dot.classList.toggle("is-max", repStreak >= 3);
         }
       }
+      if (typeof syncCzShootingStars === "function") syncCzShootingStars();
+    }
+    let czShootingStarTimer = null;
+    let czShootingStarObserverBound = false;
+    function isHighProbShootingStarActive() {
+      const titleEl = document.getElementById("titleScreen");
+      if (titleEl && !titleEl.classList.contains("hidden")) return false;
+      if (document.getElementById("viewportFit")?.classList.contains("cinema-full")) return false;
+      if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open")) return false;
+      return (state.mode !== "BIG" && (state.czRemain || 0) > 0)
+        || (state.mode === "BIG" && (state.bigAddBoostActive || normalizeBoostStock(state.bigAddBoostPending) > 0));
+    }
+    function spawnCzShootingStar() {
+      const layer = document.getElementById("czShootingStarLayer");
+      if (!layer || !isHighProbShootingStarActive()) return;
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      const vw = window.innerWidth || 390;
+      const vh = window.innerHeight || 780;
+      const sx = dir === 1 ? -90 : vw + 90;
+      const ex = dir === 1 ? vw + 110 : -110;
+      const sy = Math.round(vh * (0.04 + Math.random() * 0.28));
+      const ey = Math.round(sy + vh * (0.18 + Math.random() * 0.16));
+      const angDeg = Math.atan2(ey - sy, ex - sx) * 180 / Math.PI;
+      const isCameo = Math.random() < 0.16;
+      const meteor = document.createElement("div");
+      const head = document.createElement("div");
+      head.className = "cz-meteor-head";
+      const tail = document.createElement("div");
+      tail.className = "cz-meteor-tail";
+      head.appendChild(tail);
+      let durMs = Math.round(1450 + Math.random() * 400);
+      let flapTimer = null;
+      if (isCameo) {
+        // 流れ星カメオは「よちもり」か「ぷぺーちゃん」のみ！ほかのキャラは絶対に飛ばさない
+        const who = Math.random() < 0.5 ? "yochimori" : "pupe";
+        durMs = Math.round(1800 + Math.random() * 350);
+        meteor.className = `cz-meteor ${who === "yochimori" ? "is-yochi" : "is-pupe"}`;
+        meteor.style.setProperty("--m-tail", `${Math.round(115 + Math.random() * 40)}px`);
+        const img = document.createElement("img");
+        img.className = "cz-meteor-char";
+        if (who === "yochimori") {
+          const f1 = (state.images && state.images.runnerYochiFly1) || EMBEDDED_IMAGES.runnerYochiFly1 || "";
+          const f2 = (state.images && state.images.runnerYochiFly2) || EMBEDDED_IMAGES.runnerYochiFly2 || f1;
+          img.alt = "よちもり";
+          img.src = f1;
+          // 飛行スプライトは左向きのため右方向飛行時は左右反転
+          meteor.style.setProperty("--m-flip", dir === 1 ? "-1" : "1");
+          meteor.style.setProperty("--m-tilt", dir === 1 ? "6deg" : "-6deg");
+          if (f1 && f2 && f1 !== f2) {
+            let toggle = false;
+            flapTimer = setInterval(() => {
+              toggle = !toggle;
+              img.src = toggle ? f2 : f1;
+            }, 140);
+          }
+        } else {
+          const pSrc = (state.images && (state.images.runnerPupeAct2 || state.images.runnerPupeRun1)) || EMBEDDED_IMAGES.runnerPupeAct2 || EMBEDDED_IMAGES.runnerPupeRun1 || "";
+          img.alt = "ぷぺー";
+          img.src = pSrc;
+          meteor.style.setProperty("--m-flip", dir === -1 ? "-1" : "1");
+          meteor.style.setProperty("--m-tilt", dir === 1 ? "8deg" : "-8deg");
+        }
+        head.appendChild(img);
+      } else {
+        meteor.className = "cz-meteor";
+        meteor.style.setProperty("--m-tail", `${Math.round(135 + Math.random() * 40)}px`);
+        meteor.style.setProperty("--m-size", `${(1.48 + Math.random() * 0.42).toFixed(2)}rem`);
+        const star = document.createElement("span");
+        star.className = "cz-meteor-star";
+        star.textContent = "⭐";
+        head.appendChild(star);
+      }
+      meteor.style.setProperty("--sx", `${sx}px`);
+      meteor.style.setProperty("--sy", `${sy}px`);
+      meteor.style.setProperty("--ex", `${ex}px`);
+      meteor.style.setProperty("--ey", `${ey}px`);
+      meteor.style.setProperty("--m-ang", `${angDeg.toFixed(2)}deg`);
+      meteor.style.setProperty("--m-dur", `${durMs}ms`);
+      meteor.appendChild(head);
+      layer.appendChild(meteor);
+      setTimeout(() => {
+        if (flapTimer) { clearInterval(flapTimer); flapTimer = null; }
+        meteor.remove();
+      }, durMs + 120);
+    }
+    function syncCzShootingStars() {
+      if (!czShootingStarObserverBound) {
+        const titleEl = document.getElementById("titleScreen");
+        if (titleEl && typeof MutationObserver !== "undefined") {
+          czShootingStarObserverBound = true;
+          const mo = new MutationObserver(() => syncCzShootingStars());
+          mo.observe(titleEl, { attributes: true, attributeFilter: ["class"] });
+        }
+      }
+      if (!isHighProbShootingStarActive()) {
+        if (czShootingStarTimer) { clearTimeout(czShootingStarTimer); czShootingStarTimer = null; }
+        return;
+      }
+      if (czShootingStarTimer) return;
+      const schedule = (isFirst) => {
+        const waitMs = isFirst
+          ? Math.round(650 + Math.random() * 650)
+          : Math.round(1900 + Math.random() * 2400);
+        czShootingStarTimer = setTimeout(() => {
+          czShootingStarTimer = null;
+          if (!isHighProbShootingStarActive()) return;
+          spawnCzShootingStar();
+          schedule(false);
+        }, waitMs);
+      };
+      schedule(true);
     }
 
     let bigRemainTimer = null;
@@ -9045,7 +9411,9 @@ const APP_VERSION = "v2026.12.26-r8.93";
         const h = stageH || window.innerHeight;
         symbolH = Math.max(128, Math.min(220, Math.floor((h - 110) / 3)));
       } else if (stageH >= 150) {
-        symbolH = Math.max(60, Math.floor(((stageH - 14) / 3) * 100) / 100);
+        const isNormalWide = !!document.getElementById("viewportFit")?.classList.contains("normal-wide-panels");
+        const stagePad = isNormalWide ? 5 : 14;
+        symbolH = Math.max(60, Math.floor(((stageH - stagePad) / 3) * 100) / 100);
       } else {
         const fitH = Math.min(window.innerHeight || 760, 820);
         symbolH = Math.max(68, Math.min(126, Math.floor((fitH - 396) / 3)));
@@ -10255,7 +10623,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
             showAimSevenWinOverlay("👑 神目押し W777！！\n90枚＆1G連＆+10G＆高確率！！ 👑", 3800);
             startPayoutTransfer(winPay);
           }
-        }, 1950);
+        }, 3100);
         return;
       }
 
@@ -10481,7 +10849,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
             }
             applyBigTheme(); updateHUD(); autoSaveActiveSlot();
             runBigFinishIfNeeded(repPay);
-          }, 1500);
+          }, 2500);
           return;
         }
 
@@ -10601,7 +10969,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
             }
             startPayoutTransfer(winPay);
           }
-        }, 1700);
+        }, 2950);
         return;
       }
 
@@ -10761,6 +11129,11 @@ const APP_VERSION = "v2026.12.26-r8.93";
         return;
       }
       if (state.mode === "BIG") {
+        bigDeckPanelState.spinsSinceChange = (bigDeckPanelState.spinsSinceChange || 0) + 1;
+        if (bigDeckPanelState.spinsSinceChange >= BIG_PANEL_CHANGE_INTERVAL) {
+          bigDeckPanelState.spinsSinceChange = 0;
+          applyBigDeckPanel(true, true);
+        }
         const pendingBoostNow = normalizeBoostStock(state.bigAddBoostPending); const isBoostTurn = pendingBoostNow > 0; state.bigAddBoostActive = isBoostTurn; state.bigAddBoostPending = isBoostTurn ? Math.max(0, pendingBoostNow - 1) : 0;
         if (isBoostTurn && state.bigRemain <= 0) state.bigRemain = 1;
         const r = Math.random();
@@ -11361,7 +11734,11 @@ const APP_VERSION = "v2026.12.26-r8.93";
       state.bigSessionCount = Math.max(1, state.bigSessionCount || 1);
       state.bigAddBoostPending = 0; state.bigAddBoostActive = false; state.czRemain = 0;
       state.bonusStock = null; state.certainBigActive = false; state.certainFxEnabled = false; state.teaserSpinActive = false; state.oneGameRenLaunching = false; state.repStreak = 0; hideHeaderSpeechBubble();
-      if (!wasBig) triggerCockpitTransform();
+      bigDeckPanelState.spinsSinceChange = 0;
+      if (!wasBig) {
+        bigDeckPanelState.src = "";
+        triggerCockpitTransform();
+      }
       applyBigTheme(); updateHUD();
     }
 
@@ -11883,24 +12260,25 @@ const APP_VERSION = "v2026.12.26-r8.93";
       const cancelWaterfall = () => {
         if (waterfallRaf) { cancelAnimationFrame(waterfallRaf); waterfallRaf = null; }
       };
-      const playWaterfallRush = () => {
+      const playWaterfallRush = (isBigWave = false) => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
-          const len = Math.floor(ac.sampleRate * 0.95);
+          const dur = isBigWave ? 1.65 : 1.05;
+          const len = Math.floor(ac.sampleRate * dur);
           const buf = ac.createBuffer(1, len, ac.sampleRate);
           const ch = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * 0.5;
+          for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * 0.55;
           const src = ac.createBufferSource(); src.buffer = buf;
-          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.85;
-          bp.frequency.setValueAtTime(1600, now);
-          bp.frequency.exponentialRampToValueAtTime(320, now + 0.9);
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = isBigWave ? 0.65 : 0.85;
+          bp.frequency.setValueAtTime(isBigWave ? 2100 : 1600, now);
+          bp.frequency.exponentialRampToValueAtTime(isBigWave ? 240 : 320, now + dur * 0.94);
           const g = ac.createGain();
           g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(0.085, now + 0.08);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+          g.gain.linearRampToValueAtTime(isBigWave ? 0.12 : 0.09, now + 0.09);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.96);
           src.connect(bp); bp.connect(g); g.connect(ac.destination);
-          src.start(now); src.stop(now + 0.95);
+          src.start(now); src.stop(now + dur);
         } catch (_) {}
       };
       let normalShakingOrder = [], normalShakeCount = 0, normalHardStarted = false, normalFallStarted = false;
@@ -11962,38 +12340,67 @@ const APP_VERSION = "v2026.12.26-r8.93";
         floodPoints = [];
         floodDrawnCount = 0;
       };
-      const startFloodWaterfall = (rawPts, count) => {
+      const createIconSprite = (icon) => {
+        const sp = document.createElement("canvas");
+        sp.width = 96; sp.height = 96;
+        const sctx = sp.getContext("2d");
+        if (!sctx) return sp;
+        sctx.textAlign = "center";
+        sctx.textBaseline = "middle";
+        sctx.fillStyle = icon.includes("⚡") ? "#fde047" : (icon === "🍰" ? "#fda4af" : "#fbbf24");
+        sctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+        sctx.shadowBlur = 6;
+        sctx.font = '68px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Hiragino Kaku Gothic ProN", sans-serif';
+        sctx.fillText(icon, 48, 48);
+        return sp;
+      };
+      const startFloodWaterfall = (rawPts, count, isFull = false) => {
         if (!floodCanvas || !floodCtx || count <= 0) { clearFloodCanvas(); return; }
         cancelWaterfall();
         const w = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 360);
         const h = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 640);
         const used = rawPts.slice(0, count);
-        const maxDrops = 650;
-        let sample = used;
-        if (used.length > maxDrops) {
-          sample = [];
-          const step = used.length / maxDrops;
-          for (let i = 0; i < maxDrops; i++) sample.push(used[Math.min(used.length - 1, Math.floor(i * step))]);
+        const maxBase = 1350;
+        let baseList = used;
+        if (used.length > maxBase) {
+          baseList = [];
+          const step = used.length / maxBase;
+          for (let i = 0; i < maxBase; i++) baseList.push(used[Math.min(used.length - 1, Math.floor(i * step))]);
         }
-        sample.sort((a, b) => b.y - a.y);
-        const maxY = sample.length ? sample[0].y : h;
-        const drops = sample.map((pt) => ({
-          x: pt.x, y: pt.y, size: pt.size, rot: pt.rot, icon: pt.icon,
-          delay: ((maxY - pt.y) / Math.max(1, h)) * 920 + Math.random() * 140,
-          vy: 1.5 + Math.random() * 2.5,
-          vx: (Math.random() - 0.5) * 1.8,
-          vrot: (Math.random() - 0.5) * 0.14
-        }));
-        const icon0 = drops[0].icon || "";
-        floodCtx.textAlign = "center";
-        floodCtx.textBaseline = "middle";
-        floodCtx.fillStyle = icon0.includes("⚡") ? "#fde047" : (icon0 === "🍰" ? "#fda4af" : "#fbbf24");
-        floodCtx.shadowColor = "rgba(0, 0, 0, 0.55)";
-        floodCtx.shadowBlur = 4;
-        const emojiFont = '"Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Hiragino Kaku Gothic ProN", sans-serif';
+        baseList.sort((a, b) => b.y - a.y);
+        const maxY = baseList.length ? baseList[0].y : h;
+        const icon0 = baseList[0].icon || "";
+        const sprite = createIconSprite(icon0);
+        const drops = [];
+        // Wave 1: 画面のアイコンが一斉にバラバラ崩壊して落下
+        for (let i = 0; i < baseList.length; i++) {
+          const pt = baseList[i];
+          drops.push({
+            x: pt.x, y: pt.y, size: pt.size, rot: pt.rot,
+            delay: Math.random() * 190 + ((maxY - pt.y) / Math.max(1, h)) * 280,
+            vy: 2.2 + Math.random() * 4.0,
+            vx: (Math.random() - 0.5) * 4.8,
+            vrot: (Math.random() - 0.5) * 0.36
+          });
+        }
+        // Wave 2: 2倍の数になるように上から滝のように怒涛の追加落下！
+        for (let i = 0; i < baseList.length; i++) {
+          drops.push({
+            x: -16 + Math.random() * (w + 32),
+            y: -36 - Math.random() * h * 1.15,
+            size: 34 + Math.random() * 24,
+            rot: (Math.random() - 0.5) * 1.4,
+            delay: 40 + Math.random() * 540,
+            vy: 5.5 + Math.random() * 6.5,
+            vx: (Math.random() - 0.5) * 4.4,
+            vrot: (Math.random() - 0.5) * 0.4
+          });
+        }
+        floodCtx.shadowBlur = 0;
+        floodCtx.shadowColor = "transparent";
         floodCanvas.classList.add("active");
-        playWaterfallRush();
-        forceVibrate([35, 30, 50]);
+        playWaterfallRush(isFull);
+        forceVibrate(isFull ? [55, 25, 75, 25, 100] : [35, 30, 55]);
         const t0 = performance.now();
         let lastTs = t0;
         const stepFall = (now) => {
@@ -12008,27 +12415,29 @@ const APP_VERSION = "v2026.12.26-r8.93";
             let dx = d.x, dy = d.y, drot = d.rot;
             if (elapsed < d.delay) {
               alive++;
-              if (d.delay - elapsed < 120) {
-                dx += (Math.random() - 0.5) * 3.0;
-                dy += (Math.random() - 0.5) * 1.6;
+              if (dy < -24) continue;
+              if (d.delay - elapsed < 90) {
+                dx += (Math.random() - 0.5) * 3.4;
+                dy += (Math.random() - 0.5) * 2.0;
               }
             } else {
-              d.vy += 0.95 * dtScale;
+              d.vy += 1.02 * dtScale;
               d.x += d.vx * dtScale;
               d.y += d.vy * dtScale;
               d.rot += d.vrot * dtScale;
               dx = d.x; dy = d.y; drot = d.rot;
-              if (dy > h + 72) continue;
+              if (dy > h + 84) continue;
               alive++;
             }
+            const drawSz = d.size * 1.42;
+            const half = drawSz * 0.5;
             floodCtx.save();
             floodCtx.translate(dx, dy);
             floodCtx.rotate(drot);
-            floodCtx.font = `${d.size.toFixed(0)}px ${emojiFont}`;
-            floodCtx.fillText(d.icon, 0, 0);
+            floodCtx.drawImage(sprite, -half, -half, drawSz, drawSz);
             floodCtx.restore();
           }
-          if (alive > 0 && elapsed < 3600) {
+          if (alive > 0 && elapsed < 5200) {
             waterfallRaf = requestAnimationFrame(stepFall);
           } else {
             waterfallRaf = null;
@@ -12146,11 +12555,12 @@ const APP_VERSION = "v2026.12.26-r8.93";
         const wasLong = isLongPress;
         const hadFlood = floodDrawnCount > 0 && floodPoints.length > 0;
         if (!skipWaterfall && wasLong && hadFlood) {
+          const isFull = floodPoints.length > 0 && floodDrawnCount >= Math.floor(floodPoints.length * 0.90);
           const ptsCopy = floodPoints.slice();
           const countCopy = floodDrawnCount;
           floodPoints = [];
           floodDrawnCount = 0;
-          startFloodWaterfall(ptsCopy, countCopy);
+          startFloodWaterfall(ptsCopy, countCopy, isFull);
         } else {
           clearFloodCanvas();
         }
@@ -12289,7 +12699,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.93"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.94"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -15110,6 +15520,31 @@ const APP_VERSION = "v2026.12.26-r8.93";
       const meta = HALL_DEALERS[charId];
       return { charId, name: meta.name, src, shopId: findHallShopIdBySrc(src), isRare: false, rareTag: "", meta };
     }
+    const hallPreloadCache = new Map();
+    let hallPrefetchedOpenDealer = null;
+    let hallPrefetchedSwapDealer = null;
+    let hallImgReqSeq = 0;
+    function preloadHallImage(src) {
+      if (!src) return null;
+      const existing = hallPreloadCache.get(src);
+      if (existing) return existing;
+      const im = new Image();
+      im.decoding = "async";
+      im.src = src;
+      if (typeof im.decode === "function") im.decode().catch(() => {});
+      hallPreloadCache.set(src, im);
+      return im;
+    }
+    function primeHallInitialDealer() {
+      if (!hallPrefetchedOpenDealer) hallPrefetchedOpenDealer = pickRandomHallDealer();
+      preloadHallImage(hallPrefetchedOpenDealer.src);
+    }
+    function primeHallNextSwapDealer(excludeSrc = "") {
+      let cand = pickRandomHallDealer();
+      if (excludeSrc && cand.src === excludeSrc) cand = pickRandomHallDealer();
+      hallPrefetchedSwapDealer = cand;
+      preloadHallImage(cand.src);
+    }
 
     function persistHallCredit() {
       state.credit = Math.max(0, Math.min(99999999, Math.floor(state.credit || 0)));
@@ -15273,8 +15708,32 @@ const APP_VERSION = "v2026.12.26-r8.93";
       const nm = document.getElementById("hallDealerName");
       const sp = document.getElementById("hallDealerSpeech");
       if (img) {
-        img.src = d.src;
-        if (withPop) { img.classList.remove("is-pop"); void img.offsetWidth; img.classList.add("is-pop"); }
+        const reqSeq = ++hallImgReqSeq;
+        const popImg = () => {
+          if (withPop) { img.classList.remove("is-pop"); void img.offsetWidth; img.classList.add("is-pop"); }
+        };
+        const cached = preloadHallImage(d.src);
+        if (img.getAttribute("src") === d.src || (cached && cached.complete && cached.naturalWidth > 0)) {
+          img.classList.remove("is-loading");
+          if (img.getAttribute("src") !== d.src) img.src = d.src;
+          popImg();
+        } else {
+          img.classList.add("is-loading");
+          const applyWhenReady = () => {
+            if (reqSeq !== hallImgReqSeq) return;
+            img.src = d.src;
+            img.classList.remove("is-loading");
+            popImg();
+          };
+          if (cached && typeof cached.decode === "function") {
+            cached.decode().then(applyWhenReady).catch(applyWhenReady);
+          } else if (cached) {
+            cached.addEventListener("load", applyWhenReady, { once: true });
+            cached.addEventListener("error", applyWhenReady, { once: true });
+          } else {
+            applyWhenReady();
+          }
+        }
       }
       if (stage) {
         stage.classList.toggle("is-rare", !!d.isRare);
@@ -15347,7 +15806,9 @@ const APP_VERSION = "v2026.12.26-r8.93";
         swapBtn.className = "hall-btn hall-btn-ghost";
         swapBtn.textContent = "🔄 別のディーラーを呼ぶ";
         swapBtn.addEventListener("click", () => {
-          hallState.dealer = pickRandomHallDealer();
+          hallState.dealer = hallPrefetchedSwapDealer || pickRandomHallDealer();
+          hallPrefetchedSwapDealer = null;
+          primeHallNextSwapDealer(hallState.dealer.src);
           assignHallSpeech("idle");
           playTone(hallState.dealer.isRare ? 988 : 660, 0.1, "triangle", 0.08);
           if (hallState.dealer.isRare) vibrate([50, 30, 80]);
@@ -15633,7 +16094,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
           hallState.endTimer = null;
           hallState.phase = "won";
           renderHallLobby();
-        }, 1450);
+        }, 2450);
       } else {
         if (flash) {
           flash.style.background = "radial-gradient(circle, rgba(220,38,38,0.68), rgba(69,10,10,0.65) 70%, rgba(0,0,0,0.4))";
@@ -15669,7 +16130,9 @@ const APP_VERSION = "v2026.12.26-r8.93";
       hallState.lastLostStake = 0;
       hallState.justHit5Streak = false;
       hallState.justUnlockedDealerShop = false;
-      hallState.dealer = pickRandomHallDealer();
+      hallState.dealer = hallPrefetchedOpenDealer || pickRandomHallDealer();
+      hallPrefetchedOpenDealer = null;
+      primeHallNextSwapDealer(hallState.dealer.src);
       assignHallSpeech("idle");
       document.getElementById("meoshiHallModal")?.classList.add("open");
       if (hallState.dealer.isRare) {
@@ -15693,6 +16156,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
       document.getElementById("hallShell")?.classList.remove("is-spinning");
       document.getElementById("hallDealerLightbox")?.classList.remove("open");
       document.getElementById("meoshiHallModal")?.classList.remove("open");
+      primeHallInitialDealer();
     }
 
     function bindMeoshiHallEvents() {
@@ -16336,6 +16800,48 @@ const APP_VERSION = "v2026.12.26-r8.93";
         if (state.activeSlot === 0 || state.activeSlot === 1) return state.activeSlot;
         return (slots[1].savedTs || 0) >= (slots[0].savedTs || 0) ? 1 : 0;
       }
+      const copyLinkBtn = document.getElementById("titleCopyLinkBtn");
+      let copyLinkResetTimer = null;
+      if (copyLinkBtn) {
+        const defaultLabel = copyLinkBtn.textContent;
+        const shareUrl = "https://kj148.github.io/kijitora-slot/";
+        const fallbackCopy = (txt) => {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, txt.length);
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch (_) {}
+          ta.remove();
+          return ok;
+        };
+        copyLinkBtn.addEventListener("click", async () => {
+          let ok = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(shareUrl);
+              ok = true;
+            }
+          } catch (_) {}
+          if (!ok) ok = fallbackCopy(shareUrl);
+          copyLinkBtn.classList.add("copied");
+          copyLinkBtn.textContent = "✅ リンクをコピーしたよー！！🌟";
+          if (copyLinkResetTimer) clearTimeout(copyLinkResetTimer);
+          copyLinkResetTimer = setTimeout(() => {
+            copyLinkResetTimer = null;
+            copyLinkBtn.classList.remove("copied");
+            copyLinkBtn.textContent = defaultLabel;
+          }, 2200);
+          showTitleGagMessage("🔗 リンクをコピーしたよー！！\n友達に送って遊んでもらってね🌟", false, false);
+          playPinPonSound();
+          vibrate(35);
+        });
+      }
       document.getElementById("titleGagBtn").addEventListener("click", () => {
         const amount = rollGagMedals200to10000();
         state.credit = Math.min(99999999, state.credit + amount);
@@ -16504,8 +17010,17 @@ const APP_VERSION = "v2026.12.26-r8.93";
         clone.querySelector("#shopViewerZoomBadge")?.classList.remove("show");
         clone.querySelector("#topBezel")?.classList.remove("ren-overflow-open", "stage-morning", "stage-noon", "stage-evening", "stage-night", "stage-milkyway", "has-stage-img");
         clone.querySelector("#topBezel")?.style.removeProperty("--stage-bg-img");
-        clone.querySelector("#cabinetDeck")?.classList.remove("star-overflow-open", "stage-morning", "stage-noon", "stage-evening", "stage-night", "stage-milkyway", "has-stage-img");
+        clone.querySelector("#cabinetDeck")?.classList.remove("star-overflow-open", "stage-morning", "stage-noon", "stage-evening", "stage-night", "stage-milkyway", "has-stage-img", "has-big-panel-img");
         clone.querySelector("#cabinetDeck")?.style.removeProperty("--stage-bg-img");
+        clone.querySelector("#cabinetDeck")?.style.removeProperty("--big-panel-pos");
+        clone.querySelector("#cabinetDeck")?.style.removeProperty("--big-panel-size");
+        const cloneDeckPrev = clone.querySelector("#cabinetDeck .stage-bg-photo-prev");
+        if (cloneDeckPrev) {
+          cloneDeckPrev.classList.remove("is-fading", "go-out", "stage-bg-waving");
+          cloneDeckPrev.style.removeProperty("--stage-bg-prev-img");
+          cloneDeckPrev.style.removeProperty("--big-panel-prev-pos");
+          cloneDeckPrev.style.removeProperty("--big-panel-prev-size");
+        }
         clone.querySelector("#reelDimOverlay")?.classList.remove("dim-step-1", "dim-step-2", "dim-step-3", "dim-navi-miss");
         clone.querySelector("#headerSpeechBubble")?.classList.remove("show", "hot", "from-left", "from-right");
         clone.querySelector("#stageChangeBanner")?.classList.remove("show", "is-milkyway-grow");
@@ -16521,7 +17036,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
         clone.querySelector("#floatingDebugPanel")?.classList.add("collapsed");
         clone.querySelectorAll(".laser-vaporized").forEach((el) => el.classList.remove("laser-vaporized"));
         clone.querySelectorAll(".shake-crumbled, .shake-restore-spring").forEach((el) => el.classList.remove("shake-crumbled", "shake-restore-spring"));
-        ["strip0", "strip1", "strip2", "saveSlotList", "imageSlots", "starLineLayer", "reelJudgeLayer", "reelRunnerLayer", "topMilkyTwinkle", "botMilkyTwinkle"].forEach((id) => {
+        ["strip0", "strip1", "strip2", "saveSlotList", "imageSlots", "starLineLayer", "reelJudgeLayer", "reelRunnerLayer", "topMilkyTwinkle", "botMilkyTwinkle", "czShootingStarLayer"].forEach((id) => {
           const el = clone.querySelector(`#${id}`);
           if (el) el.innerHTML = "";
         });
@@ -16537,7 +17052,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.93"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.94"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
@@ -17047,6 +17562,7 @@ const APP_VERSION = "v2026.12.26-r8.93";
       requestAnimationFrame(() => { measureSymbolHeight(); renderReels(); requestAnimationFrame(() => { measureSymbolHeight(); renderReels(); }); });
       requestAnimationFrame(tick);
       setTimeout(preloadAllStageImages, 600);
+      setTimeout(primeHallInitialDealer, 900);
       setTimeout(preloadAllCutinsQuietly, 1500);
     }
     initApp();
