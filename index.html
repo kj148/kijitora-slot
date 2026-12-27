@@ -4856,7 +4856,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.27-r9.00</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.27-r9.01</div>
     </div>
   </div>
 
@@ -4924,7 +4924,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.00</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.01</div>
       </div>
     </div>
   </section>
@@ -5462,7 +5462,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.27-r9.00";
+const APP_VERSION = "v2026.12.27-r9.01";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -13085,7 +13085,7 @@ const APP_VERSION = "v2026.12.27-r9.00";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.00"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.01"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -13611,7 +13611,7 @@ const APP_VERSION = "v2026.12.27-r9.00";
       const BOSS_INTRO_MS = 3800; // 素早くカットイン→じっくり読める長めホールド！
       const BOSS_BOSS_INTRO_MS = 4100;
       const BOSS_KIJITORA_INTRO_MS = 4600;
-      const DEFEAT_BANNER_MS = 6800;
+      const DEFEAT_BANNER_MS = 10800;
       const BOSS_ANIM_PAD = 112;
       const COL_CORE_HIGH = packRGBA(240, 253, 255, 255);
       const COL_CORE_MID = packRGBA(244, 114, 182, 255);
@@ -13626,12 +13626,31 @@ const APP_VERSION = "v2026.12.27-r9.00";
       const bossCarvedMaskCtx = bossCarvedMaskCanvas.getContext("2d");
       const bossScorchCanvas = document.createElement("canvas");
       const bossScorchCtx = bossScorchCanvas.getContext("2d");
+      const ringOuterMaskCanvas = document.createElement("canvas");
+      const ringOuterMaskCtx = ringOuterMaskCanvas.getContext("2d");
+      const ringOuterScorchCanvas = document.createElement("canvas");
+      const ringOuterScorchCtx = ringOuterScorchCanvas.getContext("2d");
+      const ringOuterScratchCanvas = document.createElement("canvas");
+      const ringOuterScratchCtx = ringOuterScratchCanvas.getContext("2d");
+      const ringInnerMaskCanvas = document.createElement("canvas");
+      const ringInnerMaskCtx = ringInnerMaskCanvas.getContext("2d");
+      const ringInnerScorchCanvas = document.createElement("canvas");
+      const ringInnerScorchCtx = ringInnerScorchCanvas.getContext("2d");
+      const ringInnerScratchCanvas = document.createElement("canvas");
+      const ringInnerScratchCtx = ringInnerScratchCanvas.getContext("2d");
+      let ringOuterMaskImgData = null, ringOuterMaskBuf32 = null;
+      let ringOuterScorchImgData = null, ringOuterScorchBuf32 = null;
+      let ringInnerMaskImgData = null, ringInnerMaskBuf32 = null;
+      let ringInnerScorchImgData = null, ringInnerScorchBuf32 = null;
+      let rotBossColFront = null;
       let bossCarvedMaskImgData = null, bossCarvedMaskBuf32 = null;
       let bossScorchImgData = null, bossScorchBuf32 = null;
       let bossRigImgs = null;
       let bossBossActiveMs = 0;
       let megaDangerLevel = 0;
       let bossLiveBattleMs = 0;
+      let bossMissiles = [];
+      let clashBurstFX = [];
       let laserStars = [];
       const initLaserStars = (w, h) => {
         laserStars = [];
@@ -13654,24 +13673,75 @@ const APP_VERSION = "v2026.12.27-r9.00";
         try {
           const t = ac.currentTime;
           const o = ac.createOscillator(), g = ac.createGain();
-          o.type = "square"; o.frequency.setValueAtTime(760 + Math.random() * 180, t);
-          o.frequency.exponentialRampToValueAtTime(1180, t + 0.045);
-          g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-          o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.065);
+          o.type = "triangle"; o.frequency.setValueAtTime(320 + Math.random() * 40, t);
+          o.frequency.exponentialRampToValueAtTime(190, t + 0.042);
+          g.gain.setValueAtTime(0.058, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+          o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.055);
+          const o2 = ac.createOscillator(), g2 = ac.createGain();
+          o2.type = "sine"; o2.frequency.setValueAtTime(960, t);
+          g2.gain.setValueAtTime(0.022, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.036);
+          o2.connect(g2); g2.connect(ac.destination); o2.start(t); o2.stop(t + 0.042);
         } catch (_) {}
       };
       const playScoreRankSfx = () => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const t = ac.currentTime;
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          // 重厚ステージクリア風ブラス＆ベース和音ファンファーレ
+          const bass = ac.createOscillator(), bg = ac.createGain();
+          const blp = ac.createBiquadFilter(); blp.type = "lowpass"; blp.frequency.setValueAtTime(420, t);
+          bass.type = "sawtooth"; bass.frequency.setValueAtTime(130.8, t);
+          bg.gain.setValueAtTime(0.001, t); bg.gain.linearRampToValueAtTime(0.14, t + 0.04); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+          bass.connect(blp); blp.connect(bg); bg.connect(ac.destination); bass.start(t); bass.stop(t + 0.88);
+          [261.6, 329.6, 392.0, 523.25].forEach((f, idx) => {
+            const st = t + idx * 0.055;
             const o = ac.createOscillator(), g = ac.createGain();
-            o.type = "triangle"; o.frequency.setValueAtTime(f, t + idx * 0.055);
-            g.gain.setValueAtTime(0.001, t + idx * 0.055);
-            g.gain.linearRampToValueAtTime(0.085, t + idx * 0.055 + 0.02);
-            g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.055 + 0.36);
-            o.connect(g); g.connect(ac.destination); o.start(t + idx * 0.055); o.stop(t + idx * 0.055 + 0.38);
+            const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1350, st);
+            o.type = "sawtooth"; o.frequency.setValueAtTime(f, st);
+            g.gain.setValueAtTime(0.001, st);
+            g.gain.linearRampToValueAtTime(0.072, st + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.001, st + 0.72);
+            o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(st); o.stop(st + 0.76);
           });
+        } catch (_) {}
+      };
+      const playPortalLaserSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const o = ac.createOscillator(), g = ac.createGain();
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1100, now);
+          o.type = "sawtooth"; o.frequency.setValueAtTime(340 + Math.random() * 50, now);
+          o.frequency.exponentialRampToValueAtTime(90, now + 0.19);
+          g.gain.setValueAtTime(0.088, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+          o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.22);
+          const nLen = Math.floor(ac.sampleRate * 0.07);
+          const nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
+          const ch = nBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.30));
+          const ns = ac.createBufferSource(); ns.buffer = nBuf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1600, now); bp.Q.value = 1.2;
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.072, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          ns.connect(bp); bp.connect(ng); ng.connect(ac.destination); ns.start(now); ns.stop(now + 0.08);
+        } catch (_) {}
+      };
+      const playMissileLaunchSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const nLen = Math.floor(ac.sampleRate * 0.28);
+          const nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
+          const ch = nBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.45));
+          const ns = ac.createBufferSource(); ns.buffer = nBuf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass";
+          bp.frequency.setValueAtTime(1500, now); bp.frequency.exponentialRampToValueAtTime(380, now + 0.26); bp.Q.value = 0.9;
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.11, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+          ns.connect(bp); bp.connect(ng); ng.connect(ac.destination); ns.start(now); ns.stop(now + 0.28);
+          const th = ac.createOscillator(), tg = ac.createGain();
+          th.type = "triangle"; th.frequency.setValueAtTime(180, now); th.frequency.exponentialRampToValueAtTime(70, now + 0.16);
+          tg.gain.setValueAtTime(0.095, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          th.connect(tg); tg.connect(ac.destination); th.start(now); th.stop(now + 0.19);
         } catch (_) {}
       };
       const COL_VOID_A = packRGBA(4, 6, 13, 255);
@@ -13701,54 +13771,69 @@ const APP_VERSION = "v2026.12.27-r9.00";
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
-          [1680, 2520].forEach((f, idx) => {
+          // コア命中の重厚クリティカル衝撃（低域デチューン＋プラズマ破砕）
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1250, now);
+          [135, 270].forEach((f, idx) => {
             const osc = ac.createOscillator(), g = ac.createGain();
-            osc.type = idx === 0 ? "triangle" : "sine";
-            osc.frequency.setValueAtTime(f + Math.random() * 180, now);
-            osc.frequency.exponentialRampToValueAtTime(f * 1.32, now + 0.065);
-            g.gain.setValueAtTime(0.036 - idx * 0.01, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.072);
-            osc.connect(g); g.connect(ac.destination);
-            osc.start(now); osc.stop(now + 0.078);
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(f + Math.random() * 14, now);
+            osc.frequency.exponentialRampToValueAtTime(idx === 0 ? 68 : 195, now + 0.082);
+            g.gain.setValueAtTime(idx === 0 ? 0.068 : 0.036, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+            osc.connect(lp); lp.connect(g); g.connect(ac.destination);
+            osc.start(now); osc.stop(now + 0.09);
           });
+          const nLen = Math.floor(ac.sampleRate * 0.045);
+          const nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
+          const ch = nBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.32));
+          const ns = ac.createBufferSource(); ns.buffer = nBuf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1750, now); bp.Q.value = 1.1;
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.06, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          ns.connect(bp); bp.connect(ng); ng.connect(ac.destination); ns.start(now); ns.stop(now + 0.055);
         } catch (_) {}
       };
       const playBossLaserChargeSfx = () => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
-          const osc = ac.createOscillator(), g = ac.createGain();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(140, now);
-          osc.frequency.exponentialRampToValueAtTime(760, now + 0.85);
-          const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1800, now);
-          g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(0.065, now + 0.2);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
-          osc.connect(lp); lp.connect(g); g.connect(ac.destination);
-          osc.start(now); osc.stop(now + 0.96);
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass";
+          lp.frequency.setValueAtTime(350, now);
+          lp.frequency.exponentialRampToValueAtTime(1800, now + 0.88);
+          [65, 68.5].forEach((f) => {
+            const osc = ac.createOscillator(), g = ac.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 4.4, now + 0.88);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.052, now + 0.22);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.94);
+            osc.connect(lp); lp.connect(g); g.connect(ac.destination);
+            osc.start(now); osc.stop(now + 0.96);
+          });
         } catch (_) {}
       };
       const playBeamClashCrack = () => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
-          const len = Math.floor(ac.sampleRate * 0.06);
+          const len = Math.floor(ac.sampleRate * 0.075);
           const buf = ac.createBuffer(1, len, ac.sampleRate);
           const ch = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+          for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.52));
           const ns = ac.createBufferSource(); ns.buffer = buf;
-          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1850 + Math.random() * 700, now); bp.Q.value = 1.2;
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.11, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.062);
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(980 + Math.random() * 320, now); bp.Q.value = 0.85;
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.14, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.078);
           ns.connect(bp); bp.connect(ng); ng.connect(ac.destination);
-          ns.start(now); ns.stop(now + 0.066);
+          ns.start(now); ns.stop(now + 0.08);
           const sub = ac.createOscillator(), sg = ac.createGain();
+          const slp = ac.createBiquadFilter(); slp.type = "lowpass"; slp.frequency.setValueAtTime(420, now);
           sub.type = "sawtooth";
-          sub.frequency.setValueAtTime(115 + Math.random() * 45, now);
-          sub.frequency.exponentialRampToValueAtTime(52, now + 0.06);
-          sg.gain.setValueAtTime(0.065, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-          sub.connect(sg); sg.connect(ac.destination);
-          sub.start(now); sub.stop(now + 0.07);
+          sub.frequency.setValueAtTime(95 + Math.random() * 25, now);
+          sub.frequency.exponentialRampToValueAtTime(42, now + 0.072);
+          sg.gain.setValueAtTime(0.098, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          sub.connect(slp); slp.connect(sg); sg.connect(ac.destination);
+          sub.start(now); sub.stop(now + 0.08);
         } catch (_) {}
       };
       const laserRevealPixel = (idx, gx, gy) => {
@@ -13913,6 +13998,21 @@ const APP_VERSION = "v2026.12.27-r9.00";
         bossScorchCanvas.width = bw; bossScorchCanvas.height = bh;
         bossScorchImgData = bossScorchCtx.createImageData(bw, bh);
         bossScorchBuf32 = new Uint32Array(bossScorchImgData.data.buffer);
+        ringOuterMaskCanvas.width = bw; ringOuterMaskCanvas.height = bh;
+        ringOuterMaskImgData = ringOuterMaskCtx.createImageData(bw, bh);
+        ringOuterMaskBuf32 = new Uint32Array(ringOuterMaskImgData.data.buffer);
+        ringOuterScorchCanvas.width = bw; ringOuterScorchCanvas.height = bh;
+        ringOuterScorchImgData = ringOuterScorchCtx.createImageData(bw, bh);
+        ringOuterScorchBuf32 = new Uint32Array(ringOuterScorchImgData.data.buffer);
+        ringOuterScratchCanvas.width = bw; ringOuterScratchCanvas.height = bh;
+        ringInnerMaskCanvas.width = bw; ringInnerMaskCanvas.height = bh;
+        ringInnerMaskImgData = ringInnerMaskCtx.createImageData(bw, bh);
+        ringInnerMaskBuf32 = new Uint32Array(ringInnerMaskImgData.data.buffer);
+        ringInnerScorchCanvas.width = bw; ringInnerScorchCanvas.height = bh;
+        ringInnerScorchImgData = ringInnerScorchCtx.createImageData(bw, bh);
+        ringInnerScorchBuf32 = new Uint32Array(ringInnerScorchImgData.data.buffer);
+        ringInnerScratchCanvas.width = bw; ringInnerScratchCanvas.height = bh;
+        rotBossColFront = new Int16Array(bw); rotBossColFront.fill(-1);
         bossAnimCanvas.width = bw + BOSS_ANIM_PAD * 2;
         bossAnimCanvas.height = bh + BOSS_ANIM_PAD * 2;
         bossPixelCtx.putImageData(bossImgData, 0, 0);
@@ -13969,6 +14069,27 @@ const APP_VERSION = "v2026.12.27-r9.00";
 
         const rigReady = !!(rig && bossRigImgs && (!rig.body || (bossRigImgs.body && bossRigImgs.body.complete && bossRigImgs.body.naturalWidth > 0)));
         if (rigReady) {
+          if (boss.isRotatingCircular) {
+            const drawRing = (ptKey, angle, mCanvas, scCanvas, scratchCanvas, scratchCtx) => {
+              const pim = bossRigImgs.parts[ptKey];
+              if (!pim || !pim.complete || pim.naturalWidth <= 0) return;
+              scratchCtx.clearRect(0, 0, bw, bh);
+              scratchCtx.globalCompositeOperation = "source-over";
+              scratchCtx.drawImage(pim, 0, 0, bw, bh);
+              scratchCtx.globalCompositeOperation = "destination-out";
+              scratchCtx.drawImage(mCanvas, 0, 0, bw, bh);
+              scratchCtx.globalCompositeOperation = "source-atop";
+              scratchCtx.drawImage(scCanvas, 0, 0, bw, bh);
+              scratchCtx.globalCompositeOperation = "source-over";
+              bossAnimCtx.save();
+              bossAnimCtx.translate(bw * 0.5, bh * 0.5);
+              bossAnimCtx.rotate(angle);
+              bossAnimCtx.drawImage(scratchCanvas, -bw * 0.5, -bh * 0.5, bw, bh);
+              bossAnimCtx.restore();
+            };
+            drawRing("outer", boss.rotOuter || 0, ringOuterMaskCanvas, ringOuterScorchCanvas, ringOuterScratchCanvas, ringOuterScratchCtx);
+            drawRing("inner", boss.rotInner || 0, ringInnerMaskCanvas, ringInnerScorchCanvas, ringInnerScratchCanvas, ringInnerScratchCtx);
+          } else {
           if (rig.body && bossRigImgs.body) {
             bossAnimCtx.drawImage(bossRigImgs.body, 0, 0, bw, bh);
           }
@@ -14046,6 +14167,7 @@ const APP_VERSION = "v2026.12.27-r9.00";
               }
             }
           }
+          }
         } else {
           bossAnimCtx.drawImage(bossPixelCanvas, 0, 0, bw, bh);
         }
@@ -14066,8 +14188,8 @@ const APP_VERSION = "v2026.12.27-r9.00";
 
         bossAnimCtx.restore();
 
-        // 1px削り穴マスクを可動ボスから抜く＋焦げ/コア発光エッジを重ねる！
-        if (bossCarvedMaskCanvas.width === bw && bossCarvedMaskCanvas.height === bh) {
+        // 1px削り穴マスクを可動ボスから抜く＋焦げ/コア発光エッジを重ねる！（円形回転ボスは各リング内で合成済み）
+        if (!boss.isRotatingCircular && bossCarvedMaskCanvas.width === bw && bossCarvedMaskCanvas.height === bh) {
           bossAnimCtx.save();
           bossAnimCtx.globalCompositeOperation = "destination-out";
           bossAnimCtx.drawImage(bossCarvedMaskCanvas, BOSS_ANIM_PAD, BOSS_ANIM_PAD);
@@ -14149,8 +14271,12 @@ const APP_VERSION = "v2026.12.27-r9.00";
           hatchStartTs: 0, hatchLocked: false, cutinBeat: 0,
           speechText: "", speechUntil: 0, nextSpeechAt: 0, speechDeck: [],
           clashCount: 0, scoreBoard: null, justUnlockedShop: false,
+          isRotatingCircular: (bossIdx === 5 || bossIdx === 6),
+          rotOuter: 0, rotInner: 0,
+          pressPhase: "idle", pressTimer: 4500 + Math.random() * 3500, pressPhaseTs: 0, pressOffsetY: 0, pressDepth: 0,
+          missileCooldown: asBossBoss ? 2100 : 2800,
           patrolT: 0,
-          patternIdx: Math.floor(Math.random() * 3),
+          patternIdx: Math.floor(Math.random() * 5),
           patternTimer: 0, shotAcc: 0, spiralAng: 0,
           laserCooldown: asBossBoss ? 1800 : 2400,
           laserMode: "idle",
@@ -14159,18 +14285,19 @@ const APP_VERSION = "v2026.12.27-r9.00";
           laserPhaseTs: 0,
           laserWiperDir: 1,
           laserBarrageAcc: 0,
-          willIntrude: !asBossBoss && Math.random() < 0.30,
-          intrudeTriggerHp: hpMax * (0.64 + Math.random() * 0.16),
+          willIntrude: !asBossBoss && Math.random() < 0.55,
+          intrudeTriggerHp: hpMax * (0.72 + Math.random() * 0.14),
           intrudeTs: 0, intrudeDir: 1, intrudeBlasted: false,
           dyingTs: 0, boomBannerTs: 0
         };
         bossBullets = [];
+        bossMissiles = [];
         bossLasers = [];
         if (im.complete && im.naturalWidth > 0) ensureBossPixelGrid();
       };
       const spawnBossBoss = (w, h, prevIdx) => {
         let pickIdx;
-        if (Math.random() < 0.50) {
+        if (Math.random() < 0.70) {
           pickIdx = KIJITORA_BOSS_IDX;
         } else {
           pickIdx = Math.floor(Math.random() * LASER_BOSS_SRCS.length);
@@ -14238,23 +14365,23 @@ const APP_VERSION = "v2026.12.27-r9.00";
           const safeDur = Math.max(durSec, 155);
           beamGain = ac.createGain();
           beamGain.gain.setValueAtTime(0.001, now);
-          beamGain.gain.linearRampToValueAtTime(0.088, now + 0.08);
-          beamGain.gain.setValueAtTime(0.082, now + safeDur - 0.35);
+          beamGain.gain.linearRampToValueAtTime(0.095, now + 0.08);
+          beamGain.gain.setValueAtTime(0.088, now + safeDur - 0.35);
           beamGain.gain.exponentialRampToValueAtTime(0.001, now + safeDur);
           beamGain.connect(ac.destination);
           beamOsc = ac.createOscillator();
           beamOsc.type = "sawtooth";
-          beamOsc.frequency.setValueAtTime(160, now);
-          beamOsc.frequency.exponentialRampToValueAtTime(64, now + 0.8);
-          const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1350, now);
+          beamOsc.frequency.setValueAtTime(110, now);
+          beamOsc.frequency.exponentialRampToValueAtTime(54, now + 0.85);
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(920, now);
           beamOsc.connect(lp); lp.connect(beamGain);
           beamOsc.start(now);
           const bufLen = Math.floor(ac.sampleRate * 1.0);
           const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
           const ch = buf.getChannelData(0);
-          for (let i = 0; i < bufLen; i++) ch[i] = (Math.random() * 2 - 1) * 0.42;
+          for (let i = 0; i < bufLen; i++) ch[i] = (Math.random() * 2 - 1) * 0.44;
           beamNoise = ac.createBufferSource(); beamNoise.buffer = buf; beamNoise.loop = true;
-          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1100, now); bp.Q.value = 1.05;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(850, now); bp.Q.value = 0.95;
           beamNoise.connect(bp); bp.connect(beamGain);
           beamNoise.start(now);
         } catch (_) {}
@@ -14263,86 +14390,94 @@ const APP_VERSION = "v2026.12.27-r9.00";
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
+          // ピコピコ廃止！重厚な低中音パンチ＋装甲削りノイズ
           const osc = ac.createOscillator(), g = ac.createGain();
-          osc.type = "square";
-          const f = 560 + Math.random() * 720;
-          osc.frequency.setValueAtTime(f, now);
-          osc.frequency.exponentialRampToValueAtTime(f * 0.42, now + 0.032);
-          g.gain.setValueAtTime(0.026, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.034);
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(145 + Math.random() * 26, now);
+          osc.frequency.exponentialRampToValueAtTime(52, now + 0.044);
+          g.gain.setValueAtTime(0.056, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
           osc.connect(g); g.connect(ac.destination);
-          osc.start(now); osc.stop(now + 0.038);
+          osc.start(now); osc.stop(now + 0.052);
+          const nLen = Math.floor(ac.sampleRate * 0.028);
+          const nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
+          const ch = nBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.36));
+          const ns = ac.createBufferSource(); ns.buffer = nBuf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(680 + Math.random() * 220, now); bp.Q.value = 1.0;
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.046, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          ns.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+          ns.start(now); ns.stop(now + 0.034);
         } catch (_) {}
       };
       const playHardArmorClang = () => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
-          const base = 980 + Math.random() * 340;
-          const partials = [
-            { mul: 1.0,  type: "triangle", gain: 0.052, decay: 0.16 },
-            { mul: 1.52, type: "sine",     gain: 0.040, decay: 0.14 },
-            { mul: 2.74, type: "sine",     gain: 0.032, decay: 0.11 }
-          ];
-          partials.forEach((pt) => {
-            const osc = ac.createOscillator(), g = ac.createGain();
-            osc.type = pt.type;
-            osc.frequency.setValueAtTime(base * pt.mul, now);
-            osc.frequency.exponentialRampToValueAtTime(base * pt.mul * 0.96, now + pt.decay);
-            g.gain.setValueAtTime(0.001, now);
-            g.gain.linearRampToValueAtTime(pt.gain, now + 0.003);
-            g.gain.exponentialRampToValueAtTime(0.001, now + pt.decay);
-            osc.connect(g); g.connect(ac.destination);
-            osc.start(now); osc.stop(now + pt.decay + 0.015);
-          });
-          // 金属の硬い打撃クリック（高域ノイズ）
-          const nLen = Math.floor(ac.sampleRate * 0.014);
+          // 首領蜂系の重い装甲被弾音（ズガガッ！）
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(560, now);
+          const saw = ac.createOscillator(), sg = ac.createGain();
+          saw.type = "sawtooth";
+          saw.frequency.setValueAtTime(195 + Math.random() * 28, now);
+          saw.frequency.exponentialRampToValueAtTime(62, now + 0.062);
+          sg.gain.setValueAtTime(0.072, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          saw.connect(lp); lp.connect(sg); sg.connect(ac.destination);
+          saw.start(now); saw.stop(now + 0.07);
+          const tri = ac.createOscillator(), tg = ac.createGain();
+          tri.type = "triangle";
+          tri.frequency.setValueAtTime(440 + Math.random() * 90, now);
+          tri.frequency.exponentialRampToValueAtTime(210, now + 0.052);
+          tg.gain.setValueAtTime(0.052, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.056);
+          tri.connect(tg); tg.connect(ac.destination);
+          tri.start(now); tri.stop(now + 0.06);
+          const nLen = Math.floor(ac.sampleRate * 0.032);
           const nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
           const ch = nBuf.getChannelData(0);
-          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.22));
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.28));
           const ns = ac.createBufferSource(); ns.buffer = nBuf;
-          const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.setValueAtTime(2800, now);
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.055, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
-          ns.connect(hp); hp.connect(ng); ng.connect(ac.destination);
-          ns.start(now); ns.stop(now + 0.02);
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1100, now); bp.Q.value = 0.85;
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.08, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.034);
+          ns.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+          ns.start(now); ns.stop(now + 0.038);
         } catch (_) {}
       };
       const playHardSpotShatterCrack = () => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
-          // バキーン！鋭い破砕ノイズスナップ
-          const nLen = Math.floor(ac.sampleRate * 0.28);
+          // 重厚な爆発破砕ノイズ（ローパス掃引）
+          const nLen = Math.floor(ac.sampleRate * 0.34);
           const nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
           const ch = nBuf.getChannelData(0);
-          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.16));
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.22));
           const ns = ac.createBufferSource(); ns.buffer = nBuf;
-          const hp = ac.createBiquadFilter(); hp.type = "bandpass"; hp.frequency.setValueAtTime(2600, now); hp.Q.value = 0.7;
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.18, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-          ns.connect(hp); hp.connect(ng); ng.connect(ac.destination);
-          ns.start(now); ns.stop(now + 0.28);
-          // 金属・結晶が砕け散る高音キィィン倍音
-          [2100, 3180, 4420].forEach((freq, idx) => {
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1100, now); lp.frequency.exponentialRampToValueAtTime(180, now + 0.32);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.24, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.33);
+          ns.connect(lp); lp.connect(ng); ng.connect(ac.destination);
+          ns.start(now); ns.stop(now + 0.34);
+          // 中域金属クラック（耳に刺さる高音をカット）
+          [680, 1020].forEach((freq, idx) => {
             const osc = ac.createOscillator(), g = ac.createGain();
-            osc.type = idx === 0 ? "triangle" : "sine";
-            const t = now + idx * 0.018;
+            osc.type = "sawtooth";
+            const flp = ac.createBiquadFilter(); flp.type = "lowpass"; flp.frequency.setValueAtTime(1600, now);
+            const t = now + idx * 0.015;
             osc.frequency.setValueAtTime(freq, t);
-            osc.frequency.exponentialRampToValueAtTime(freq * 0.62, t + 0.36);
-            g.gain.setValueAtTime(0.001, t);
-            g.gain.linearRampToValueAtTime(0.075 - idx * 0.015, t + 0.006);
-            g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
-            osc.connect(g); g.connect(ac.destination);
-            osc.start(t); osc.stop(t + 0.40);
+            osc.frequency.exponentialRampToValueAtTime(freq * 0.45, t + 0.20);
+            g.gain.setValueAtTime(0.068 - idx * 0.018, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(flp); flp.connect(g); g.connect(ac.destination);
+            osc.start(t); osc.stop(t + 0.24);
           });
-          // 重い衝撃ドン！
+          // 超重低音ドン！
           const boom = ac.createOscillator(), bg = ac.createGain();
           boom.type = "sine";
-          boom.frequency.setValueAtTime(155, now);
-          boom.frequency.exponentialRampToValueAtTime(48, now + 0.26);
-          bg.gain.setValueAtTime(0.16, now);
-          bg.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          boom.frequency.setValueAtTime(135, now);
+          boom.frequency.exponentialRampToValueAtTime(32, now + 0.32);
+          bg.gain.setValueAtTime(0.24, now);
+          bg.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
           boom.connect(bg); bg.connect(ac.destination);
-          boom.start(now); boom.stop(now + 0.30);
+          boom.start(now); boom.stop(now + 0.36);
         } catch (_) {}
       };
       const sizeCanvases = () => {
@@ -14468,6 +14603,13 @@ const APP_VERSION = "v2026.12.27-r9.00";
         bossCarvedMaskBuf32 = null;
         bossScorchImgData = null;
         bossScorchBuf32 = null;
+        ringOuterMaskImgData = null; ringOuterMaskBuf32 = null;
+        ringOuterScorchImgData = null; ringOuterScorchBuf32 = null;
+        ringInnerMaskImgData = null; ringInnerMaskBuf32 = null;
+        ringInnerScorchImgData = null; ringInnerScorchBuf32 = null;
+        rotBossColFront = null;
+        bossMissiles = [];
+        clashBurstFX = [];
         bossRigImgs = null;
         bossBossActiveMs = 0;
         bossLiveBattleMs = 0;
@@ -14639,6 +14781,8 @@ const APP_VERSION = "v2026.12.27-r9.00";
         shatterFlashes = [];
         particles = [];
         impactRings = [];
+        bossMissiles = [];
+        clashBurstFX = [];
         colorZones = collectColorZones();
         guideEl.classList.add("active");
         updateGuidePos();
@@ -14897,7 +15041,7 @@ const APP_VERSION = "v2026.12.27-r9.00";
           if (boss && boss.state === "active") {
             bossLiveBattleMs += dt;
             // 確率で画面外からの極極極太レーザーでボスを消し飛ばし「ボスボスキャラ」強制乱入！！
-            if (!boss.isBossBoss && boss.willIntrude && (boss.hp <= boss.intrudeTriggerHp || bossLiveBattleMs >= 7200)) {
+            if (!boss.isBossBoss && boss.willIntrude && (boss.hp <= boss.intrudeTriggerHp || bossLiveBattleMs >= 5200)) {
               boss.willIntrude = false;
               boss.state = "intrude_beam";
               boss.intrudeTs = now;
@@ -14908,6 +15052,16 @@ const APP_VERSION = "v2026.12.27-r9.00";
               bossBullets = [];
               playBossLaserChargeSfx();
               forceVibrate([100, 35, 160]);
+            }
+          }
+
+          if (boss && boss.isRotatingCircular && boss.state !== "dead") {
+            const rigRot = BOSS_PART_RIGS[boss.idx];
+            if (rigRot && rigRot.parts && rigRot.parts.length >= 2) {
+              const eMulRot = (boss.isBossBoss ? 1.55 : 1.0) * (boss.laserMode === "charge" ? 1.8 : (boss.laserMode === "fire" ? 2.2 : 1.0));
+              const dtSecRot = (dt * 0.001) * slowScale;
+              boss.rotOuter = (boss.rotOuter || 0) + dtSecRot * (rigRot.parts[0].speed || 0.9) * eMulRot;
+              boss.rotInner = (boss.rotInner || 0) - dtSecRot * (rigRot.parts[1].speed || 2.2) * eMulRot;
             }
           }
 
@@ -14956,23 +15110,28 @@ const APP_VERSION = "v2026.12.27-r9.00";
               }
             } else if (boss.laserMode === "fire") {
               const fireEl = now - boss.laserPhaseTs;
-              const fireDur = boss.laserType === "megabeam" ? (boss.isBossBoss ? 7400 : 6500) : (boss.laserType === "wiper" ? 3400 : 3100);
-              if (boss.laserType === "barrage" && fireEl < fireDur - 350) {
+              const fireDur = boss.laserType === "megabeam" ? (boss.isBossBoss ? 7400 : 6500) : (boss.laserType === "wiper" ? 3400 : 3600);
+              if (boss.laserType === "barrage" && fireEl < fireDur - 650) {
                 boss.laserBarrageAcc += dt;
-                if (boss.laserBarrageAcc >= (boss.isBossBoss ? 175 : 230)) {
+                if (boss.laserBarrageAcc >= (boss.isBossBoss ? 360 : 450)) {
                   boss.laserBarrageAcc = 0;
-                  const oxB = boss.x + (Math.random() - 0.5) * boss.w * 0.68;
-                  const oyB = boss.y + (Math.random() - 0.25) * boss.h * 0.24;
-                  const aimAng = Math.atan2(beamX - oxB, Math.max(120, shipOriginY - oyB)) + (Math.random() - 0.5) * 0.58;
+                  const zone = Math.floor(Math.random() * 4);
+                  let oxB, oyB;
+                  if (zone === 0) { oxB = 24 + Math.random() * 32; oyB = 90 + Math.random() * (h * 0.44); }
+                  else if (zone === 1) { oxB = w - 24 - Math.random() * 32; oyB = 90 + Math.random() * (h * 0.44); }
+                  else if (zone === 2) { oxB = 40 + Math.random() * (w - 80); oyB = 58 + Math.random() * 92; }
+                  else { oxB = (Math.random() < 0.5 ? 0.16 : 0.84) * w + (Math.random() - 0.5) * 40; oyB = 140 + Math.random() * (h * 0.42); }
+                  const aimTargetX = beamX + (Math.random() - 0.5) * 160;
+                  const aimAng = Math.atan2(aimTargetX - oxB, Math.max(120, shipOriginY - oyB));
                   bossLasers.push({
-                    type: "barrage", ox: oxB, oy: oyB,
-                    ang: Math.max(-0.85, Math.min(0.85, aimAng)),
-                    halfW: boss.isBossBoss ? 28 : 23, bornTs: now, lifeMs: 820,
+                    type: "portal", ox: oxB, oy: oyB,
+                    ang: Math.max(-1.22, Math.min(1.22, aimAng)),
+                    halfW: boss.isBossBoss ? 28 : 23, bornTs: now, chargeMs: 520, lifeMs: 1680,
+                    firedSfx: false, clashPush: 0,
                     everClashed: false, countedClash: false, lastClashX: oxB, lastClashY: oyB,
                     colorA: Math.random() < 0.5 ? "#ec4899" : "#a855f7",
-                    colorB: "#f43f5e"
+                    colorB: Math.random() < 0.5 ? "#38bdf8" : "#f43f5e"
                   });
-                  playDotCrunchTick();
                 }
               }
               if (fireEl >= fireDur && bossLasers.length === 0) {
@@ -14987,25 +15146,32 @@ const APP_VERSION = "v2026.12.27-r9.00";
               const rEl = now - ray.bornTs;
               if (rEl >= ray.lifeMs) {
                 if (ray.type === "megabeam" && ray.everClashed) {
-                  forceVibrate([120, 30, 180]);
+                  // 超ド迫力・極太レーザー終了スーパーノヴァ光の炸裂！！
+                  triggerFlash("rgba(255, 252, 232, 0.92)");
+                  triggerBigShake();
+                  playBossMegaBoom();
                   playBeamClashCrack();
+                  forceVibrate([160, 30, 220, 30, 140]);
                   const fx = ray.lastClashX || boss.x;
                   const fy = ray.lastClashY || (shipOriginY - 24);
-                  impactRings.push({ x: fx, y: fy, r: 14, vr: 11.5, alpha: 1, fade: 0.032, color: "#fde047", lw: 5.0 });
-                  impactRings.push({ x: fx, y: fy, r: 8, vr: 8.2, alpha: 0.96, fade: 0.036, color: "#38bdf8", lw: 3.6 });
-                  const finCols = ["#ffffff", "#fde047", "#38bdf8", "#f472b6", "#fb923c"];
-                  for (let fk = 0; fk < 52; fk++) {
-                    if (particles.length >= 650) break;
+                  clashBurstFX.push({ x: fx, y: fy, bornTs: now, lifeMs: 920 });
+                  ["#ffffff", "#fde047", "#38bdf8", "#f472b6", "#c084fc"].forEach((rc, rIdx) => {
+                    impactRings.push({ x: fx, y: fy, r: 10 + rIdx * 10, vr: 14.5 - rIdx * 1.6, alpha: 1, fade: 0.022, color: rc, lw: 6.2 - rIdx * 0.7 });
+                  });
+                  const finCols = ["#ffffff", "#fff6a1", "#fde047", "#38bdf8", "#f472b6", "#fb923c"];
+                  for (let fk = 0; fk < 125; fk++) {
+                    if (particles.length >= 820) break;
                     const fa = Math.random() * Math.PI * 2;
-                    const fspd = 3.8 + Math.random() * 14.5;
+                    const fspd = 4.5 + Math.random() * 19.5;
                     particles.push({
-                      x: fx + (Math.random() - 0.5) * 20,
-                      y: fy + (Math.random() - 0.5) * 20,
+                      x: fx + (Math.random() - 0.5) * 26,
+                      y: fy + (Math.random() - 0.5) * 26,
                       vx: Math.cos(fa) * fspd,
-                      vy: Math.sin(fa) * fspd - 1.5,
-                      size: 2.6 + Math.random() * 4.2,
+                      vy: Math.sin(fa) * fspd - 1.2,
+                      size: 2.8 + Math.random() * 4.8,
+                      streak: fk % 2 === 0,
                       color: finCols[fk % finCols.length],
-                      alpha: 1, life: 0.55 + Math.random() * 0.45
+                      alpha: 1, life: 0.65 + Math.random() * 0.58
                     });
                   }
                 }
@@ -15013,7 +15179,18 @@ const APP_VERSION = "v2026.12.27-r9.00";
                 continue;
               }
               const rP = rEl / ray.lifeMs;
-              ray.fade = rP < 0.08 ? rP / 0.08 : (rP > 0.90 ? (1 - rP) / 0.10 : 1);
+              const isPortalCharge = (ray.type === "portal" && rEl < (ray.chargeMs || 520));
+              if (ray.type === "portal" && !isPortalCharge && !ray.firedSfx) {
+                ray.firedSfx = true;
+                playPortalLaserSfx();
+              }
+              if (ray.type === "portal") {
+                const fireSpan = Math.max(1, ray.lifeMs - (ray.chargeMs || 520));
+                const fp = Math.max(0, (rEl - (ray.chargeMs || 520)) / fireSpan);
+                ray.fade = isPortalCharge ? (rEl / (ray.chargeMs || 520)) : (fp < 0.08 ? fp / 0.08 : (fp > 0.85 ? (1 - fp) / 0.15 : 1));
+              } else {
+                ray.fade = rP < 0.08 ? rP / 0.08 : (rP > 0.90 ? (1 - rP) / 0.10 : 1);
+              }
               if (ray.type === "megabeam") {
                 ray.ox = boss.x;
                 ray.oy = boss.y + boss.h * 0.04;
@@ -15029,6 +15206,7 @@ const APP_VERSION = "v2026.12.27-r9.00";
               ray.endX = ray.ox + dx * maxLen;
               ray.endY = ray.oy + dy * maxLen;
               ray.clashed = false;
+              if (isPortalCharge) continue;
 
               if (ray.type === "megabeam") {
                 const distX = Math.abs(beamX - ray.ox);
@@ -15060,12 +15238,16 @@ const APP_VERSION = "v2026.12.27-r9.00";
                     if (iy >= ray.oy + 8 && iy <= shipOriginY + 6) {
                       ray.clashed = true;
                       ray.everClashed = true;
+                      // 極太以外（ワイパー＆ワープレーザー）もゆっくり押し負ける！
+                      ray.clashPush = Math.min(1, (ray.clashPush || 0) + dt / (ray.type === "wiper" ? 2600 : 1400));
+                      const pushedY = Math.min(shipOriginY - 12, iy + Math.max(0, (shipOriginY - 22) - iy) * ray.clashPush * 0.58);
                       ray.lastClashX = beamX;
-                      ray.lastClashY = iy;
+                      ray.lastClashY = pushedY;
                       if (!ray.countedClash) { ray.countedClash = true; boss.clashCount = (boss.clashCount || 0) + 1; }
                       ray.endX = beamX;
-                      ray.endY = iy;
-                      clashPoints.push({ x: beamX, y: iy, mega: false, r: 30 + Math.random() * 14 });
+                      ray.endY = pushedY;
+                      if (pushedY > playerLaserClashStopY) playerLaserClashStopY = pushedY;
+                      clashPoints.push({ x: beamX, y: pushedY, mega: false, r: 32 + ray.clashPush * 12 + Math.random() * 12 });
                     }
                   }
                 } else if (Math.abs(beamX - ray.ox) <= halfW + ray.halfW) {
@@ -15198,7 +15380,32 @@ const APP_VERSION = "v2026.12.27-r9.00";
                 boss.patrolT += dt * 0.001;
                 const maxSwing = boss.isBossBoss ? Math.min(84, w * 0.22) : Math.max(18, Math.min(72, Math.abs(w - boss.w * 0.72) * 0.36));
                 boss.x = w * 0.5 + Math.sin(boss.patrolT * (boss.isBossBoss ? 0.14 : 0.19)) * maxSwing;
-                boss.y = boss.baseY + Math.sin(boss.patrolT * 0.36) * 10;
+                // たまにぐいっと下に迫ってくる「圧」！！
+                if (boss.pressPhase === "idle") {
+                  boss.pressTimer -= dt;
+                  boss.pressOffsetY *= 0.92;
+                  if (boss.pressTimer <= 0 && boss.laserMode !== "fire") {
+                    boss.pressPhase = "descend";
+                    boss.pressPhaseTs = now;
+                    boss.pressDepth = Math.min(185, Math.max(95, (shipOriginY - 140) - boss.baseY));
+                    playBossLaserChargeSfx();
+                    vibrate(24);
+                  }
+                } else if (boss.pressPhase === "descend") {
+                  const pT = Math.min(1, (now - boss.pressPhaseTs) / 2400);
+                  const easeP = pT < 0.5 ? 4 * pT * pT * pT : 1 - Math.pow(-2 * pT + 2, 3) / 2;
+                  boss.pressOffsetY = boss.pressDepth * easeP;
+                  if (pT >= 1) { boss.pressPhase = "loom"; boss.pressPhaseTs = now; }
+                } else if (boss.pressPhase === "loom") {
+                  boss.pressOffsetY = boss.pressDepth + Math.sin(now * 0.004) * 6;
+                  if (now - boss.pressPhaseTs >= 2800) { boss.pressPhase = "retreat"; boss.pressPhaseTs = now; }
+                } else if (boss.pressPhase === "retreat") {
+                  const pT = Math.min(1, (now - boss.pressPhaseTs) / 2600);
+                  const easeP = pT < 0.5 ? 4 * pT * pT * pT : 1 - Math.pow(-2 * pT + 2, 3) / 2;
+                  boss.pressOffsetY = boss.pressDepth * (1 - easeP);
+                  if (pT >= 1) { boss.pressPhase = "idle"; boss.pressOffsetY = 0; boss.pressTimer = 7500 + Math.random() * 5000; }
+                }
+                boss.y = Math.min(shipOriginY - 120, boss.baseY + (boss.pressOffsetY || 0) + Math.sin(boss.patrolT * 0.36) * 10);
               }
 
               const lockedInMegaClash = playerLaserClashStopY > 0;
@@ -15212,7 +15419,163 @@ const APP_VERSION = "v2026.12.27-r9.00";
                 let bdMinX = boss.w, bdMaxX = -1, bdMinY = boss.h, bdMaxY = -1;
                 const carvePowerMul = boss.isBossBoss ? (1 + bossBossAwakenT * 3.8) : 1.0;
 
-                if (!lockedInMegaClash) {
+                if (boss.isRotatingCircular && rotBossColFront && ringOuterMaskBuf32 && ringOuterScorchBuf32 && ringInnerMaskBuf32 && ringInnerScorchBuf32) {
+                  const bwR = boss.w, bhR = boss.h;
+                  const cxB = bwR * 0.5, cyB = bhR * 0.5;
+                  const splitR = Math.min(bwR, bhR) * 0.238;
+                  const splitR2 = splitR * splitR;
+                  const maxR2 = Math.pow(Math.max(bwR, bhR) * 0.51, 2);
+                  const cosO = Math.cos(-(boss.rotOuter || 0)), sinO = Math.sin(-(boss.rotOuter || 0));
+                  const cosI = Math.cos(-(boss.rotInner || 0)), sinI = Math.sin(-(boss.rotInner || 0));
+                  rotBossColFront.fill(-1);
+                  let oMinX = bwR, oMaxX = -1, oMinY = bhR, oMaxY = -1;
+                  let iMinX = bwR, iMaxX = -1, iMinY = bhR, iMaxY = -1;
+                  const clipScanL = Math.max(0, Math.floor(beamX - halfW * 1.85) - bx0Cur);
+                  const clipScanR = Math.min(bwR - 1, Math.ceil(beamX + halfW * 1.85) - bx0Cur);
+                  const sampleFront = (lx) => {
+                    const dx = lx - cxB;
+                    const dx2 = dx * dx;
+                    if (dx2 > maxR2) return -1;
+                    for (let ly = bhR - 1; ly >= 0; ly -= 2) {
+                      const dy = ly - cyB;
+                      const r2 = dx2 + dy * dy;
+                      if (r2 > maxR2) continue;
+                      const isIn = r2 <= splitR2;
+                      const cs = isIn ? cosI : cosO;
+                      const sn = isIn ? sinI : sinO;
+                      const rx = Math.round(cxB + dx * cs - dy * sn);
+                      const ry = Math.round(cyB + dx * sn + dy * cs);
+                      if (rx >= 0 && rx < bwR && ry >= 0 && ry < bhR && bossHpGrid[ry * bwR + rx] > 0) {
+                        return Math.min(bhR - 1, ly + 1);
+                      }
+                    }
+                    return -1;
+                  };
+                  // レーザー遮蔽用の回転クレーター輪郭を更新
+                  for (let lx = clipScanL; lx <= clipScanR; lx += 2) {
+                    const fy = sampleFront(lx);
+                    rotBossColFront[lx] = fy;
+                    if (lx + 1 < bwR) rotBossColFront[lx + 1] = fy;
+                  }
+                  if (!lockedInMegaClash) {
+                    for (let gx = bGxMin; gx <= bGxMax; gx++) {
+                      const lx = gx - bx0Cur;
+                      if (lx < 0 || lx >= bwR) continue;
+                      const bFrontLy = rotBossColFront[lx] >= 0 ? rotBossColFront[lx] : sampleFront(lx);
+                      if (bFrontLy < 0) continue;
+                      rotBossColFront[lx] = bFrontLy;
+                      const bossSurfaceY = by0Cur + bFrontLy;
+                      const slotFy = colFront[gx];
+                      if (!boss.fullyRevealed && slotFy >= 0 && slotFy > bossSurfaceY + 12) continue;
+                      const normDist = Math.abs(gx - beamX) / Math.max(1, halfW);
+                      let bHits = 0;
+                      if (normDist <= 0.52) {
+                        const pMul = Math.max(0.75, 1.15 - normDist * 0.55);
+                        bHits = Math.max(1, Math.round((5 + finalCharge * 3) * pMul * carvePowerMul));
+                      } else {
+                        if (Math.random() > 0.14) continue;
+                        bHits = Math.max(1, Math.round(carvePowerMul * 0.5));
+                      }
+                      const dx0 = lx - cxB;
+                      const dy0 = bFrontLy - cyB;
+                      const r20 = dx0 * dx0 + dy0 * dy0;
+                      const isIn0 = r20 <= splitR2;
+                      const surfIsCore = isIn0;
+                      bossHitNow = true;
+                      bossHitSumX += gx; bossHitSumY += bossSurfaceY; bossHitPtCnt++;
+                      if (surfIsCore) { bossCoreHitNow = true; coreHitSumX += gx; coreHitSumY += bossSurfaceY; coreHitPtCnt++; }
+                      if (bossHitSamples.length < 10 && ((gx - bGxMin) % Math.max(1, Math.floor((bGxMax - bGxMin + 1) / 8)) === 0)) {
+                        bossHitSamples.push({ x: gx, y: bossSurfaceY, hard: true, core: surfIsCore });
+                      }
+                      if (boss.state === "hidden") {
+                        boss.revealHits++;
+                        if (carveLaserEllipse(gx, bossSurfaceY, 26, 26, bDirty) > 0) bDirtyChanged = true;
+                        if (boss.revealHits >= 5) {
+                          boss.awakened = true; boss.fullyRevealed = true; boss.state = "intro"; boss.introStartTs = now;
+                          if (carveLaserEllipse(boss.x, boss.y, boss.w * 0.62, boss.h * 0.60, bDirty) > 0) bDirtyChanged = true;
+                          impactRings.push({ x: boss.x, y: boss.y, r: 16, vr: 6.5, alpha: 1, fade: 0.028, color: "#fde047", lw: 5 });
+                          impactRings.push({ x: boss.x, y: boss.y, r: 8, vr: 4.5, alpha: 0.96, fade: 0.025, color: "#ef4444", lw: 4 });
+                          playBossWarningSiren(); triggerBigShake(); forceVibrate([180, 55, 260, 55, 180]);
+                          break;
+                        }
+                      } else if (boss.state === "active") {
+                        for (let s = 0; s < bHits; s++) {
+                          const lyTry = Math.max(0, Math.min(bhR - 1, bFrontLy - Math.floor(Math.random() * 5)));
+                          const dyT = lyTry - cyB;
+                          const r2T = dx0 * dx0 + dyT * dyT;
+                          const isIn = r2T <= splitR2;
+                          const cs = isIn ? cosI : cosO;
+                          const sn = isIn ? sinI : sinO;
+                          const rx = Math.round(cxB + dx0 * cs - dyT * sn);
+                          const ry = Math.round(cyB + dx0 * sn + dyT * cs);
+                          if (rx < 0 || rx >= bwR || ry < 0 || ry >= bhR) continue;
+                          const rIdx = ry * bwR + rx;
+                          const curBHp = bossHpGrid[rIdx];
+                          if (curBHp <= 0) continue;
+                          const nextBHp = Math.max(0, curBHp - 1);
+                          bossHpGrid[rIdx] = nextBHp;
+                          const isCorePx = isIn || bossCoreMask[rIdx] === 1;
+                          pxHitsThisFrame++;
+                          if (isCorePx) { coreHitsThisFrame++; bossCoreHitNow = true; }
+                          const maskBuf = isIn ? ringInnerMaskBuf32 : ringOuterMaskBuf32;
+                          const scBuf = isIn ? ringInnerScorchBuf32 : ringOuterScorchBuf32;
+                          if (isIn) {
+                            if (rx - 1 < iMinX) iMinX = Math.max(0, rx - 1);
+                            if (rx + 1 > iMaxX) iMaxX = Math.min(bwR - 1, rx + 1);
+                            if (ry - 1 < iMinY) iMinY = Math.max(0, ry - 1);
+                            if (ry + 1 > iMaxY) iMaxY = Math.min(bhR - 1, ry + 1);
+                          } else {
+                            if (rx - 1 < oMinX) oMinX = Math.max(0, rx - 1);
+                            if (rx + 1 > oMaxX) oMaxX = Math.min(bwR - 1, rx + 1);
+                            if (ry - 1 < oMinY) oMinY = Math.max(0, ry - 1);
+                            if (ry + 1 > oMaxY) oMaxY = Math.min(bhR - 1, ry + 1);
+                          }
+                          if (nextBHp > 0) {
+                            const scCol = isCorePx
+                              ? (nextBHp > (boss.isBossBoss ? 90 : 64) ? COL_CORE_HIGH : (nextBHp > (boss.isBossBoss ? 45 : 32) ? COL_CORE_MID : COL_CORE_LOW))
+                              : (nextBHp > (boss.isBossBoss ? 36 : 24) ? COL_HARD_HIGH : (nextBHp > (boss.isBossBoss ? 18 : 12) ? COL_HARD_MID : COL_HARD_LOW));
+                            scBuf[rIdx] = scCol;
+                          } else {
+                            bossBuf32[rIdx] = 0;
+                            scBuf[rIdx] = 0;
+                            for (let my = -1; my <= 1; my++) {
+                              const pyM = ry + my;
+                              if (pyM < 0 || pyM >= bhR) continue;
+                              const rowM = pyM * bwR;
+                              for (let mx = -1; mx <= 1; mx++) {
+                                const pxM = rx + mx;
+                                if (pxM >= 0 && pxM < bwR) maskBuf[rowM + pxM] = 0xffffffff;
+                              }
+                            }
+                            bossCarvedPx++;
+                            if (isCorePx) bossCoreCarved++;
+                            if (particles.length < 760 && Math.random() < (isCorePx ? 0.24 : 0.06)) {
+                              const dir = gx < beamX ? -1 : 1;
+                              particles.push({
+                                x: gx, y: by0Cur + lyTry,
+                                vx: dir * (2.6 + Math.random() * (isCorePx ? 8.8 : 6.0)),
+                                vy: -2.2 - Math.random() * (isCorePx ? 7.2 : 4.5),
+                                size: (isCorePx ? 2.2 : 1.6) + Math.random() * (isCorePx ? 3.0 : 2.2),
+                                color: isCorePx ? (Math.random() < 0.34 ? "#f472b6" : "#38bdf8") : (Math.random() < 0.5 ? "#ffffff" : "#fde047"),
+                                alpha: 1, life: 0.52 + Math.random() * 0.42
+                              });
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                  if (oMaxX >= oMinX && oMaxY >= oMinY) {
+                    const uw = oMaxX - oMinX + 1, uh = oMaxY - oMinY + 1;
+                    ringOuterMaskCtx.putImageData(ringOuterMaskImgData, 0, 0, oMinX, oMinY, uw, uh);
+                    ringOuterScorchCtx.putImageData(ringOuterScorchImgData, 0, 0, oMinX, oMinY, uw, uh);
+                  }
+                  if (iMaxX >= iMinX && iMaxY >= iMinY) {
+                    const uw = iMaxX - iMinX + 1, uh = iMaxY - iMinY + 1;
+                    ringInnerMaskCtx.putImageData(ringInnerMaskImgData, 0, 0, iMinX, iMinY, uw, uh);
+                    ringInnerScorchCtx.putImageData(ringInnerScorchImgData, 0, 0, iMinX, iMinY, uw, uh);
+                  }
+                } else if (!lockedInMegaClash) {
                   for (let gx = bGxMin; gx <= bGxMax; gx++) {
                     const lx = gx - bx0Cur;
                     if (lx < 0 || lx >= boss.w) continue;
@@ -15391,49 +15754,113 @@ const APP_VERSION = "v2026.12.27-r9.00";
                       }
                     }
                     bossBullets = [];
+                    bossMissiles = [];
                     forceVibrate([120, 35, 160]);
                   }
                 }
               }
 
-              // 首領蜂風弾幕（完全に飾り＆自機には当たらない！）
+              // 首領蜂風フラクタル幾何学弾幕＋青い針レーザー弾＋追尾ミサイル（すべて飾り＆自機無傷！）
               if (boss.state === "active") {
-                const maxBul = boss.isBossBoss ? 340 : 300;
+                const maxBul = boss.isBossBoss ? 440 : 380;
                 boss.patternTimer += dt;
-                if (boss.patternTimer >= 3400) {
+                if (boss.patternTimer >= 3800) {
                   boss.patternTimer = 0;
-                  boss.patternIdx = (boss.patternIdx + 1) % 3;
+                  boss.patternIdx = (boss.patternIdx + 1) % 5;
                 }
                 boss.shotAcc += dt;
-                if (boss.patternIdx === 0 && boss.shotAcc >= (boss.isBossBoss ? 115 : 135)) {
+                if (boss.patternIdx === 0 && boss.shotAcc >= (boss.isBossBoss ? 155 : 185)) {
+                  // Pattern 0: フラクタル・ローズ曼荼羅
                   boss.shotAcc = 0;
-                  boss.spiralAng += 0.24;
-                  const arms = boss.isBossBoss ? 9 : 8;
-                  for (let arm = 0; arm < arms; arm++) {
+                  boss.spiralAng += 0.14;
+                  const petals = boss.isBossBoss ? 36 : 30;
+                  for (let k = 0; k < petals; k++) {
                     if (bossBullets.length >= maxBul) break;
-                    const a1 = boss.spiralAng + (Math.PI * 2 * arm) / arms;
-                    bossBullets.push({ x: boss.x, y: boss.y + 12, vx: Math.cos(a1) * 2.5, vy: Math.sin(a1) * 2.5, r: boss.isBossBoss ? 9.8 : 9.0, color: boss.isBossBoss ? "#fde047" : "#ff3b9a" });
-                    const a2 = -boss.spiralAng * 1.12 + (Math.PI * 2 * arm) / arms;
-                    bossBullets.push({ x: boss.x, y: boss.y + 12, vx: Math.cos(a2) * 2.0, vy: Math.sin(a2) * 2.0, r: 8.0, color: boss.isBossBoss ? "#c084fc" : "#38bdf8" });
+                    const a = boss.spiralAng + (Math.PI * 2 * k) / petals;
+                    const spd = 1.85 + 1.15 * Math.sin(k * 6);
+                    bossBullets.push({ x: boss.x, y: boss.y + 10, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: k % 3 === 0 ? 7.6 : 6.4, shape: k % 3 === 0 ? "diamond" : "orb", color: k % 3 === 0 ? "#38bdf8" : (k % 2 === 0 ? "#ff3b9a" : "#fde047") });
                   }
-                } else if (boss.patternIdx === 1 && boss.shotAcc >= (boss.isBossBoss ? 300 : 350)) {
+                } else if (boss.patternIdx === 1 && boss.shotAcc >= (boss.isBossBoss ? 220 : 260)) {
+                  // Pattern 1: 青いレーザー弾カーテン＋狙い撃ちV字針弾
                   boss.shotAcc = 0;
-                  boss.spiralAng += 0.16;
-                  const col1 = Math.random() < 0.5 ? "#fde047" : "#c084fc";
-                  const col2 = col1 === "#fde047" ? "#38bdf8" : "#ff3b9a";
-                  const ways = boss.isBossBoss ? 26 : 22;
+                  boss.spiralAng += 0.11;
+                  const ways = boss.isBossBoss ? 24 : 20;
                   for (let i = 0; i < ways; i++) {
                     if (bossBullets.length >= maxBul) break;
                     const a = boss.spiralAng + (Math.PI * 2 * i) / ways;
-                    bossBullets.push({ x: boss.x, y: boss.y + 14, vx: Math.cos(a) * 2.4, vy: Math.sin(a) * 2.4, r: 9.4, color: i % 2 === 0 ? col1 : col2 });
+                    bossBullets.push({ x: boss.x, y: boss.y + 14, vx: Math.cos(a) * 3.1, vy: Math.sin(a) * 3.1, r: 5.5, len: 24, shape: "needle", color: i % 2 === 0 ? "#38bdf8" : "#0ea5e9" });
                   }
-                } else if (boss.patternIdx === 2 && boss.shotAcc >= (boss.isBossBoss ? 155 : 185)) {
-                  boss.shotAcc = 0;
                   const baseAng = Math.atan2((h - 46) - boss.y, beamX - boss.x);
-                  for (let k = -4; k <= 4; k++) {
+                  for (let k = -3; k <= 3; k++) {
                     if (bossBullets.length >= maxBul) break;
-                    const a = baseAng + k * 0.17;
-                    bossBullets.push({ x: boss.x, y: boss.y + 20, vx: Math.cos(a) * 3.3, vy: Math.sin(a) * 3.3, r: 8.6, color: k % 2 === 0 ? "#fb7185" : "#fde047" });
+                    const aV = baseAng + k * 0.11;
+                    const spdV = 4.6 - Math.abs(k) * 0.25;
+                    bossBullets.push({ x: boss.x, y: boss.y + 20, vx: Math.cos(aV) * spdV, vy: Math.sin(aV) * spdV, r: 6.2, len: 28, shape: "needle", color: "#60a5fa" });
+                  }
+                } else if (boss.patternIdx === 2 && boss.shotAcc >= (boss.isBossBoss ? 340 : 400)) {
+                  // Pattern 2: 多重幾何学ポリゴンウェブ（六角形フラクタル展開）
+                  boss.shotAcc = 0;
+                  boss.spiralAng += 0.21;
+                  const sides = 6;
+                  const segs = boss.isBossBoss ? 5 : 4;
+                  for (let s = 0; s < sides; s++) {
+                    const a0 = boss.spiralAng + (Math.PI * 2 * s) / sides;
+                    const a1 = boss.spiralAng + (Math.PI * 2 * (s + 1)) / sides;
+                    const vx0 = Math.cos(a0) * 2.9, vy0 = Math.sin(a0) * 2.9;
+                    const vx1 = Math.cos(a1) * 2.9, vy1 = Math.sin(a1) * 2.9;
+                    for (let m = 0; m < segs; m++) {
+                      if (bossBullets.length >= maxBul) break;
+                      const t = m / segs;
+                      const vx = vx0 + (vx1 - vx0) * t;
+                      const vy = vy0 + (vy1 - vy0) * t;
+                      bossBullets.push({ x: boss.x, y: boss.y + 12, vx, vy, r: m === 0 ? 8.2 : 6.4, shape: m === 0 ? "orb" : "diamond", color: m === 0 ? "#fde047" : (s % 2 === 0 ? "#c084fc" : "#38bdf8") });
+                    }
+                  }
+                } else if (boss.patternIdx === 3 && boss.shotAcc >= (boss.isBossBoss ? 120 : 145)) {
+                  // Pattern 3: 二重フィボナッチ螺旋＋青い針レーザー連射
+                  boss.shotAcc = 0;
+                  boss.spiralAng += 0.26;
+                  const arms = boss.isBossBoss ? 8 : 7;
+                  for (let arm = 0; arm < arms; arm++) {
+                    if (bossBullets.length >= maxBul) break;
+                    const a1 = boss.spiralAng + (Math.PI * 2 * arm) / arms;
+                    bossBullets.push({ x: boss.x, y: boss.y + 12, vx: Math.cos(a1) * 2.75, vy: Math.sin(a1) * 2.75, r: 7.2, shape: "orb", color: "#ff3b9a" });
+                    const a2 = -boss.spiralAng * 1.15 + (Math.PI * 2 * arm) / arms;
+                    bossBullets.push({ x: boss.x, y: boss.y + 12, vx: Math.cos(a2) * 3.3, vy: Math.sin(a2) * 3.3, r: 5.5, len: 22, shape: "needle", color: "#38bdf8" });
+                  }
+                } else if (boss.patternIdx === 4 && boss.shotAcc >= (boss.isBossBoss ? 250 : 300)) {
+                  // Pattern 4: 五芒星フラクタル波動＋青レーザーダーツ
+                  boss.shotAcc = 0;
+                  boss.spiralAng += 0.19;
+                  const pts = boss.isBossBoss ? 30 : 25;
+                  for (let i = 0; i < pts; i++) {
+                    if (bossBullets.length >= maxBul) break;
+                    const a = boss.spiralAng + (Math.PI * 2 * i) / pts;
+                    const spd = 2.0 + 1.1 * Math.cos(5 * (a - boss.spiralAng));
+                    const isPeak = (i % 5 === 0);
+                    bossBullets.push({ x: boss.x, y: boss.y + 12, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: isPeak ? 6.0 : 6.6, len: 26, shape: isPeak ? "needle" : "diamond", color: isPeak ? "#38bdf8" : (i % 2 === 0 ? "#fde047" : "#f472b6") });
+                  }
+                }
+
+                // 追尾ミサイル斉射！（自機レーザーに当たると迎撃爆破！）
+                boss.missileCooldown -= dt;
+                if (boss.missileCooldown <= 0) {
+                  boss.missileCooldown = (boss.isBossBoss ? 2600 : 3400) + Math.random() * 1400;
+                  playMissileLaunchSfx();
+                  const mCount = boss.isBossBoss ? 6 : 4;
+                  for (let mi = 0; mi < mCount; mi++) {
+                    const side = (mi % 2 === 0) ? -1 : 1;
+                    const tier = Math.floor(mi / 2);
+                    bossMissiles.push({
+                      x: boss.x + side * (boss.w * 0.24 + tier * 20),
+                      y: boss.y - boss.h * 0.06 + tier * 18,
+                      vx: side * (3.2 + tier * 1.1),
+                      vy: -0.9 - tier * 0.5,
+                      spd: 3.4,
+                      bornTs: now,
+                      lifeMs: 4200,
+                      smokeAcc: 0
+                    });
                   }
                 }
               }
@@ -15510,6 +15937,13 @@ const APP_VERSION = "v2026.12.27-r9.00";
           // 描画1: 削りマスク（ドット無空間＋焦げ跡＋超硬ヒビ割れ）＆全削り完了ブライト化
           ctx2d.clearRect(-20, -20, w + 40, h + 40);
           ctx2d.drawImage(erodeCanvas, 0, 0, w, h);
+          if (!laserRevealFull) {
+            ctx2d.save();
+            ctx2d.globalCompositeOperation = "source-atop";
+            ctx2d.fillStyle = (boss && boss.awakened && boss.state !== "dead") ? "rgba(2, 4, 14, 0.72)" : "rgba(2, 4, 14, 0.42)";
+            ctx2d.fillRect(0, 0, w, h);
+            ctx2d.restore();
+          }
           if (laserRevealFull && laserSurpriseBrightCanvas) {
             const bt = Math.min(1, (now - laserBloomStart) / 850);
             const easeB = 1 - Math.pow(1 - bt, 3);
@@ -15725,7 +16159,7 @@ const APP_VERSION = "v2026.12.27-r9.00";
             if (bossActiveClip) {
               const lx = cx - bossClipX0;
               if (lx >= 0 && lx < boss.w) {
-                const bLy = bossColFront[lx];
+                const bLy = (boss.isRotatingCircular && rotBossColFront) ? rotBossColFront[lx] : bossColFront[lx];
                 if (bLy >= 0) {
                   const bWorldY = Math.min(shipOriginY + 2, Math.max(0, bossClipY0 + bLy));
                   if (bWorldY > stopY) stopY = bWorldY;
@@ -15787,11 +16221,42 @@ const APP_VERSION = "v2026.12.27-r9.00";
           ctx2d.beginPath(); ctx2d.arc(beamX, shipOriginY, Math.max(22, halfW * 1.45), 0, Math.PI * 2); ctx2d.fill();
           ctx2d.restore();
 
-          // 描画2.2: ボス溜め撃ちレーザー
+          // 描画2.2: ボス溜め撃ちレーザー＆画面至る所の次元ワープレーザー
           for (let i = 0; i < bossLasers.length; i++) {
             const ray = bossLasers[i];
+            const rEl = now - ray.bornTs;
+            if (ray.type === "portal" && rEl < (ray.chargeMs || 520)) {
+              const pC = Math.max(0, Math.min(1, rEl / (ray.chargeMs || 520)));
+              const pr = 16 + pC * 26;
+              ctx2d.save();
+              ctx2d.translate(ray.ox, ray.oy);
+              ctx2d.rotate(Math.atan2(Math.cos(ray.ang), Math.sin(ray.ang)));
+              ctx2d.strokeStyle = `rgba(244, 114, 182, ${(0.25 + pC * 0.5).toFixed(2)})`;
+              ctx2d.lineWidth = 2; ctx2d.setLineDash([12, 10]);
+              ctx2d.beginPath(); ctx2d.moveTo(0, 0); ctx2d.lineTo(Math.hypot(w, h), 0); ctx2d.stroke();
+              ctx2d.setLineDash([]);
+              ctx2d.restore();
+              ctx2d.save();
+              ctx2d.translate(ray.ox, ray.oy);
+              ctx2d.rotate(now * 0.012 + i);
+              ctx2d.strokeStyle = ray.colorB; ctx2d.lineWidth = 3.5;
+              ctx2d.beginPath(); ctx2d.arc(0, 0, pr, 0, Math.PI * 2); ctx2d.stroke();
+              ctx2d.strokeStyle = "#ffffff"; ctx2d.lineWidth = 2.0;
+              ctx2d.beginPath(); ctx2d.arc(0, 0, pr * 0.65, 0, Math.PI * 1.4); ctx2d.stroke();
+              ctx2d.restore();
+              continue;
+            }
             const len = Math.hypot(ray.endX - ray.ox, ray.endY - ray.oy);
             if (len < 4) continue;
+            if (ray.type === "portal") {
+              ctx2d.save();
+              ctx2d.globalAlpha = ray.fade;
+              ctx2d.translate(ray.ox, ray.oy);
+              ctx2d.rotate(now * 0.015 + i);
+              ctx2d.strokeStyle = "#fde047"; ctx2d.lineWidth = 3.6;
+              ctx2d.beginPath(); ctx2d.arc(0, 0, 32, 0, Math.PI * 2); ctx2d.stroke();
+              ctx2d.restore();
+            }
             const rot = Math.atan2(ray.endY - ray.oy, ray.endX - ray.ox);
             const hw = ray.halfW * (0.90 + Math.sin(now * 0.065 + i) * 0.12);
             ctx2d.save();
@@ -15847,6 +16312,42 @@ const APP_VERSION = "v2026.12.27-r9.00";
             ctx2d.restore();
           }
 
+          // 描画2.45: 極太レーザー撃ち合い終了スーパーノヴァ閃光レイ！！
+          for (let bi = clashBurstFX.length - 1; bi >= 0; bi--) {
+            const bf = clashBurstFX[bi];
+            const bEl = now - bf.bornTs;
+            if (bEl >= bf.lifeMs) { clashBurstFX.splice(bi, 1); continue; }
+            const bp = bEl / bf.lifeMs;
+            const bAlpha = Math.pow(1 - bp, 1.35);
+            const coreR = 28 + bp * 240;
+            ctx2d.save();
+            ctx2d.globalAlpha = bAlpha;
+            const bgC = ctx2d.createRadialGradient(bf.x, bf.y, 4, bf.x, bf.y, coreR);
+            bgC.addColorStop(0, "rgba(255, 255, 255, 1)");
+            bgC.addColorStop(0.28, "rgba(253, 224, 71, 0.92)");
+            bgC.addColorStop(0.62, "rgba(56, 189, 248, 0.52)");
+            bgC.addColorStop(1, "rgba(244, 114, 182, 0)");
+            ctx2d.fillStyle = bgC;
+            ctx2d.beginPath(); ctx2d.arc(bf.x, bf.y, coreR, 0, Math.PI * 2); ctx2d.fill();
+            ctx2d.translate(bf.x, bf.y);
+            ctx2d.rotate(bp * 0.95);
+            const rayLen = Math.hypot(w, h) * (0.4 + bp * 0.8);
+            for (let ri = 0; ri < 16; ri++) {
+              const ra = (Math.PI * 2 * ri) / 16;
+              ctx2d.save();
+              ctx2d.rotate(ra);
+              ctx2d.fillStyle = ri % 3 === 0 ? "#ffffff" : (ri % 3 === 1 ? "#fde047" : "#38bdf8");
+              ctx2d.beginPath();
+              ctx2d.moveTo(0, -((ri % 2 === 0 ? 18 : 10) * (1 - bp * 0.55)));
+              ctx2d.lineTo(rayLen, 0);
+              ctx2d.lineTo(0, (ri % 2 === 0 ? 18 : 10) * (1 - bp * 0.55));
+              ctx2d.closePath();
+              ctx2d.fill();
+              ctx2d.restore();
+            }
+            ctx2d.restore();
+          }
+
           // 描画2.5: ランダム自機（🚀✈️🛸🐱(๑•̀ㅂ•́)و）＋噴射炎
           const dxShip = beamX - prevBeamX;
           prevBeamX = beamX;
@@ -15880,26 +16381,113 @@ const APP_VERSION = "v2026.12.27-r9.00";
           }
           ctx2d.restore();
 
-          // 描画2.8: ボス弾幕
+          // 描画2.8: 首領蜂フラクタル弾幕（通常弾・菱形結晶弾・青い針レーザー弾）
           for (let i = bossBullets.length - 1; i >= 0; i--) {
             const bl = bossBullets[i];
             bl.x += bl.vx * dtScale;
             bl.y += bl.vy * dtScale;
-            if (bl.x < -30 || bl.x > w + 30 || bl.y < -30 || bl.y > h + 30) {
+            if (bl.x < -40 || bl.x > w + 40 || bl.y < -40 || bl.y > h + 40) {
               bossBullets.splice(i, 1);
               continue;
             }
             ctx2d.save();
-            const bg = ctx2d.createRadialGradient(bl.x, bl.y, bl.r * 0.2, bl.x, bl.y, bl.r * 1.5);
-            bg.addColorStop(0, "#ffffff");
-            bg.addColorStop(0.45, bl.color);
-            bg.addColorStop(1, "rgba(0, 0, 0, 0)");
-            ctx2d.fillStyle = bg;
-            ctx2d.beginPath(); ctx2d.arc(bl.x, bl.y, bl.r * 1.5, 0, Math.PI * 2); ctx2d.fill();
-            ctx2d.fillStyle = bl.color;
-            ctx2d.beginPath(); ctx2d.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2); ctx2d.fill();
-            ctx2d.fillStyle = "#ffffff";
-            ctx2d.beginPath(); ctx2d.arc(bl.x, bl.y, bl.r * 0.50, 0, Math.PI * 2); ctx2d.fill();
+            if (bl.shape === "needle") {
+              const angN = Math.atan2(bl.vy, bl.vx);
+              const lN = bl.len || 24;
+              ctx2d.translate(bl.x, bl.y);
+              ctx2d.rotate(angN);
+              ctx2d.fillStyle = "rgba(56, 189, 248, 0.34)";
+              ctx2d.beginPath(); ctx2d.ellipse(0, 0, lN * 0.72, 7.2, 0, 0, Math.PI * 2); ctx2d.fill();
+              ctx2d.fillStyle = bl.color;
+              ctx2d.beginPath(); ctx2d.ellipse(0, 0, lN * 0.56, 3.6, 0, 0, Math.PI * 2); ctx2d.fill();
+              ctx2d.fillStyle = "#ffffff";
+              ctx2d.fillRect(-lN * 0.42, -1.2, lN * 0.84, 2.4);
+            } else if (bl.shape === "diamond") {
+              const angD = Math.atan2(bl.vy, bl.vx);
+              const rd = bl.r * 1.15;
+              ctx2d.translate(bl.x, bl.y);
+              ctx2d.rotate(angD);
+              ctx2d.fillStyle = bl.color;
+              ctx2d.beginPath(); ctx2d.moveTo(rd * 1.4, 0); ctx2d.lineTo(0, rd * 0.85); ctx2d.lineTo(-rd * 1.4, 0); ctx2d.lineTo(0, -rd * 0.85); ctx2d.closePath(); ctx2d.fill();
+              ctx2d.fillStyle = "#ffffff";
+              ctx2d.beginPath(); ctx2d.moveTo(rd * 0.75, 0); ctx2d.lineTo(0, rd * 0.45); ctx2d.lineTo(-rd * 0.75, 0); ctx2d.lineTo(0, -rd * 0.45); ctx2d.closePath(); ctx2d.fill();
+            } else {
+              const bg = ctx2d.createRadialGradient(bl.x, bl.y, bl.r * 0.2, bl.x, bl.y, bl.r * 1.45);
+              bg.addColorStop(0, "#ffffff");
+              bg.addColorStop(0.46, bl.color);
+              bg.addColorStop(1, "rgba(0, 0, 0, 0)");
+              ctx2d.fillStyle = bg;
+              ctx2d.beginPath(); ctx2d.arc(bl.x, bl.y, bl.r * 1.45, 0, Math.PI * 2); ctx2d.fill();
+              ctx2d.fillStyle = bl.color;
+              ctx2d.beginPath(); ctx2d.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2); ctx2d.fill();
+              ctx2d.fillStyle = "#ffffff";
+              ctx2d.beginPath(); ctx2d.arc(bl.x, bl.y, bl.r * 0.48, 0, Math.PI * 2); ctx2d.fill();
+            }
+            ctx2d.restore();
+          }
+
+          // 描画2.82: ボス追尾ミサイル（自機レーザーで迎撃＆爆破！）
+          for (let mi = bossMissiles.length - 1; mi >= 0; mi--) {
+            const ms = bossMissiles[mi];
+            const age = now - ms.bornTs;
+            if (age > ms.lifeMs || ms.y > h - 28 || ms.x < -50 || ms.x > w + 50 || ms.y < -60) {
+              if (ms.y > h - 28) {
+                impactRings.push({ x: ms.x, y: h - 30, r: 5, vr: 3.8, alpha: 0.8, fade: 0.06, color: "#fb923c", lw: 2.4 });
+              }
+              bossMissiles.splice(mi, 1);
+              continue;
+            }
+            if (age >= 220) {
+              const tx = beamX - ms.x;
+              const ty = (shipOriginY - 24) - ms.y;
+              const wantA = Math.atan2(ty, tx);
+              const curA = Math.atan2(ms.vy, ms.vx);
+              let diffA = wantA - curA;
+              while (diffA > Math.PI) diffA -= Math.PI * 2;
+              while (diffA < -Math.PI) diffA += Math.PI * 2;
+              const nextA = curA + Math.max(-0.048 * dtScale, Math.min(0.048 * dtScale, diffA));
+              ms.spd = Math.min(5.8, ms.spd + 0.075 * dtScale);
+              ms.vx = Math.cos(nextA) * ms.spd;
+              ms.vy = Math.sin(nextA) * ms.spd;
+            }
+            ms.x += ms.vx * dtScale;
+            ms.y += ms.vy * dtScale;
+            ms.smokeAcc += dt;
+            if (ms.smokeAcc >= 48 && particles.length < 780) {
+              ms.smokeAcc = 0;
+              particles.push({ x: ms.x, y: ms.y, vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8, size: 4.5 + Math.random() * 2.5, color: Math.random() < 0.3 ? "#fb923c" : "#cbd5e1", alpha: 0.65, life: 0.38 });
+            }
+            // 自機レーザー迎撃判定！
+            const beamTopY = playerLaserClashStopY > 0 ? playerLaserClashStopY : 0;
+            if (Math.abs(ms.x - beamX) <= halfW + 10 && ms.y >= beamTopY && ms.y <= shipOriginY) {
+              playDotCrunchTick();
+              impactRings.push({ x: ms.x, y: ms.y, r: 6, vr: 5.0, alpha: 0.96, fade: 0.06, color: "#fde047", lw: 3.0 });
+              for (let sp = 0; sp < 14; sp++) {
+                if (particles.length >= 820) break;
+                const sa = Math.random() * Math.PI * 2;
+                particles.push({ x: ms.x, y: ms.y, vx: Math.cos(sa) * (2.5 + Math.random() * 6), vy: Math.sin(sa) * (2.5 + Math.random() * 6), size: 2.5 + Math.random() * 2.5, color: sp % 2 === 0 ? "#fde047" : "#ef4444", alpha: 1, life: 0.45 });
+              }
+              bossMissiles.splice(mi, 1);
+              continue;
+            }
+            const mAng = Math.atan2(ms.vy, ms.vx);
+            ctx2d.save();
+            ctx2d.translate(ms.x, ms.y);
+            ctx2d.rotate(mAng);
+            // 噴射炎
+            const mfl = 9 + Math.random() * 8;
+            ctx2d.fillStyle = "#fde047";
+            ctx2d.beginPath(); ctx2d.moveTo(-11, -3); ctx2d.lineTo(-11 - mfl, 0); ctx2d.lineTo(-11, 3); ctx2d.closePath(); ctx2d.fill();
+            // フィン
+            ctx2d.fillStyle = "#475569";
+            ctx2d.beginPath(); ctx2d.moveTo(-10, -4); ctx2d.lineTo(-14, -9); ctx2d.lineTo(-5, -4); ctx2d.closePath(); ctx2d.fill();
+            ctx2d.beginPath(); ctx2d.moveTo(-10, 4); ctx2d.lineTo(-14, 9); ctx2d.lineTo(-5, 4); ctx2d.closePath(); ctx2d.fill();
+            // 本体
+            ctx2d.fillStyle = "#e2e8f0";
+            ctx2d.fillRect(-11, -3.5, 16, 7);
+            // 赤い弾頭
+            ctx2d.fillStyle = "#ef4444";
+            ctx2d.beginPath(); ctx2d.moveTo(5, -3.8); ctx2d.lineTo(13, 0); ctx2d.lineTo(5, 3.8); ctx2d.closePath(); ctx2d.fill();
             ctx2d.restore();
           }
 
@@ -16317,8 +16905,17 @@ const APP_VERSION = "v2026.12.27-r9.00";
             p.alpha -= (0.022 * slowScale) / Math.max(0.2, p.life);
             if (p.alpha <= 0.02 || p.y > h + 40) { particles.splice(i, 1); continue; }
             ctx2d.globalAlpha = Math.max(0, p.alpha);
-            ctx2d.fillStyle = p.color;
-            ctx2d.fillRect(p.x, p.y, p.size, p.size);
+            if (p.streak) {
+              ctx2d.strokeStyle = p.color;
+              ctx2d.lineWidth = Math.max(1.8, p.size * 0.65);
+              ctx2d.beginPath();
+              ctx2d.moveTo(p.x, p.y);
+              ctx2d.lineTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4);
+              ctx2d.stroke();
+            } else {
+              ctx2d.fillStyle = p.color;
+              ctx2d.fillRect(p.x, p.y, p.size, p.size);
+            }
           }
           ctx2d.globalAlpha = 1;
           ctx2d.restore();
@@ -21398,7 +21995,7 @@ const APP_VERSION = "v2026.12.27-r9.00";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.00"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.01"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
