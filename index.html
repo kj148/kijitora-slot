@@ -4856,7 +4856,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.27-r9.01</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.27-r9.02</div>
     </div>
   </div>
 
@@ -4924,7 +4924,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.01</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.02</div>
       </div>
     </div>
   </section>
@@ -5462,7 +5462,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.27-r9.01";
+const APP_VERSION = "v2026.12.27-r9.02";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -13085,7 +13085,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.01"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.02"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -13611,6 +13611,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
       const BOSS_INTRO_MS = 3800; // 素早くカットイン→じっくり読める長めホールド！
       const BOSS_BOSS_INTRO_MS = 4100;
       const BOSS_KIJITORA_INTRO_MS = 4600;
+      const BOSS_KIJITORA_COCKPIT_MS = 2350;
       const DEFEAT_BANNER_MS = 10800;
       const BOSS_ANIM_PAD = 112;
       const COL_CORE_HIGH = packRGBA(240, 253, 255, 255);
@@ -13675,11 +13676,11 @@ const APP_VERSION = "v2026.12.27-r9.01";
           const o = ac.createOscillator(), g = ac.createGain();
           o.type = "triangle"; o.frequency.setValueAtTime(320 + Math.random() * 40, t);
           o.frequency.exponentialRampToValueAtTime(190, t + 0.042);
-          g.gain.setValueAtTime(0.058, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+          g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
           o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.055);
           const o2 = ac.createOscillator(), g2 = ac.createGain();
           o2.type = "sine"; o2.frequency.setValueAtTime(960, t);
-          g2.gain.setValueAtTime(0.022, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.036);
+          g2.gain.setValueAtTime(0.06, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.036);
           o2.connect(g2); g2.connect(ac.destination); o2.start(t); o2.stop(t + 0.042);
         } catch (_) {}
       };
@@ -13691,7 +13692,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           const bass = ac.createOscillator(), bg = ac.createGain();
           const blp = ac.createBiquadFilter(); blp.type = "lowpass"; blp.frequency.setValueAtTime(420, t);
           bass.type = "sawtooth"; bass.frequency.setValueAtTime(130.8, t);
-          bg.gain.setValueAtTime(0.001, t); bg.gain.linearRampToValueAtTime(0.14, t + 0.04); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+          bg.gain.setValueAtTime(0.001, t); bg.gain.linearRampToValueAtTime(0.24, t + 0.04); bg.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
           bass.connect(blp); blp.connect(bg); bg.connect(ac.destination); bass.start(t); bass.stop(t + 0.88);
           [261.6, 329.6, 392.0, 523.25].forEach((f, idx) => {
             const st = t + idx * 0.055;
@@ -13699,7 +13700,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
             const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1350, st);
             o.type = "sawtooth"; o.frequency.setValueAtTime(f, st);
             g.gain.setValueAtTime(0.001, st);
-            g.gain.linearRampToValueAtTime(0.072, st + 0.03);
+            g.gain.linearRampToValueAtTime(0.14, st + 0.03);
             g.gain.exponentialRampToValueAtTime(0.001, st + 0.72);
             o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(st); o.stop(st + 0.76);
           });
@@ -13713,7 +13714,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1100, now);
           o.type = "sawtooth"; o.frequency.setValueAtTime(340 + Math.random() * 50, now);
           o.frequency.exponentialRampToValueAtTime(90, now + 0.19);
-          g.gain.setValueAtTime(0.088, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+          g.gain.setValueAtTime(0.20, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
           o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.22);
           const nLen = Math.floor(ac.sampleRate * 0.07);
           const nBuf = ac.createBuffer(1, nLen, ac.sampleRate);
@@ -13721,7 +13722,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.30));
           const ns = ac.createBufferSource(); ns.buffer = nBuf;
           const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1600, now); bp.Q.value = 1.2;
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.072, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.17, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
           ns.connect(bp); bp.connect(ng); ng.connect(ac.destination); ns.start(now); ns.stop(now + 0.08);
         } catch (_) {}
       };
@@ -13736,12 +13737,29 @@ const APP_VERSION = "v2026.12.27-r9.01";
           const ns = ac.createBufferSource(); ns.buffer = nBuf;
           const bp = ac.createBiquadFilter(); bp.type = "bandpass";
           bp.frequency.setValueAtTime(1500, now); bp.frequency.exponentialRampToValueAtTime(380, now + 0.26); bp.Q.value = 0.9;
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.11, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.24, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
           ns.connect(bp); bp.connect(ng); ng.connect(ac.destination); ns.start(now); ns.stop(now + 0.28);
           const th = ac.createOscillator(), tg = ac.createGain();
           th.type = "triangle"; th.frequency.setValueAtTime(180, now); th.frequency.exponentialRampToValueAtTime(70, now + 0.16);
-          tg.gain.setValueAtTime(0.095, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          tg.gain.setValueAtTime(0.21, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
           th.connect(tg); tg.connect(ac.destination); th.start(now); th.stop(now + 0.19);
+        } catch (_) {}
+      };
+      const playLaserRevealChime = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(2000, now); lp.connect(ac.destination);
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const t = now + idx * 0.085;
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = "triangle"; o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.038, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.56);
+            o.connect(g); g.connect(lp);
+            o.start(t); o.stop(t + 0.60);
+          });
         } catch (_) {}
       };
       const COL_VOID_A = packRGBA(4, 6, 13, 255);
@@ -13778,7 +13796,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
             osc.type = "sawtooth";
             osc.frequency.setValueAtTime(f + Math.random() * 14, now);
             osc.frequency.exponentialRampToValueAtTime(idx === 0 ? 68 : 195, now + 0.082);
-            g.gain.setValueAtTime(idx === 0 ? 0.068 : 0.036, now);
+            g.gain.setValueAtTime(idx === 0 ? 0.17 : 0.095, now);
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
             osc.connect(lp); lp.connect(g); g.connect(ac.destination);
             osc.start(now); osc.stop(now + 0.09);
@@ -13789,7 +13807,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.32));
           const ns = ac.createBufferSource(); ns.buffer = nBuf;
           const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1750, now); bp.Q.value = 1.1;
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.06, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.15, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
           ns.connect(bp); bp.connect(ng); ng.connect(ac.destination); ns.start(now); ns.stop(now + 0.055);
         } catch (_) {}
       };
@@ -13806,7 +13824,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
             osc.frequency.setValueAtTime(f, now);
             osc.frequency.exponentialRampToValueAtTime(f * 4.4, now + 0.88);
             g.gain.setValueAtTime(0.001, now);
-            g.gain.linearRampToValueAtTime(0.052, now + 0.22);
+            g.gain.linearRampToValueAtTime(0.14, now + 0.22);
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.94);
             osc.connect(lp); lp.connect(g); g.connect(ac.destination);
             osc.start(now); osc.stop(now + 0.96);
@@ -13823,7 +13841,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.52));
           const ns = ac.createBufferSource(); ns.buffer = buf;
           const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(980 + Math.random() * 320, now); bp.Q.value = 0.85;
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.14, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.078);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.28, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.078);
           ns.connect(bp); bp.connect(ng); ng.connect(ac.destination);
           ns.start(now); ns.stop(now + 0.08);
           const sub = ac.createOscillator(), sg = ac.createGain();
@@ -13831,7 +13849,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           sub.type = "sawtooth";
           sub.frequency.setValueAtTime(95 + Math.random() * 25, now);
           sub.frequency.exponentialRampToValueAtTime(42, now + 0.072);
-          sg.gain.setValueAtTime(0.098, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          sg.gain.setValueAtTime(0.20, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
           sub.connect(slp); slp.connect(sg); sg.connect(ac.destination);
           sub.start(now); sub.stop(now + 0.08);
         } catch (_) {}
@@ -13852,7 +13870,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
             osc.frequency.linearRampToValueAtTime(260, t + 0.34);
             const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1400, t);
             g.gain.setValueAtTime(0.001, t);
-            g.gain.linearRampToValueAtTime(0.11, t + 0.04);
+            g.gain.linearRampToValueAtTime(0.22, t + 0.04);
             g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
             osc.connect(lp); lp.connect(g); g.connect(ac.destination);
             osc.start(t); osc.stop(t + 0.40);
@@ -13861,7 +13879,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           sub.type = "sine";
           sub.frequency.setValueAtTime(92, now);
           sub.frequency.exponentialRampToValueAtTime(34, now + 0.9);
-          sg.gain.setValueAtTime(0.24, now);
+          sg.gain.setValueAtTime(0.32, now);
           sg.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
           sub.connect(sg); sg.connect(ac.destination);
           sub.start(now); sub.stop(now + 1.0);
@@ -13880,14 +13898,14 @@ const APP_VERSION = "v2026.12.27-r9.01";
           const lp = ac.createBiquadFilter(); lp.type = "lowpass";
           lp.frequency.setValueAtTime(1150, now); lp.frequency.exponentialRampToValueAtTime(48, now + dur);
           const ng = ac.createGain();
-          ng.gain.setValueAtTime(0.34, now); ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          ng.gain.setValueAtTime(0.42, now); ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
           ns.connect(lp); lp.connect(ng); ng.connect(ac.destination);
           ns.start(now);
           const sub = ac.createOscillator(), sg = ac.createGain();
           sub.type = "sine";
           sub.frequency.setValueAtTime(145, now);
           sub.frequency.exponentialRampToValueAtTime(20, now + 1.1);
-          sg.gain.setValueAtTime(0.36, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+          sg.gain.setValueAtTime(0.44, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
           sub.connect(sg); sg.connect(ac.destination);
           sub.start(now); sub.stop(now + 1.2);
         } catch (_) {}
@@ -14022,7 +14040,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
       const loadBossPartImages = (bossIdx) => {
         const rig = BOSS_PART_RIGS[bossIdx];
         if (!rig) { bossRigImgs = null; return; }
-        const loaded = { body: null, hatch: null, parts: {} };
+        const loaded = { body: null, hatch: null, galleryOpen: null, galleryClosed: null, parts: {} };
         if (rig.body) {
           const bim = new Image(); bim.decoding = "async"; bim.src = rig.body;
           loaded.body = bim;
@@ -14030,6 +14048,12 @@ const APP_VERSION = "v2026.12.27-r9.01";
         if (rig.hatch) {
           const him = new Image(); him.decoding = "async"; him.src = rig.hatch;
           loaded.hatch = him;
+        }
+        if (bossIdx === KIJITORA_BOSS_IDX) {
+          const go = new Image(); go.decoding = "async"; go.src = "./assets/bosses/gallery/boss_20_open.webp";
+          const gc = new Image(); gc.decoding = "async"; gc.src = "./assets/bosses/gallery/boss_20_closed.webp";
+          loaded.galleryOpen = go;
+          loaded.galleryClosed = gc;
         }
         rig.parts.forEach((pt) => {
           const pim = new Image(); pim.decoding = "async"; pim.src = pt.src;
@@ -14269,6 +14293,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           revealHits: 0,
           introStartTs: asBossBoss ? performance.now() : 0,
           hatchStartTs: 0, hatchLocked: false, cutinBeat: 0,
+          cockpitStartTs: 0, cockpitLocked: false, cockpitVisorSfx: false,
           speechText: "", speechUntil: 0, nextSpeechAt: 0, speechDeck: [],
           clashCount: 0, scoreBoard: null, justUnlockedShop: false,
           isRotatingCircular: (bossIdx === 5 || bossIdx === 6),
@@ -14395,7 +14420,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           osc.type = "triangle";
           osc.frequency.setValueAtTime(145 + Math.random() * 26, now);
           osc.frequency.exponentialRampToValueAtTime(52, now + 0.044);
-          g.gain.setValueAtTime(0.056, now);
+          g.gain.setValueAtTime(0.14, now);
           g.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
           osc.connect(g); g.connect(ac.destination);
           osc.start(now); osc.stop(now + 0.052);
@@ -14405,7 +14430,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.36));
           const ns = ac.createBufferSource(); ns.buffer = nBuf;
           const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(680 + Math.random() * 220, now); bp.Q.value = 1.0;
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.046, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.12, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
           ns.connect(bp); bp.connect(ng); ng.connect(ac.destination);
           ns.start(now); ns.stop(now + 0.034);
         } catch (_) {}
@@ -14420,14 +14445,14 @@ const APP_VERSION = "v2026.12.27-r9.01";
           saw.type = "sawtooth";
           saw.frequency.setValueAtTime(195 + Math.random() * 28, now);
           saw.frequency.exponentialRampToValueAtTime(62, now + 0.062);
-          sg.gain.setValueAtTime(0.072, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          sg.gain.setValueAtTime(0.18, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
           saw.connect(lp); lp.connect(sg); sg.connect(ac.destination);
           saw.start(now); saw.stop(now + 0.07);
           const tri = ac.createOscillator(), tg = ac.createGain();
           tri.type = "triangle";
           tri.frequency.setValueAtTime(440 + Math.random() * 90, now);
           tri.frequency.exponentialRampToValueAtTime(210, now + 0.052);
-          tg.gain.setValueAtTime(0.052, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.056);
+          tg.gain.setValueAtTime(0.13, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.056);
           tri.connect(tg); tg.connect(ac.destination);
           tri.start(now); tri.stop(now + 0.06);
           const nLen = Math.floor(ac.sampleRate * 0.032);
@@ -14436,7 +14461,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.28));
           const ns = ac.createBufferSource(); ns.buffer = nBuf;
           const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(1100, now); bp.Q.value = 0.85;
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.08, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.034);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.19, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.034);
           ns.connect(bp); bp.connect(ng); ng.connect(ac.destination);
           ns.start(now); ns.stop(now + 0.038);
         } catch (_) {}
@@ -14453,7 +14478,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           const ns = ac.createBufferSource(); ns.buffer = nBuf;
           const lp = ac.createBiquadFilter(); lp.type = "lowpass";
           lp.frequency.setValueAtTime(1100, now); lp.frequency.exponentialRampToValueAtTime(180, now + 0.32);
-          const ng = ac.createGain(); ng.gain.setValueAtTime(0.24, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.33);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.34, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.33);
           ns.connect(lp); lp.connect(ng); ng.connect(ac.destination);
           ns.start(now); ns.stop(now + 0.34);
           // 中域金属クラック（耳に刺さる高音をカット）
@@ -14464,7 +14489,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
             const t = now + idx * 0.015;
             osc.frequency.setValueAtTime(freq, t);
             osc.frequency.exponentialRampToValueAtTime(freq * 0.45, t + 0.20);
-            g.gain.setValueAtTime(0.068 - idx * 0.018, t);
+            g.gain.setValueAtTime(0.14 - idx * 0.035, t);
             g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
             osc.connect(flp); flp.connect(g); g.connect(ac.destination);
             osc.start(t); osc.stop(t + 0.24);
@@ -14474,7 +14499,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           boom.type = "sine";
           boom.frequency.setValueAtTime(135, now);
           boom.frequency.exponentialRampToValueAtTime(32, now + 0.32);
-          bg.gain.setValueAtTime(0.24, now);
+          bg.gain.setValueAtTime(0.34, now);
           bg.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
           boom.connect(bg); bg.connect(ac.destination);
           boom.start(now); boom.stop(now + 0.36);
@@ -14795,7 +14820,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           fireTotalElapsedMs += dt;
           // 指で左右操作中は減り方をさらに緩やかにして長くたっぷり楽しめる（最大150秒）
           fireRemainMs -= firePointerActive ? dt * 0.25 : dt;
-          const bossBattleLive = !!(boss && (boss.state === "intro" || boss.state === "active" || boss.state === "dying" || boss.state === "intrude_beam" || (boss.state === "dead" && boss.boomBannerTs && now - boss.boomBannerTs < DEFEAT_BANNER_MS)));
+          const bossBattleLive = !!(boss && (boss.state === "intro" || boss.state === "cockpit_closeup" || boss.state === "active" || boss.state === "dying" || boss.state === "intrude_beam" || (boss.state === "dead" && boss.boomBannerTs && now - boss.boomBannerTs < DEFEAT_BANNER_MS)));
           if (!bossBattleLive && (fireRemainMs <= 0 || fireTotalElapsedMs > 180000)) {
             restoreLaserDestruction();
             return;
@@ -15018,7 +15043,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
             }
             colFront.fill(-1);
             erodeCtx.putImageData(erodeImgData, 0, 0);
-            playSevenAlignFanfare();
+            playLaserRevealChime();
             forceVibrate([80, 35, 140]);
           }
 
@@ -15026,8 +15051,9 @@ const APP_VERSION = "v2026.12.27-r9.01";
           ensureBossPixelGrid();
           const shipOriginY = h - 58;
           const isBossIntro = !!(boss && boss.state === "intro");
+          const isCockpitCloseup = !!(boss && boss.state === "cockpit_closeup");
           const isIntrudeBeam = !!(boss && boss.state === "intrude_beam");
-          const slowScale = isBossIntro ? 0.16 : 1.0;
+          const slowScale = (isBossIntro || isCockpitCloseup) ? 0.16 : 1.0;
           const dtScale = (dt / 16.67) * slowScale;
           let bossHitNow = false;
           let bossCoreHitNow = false;
@@ -15154,24 +15180,38 @@ const APP_VERSION = "v2026.12.27-r9.01";
                   forceVibrate([160, 30, 220, 30, 140]);
                   const fx = ray.lastClashX || boss.x;
                   const fy = ray.lastClashY || (shipOriginY - 24);
-                  clashBurstFX.push({ x: fx, y: fy, bornTs: now, lifeMs: 920 });
+                  const subBlasts = [];
+                  for (let sb = 0; sb < 7; sb++) {
+                    const angB = (Math.PI * 2 * sb) / 7 + (Math.random() - 0.5) * 0.6;
+                    const distB = sb === 0 ? 0 : (22 + Math.random() * 68);
+                    subBlasts.push({
+                      ox: Math.cos(angB) * distB,
+                      oy: Math.sin(angB) * distB,
+                      delayMs: sb === 0 ? 0 : (30 + sb * 34 + Math.random() * 28),
+                      durMs: 360 + Math.random() * 240,
+                      maxR: sb === 0 ? 150 : (54 + Math.random() * 58),
+                      col: sb % 3 === 0 ? "#fff6a1" : (sb % 3 === 1 ? "#38bdf8" : "#f472b6")
+                    });
+                  }
+                  clashBurstFX.push({ x: fx, y: fy, bornTs: now, lifeMs: 960, subBlasts });
                   ["#ffffff", "#fde047", "#38bdf8", "#f472b6", "#c084fc"].forEach((rc, rIdx) => {
                     impactRings.push({ x: fx, y: fy, r: 10 + rIdx * 10, vr: 14.5 - rIdx * 1.6, alpha: 1, fade: 0.022, color: rc, lw: 6.2 - rIdx * 0.7 });
                   });
                   const finCols = ["#ffffff", "#fff6a1", "#fde047", "#38bdf8", "#f472b6", "#fb923c"];
-                  for (let fk = 0; fk < 125; fk++) {
-                    if (particles.length >= 820) break;
+                  for (let fk = 0; fk < 165; fk++) {
+                    if (particles.length >= 880) break;
                     const fa = Math.random() * Math.PI * 2;
-                    const fspd = 4.5 + Math.random() * 19.5;
+                    const fspd = 3.5 + Math.random() * 21.0;
                     particles.push({
-                      x: fx + (Math.random() - 0.5) * 26,
-                      y: fy + (Math.random() - 0.5) * 26,
+                      x: fx + (Math.random() - 0.5) * 30,
+                      y: fy + (Math.random() - 0.5) * 30,
                       vx: Math.cos(fa) * fspd,
                       vy: Math.sin(fa) * fspd - 1.2,
-                      size: 2.8 + Math.random() * 4.8,
-                      streak: fk % 2 === 0,
+                      size: 2.6 + Math.random() * 5.2,
+                      streak: fk % 3 === 0,
+                      orb: fk % 3 === 1,
                       color: finCols[fk % finCols.length],
-                      alpha: 1, life: 0.65 + Math.random() * 0.58
+                      alpha: 1, life: 0.60 + Math.random() * 0.68
                     });
                   }
                 }
@@ -15336,14 +15376,46 @@ const APP_VERSION = "v2026.12.27-r9.01";
                 if (kEl >= 1520 && boss.cutinBeat < 3) { boss.cutinBeat = 3; playBossMegaBoom(); triggerBigShake(); forceVibrate([150, 40, 220]); }
               }
               if (now - boss.introStartTs >= introDur) {
+                if (boss.isKijitoraWeapon) {
+                  boss.state = "cockpit_closeup";
+                  boss.cockpitStartTs = now;
+                  boss.cockpitLocked = false;
+                  boss.cockpitVisorSfx = false;
+                } else {
+                  boss.state = "active";
+                  boss.hatchStartTs = now;
+                  boss.hatchLocked = false;
+                  boss.nextSpeechAt = now + 1050;
+                  boss.patrolT = 0;
+                  boss.shotAcc = 0;
+                  boss.patternTimer = 0;
+                  boss.laserCooldown = boss.isBossBoss ? 1800 : 2200;
+                  boss.laserMode = "idle";
+                }
+              }
+            } else if (boss.state === "cockpit_closeup") {
+              fireRemainMs = Math.max(fireRemainMs, 36000);
+              const cEl = now - (boss.cockpitStartTs || now);
+              if (cEl >= 1460 && !boss.cockpitLocked) {
+                boss.cockpitLocked = true;
+                playHardArmorClang();
+                playHardSpotShatterCrack();
+                triggerBigShake();
+                forceVibrate([100, 30, 160]);
+              }
+              if (cEl >= 1520 && !boss.cockpitVisorSfx) {
+                boss.cockpitVisorSfx = true;
+                playCoreHitResonance();
+              }
+              if (cEl >= BOSS_KIJITORA_COCKPIT_MS) {
                 boss.state = "active";
-                boss.hatchStartTs = now;
-                boss.hatchLocked = false;
-                boss.nextSpeechAt = now + 1050;
+                boss.hatchStartTs = now - 9999;
+                boss.hatchLocked = true;
+                boss.nextSpeechAt = now + 4500;
                 boss.patrolT = 0;
                 boss.shotAcc = 0;
                 boss.patternTimer = 0;
-                boss.laserCooldown = boss.isBossBoss ? 1800 : 2200;
+                boss.laserCooldown = 1800;
                 boss.laserMode = "idle";
               }
             } else if (boss.state === "hidden" || boss.state === "active") {
@@ -15362,17 +15434,16 @@ const APP_VERSION = "v2026.12.27-r9.01";
                 }
                 if (now >= (boss.nextSpeechAt || 0)) {
                   if (!boss.speechDeck || boss.speechDeck.length === 0) {
-                    const firstSpecial = "わーたーしーーがーー！きたー！！！(クソデカボイス)";
-                    const rest = KIJITORA_BOSS_BATTLE_LINES.filter((ln) => ln !== firstSpecial).slice();
-                    for (let si = rest.length - 1; si > 0; si--) {
+                    const deck = KIJITORA_BOSS_BATTLE_LINES.slice();
+                    for (let si = deck.length - 1; si > 0; si--) {
                       const sj = Math.floor(Math.random() * (si + 1));
-                      const tmp = rest[si]; rest[si] = rest[sj]; rest[sj] = tmp;
+                      const tmp = deck[si]; deck[si] = deck[sj]; deck[sj] = tmp;
                     }
-                    boss.speechDeck = boss.speechText ? [firstSpecial, ...rest] : [...rest, firstSpecial];
+                    boss.speechDeck = deck;
                   }
                   boss.speechText = boss.speechDeck.pop();
                   boss.speechUntil = now + 2450;
-                  boss.nextSpeechAt = now + 2850;
+                  boss.nextSpeechAt = now + 5700;
                 }
               }
               if (boss.state === "active") {
@@ -16312,38 +16383,66 @@ const APP_VERSION = "v2026.12.27-r9.01";
             ctx2d.restore();
           }
 
-          // 描画2.45: 極太レーザー撃ち合い終了スーパーノヴァ閃光レイ！！
+          // 描画2.45: 極太レーザー撃ち合い終了・閃光ドーム＆多重プラズマ連続爆発＋電撃！！
           for (let bi = clashBurstFX.length - 1; bi >= 0; bi--) {
             const bf = clashBurstFX[bi];
             const bEl = now - bf.bornTs;
             if (bEl >= bf.lifeMs) { clashBurstFX.splice(bi, 1); continue; }
             const bp = bEl / bf.lifeMs;
-            const bAlpha = Math.pow(1 - bp, 1.35);
-            const coreR = 28 + bp * 240;
+            const domeAlpha = Math.max(0, 1 - Math.pow(bp, 1.15));
+            const coreR = 32 + Math.sin(Math.min(1, bp * 2.2) * Math.PI * 0.5) * 195;
             ctx2d.save();
-            ctx2d.globalAlpha = bAlpha;
-            const bgC = ctx2d.createRadialGradient(bf.x, bf.y, 4, bf.x, bf.y, coreR);
-            bgC.addColorStop(0, "rgba(255, 255, 255, 1)");
-            bgC.addColorStop(0.28, "rgba(253, 224, 71, 0.92)");
-            bgC.addColorStop(0.62, "rgba(56, 189, 248, 0.52)");
-            bgC.addColorStop(1, "rgba(244, 114, 182, 0)");
-            ctx2d.fillStyle = bgC;
+            // 1) まばゆい中心閃光ドーム
+            ctx2d.globalAlpha = domeAlpha * 0.92;
+            const domeG = ctx2d.createRadialGradient(bf.x, bf.y, 4, bf.x, bf.y, coreR);
+            domeG.addColorStop(0, "rgba(255, 255, 255, 1)");
+            domeG.addColorStop(0.32, "rgba(255, 246, 161, 0.92)");
+            domeG.addColorStop(0.68, "rgba(56, 189, 248, 0.45)");
+            domeG.addColorStop(1, "rgba(244, 114, 182, 0)");
+            ctx2d.fillStyle = domeG;
             ctx2d.beginPath(); ctx2d.arc(bf.x, bf.y, coreR, 0, Math.PI * 2); ctx2d.fill();
-            ctx2d.translate(bf.x, bf.y);
-            ctx2d.rotate(bp * 0.95);
-            const rayLen = Math.hypot(w, h) * (0.4 + bp * 0.8);
-            for (let ri = 0; ri < 16; ri++) {
-              const ra = (Math.PI * 2 * ri) / 16;
-              ctx2d.save();
-              ctx2d.rotate(ra);
-              ctx2d.fillStyle = ri % 3 === 0 ? "#ffffff" : (ri % 3 === 1 ? "#fde047" : "#38bdf8");
-              ctx2d.beginPath();
-              ctx2d.moveTo(0, -((ri % 2 === 0 ? 18 : 10) * (1 - bp * 0.55)));
-              ctx2d.lineTo(rayLen, 0);
-              ctx2d.lineTo(0, (ri % 2 === 0 ? 18 : 10) * (1 - bp * 0.55));
-              ctx2d.closePath();
-              ctx2d.fill();
-              ctx2d.restore();
+            // 2) 時間差でボボボボッ！と弾ける多重プラズマ爆発球（7発）
+            if (Array.isArray(bf.subBlasts)) {
+              for (let sbi = 0; sbi < bf.subBlasts.length; sbi++) {
+                const sb = bf.subBlasts[sbi];
+                const sEl = bEl - sb.delayMs;
+                if (sEl < 0 || sEl > sb.durMs) continue;
+                const sp = sEl / sb.durMs;
+                const sr = 10 + (1 - Math.pow(1 - sp, 2.4)) * sb.maxR;
+                const sx = bf.x + sb.ox;
+                const sy = bf.y + sb.oy;
+                const sa = Math.pow(1 - sp, 1.25);
+                ctx2d.globalAlpha = sa;
+                const sg = ctx2d.createRadialGradient(sx, sy, 2, sx, sy, sr);
+                sg.addColorStop(0, "#ffffff");
+                sg.addColorStop(0.42, sb.col);
+                sg.addColorStop(1, "rgba(255, 255, 255, 0)");
+                ctx2d.fillStyle = sg;
+                ctx2d.beginPath(); ctx2d.arc(sx, sy, sr, 0, Math.PI * 2); ctx2d.fill();
+                ctx2d.strokeStyle = "#ffffff";
+                ctx2d.lineWidth = Math.max(1.2, 4.2 * (1 - sp));
+                ctx2d.beginPath(); ctx2d.arc(sx, sy, sr * 0.92, 0, Math.PI * 2); ctx2d.stroke();
+              }
+            }
+            // 3) ランダム方向にビリビリ弾ける10本の電撃アーク
+            if (bp < 0.55) {
+              ctx2d.globalAlpha = (1 - bp / 0.55) * 0.95;
+              for (let li = 0; li < 10; li++) {
+                const la = Math.random() * Math.PI * 2;
+                const lLen = 58 + Math.random() * 145;
+                ctx2d.strokeStyle = li % 3 === 0 ? "#ffffff" : (li % 3 === 1 ? "#38bdf8" : "#fde047");
+                ctx2d.lineWidth = 2.0 + Math.random() * 2.2;
+                ctx2d.beginPath();
+                ctx2d.moveTo(bf.x, bf.y);
+                const m1x = bf.x + Math.cos(la) * lLen * 0.35 + (Math.random() - 0.5) * 28;
+                const m1y = bf.y + Math.sin(la) * lLen * 0.35 + (Math.random() - 0.5) * 28;
+                const m2x = bf.x + Math.cos(la) * lLen * 0.72 + (Math.random() - 0.5) * 34;
+                const m2y = bf.y + Math.sin(la) * lLen * 0.72 + (Math.random() - 0.5) * 34;
+                ctx2d.lineTo(m1x, m1y);
+                ctx2d.lineTo(m2x, m2y);
+                ctx2d.lineTo(bf.x + Math.cos(la) * lLen, bf.y + Math.sin(la) * lLen);
+                ctx2d.stroke();
+              }
             }
             ctx2d.restore();
           }
@@ -16504,7 +16603,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
           }
 
           // 描画2.88: 最終兵器きじとらーちゃん セリフ吹き出し
-          if (boss && boss.isKijitoraWeapon && boss.speechText && now < (boss.speechUntil || 0) && boss.state !== "intro") {
+          if (boss && boss.isKijitoraWeapon && boss.speechText && now < (boss.speechUntil || 0) && boss.state !== "intro" && boss.state !== "cockpit_closeup") {
             const spTxt = boss.speechText;
             const isLoud = spTxt.includes("クソデカボイス");
             const spRem = (boss.speechUntil - now) / 1000;
@@ -16543,8 +16642,141 @@ const APP_VERSION = "v2026.12.27-r9.01";
             ctx2d.restore();
           }
 
-          // 描画2.9: 飛び出しカットイン（最終兵器きじとらー3段階／通常／ボスボス）／大型HPバー／デジタルスコア撃破バナー
-          if (boss && boss.state === "intro" && boss.isKijitoraWeapon) {
+          // 描画2.9: 飛び出しカットイン／超高画質コックピット起動ドアップ／大型HPバー／デジタルスコア撃破バナー
+          if (boss && boss.state === "cockpit_closeup" && boss.isKijitoraWeapon) {
+            const cEl = Math.max(0, now - (boss.cockpitStartTs || now));
+            const outP = cEl > 1950 ? Math.min(1, (cEl - 1950) / 400) : 0;
+            const alphaC = 1 - outP;
+            const camZoom = (1.0 + 0.08 * Math.min(1, cEl / 1950)) * (1 - outP * 0.42);
+            const openIm = (bossRigImgs && bossRigImgs.galleryOpen && bossRigImgs.galleryOpen.complete && bossRigImgs.galleryOpen.naturalWidth > 0) ? bossRigImgs.galleryOpen : bossImg;
+            const closedIm = (bossRigImgs && bossRigImgs.galleryClosed && bossRigImgs.galleryClosed.complete && bossRigImgs.galleryClosed.naturalWidth > 0) ? bossRigImgs.galleryClosed : null;
+            ctx2d.save();
+            ctx2d.globalAlpha = alphaC;
+            ctx2d.fillStyle = "rgba(4, 2, 12, 0.84)";
+            ctx2d.fillRect(0, 0, w, h);
+            // シネマ上下レターボックス
+            const barH = Math.max(24, Math.round(h * 0.08));
+            ctx2d.fillStyle = "#040108";
+            ctx2d.fillRect(0, 0, w, barH);
+            ctx2d.fillRect(0, h - barH, w, barH);
+            // ズームアップ・コックピット窓
+            const frameW = Math.min(w * 0.96, h * 0.68);
+            const frameH = frameW / 0.893;
+            const cxF = w * 0.5;
+            const cyF = h * 0.48;
+            ctx2d.save();
+            ctx2d.translate(cxF, cyF);
+            ctx2d.scale(camZoom, camZoom);
+            const dx = -frameW * 0.5, dy = -frameH * 0.5, dw = frameW, dh = frameH;
+            ctx2d.save();
+            ctx2d.beginPath(); ctx2d.roundRect(dx, dy, dw, dh, 20); ctx2d.clip();
+            const bgG = ctx2d.createRadialGradient(0, 0, dw * 0.1, 0, 0, dw * 0.8);
+            bgG.addColorStop(0, "rgba(88, 28, 135, 0.65)");
+            bgG.addColorStop(1, "rgba(8, 4, 20, 0.98)");
+            ctx2d.fillStyle = bgG; ctx2d.fillRect(dx, dy, dw, dh);
+            if (openIm && openIm.complete && openIm.naturalWidth > 0) {
+              const sw = openIm.naturalWidth, sh = openIm.naturalHeight;
+              const srcX = 0.25 * sw, srcY = 0.14 * sh, srcW = 0.50 * sw, srcH = 0.42 * sh;
+              if (cEl < 680) {
+                // オープン搭乗アップ！
+                ctx2d.drawImage(openIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+              } else if (cEl < 1460) {
+                // ガシャーン！上から装甲ハッチ閉鎖スライド！
+                ctx2d.drawImage(openIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+                const ht = Math.min(1, (cEl - 680) / 780);
+                const easedH = ht < 0.5 ? 4 * ht * ht * ht : 1 - Math.pow(-2 * ht + 2, 3) / 2;
+                const bayX = dx + 0.26 * dw, bayY = dy + 0.16 * dh, bayW = 0.48 * dw, bayH = 0.59 * dh;
+                const shiftY = -(1 - easedH) * (0.56 * dh);
+                if (closedIm) {
+                  ctx2d.save();
+                  ctx2d.beginPath(); ctx2d.rect(bayX, bayY, bayW, bayH); ctx2d.clip();
+                  ctx2d.drawImage(closedIm, srcX, srcY, srcW, srcH, dx, dy + shiftY, dw, dh);
+                  ctx2d.restore();
+                }
+                // 閉まる金属エッジと火花ライン
+                const edgeY = bayY + (easedH * bayH);
+                ctx2d.fillStyle = "#fde047";
+                ctx2d.fillRect(bayX, edgeY - 3, bayW, 5);
+                ctx2d.fillStyle = "#ffffff";
+                ctx2d.fillRect(bayX + 6, edgeY - 1, bayW - 12, 2);
+              } else {
+                // 完全閉鎖＋紫バイザー「キラーーーン！！」
+                if (closedIm) ctx2d.drawImage(closedIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+                else ctx2d.drawImage(openIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+                const vEl = cEl - 1460;
+                const vp = Math.min(1, vEl / 540);
+                const vGlow = Math.sin(Math.min(1, vp * 1.4) * Math.PI);
+                const vx = dx + 0.50 * dw, vy = dy + 0.443 * dh;
+                const radG = ctx2d.createRadialGradient(vx, vy, 2, vx, vy, dw * (0.14 + vGlow * 0.18));
+                radG.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+                radG.addColorStop(0.35, "rgba(216, 180, 254, 0.85)");
+                radG.addColorStop(0.7, "rgba(147, 51, 234, 0.45)");
+                radG.addColorStop(1, "rgba(147, 51, 234, 0)");
+                ctx2d.fillStyle = radG;
+                ctx2d.beginPath(); ctx2d.arc(vx, vy, dw * (0.14 + vGlow * 0.18), 0, Math.PI * 2); ctx2d.fill();
+                // 横に鋭く伸びる閃光スラッシュ
+                const streakW = dw * (0.45 + vGlow * 0.72);
+                const streakH = 2.5 + vGlow * 7;
+                const sg = ctx2d.createLinearGradient(vx - streakW, vy, vx + streakW, vy);
+                sg.addColorStop(0, "rgba(192, 132, 252, 0)");
+                sg.addColorStop(0.45, "rgba(244, 114, 182, 0.92)");
+                sg.addColorStop(0.50, "#ffffff");
+                sg.addColorStop(0.55, "rgba(192, 132, 252, 0.92)");
+                sg.addColorStop(1, "rgba(192, 132, 252, 0)");
+                ctx2d.fillStyle = sg;
+                ctx2d.beginPath(); ctx2d.ellipse(vx, vy, streakW, streakH, 0, 0, Math.PI * 2); ctx2d.fill();
+                // クロス閃光
+                ctx2d.fillStyle = "rgba(255, 255, 255, 0.92)";
+                ctx2d.beginPath(); ctx2d.ellipse(vx, vy, 3.2, 18 + vGlow * 48, 0, 0, Math.PI * 2); ctx2d.fill();
+              }
+            }
+            ctx2d.restore();
+            // ネオン紫金フレーム＋4隅HUDレティクル
+            ctx2d.strokeStyle = cEl >= 1460 ? "#fde047" : "#c084fc";
+            ctx2d.lineWidth = 4;
+            ctx2d.shadowColor = cEl >= 1460 ? "rgba(253, 224, 71, 0.9)" : "rgba(192, 132, 252, 0.85)";
+            ctx2d.shadowBlur = 18;
+            ctx2d.beginPath(); ctx2d.roundRect(dx, dy, dw, dh, 20); ctx2d.stroke();
+            ctx2d.shadowBlur = 0;
+            const brk = 22;
+            ctx2d.strokeStyle = "#fff6a1"; ctx2d.lineWidth = 3.5;
+            [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+              const bx = sx < 0 ? dx + 10 : dx + dw - 10;
+              const by = sy < 0 ? dy + 10 : dy + dh - 10;
+              ctx2d.beginPath();
+              ctx2d.moveTo(bx - sx * brk, by);
+              ctx2d.lineTo(bx, by);
+              ctx2d.lineTo(bx, by - sy * brk);
+              ctx2d.stroke();
+            });
+            ctx2d.restore();
+            // シネマ決めセリフ吹き出し（0..950ms）
+            if (cEl < 950) {
+              const spTxt = "わーたーしーーがーー！きたー！！！(クソデカボイス)";
+              const spA = cEl > 750 ? Math.max(0, (950 - cEl) / 200) : 1;
+              ctx2d.save();
+              ctx2d.globalAlpha *= spA;
+              const byTxt = Math.min(h - barH - 26, Math.round(cyF + frameH * 0.44));
+              let fSz = 16;
+              const maxW2 = Math.max(220, w - 24);
+              ctx2d.font = `900 ${fSz}px system-ui, sans-serif`;
+              let tw2 = ctx2d.measureText(spTxt).width + 26;
+              while (tw2 > maxW2 && fSz > 9.5) {
+                fSz -= 0.7;
+                ctx2d.font = `900 ${fSz.toFixed(1)}px system-ui, sans-serif`;
+                tw2 = ctx2d.measureText(spTxt).width + 26;
+              }
+              const pw2 = Math.min(maxW2, tw2);
+              ctx2d.fillStyle = "rgba(255, 253, 245, 0.97)";
+              ctx2d.strokeStyle = "#dc2626"; ctx2d.lineWidth = 3.4;
+              ctx2d.beginPath(); ctx2d.roundRect(w * 0.5 - pw2 * 0.5, byTxt - 20, pw2, 40, 18); ctx2d.fill(); ctx2d.stroke();
+              ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+              ctx2d.fillStyle = "#991b1b";
+              ctx2d.fillText(spTxt, w * 0.5, byTxt + 1, pw2 - 16);
+              ctx2d.restore();
+            }
+            ctx2d.restore();
+          } else if (boss && boss.state === "intro" && boss.isKijitoraWeapon) {
             const introDur = BOSS_KIJITORA_INTRO_MS;
             const iEl = now - boss.introStartTs;
             const IN_MS = 160;
@@ -16912,6 +17144,12 @@ const APP_VERSION = "v2026.12.27-r9.01";
               ctx2d.moveTo(p.x, p.y);
               ctx2d.lineTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4);
               ctx2d.stroke();
+            } else if (p.orb) {
+              const rOrb = p.size * (0.85 + Math.random() * 0.35);
+              ctx2d.fillStyle = p.color;
+              ctx2d.beginPath(); ctx2d.arc(p.x, p.y, rOrb * 1.45, 0, Math.PI * 2); ctx2d.fill();
+              ctx2d.fillStyle = "#ffffff";
+              ctx2d.beginPath(); ctx2d.arc(p.x, p.y, rOrb * 0.62, 0, Math.PI * 2); ctx2d.fill();
             } else {
               ctx2d.fillStyle = p.color;
               ctx2d.fillRect(p.x, p.y, p.size, p.size);
@@ -21995,7 +22233,7 @@ const APP_VERSION = "v2026.12.27-r9.01";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.01"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.02"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
