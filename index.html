@@ -1429,6 +1429,11 @@
     .surprise-reveal-bg img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
       display: block;
+      filter: brightness(0.36) saturate(0.84);
+      transition: filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .surprise-reveal-bg.is-revealed img {
+      filter: brightness(1) saturate(1.06);
     }
 
     .shatter-stage { position: fixed; inset: 0; z-index: 98; pointer-events: none; display: none; overflow: hidden; }
@@ -2955,6 +2960,14 @@
     .reel-runner-layer.is-giant-run,
     .reel-runner-speech-layer.is-giant-run { height: 276px; }
     .reel-runner-speech-layer.is-giant-run .chibi-runner-speech { bottom: 204px; }
+    .reel-runner-layer.is-giant-run .chibi-runner-actor {
+      width: 176px;
+      height: 184px;
+    }
+    .reel-runner-layer.is-giant-run .chibi-runner-shadow {
+      width: 104px;
+      height: 20px;
+    }
     .viewport-fit.cinema-full .reel-runner-layer,
     .viewport-fit.cinema-full .reel-runner-speech-layer { display: none; }
     .chibi-runner-speech {
@@ -3946,12 +3959,22 @@
     }
 
     /* --- r8.89: 目押しの館（無限倍々チャレンジ） --- */
+    body.hall-modal-open #titleScreen,
+    body:has(#meoshiHallModal.open) #titleScreen {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
     .meoshi-hall-modal {
       position: fixed; inset: 0; z-index: 142;
       display: none; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(5, 3, 8, 0.96);
+      background: #06030a;
       color: #fff;
       overflow: hidden;
+      isolation: isolate;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout paint;
     }
     .meoshi-hall-modal.open { display: flex; }
     .hall-shell {
@@ -3960,6 +3983,9 @@
       background: radial-gradient(circle at 50% 18%, #340c1d 0%, #120612 58%, #070309 100%);
       position: relative; overflow: hidden;
       --hall-sym-h: 108px;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
     .hall-topbar {
       flex-shrink: 0;
@@ -4005,7 +4031,7 @@
     }
     .hall-dim-curtain {
       position: absolute; inset: 0; z-index: 7; pointer-events: none;
-      background: radial-gradient(circle at 50% 42%, rgba(8, 3, 18, 0.34), rgba(2, 0, 10, 0.66) 84%);
+      background: radial-gradient(circle at 50% 42%, rgba(6, 2, 14, 0.54), rgba(2, 0, 8, 0.80) 84%);
       opacity: 0;
       transition: opacity 1.35s ease-out;
     }
@@ -4017,23 +4043,22 @@
     .hall-dealer-stage {
       position: relative; flex: 1 1 auto; min-height: 0; width: 100%;
       overflow: hidden; background: #0b040a; cursor: pointer;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
     .hall-dealer-stage.is-rare {
       box-shadow: inset 0 0 0 3px #fde047, inset 0 0 36px rgba(244, 114, 182, 0.52);
     }
     .hall-dealer-img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 14%;
-      display: block; transition: filter 1.35s ease, transform 0.35s ease, opacity 0.14s ease;
+      display: block; transition: transform 0.35s ease, opacity 0.14s ease;
     }
     .hall-dealer-img.is-loading { opacity: 0.72; transition: opacity 0.14s ease; }
     .hall-dealer-img.is-pop { animation: hallDealerPop 0.36s cubic-bezier(0.18, 1.25, 0.35, 1); }
     @keyframes hallDealerPop {
-      0% { transform: scale(1.06); filter: brightness(1.3); }
-      100% { transform: scale(1); filter: brightness(1); }
-    }
-    .hall-dealer-stage.is-dimmed .hall-dealer-img {
-      filter: brightness(0.58) saturate(0.76);
-      transition: filter 0.35s ease;
+      0% { transform: scale(1.05); opacity: 0.86; }
+      100% { transform: scale(1); opacity: 1; }
     }
     .hall-rare-badge {
       position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
@@ -4605,19 +4630,66 @@
     .yochi-cutter-hud {
       position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px));
       transform: translateX(-50%); z-index: 121;
-      display: none; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
-      background: rgba(8, 15, 30, 0.88);
+      display: none; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 12px; border-radius: 16px;
+      max-width: calc(100vw - 16px);
+      background: rgba(8, 15, 30, 0.90);
       border: 2px solid #7dd3fc;
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.55), 0 4px 14px rgba(0, 0, 0, 0.65);
       color: #f0f9ff; font-size: 0.78rem; font-weight: 900;
       white-space: nowrap; backdrop-filter: blur(5px);
     }
     .yochi-cutter-hud.active { display: flex; }
+    .yochi-cutter-hud-top {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .yochi-cutter-hud-sub {
+      font-size: 0.67rem; font-weight: 800; color: #fef08a; opacity: 0.96;
+      white-space: nowrap;
+    }
     .yochi-cutter-close {
       padding: 4px 10px; border-radius: 999px; border: 1.5px solid #fde047;
       background: linear-gradient(180deg, #f59e0b, #b45309);
       color: #fff; font-size: 0.74rem; font-weight: 900; cursor: pointer;
+    }
+    .yochi-stagger-overlay {
+      position: fixed; inset: 0; z-index: 122;
+      pointer-events: none; overflow: hidden;
+    }
+    .yochi-stagger-actor {
+      position: absolute; left: 0; top: 0;
+      width: 112px; height: 112px;
+      pointer-events: none;
+      transform-origin: center bottom;
+      will-change: transform;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .yochi-stagger-actor img {
+      max-width: 100%; max-height: 100%; width: auto; height: 100%;
+      object-fit: contain; display: block;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+    }
+    .yochi-stagger-dizzy {
+      position: absolute; left: 0; top: 0;
+      font-size: 1.25rem; pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+      will-change: transform;
+    }
+    .yochi-stagger-bubble {
+      position: absolute; left: 0; top: 0;
+      max-width: min(72vw, 240px);
+      padding: 6px 11px; border-radius: 14px;
+      background: rgba(255, 252, 240, 0.97);
+      color: #1e1b4b; border: 2px solid #38bdf8;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.56), 0 0 12px rgba(125, 211, 252, 0.6);
+      font-size: 0.78rem; font-weight: 900; line-height: 1.28;
+      white-space: nowrap; pointer-events: none;
+      will-change: transform;
+    }
+    .yochi-stagger-bubble::after {
+      content: ""; position: absolute; left: 50%; bottom: -10px;
+      transform: translateX(-50%);
+      border: 5px solid transparent; border-top-color: #38bdf8;
     }
 
     /* --- r8.95: 右STOP長押し「5段階チャージ大砲」 --- */
@@ -4705,7 +4777,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.26-r8.95</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.27-r8.96</div>
     </div>
   </div>
 
@@ -4749,7 +4821,7 @@
     <button class="maid-hitbox" id="hitEarRight" type="button" aria-label="耳" style="left:82%;top:24%;width:15%;height:15%;"></button>
     <button class="maid-hitbox" id="hitHairLeft" type="button" aria-label="髪" style="left:2%;top:31%;width:22%;height:24%;display:none;pointer-events:none;"></button>
     <button class="maid-hitbox" id="hitElbowLeft" type="button" aria-label="左肘" style="left:0%;top:78%;width:21%;height:18%;"></button>
-    <div class="title-xmas-bubble" id="titleXmasBubble" aria-label="くろみっちゃんー！メリークリスマス！クリスマスプレゼントだよ！！！"><span class="xmas-line-1">くろみっちゃんー！<br>メリークリスマス🎄🎅🌟🍣</span><span class="xmas-line-2">クリスマスプレゼントだよ！！！<span class="xmas-loud">(クソデカボイス)</span></span><svg class="xmas-tail-svg" viewBox="0 0 22 22" aria-hidden="true"><path d="M1,4 L18,11 L1,18" fill="none" stroke="#fde047" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M1,4 L18,11 L1,18" fill="#fff8ee" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="4.8" width="7" height="12.4" fill="#fff8ee"/></svg></div>
+    <div class="title-xmas-bubble" id="titleXmasBubble" aria-label="くろみっちゃんー！！メリークリスマス"><span class="xmas-line-1">くろみっちゃんー！！<br>メリークリスマス🎄🌟🍣</span><svg class="xmas-tail-svg" viewBox="0 0 22 22" aria-hidden="true"><path d="M1,4 L18,11 L1,18" fill="none" stroke="#fde047" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M1,4 L18,11 L1,18" fill="#fff8ee" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="4.8" width="7" height="12.4" fill="#fff8ee"/></svg></div>
     <div class="title-logo-outer" id="titleLogoBtn">きじとらーすろっと🌟</div>
     <div class="title-gag-toast" id="titleGagToast"></div>
     <div class="title-card maid-menu-board">
@@ -4773,7 +4845,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.95</div>
+        <div class="title-version-badge" id="titleVersionBadge">r8.96</div>
       </div>
     </div>
   </section>
@@ -4845,8 +4917,11 @@
   <div class="laser-drag-guide" id="laserDragGuide" aria-hidden="true"><span class="laser-arrow">←</span><span class="laser-knob">〇</span><span class="laser-arrow">→</span></div>
   <canvas class="yochi-cutter-canvas" id="yochiCutterCanvas" aria-hidden="true"></canvas>
   <div class="yochi-cutter-hud" id="yochiCutterHud" aria-live="polite">
-    <span id="yochiCutterHudText">🌪️ よちもりカッター！</span>
-    <button type="button" class="yochi-cutter-close" id="yochiCutterCloseBtn">✕ もどす</button>
+    <div class="yochi-cutter-hud-top">
+      <span id="yochiCutterHudText">🌪️ よちもりカッター！</span>
+      <button type="button" class="yochi-cutter-close" id="yochiCutterCloseBtn">✕ もどす</button>
+    </div>
+    <div class="yochi-cutter-hud-sub" id="yochiCutterHudSub">よちもりカッターはタップしたところに飛んでくよ🌟</div>
   </div>
   <canvas class="cannon-fx-canvas" id="cannonFxCanvas" aria-hidden="true"></canvas>
   <div class="cannon-hud" id="cannonHud" aria-live="polite">💣 パワーチャージ中⋯⋯</div>
@@ -5299,7 +5374,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.26-r8.95";
+const APP_VERSION = "v2026.12.27-r8.96";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -5452,40 +5527,40 @@ const APP_VERSION = "v2026.12.26-r8.95";
       "stageNightBottom": "./assets/stageNightBottom.jpg",
       "stageMilkyWayTop": "./assets/stageMilkyWayTop.jpg",
       "stageMilkyWayBottom": "./assets/stageMilkyWayBottom.jpg",
-      "runnerRunLeft1": "./assets/runnerRunLeft1.webp",
-      "runnerRunLeft2": "./assets/runnerRunLeft2.webp",
-      "runnerRunRight": "./assets/runnerRunRight.webp",
-      "runnerJumpStand": "./assets/runnerJumpStand.webp",
-      "runnerJumpAir": "./assets/runnerJumpAir.webp",
+      "runnerRunLeft1": "./assets/runnerRunLeft1.webp?v=3",
+      "runnerRunLeft2": "./assets/runnerRunLeft2.webp?v=3",
+      "runnerRunRight": "./assets/runnerRunRight.webp?v=3",
+      "runnerJumpStand": "./assets/runnerJumpStand.webp?v=3",
+      "runnerJumpAir": "./assets/runnerJumpAir.webp?v=3",
       "sleepMiss": "./assets/sleepMiss.webp",
-      "runnerKuroRun1": "./assets/runnerKuroRun1.webp",
-      "runnerKuroRun2": "./assets/runnerKuroRun2.webp",
-      "runnerKuroAct1": "./assets/runnerKuroAct1.webp",
-      "runnerKuroAct2": "./assets/runnerKuroAct2.webp",
-      "runnerParuRunR1": "./assets/runnerParuRunR1.webp",
-      "runnerParuRunR2": "./assets/runnerParuRunR2.webp?v=2",
-      "runnerParuRunL1": "./assets/runnerParuRunL1.webp",
-      "runnerParuRunL2": "./assets/runnerParuRunL2.webp",
-      "runnerParuAct1": "./assets/runnerParuAct1.webp",
-      "runnerParuAct2": "./assets/runnerParuAct2.webp",
-      "runnerPupeRun1": "./assets/runnerPupeRun1.webp",
-      "runnerPupeRun2": "./assets/runnerPupeRun2.webp",
-      "runnerPupeAct1": "./assets/runnerPupeAct1.webp",
-      "runnerPupeAct2": "./assets/runnerPupeAct2.webp",
-      "runnerYunoRunL1": "./assets/runnerYunoRunL1.webp",
-      "runnerYunoRunL2": "./assets/runnerYunoRunL2.webp",
-      "runnerYunoAct1": "./assets/runnerYunoAct1.webp",
-      "runnerYunoAct2": "./assets/runnerYunoAct2.webp",
-      "runnerYochiFly1": "./assets/runnerYochiFly1.webp",
-      "runnerYochiFly2": "./assets/runnerYochiFly2.webp",
-      "runnerYochiRunL1": "./assets/runnerYochiRunL1.webp",
-      "runnerYochiRunL2": "./assets/runnerYochiRunL2.webp",
-      "runnerYochiRunL3": "./assets/runnerYochiRunL3.webp",
-      "runnerYochiRunL4": "./assets/runnerYochiRunL4.webp",
-      "runnerCyniRunL1": "./assets/runnerCyniRunL1.webp",
-      "runnerCyniRunR1": "./assets/runnerCyniRunR1.webp",
-      "runnerCyniAct1": "./assets/runnerCyniAct1.webp",
-      "runnerCyniAct2": "./assets/runnerCyniAct2.webp"
+      "runnerKuroRun1": "./assets/runnerKuroRun1.webp?v=3",
+      "runnerKuroRun2": "./assets/runnerKuroRun2.webp?v=3",
+      "runnerKuroAct1": "./assets/runnerKuroAct1.webp?v=3",
+      "runnerKuroAct2": "./assets/runnerKuroAct2.webp?v=3",
+      "runnerParuRunR1": "./assets/runnerParuRunR1.webp?v=3",
+      "runnerParuRunR2": "./assets/runnerParuRunR2.webp?v=3",
+      "runnerParuRunL1": "./assets/runnerParuRunL1.webp?v=3",
+      "runnerParuRunL2": "./assets/runnerParuRunL2.webp?v=3",
+      "runnerParuAct1": "./assets/runnerParuAct1.webp?v=3",
+      "runnerParuAct2": "./assets/runnerParuAct2.webp?v=3",
+      "runnerPupeRun1": "./assets/runnerPupeRun1.webp?v=3",
+      "runnerPupeRun2": "./assets/runnerPupeRun2.webp?v=3",
+      "runnerPupeAct1": "./assets/runnerPupeAct1.webp?v=3",
+      "runnerPupeAct2": "./assets/runnerPupeAct2.webp?v=3",
+      "runnerYunoRunL1": "./assets/runnerYunoRunL1.webp?v=3",
+      "runnerYunoRunL2": "./assets/runnerYunoRunL2.webp?v=3",
+      "runnerYunoAct1": "./assets/runnerYunoAct1.webp?v=3",
+      "runnerYunoAct2": "./assets/runnerYunoAct2.webp?v=3",
+      "runnerYochiFly1": "./assets/runnerYochiFly1.webp?v=3",
+      "runnerYochiFly2": "./assets/runnerYochiFly2.webp?v=3",
+      "runnerYochiRunL1": "./assets/runnerYochiRunL1.webp?v=3",
+      "runnerYochiRunL2": "./assets/runnerYochiRunL2.webp?v=3",
+      "runnerYochiRunL3": "./assets/runnerYochiRunL3.webp?v=3",
+      "runnerYochiRunL4": "./assets/runnerYochiRunL4.webp?v=3",
+      "runnerCyniRunL1": "./assets/runnerCyniRunL1.webp?v=3",
+      "runnerCyniRunR1": "./assets/runnerCyniRunR1.webp?v=3",
+      "runnerCyniAct1": "./assets/runnerCyniAct1.webp?v=3",
+      "runnerCyniAct2": "./assets/runnerCyniAct2.webp?v=3"
     };
     const SLOT_DEFS = [
       { key: "big", label: "BIG (きじとらー7)", cat: "symbols" }, { key: "reg", label: "REG (BAR)", cat: "symbols" },
@@ -12841,7 +12916,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.95"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.96"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -12923,18 +12998,33 @@ const APP_VERSION = "v2026.12.26-r8.95";
       setTimeout(primeNextSurpriseReveal, 300);
       return { src, preloadedImg: img };
     }
-    function showSurpriseRevealDom(forcedSrc = "") {
+    function setSurpriseRevealBright(bright) {
+      document.getElementById("surpriseRevealBg")?.classList.toggle("is-revealed", !!bright);
+    }
+    function showSurpriseRevealDom(forcedSrc = "", startBright = false) {
       const wrap = document.getElementById("surpriseRevealBg");
       const imgEl = document.getElementById("surpriseRevealBgImg");
       if (!wrap || !imgEl) return "";
       const src = forcedSrc || consumeSurpriseRevealSrc().src;
       if (!src) return "";
       imgEl.src = src;
+      wrap.classList.toggle("is-revealed", !!startBright);
       wrap.classList.add("active");
       return src;
     }
     function hideSurpriseRevealDom() {
-      document.getElementById("surpriseRevealBg")?.classList.remove("active");
+      document.getElementById("surpriseRevealBg")?.classList.remove("active", "is-revealed");
+    }
+    function makeDarkBuf32FromBright(buf32, factor = 0.36) {
+      const dark = new Uint32Array(buf32.length);
+      for (let i = 0; i < buf32.length; i++) {
+        const px = buf32[i];
+        const r = Math.round((px & 0xff) * factor);
+        const g = Math.round(((px >> 8) & 0xff) * factor);
+        const b = Math.round(((px >> 16) & 0xff) * factor);
+        dark[i] = (0xff000000 | (b << 16) | (g << 8) | r) >>> 0;
+      }
+      return dark;
     }
     function loadSurprisePixelBuffer(w, h, onReady) {
       const { src, preloadedImg } = consumeSurpriseRevealSrc();
@@ -12945,7 +13035,8 @@ const APP_VERSION = "v2026.12.26-r8.95";
         const gr = g.createLinearGradient(0, 0, w, h);
         gr.addColorStop(0, "#1e1b4b"); gr.addColorStop(0.5, "#831843"); gr.addColorStop(1, "#0f172a");
         g.fillStyle = gr; g.fillRect(0, 0, w, h);
-        return { buf32: new Uint32Array(g.getImageData(0, 0, w, h).data.buffer), src };
+        const buf32 = new Uint32Array(g.getImageData(0, 0, w, h).data.buffer);
+        return { buf32, darkBuf32: makeDarkBuf32FromBright(buf32), brightCanvas: c, src };
       };
       if (!src) { onReady(makeFallbackBuf()); return src; }
       const renderFromImg = (im) => {
@@ -12964,7 +13055,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
           const oy = (h - dh) * 0.18;
           g.drawImage(im, ox, oy, dw, dh);
           const buf32 = new Uint32Array(g.getImageData(0, 0, w, h).data.buffer);
-          onReady({ buf32, src });
+          onReady({ buf32, darkBuf32: makeDarkBuf32FromBright(buf32), brightCanvas: c, src });
         } catch (_) {
           onReady(makeFallbackBuf());
         }
@@ -13002,13 +13093,117 @@ const APP_VERSION = "v2026.12.26-r8.95";
       const BEAM_GROW_MS = 5200;
       const DOT_SIZE = 1;
       const packRGBA = (r, g, b, a) => new Uint32Array(new Uint8ClampedArray([r, g, b, a]).buffer)[0];
+      const LASER_BOSS_SRCS = [
+        "./assets/bosses/boss_01.webp",
+        "./assets/bosses/boss_02.webp",
+        "./assets/bosses/boss_03.webp",
+        "./assets/bosses/boss_04.webp",
+        "./assets/bosses/boss_05.webp",
+        "./assets/bosses/boss_06.webp"
+      ];
+      const LASER_SHIP_POOL = ["🚀", "✈️", "🛸", "🚀", "✈️", "🛩️", "🐱", "(๑•̀ㅂ•́)و", "🚀", "✈️"];
+      const bossMaskCanvas = document.createElement("canvas");
+      const bossMaskCtx = bossMaskCanvas.getContext("2d");
       const COL_VOID_A = packRGBA(4, 6, 13, 255);
       const COL_VOID_B = packRGBA(7, 11, 22, 255);
-      let laserSurpriseBuf32 = null;
+      let laserSurpriseDarkBuf32 = null;
+      let laserSurpriseBrightCanvas = null;
       let laserSurpriseReqId = 0;
+      let laserCarvedPx = 0;
+      let laserTotalPx = 1;
+      let laserRevealFull = false;
+      let laserBloomStart = 0;
+      let laserShipEmoji = "🚀";
+      let prevBeamX = 0;
+      let shipTilt = 0;
+      let bossImg = null;
+      let boss = null;
+      let bossBullets = [];
+      let lastBossHitSoundTs = 0;
+      let lastBossDyingBoomTs = 0;
       const laserRevealPixel = (idx, gx, gy) => {
-        if (laserSurpriseBuf32 && idx < laserSurpriseBuf32.length) return laserSurpriseBuf32[idx];
+        if (laserSurpriseDarkBuf32 && idx < laserSurpriseDarkBuf32.length) return laserSurpriseDarkBuf32[idx];
         return ((gx + gy) & 1) === 0 ? COL_VOID_A : COL_VOID_B;
+      };
+      const playBossMegaBoom = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const dur = 1.45;
+          const len = Math.floor(ac.sampleRate * dur);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.36));
+          const ns = ac.createBufferSource(); ns.buffer = buf;
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1100, now); lp.frequency.exponentialRampToValueAtTime(55, now + dur);
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.32, now); ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          ns.connect(lp); lp.connect(ng); ng.connect(ac.destination);
+          ns.start(now);
+          const sub = ac.createOscillator(), sg = ac.createGain();
+          sub.type = "sine";
+          sub.frequency.setValueAtTime(140, now);
+          sub.frequency.exponentialRampToValueAtTime(22, now + 0.95);
+          sg.gain.setValueAtTime(0.34, now); sg.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+          sub.connect(sg); sg.connect(ac.destination);
+          sub.start(now); sub.stop(now + 1.05);
+        } catch (_) {}
+      };
+      const carveLaserEllipse = (cx, cy, rx, ry, dirty) => {
+        if (!hpGrid || !erodeBuf32) return 0;
+        const x0 = Math.max(0, Math.floor(cx - rx));
+        const x1 = Math.min(gridCols - 1, Math.ceil(cx + rx));
+        const y0 = Math.max(0, Math.floor(cy - ry));
+        const y1 = Math.min(gridRows - 1, Math.ceil(cy + ry));
+        let count = 0;
+        const invRx2 = 1 / Math.max(1, rx * rx);
+        const invRy2 = 1 / Math.max(1, ry * ry);
+        for (let gy = y0; gy <= y1; gy++) {
+          const dy = gy - cy;
+          const dyTerm = dy * dy * invRy2;
+          const rb = gy * gridCols;
+          for (let gx = x0; gx <= x1; gx++) {
+            const dx = gx - cx;
+            if (dx * dx * invRx2 + dyTerm > 1) continue;
+            const idx = rb + gx;
+            if (hpGrid[idx] > 0) {
+              hpGrid[idx] = 0;
+              erodeBuf32[idx] = laserRevealPixel(idx, gx, gy);
+              laserCarvedPx++;
+              count++;
+              if (dirty) {
+                if (gx < dirty.minX) dirty.minX = gx;
+                if (gx > dirty.maxX) dirty.maxX = gx;
+                if (gy < dirty.minY) dirty.minY = gy;
+                if (gy > dirty.maxY) dirty.maxY = gy;
+              }
+            }
+          }
+        }
+        for (let gx = x0; gx <= x1; gx++) {
+          while (colFront[gx] >= 0 && hpGrid[colFront[gx] * gridCols + gx] === 0) colFront[gx]--;
+        }
+        return count;
+      };
+      const spawnLaserBoss = (w, h) => {
+        const src = LASER_BOSS_SRCS[Math.floor(Math.random() * LASER_BOSS_SRCS.length)];
+        const im = new Image();
+        im.decoding = "async";
+        im.src = src;
+        bossImg = im;
+        const sz = Math.round(Math.min(220, w * 0.56));
+        boss = {
+          src, x: w * 0.5, y: Math.round(h * 0.27), baseY: Math.round(h * 0.27),
+          w: sz, h: sz, hp: 1000, maxHp: 1000,
+          state: "hidden", awakened: false, fullyRevealed: false,
+          hitFlash: 0, revealHits: 0,
+          patrolT: Math.random() * Math.PI * 2,
+          patternIdx: Math.floor(Math.random() * 3),
+          patternTimer: 0, shotAcc: 0, spiralAng: 0,
+          dyingTs: 0, boomBannerTs: 0
+        };
+        bossBullets = [];
       };
       const COL_SCORCH_A = packRGBA(249, 115, 22, 255);
       const COL_SCORCH_B = packRGBA(253, 224, 71, 255);
@@ -13186,6 +13381,10 @@ const APP_VERSION = "v2026.12.26-r8.95";
         erodeImgData = erodeCtx.createImageData(gridCols, gridRows);
         erodeBuf32 = new Uint32Array(erodeImgData.data.buffer);
         const total = gridCols * gridRows;
+        laserTotalPx = total;
+        laserCarvedPx = 0;
+        laserRevealFull = false;
+        laserBloomStart = 0;
         hpGrid = new Uint8Array(total);
         hpGrid.fill(4); // 通常の硬さ＝r8.84の2倍
         hardMask = new Uint8Array(total);
@@ -13269,8 +13468,15 @@ const APP_VERSION = "v2026.12.26-r8.95";
         colFront = null;
         erodeImgData = null;
         erodeBuf32 = null;
-        laserSurpriseBuf32 = null;
+        laserSurpriseDarkBuf32 = null;
+        laserSurpriseBrightCanvas = null;
         laserSurpriseReqId++;
+        laserCarvedPx = 0;
+        laserRevealFull = false;
+        laserBloomStart = 0;
+        boss = null;
+        bossImg = null;
+        bossBullets = [];
         colorZones = [];
         hardSpots = [];
         shatterFlashes = [];
@@ -13400,17 +13606,18 @@ const APP_VERSION = "v2026.12.26-r8.95";
         glowEl.classList.remove("active", "is-max");
         glowEl.style.opacity = "";
         sizeCanvases();
-        if (!laserSurpriseBuf32 || laserSurpriseBuf32.length !== gridCols * gridRows) {
+        if (!laserSurpriseDarkBuf32 || laserSurpriseDarkBuf32.length !== gridCols * gridRows) {
           const reqId = ++laserSurpriseReqId;
           const gw = gridCols, gh = gridRows;
-          loadSurprisePixelBuffer(gw, gh, ({ buf32 }) => {
+          loadSurprisePixelBuffer(gw, gh, ({ darkBuf32, brightCanvas }) => {
             if (reqId !== laserSurpriseReqId || laserActivePhase !== "firing") return;
-            if (buf32.length !== gridCols * gridRows) return;
-            laserSurpriseBuf32 = buf32;
+            if (darkBuf32.length !== gridCols * gridRows) return;
+            laserSurpriseDarkBuf32 = darkBuf32;
+            laserSurpriseBrightCanvas = brightCanvas;
             if (hpGrid && erodeBuf32 && erodeImgData) {
               let changed = false;
               for (let i = 0; i < hpGrid.length; i++) {
-                if (hpGrid[i] === 0) { erodeBuf32[i] = buf32[i]; changed = true; }
+                if (hpGrid[i] === 0) { erodeBuf32[i] = darkBuf32[i]; changed = true; }
               }
               if (changed) erodeCtx.putImageData(erodeImgData, 0, 0);
             }
@@ -13418,6 +13625,10 @@ const APP_VERSION = "v2026.12.26-r8.95";
         }
         canvas.classList.add("active", "firing");
         beamX = window.innerWidth * 0.5;
+        prevBeamX = beamX;
+        shipTilt = 0;
+        laserShipEmoji = LASER_SHIP_POOL[Math.floor(Math.random() * LASER_SHIP_POOL.length)];
+        spawnLaserBoss(window.innerWidth, window.innerHeight);
         startWidth = 8; // 最初は極細レーザー！
         targetMaxWidth = Math.round((44 + finalCharge * 28) * 2); // 最終的に従来の2倍の極太！
         beamWidth = startWidth;
@@ -13524,6 +13735,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
                           const sIdx = rb + sx2;
                           if (hardMask[sIdx] === spotId && hpGrid[sIdx] > 0) {
                             hpGrid[sIdx] = 0;
+                            laserCarvedPx++;
                             erodeBuf32[sIdx] = laserRevealPixel(sIdx, sx2, sy2);
                             if (sx2 < dirtyMinX) dirtyMinX = sx2;
                             if (sx2 > dirtyMaxX) dirtyMaxX = sx2;
@@ -13596,6 +13808,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
                 }
               }
               if (nextHp === 0) {
+                laserCarvedPx++;
                 while (colFront[gx] >= 0 && hpGrid[colFront[gx] * gridCols + gx] === 0) {
                   colFront[gx]--;
                 }
@@ -13639,11 +13852,232 @@ const APP_VERSION = "v2026.12.26-r8.95";
             }
           }
 
-          // 描画1: 削りマスク（ドット無空間＋焦げ跡＋超硬ヒビ割れ）
+          // 100%近く削りきったら暗闇背景を一気に明るく100%オープン！
+          if (!laserRevealFull && laserCarvedPx >= Math.floor(laserTotalPx * 0.95)) {
+            laserRevealFull = true;
+            laserBloomStart = now;
+            for (let i = 0; i < hpGrid.length; i++) {
+              if (hpGrid[i] > 0) {
+                hpGrid[i] = 0;
+                const gxR = i % gridCols;
+                const gyR = (i - gxR) / gridCols;
+                erodeBuf32[i] = laserRevealPixel(i, gxR, gyR);
+              }
+            }
+            colFront.fill(-1);
+            erodeCtx.putImageData(erodeImgData, 0, 0);
+            playSevenAlignFanfare();
+            forceVibrate([80, 35, 140]);
+          }
+
+          // ボス当たり判定＆演出更新（スロットの下に潜んでいて削ると全体が露出！）
+          const dtScale = dt / 16.67;
+          let bossHitNow = false;
+          if (boss && boss.state !== "dead") {
+            const bDirty = { minX: gridCols, minY: gridRows, maxX: -1, maxY: -1 };
+            let bDirtyChanged = false;
+            boss.hitFlash = Math.max(0, boss.hitFlash - 0.14 * dtScale);
+
+            if (boss.state === "hidden" || boss.state === "active") {
+              if (boss.awakened && boss.state === "active") {
+                boss.patrolT += dt * 0.001;
+                const maxSwing = Math.max(36, w * 0.5 - boss.w * 0.48 - 14);
+                boss.x = w * 0.5 + Math.sin(boss.patrolT * 0.65) * maxSwing;
+                boss.y = boss.baseY + Math.sin(boss.patrolT * 1.35) * 18;
+              }
+              const bxCenterGx = Math.max(0, Math.min(gridCols - 1, Math.floor(beamX)));
+              const bCheckL = Math.max(0, bxCenterGx - Math.floor(halfW * 0.5));
+              const bCheckR = Math.min(gridCols - 1, bxCenterGx + Math.floor(halfW * 0.5));
+              let minFrontY = gridRows;
+              for (let cx = bCheckL; cx <= bCheckR; cx += Math.max(1, Math.floor((bCheckR - bCheckL + 1) / 8))) {
+                const fy = colFront[cx] < 0 ? 0 : colFront[cx];
+                if (fy < minFrontY) minFrontY = fy;
+              }
+              const overlapsX = Math.abs(beamX - boss.x) <= boss.w * 0.44 + halfW * 0.65;
+              const reachesBoss = minFrontY <= boss.y + boss.h * 0.48;
+              if (overlapsX && reachesBoss) {
+                bossHitNow = true;
+                boss.awakened = true;
+                boss.state = "active";
+                boss.hitFlash = 1.0;
+                boss.revealHits++;
+                const hitX = Math.max(boss.x - boss.w * 0.35, Math.min(boss.x + boss.w * 0.35, beamX));
+                const hitY = Math.max(boss.y - boss.h * 0.25, Math.min(boss.y + boss.h * 0.38, minFrontY));
+                const blastR = 24 + Math.random() * 14;
+                if (carveLaserEllipse(hitX, hitY, blastR, blastR, bDirty) > 0) bDirtyChanged = true;
+                if (!boss.fullyRevealed && (boss.revealHits >= 12 || boss.hp < boss.maxHp * 0.88)) {
+                  boss.fullyRevealed = true;
+                  if (carveLaserEllipse(boss.x, boss.y, boss.w * 0.64, boss.h * 0.62, bDirty) > 0) bDirtyChanged = true;
+                  impactRings.push({ x: boss.x, y: boss.y, r: 12, vr: 7.5, alpha: 1, fade: 0.036, color: "#fde047", lw: 4 });
+                  playHardSpotShatterCrack();
+                  forceVibrate([70, 30, 120]);
+                }
+                boss.hp -= (2.8 + finalCharge * 2.4) * dtScale;
+                if (particles.length < 520) {
+                  for (let k = 0; k < 4; k++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = 2.5 + Math.random() * 6.5;
+                    particles.push({
+                      x: hitX + (Math.random() - 0.5) * 18,
+                      y: hitY + (Math.random() - 0.5) * 18,
+                      vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5,
+                      size: 1.8 + Math.random() * 2.4,
+                      color: k % 2 === 0 ? "#ffffff" : "#fde047",
+                      alpha: 1, life: 0.45 + Math.random() * 0.35
+                    });
+                  }
+                }
+                if (now - lastBossHitSoundTs > 75) {
+                  lastBossHitSoundTs = now;
+                  playHardArmorClang();
+                }
+                if (boss.hp <= 0) {
+                  boss.hp = 0;
+                  boss.state = "dying";
+                  boss.dyingTs = now;
+                  lastBossDyingBoomTs = now - 120;
+                  // 弾幕が全部ご褒美のキラキラ粒子に弾け飛ぶ！
+                  for (let bi = 0; bi < bossBullets.length; bi++) {
+                    const bl = bossBullets[bi];
+                    if (particles.length < 560) {
+                      particles.push({ x: bl.x, y: bl.y, vx: (Math.random() - 0.5) * 4, vy: -2 - Math.random() * 3, size: 2.8, color: bl.color, alpha: 1, life: 0.55 });
+                    }
+                  }
+                  bossBullets = [];
+                  forceVibrate([100, 30, 120]);
+                }
+              }
+
+              // 首領蜂風弾幕（完全に飾り・自機には一切当たらない！）
+              if (boss.awakened && boss.state === "active") {
+                boss.patternTimer += dt;
+                if (boss.patternTimer >= 3000) {
+                  boss.patternTimer = 0;
+                  boss.patternIdx = (boss.patternIdx + 1) % 3;
+                }
+                boss.shotAcc += dt;
+                if (boss.patternIdx === 0 && boss.shotAcc >= 140) {
+                  boss.shotAcc = 0;
+                  boss.spiralAng += 0.28;
+                  for (let arm = 0; arm < 6; arm++) {
+                    if (bossBullets.length >= 180) break;
+                    const a1 = boss.spiralAng + (Math.PI * 2 * arm) / 6;
+                    bossBullets.push({ x: boss.x, y: boss.y + 8, vx: Math.cos(a1) * 3.1, vy: Math.sin(a1) * 3.1, r: 4.5, color: "#ff3b9a" });
+                    const a2 = -boss.spiralAng * 1.15 + (Math.PI * 2 * arm) / 6;
+                    bossBullets.push({ x: boss.x, y: boss.y + 8, vx: Math.cos(a2) * 2.5, vy: Math.sin(a2) * 2.5, r: 3.8, color: "#38bdf8" });
+                  }
+                } else if (boss.patternIdx === 1 && boss.shotAcc >= 420) {
+                  boss.shotAcc = 0;
+                  boss.spiralAng += 0.17;
+                  const col = Math.random() < 0.5 ? "#fde047" : "#c084fc";
+                  for (let i = 0; i < 18; i++) {
+                    if (bossBullets.length >= 180) break;
+                    const a = boss.spiralAng + (Math.PI * 2 * i) / 18;
+                    bossBullets.push({ x: boss.x, y: boss.y + 10, vx: Math.cos(a) * 2.9, vy: Math.sin(a) * 2.9, r: 4.6, color: col });
+                  }
+                } else if (boss.patternIdx === 2 && boss.shotAcc >= 240) {
+                  boss.shotAcc = 0;
+                  const baseAng = Math.atan2((h - 46) - boss.y, beamX - boss.x);
+                  for (let k = -3; k <= 3; k++) {
+                    if (bossBullets.length >= 180) break;
+                    const a = baseAng + k * 0.18;
+                    bossBullets.push({ x: boss.x, y: boss.y + 16, vx: Math.cos(a) * 4.2, vy: Math.sin(a) * 4.2, r: 4.2, color: "#fb7185" });
+                  }
+                }
+              }
+            } else if (boss.state === "dying") {
+              const dEl = now - boss.dyingTs;
+              if (now - lastBossDyingBoomTs >= 110) {
+                lastBossDyingBoomTs = now;
+                const ex = boss.x + (Math.random() - 0.5) * boss.w * 0.8;
+                const ey = boss.y + (Math.random() - 0.5) * boss.h * 0.7;
+                impactRings.push({ x: ex, y: ey, r: 6, vr: 5.5, alpha: 1, fade: 0.055, color: Math.random() < 0.5 ? "#fde047" : "#fb923c", lw: 3.2 });
+                for (let k = 0; k < 14; k++) {
+                  const a = Math.random() * Math.PI * 2;
+                  const spd = 2.5 + Math.random() * 6.5;
+                  particles.push({ x: ex, y: ey, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 1.5, size: 2.5 + Math.random() * 3, color: k % 2 === 0 ? "#ffffff" : "#f97316", alpha: 1, life: 0.6 });
+                }
+                playHardSpotShatterCrack();
+              }
+              if (dEl >= 1150) {
+                boss.state = "dead";
+                boss.boomBannerTs = now;
+                if (carveLaserEllipse(boss.x, boss.y, boss.w * 0.92, boss.w * 0.92, bDirty) > 0) bDirtyChanged = true;
+                for (let r = 0; r < 4; r++) {
+                  impactRings.push({ x: boss.x, y: boss.y, r: 12 + r * 14, vr: 9.5 - r * 1.4, alpha: 1, fade: 0.028, color: r % 2 === 0 ? "#fff6a1" : "#ef4444", lw: 4.5 - r * 0.6 });
+                }
+                const winCols = ["#ffffff", "#fde047", "#f97316", "#ef4444", "#38bdf8", "#f472b6"];
+                for (let k = 0; k < 70; k++) {
+                  const a = Math.random() * Math.PI * 2;
+                  const spd = 3.5 + Math.random() * 11;
+                  particles.push({ x: boss.x, y: boss.y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 2, size: 2.5 + Math.random() * 4.5, color: winCols[k % winCols.length], alpha: 1, life: 0.8 + Math.random() * 0.6 });
+                }
+                triggerFlash("rgba(255, 245, 200, 0.95)");
+                triggerBigShake();
+                playBossMegaBoom();
+                forceVibrate([180, 45, 260, 45, 220]);
+              }
+            }
+            if (bDirtyChanged && bDirty.maxX >= bDirty.minX && bDirty.maxY >= bDirty.minY) {
+              erodeCtx.putImageData(erodeImgData, 0, 0, bDirty.minX, bDirty.minY, bDirty.maxX - bDirty.minX + 1, bDirty.maxY - bDirty.minY + 1);
+            }
+          }
+
+          // 描画1: 削りマスク（ドット無空間＋焦げ跡＋超硬ヒビ割れ）＆全削り完了ブライト化
           ctx2d.clearRect(0, 0, w, h);
           ctx2d.drawImage(erodeCanvas, 0, 0, w, h);
+          if (laserRevealFull && laserSurpriseBrightCanvas) {
+            const bt = Math.min(1, (now - laserBloomStart) / 850);
+            const easeB = 1 - Math.pow(1 - bt, 3);
+            ctx2d.save();
+            ctx2d.globalAlpha = easeB;
+            ctx2d.drawImage(laserSurpriseBrightCanvas, 0, 0, w, h);
+            ctx2d.restore();
+          }
+
+          // 描画1.5: ボス（未露出時はerodeCanvasでマスクされスロットの裏から浮かび上がる！）
+          if (boss && boss.state !== "dead" && bossImg && bossImg.complete && bossImg.naturalWidth > 0) {
+            const dShake = boss.state === "dying" ? 12 : (bossHitNow ? 3.5 : 0);
+            const drawX = boss.x + (dShake ? (Math.random() - 0.5) * dShake * 2 : 0);
+            const drawY = boss.y + (dShake ? (Math.random() - 0.5) * dShake * 2 : 0);
+            const bRatio = bossImg.naturalWidth / Math.max(1, bossImg.naturalHeight);
+            const bw = bRatio >= 1 ? boss.w : boss.w * bRatio;
+            const bh = bRatio >= 1 ? boss.w / bRatio : boss.w;
+            boss.h = bh;
+            const bx0 = Math.round(drawX - bw * 0.5);
+            const by0 = Math.round(drawY - bh * 0.5);
+            if (!boss.fullyRevealed) {
+              const mw = Math.max(1, Math.round(bw));
+              const mh = Math.max(1, Math.round(bh));
+              if (bossMaskCanvas.width !== mw || bossMaskCanvas.height !== mh) {
+                bossMaskCanvas.width = mw; bossMaskCanvas.height = mh;
+              }
+              bossMaskCtx.clearRect(0, 0, mw, mh);
+              bossMaskCtx.globalCompositeOperation = "source-over";
+              bossMaskCtx.drawImage(bossImg, 0, 0, mw, mh);
+              bossMaskCtx.globalCompositeOperation = "destination-in";
+              bossMaskCtx.drawImage(erodeCanvas, bx0, by0, mw, mh, 0, 0, mw, mh);
+              bossMaskCtx.globalCompositeOperation = "source-over";
+              ctx2d.drawImage(bossMaskCanvas, bx0, by0, mw, mh);
+            } else {
+              ctx2d.save();
+              const aura = ctx2d.createRadialGradient(drawX, drawY, bw * 0.1, drawX, drawY, Math.max(bw, bh) * 0.65);
+              aura.addColorStop(0, boss.state === "dying" ? "rgba(255, 220, 120, 0.58)" : "rgba(244, 63, 94, 0.25)");
+              aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+              ctx2d.fillStyle = aura;
+              ctx2d.beginPath(); ctx2d.arc(drawX, drawY, Math.max(bw, bh) * 0.65, 0, Math.PI * 2); ctx2d.fill();
+              ctx2d.drawImage(bossImg, bx0, by0, bw, bh);
+              if (boss.hitFlash > 0.08) {
+                ctx2d.globalCompositeOperation = "source-atop";
+                ctx2d.fillStyle = `rgba(255, 248, 200, ${(boss.hitFlash * 0.55).toFixed(2)})`;
+                ctx2d.fillRect(bx0, by0, bw, bh);
+              }
+              ctx2d.restore();
+            }
+          }
 
           // 描画2: 極細→2倍極太へ成長するレーザー本体（colFront でピタッと止まる非貫通クリップ！）
+          const shipOriginY = h - 58;
           ctx2d.save();
           ctx2d.globalAlpha = fadeOut;
           const clipL = Math.max(0, Math.floor(beamX - halfW * 1.85));
@@ -13651,16 +14085,16 @@ const APP_VERSION = "v2026.12.26-r8.95";
           const clipSpan = Math.max(1, clipR - clipL);
           const clipStep = Math.max(1, Math.floor(clipSpan / 96));
           ctx2d.beginPath();
-          ctx2d.moveTo(clipL, h + 4);
+          ctx2d.moveTo(clipL, shipOriginY + 6);
           for (let cx = clipL; cx <= clipR; cx += clipStep) {
             const fy = colFront[cx];
-            ctx2d.lineTo(cx, fy < 0 ? 0 : Math.max(0, fy - 3));
+            ctx2d.lineTo(cx, fy < 0 ? 0 : Math.min(shipOriginY + 2, Math.max(0, fy - 3)));
           }
           if ((clipR - clipL) % clipStep !== 0) {
             const fyR = colFront[clipR];
-            ctx2d.lineTo(clipR, fyR < 0 ? 0 : Math.max(0, fyR - 3));
+            ctx2d.lineTo(clipR, fyR < 0 ? 0 : Math.min(shipOriginY + 2, Math.max(0, fyR - 3)));
           }
-          ctx2d.lineTo(clipR, h + 4);
+          ctx2d.lineTo(clipR, shipOriginY + 6);
           ctx2d.closePath();
           ctx2d.clip();
           const outerGrad = ctx2d.createLinearGradient(beamX - halfW * 1.8, 0, beamX + halfW * 1.8, 0);
@@ -13670,24 +14104,118 @@ const APP_VERSION = "v2026.12.26-r8.95";
           outerGrad.addColorStop(0.74, "rgba(56, 189, 248, 0.52)");
           outerGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
           ctx2d.fillStyle = outerGrad;
-          ctx2d.fillRect(beamX - halfW * 1.8, 0, halfW * 3.6, h);
+          ctx2d.fillRect(beamX - halfW * 1.8, 0, halfW * 3.6, shipOriginY + 8);
           ctx2d.fillStyle = "rgba(224, 242, 254, 0.94)";
-          ctx2d.fillRect(beamX - halfW * 0.44, 0, halfW * 0.88, h);
+          ctx2d.fillRect(beamX - halfW * 0.44, 0, halfW * 0.88, shipOriginY + 8);
           ctx2d.fillStyle = "#ffffff";
-          ctx2d.fillRect(beamX - halfW * 0.22, 0, halfW * 0.44, h);
+          ctx2d.fillRect(beamX - halfW * 0.22, 0, halfW * 0.44, shipOriginY + 8);
           ctx2d.restore();
           ctx2d.save();
           ctx2d.globalAlpha = fadeOut;
-          const baseGrad = ctx2d.createRadialGradient(beamX, h - 18, 4, beamX, h - 18, Math.max(24, halfW * 2.2));
+          const baseGrad = ctx2d.createRadialGradient(beamX, shipOriginY, 4, beamX, shipOriginY, Math.max(22, halfW * 1.55));
           baseGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
-          baseGrad.addColorStop(0.45, "rgba(125, 211, 252, 0.9)");
+          baseGrad.addColorStop(0.45, "rgba(125, 211, 252, 0.88)");
           baseGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
           ctx2d.fillStyle = baseGrad;
-          ctx2d.beginPath(); ctx2d.arc(beamX, h - 18, Math.max(24, halfW * 2.2), 0, Math.PI * 2); ctx2d.fill();
+          ctx2d.beginPath(); ctx2d.arc(beamX, shipOriginY, Math.max(22, halfW * 1.55), 0, Math.PI * 2); ctx2d.fill();
           ctx2d.restore();
 
+          // 描画2.5: ランダム自機（🚀✈️🛸🐱(๑•̀ㅂ•́)و）＋噴射炎
+          const dxShip = beamX - prevBeamX;
+          prevBeamX = beamX;
+          shipTilt += (Math.max(-0.28, Math.min(0.28, dxShip * 0.025)) - shipTilt) * 0.25;
+          ctx2d.save();
+          ctx2d.translate(beamX, h - 46);
+          ctx2d.rotate(shipTilt);
+          const flH = 14 + Math.random() * 10;
+          const flG = ctx2d.createLinearGradient(0, 10, 0, 10 + flH);
+          flG.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+          flG.addColorStop(0.4, "rgba(56, 189, 248, 0.9)");
+          flG.addColorStop(1, "rgba(249, 115, 22, 0)");
+          ctx2d.fillStyle = flG;
+          ctx2d.beginPath(); ctx2d.moveTo(-8, 10); ctx2d.lineTo(8, 10); ctx2d.lineTo(0, 12 + flH); ctx2d.closePath(); ctx2d.fill();
+          if (laserShipEmoji.length > 2) {
+            ctx2d.font = "900 13px system-ui, sans-serif";
+            const tw = Math.max(58, ctx2d.measureText(laserShipEmoji).width + 14);
+            ctx2d.fillStyle = "rgba(15, 23, 42, 0.9)";
+            ctx2d.strokeStyle = "#fde047";
+            ctx2d.lineWidth = 2;
+            ctx2d.beginPath(); ctx2d.roundRect(-tw * 0.5, -14, tw, 26, 13); ctx2d.fill(); ctx2d.stroke();
+            ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+            ctx2d.fillStyle = "#fff6a1";
+            ctx2d.fillText(laserShipEmoji, 0, -1);
+          } else {
+            ctx2d.font = "30px sans-serif";
+            ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+            ctx2d.shadowColor = "rgba(56, 189, 248, 0.9)";
+            ctx2d.shadowBlur = 12;
+            ctx2d.fillText(laserShipEmoji, 0, 0);
+          }
+          ctx2d.restore();
+
+          // 描画2.8: ボス弾幕（首領蜂風・見た目だけ＆自機に当たらない！）
+          for (let i = bossBullets.length - 1; i >= 0; i--) {
+            const bl = bossBullets[i];
+            bl.x += bl.vx * dtScale;
+            bl.y += bl.vy * dtScale;
+            if (bl.x < -20 || bl.x > w + 20 || bl.y < -20 || bl.y > h + 20) {
+              bossBullets.splice(i, 1);
+              continue;
+            }
+            ctx2d.save();
+            ctx2d.shadowColor = bl.color;
+            ctx2d.shadowBlur = 10;
+            ctx2d.fillStyle = bl.color;
+            ctx2d.beginPath(); ctx2d.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2); ctx2d.fill();
+            ctx2d.shadowBlur = 0;
+            ctx2d.fillStyle = "#ffffff";
+            ctx2d.beginPath(); ctx2d.arc(bl.x, bl.y, bl.r * 0.48, 0, Math.PI * 2); ctx2d.fill();
+            ctx2d.restore();
+          }
+
+          // 描画2.9: ボスHPバー＆撃破バナー
+          if (boss && boss.awakened && boss.state !== "dead") {
+            const bwBar = Math.min(280, w - 36), bhBar = 14;
+            const bxBar = (w - bwBar) * 0.5, byBar = 18;
+            ctx2d.save();
+            ctx2d.fillStyle = "rgba(10, 8, 22, 0.88)";
+            ctx2d.strokeStyle = "#fde047";
+            ctx2d.lineWidth = 2;
+            ctx2d.beginPath(); ctx2d.roundRect(bxBar - 3, byBar - 3, bwBar + 6, bhBar + 6, 8); ctx2d.fill(); ctx2d.stroke();
+            const hpPct = Math.max(0, boss.hp / boss.maxHp);
+            const hpg = ctx2d.createLinearGradient(bxBar, 0, bxBar + bwBar, 0);
+            hpg.addColorStop(0, "#ef4444"); hpg.addColorStop(0.5, "#f97316"); hpg.addColorStop(1, "#fde047");
+            ctx2d.fillStyle = hpg;
+            ctx2d.beginPath(); ctx2d.roundRect(bxBar, byBar, bwBar * hpPct, bhBar, 5); ctx2d.fill();
+            ctx2d.font = "900 10px system-ui, sans-serif";
+            ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+            ctx2d.fillStyle = "#fff";
+            ctx2d.shadowColor = "rgba(0,0,0,0.9)"; ctx2d.shadowBlur = 4;
+            ctx2d.fillText(`⚠️ BOSS HP ${Math.ceil(boss.hp)} / ${boss.maxHp}`, w * 0.5, byBar + bhBar * 0.5 + 0.5);
+            ctx2d.restore();
+          } else if (boss && boss.state === "dead" && boss.boomBannerTs && now - boss.boomBannerTs < 2400) {
+            const bt = (now - boss.boomBannerTs) / 2400;
+            const pop = bt < 0.14 ? (0.7 + (bt / 0.14) * 0.42) : (bt > 0.8 ? (1 - (bt - 0.8) / 0.2) : 1.0);
+            ctx2d.save();
+            ctx2d.globalAlpha = bt > 0.8 ? Math.max(0, (1 - bt) / 0.2) : 1;
+            ctx2d.translate(w * 0.5, Math.max(96, boss.y));
+            ctx2d.scale(Math.min(1.12, pop), Math.min(1.12, pop));
+            ctx2d.font = "900 26px system-ui, sans-serif";
+            ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+            ctx2d.lineWidth = 7; ctx2d.strokeStyle = "#450a0a";
+            ctx2d.strokeText("💥 どがーーん！！", 0, -14);
+            ctx2d.fillStyle = "#fff6a1";
+            ctx2d.fillText("💥 どがーーん！！", 0, -14);
+            ctx2d.font = "900 18px system-ui, sans-serif";
+            ctx2d.lineWidth = 5; ctx2d.strokeStyle = "#1e1b4b";
+            ctx2d.strokeText("BOSS 撃破！！", 0, 18);
+            ctx2d.fillStyle = "#fde047";
+            ctx2d.fillText("BOSS 撃破！！", 0, 18);
+            ctx2d.restore();
+          }
+
           // 描画3: 命中境界のビカビカ発光・4点フレア・電撃・衝撃リング
-          drawImpactFlashFX(impactPts, hardHitNow, now);
+          drawImpactFlashFX(impactPts, hardHitNow || bossHitNow, now);
 
           // 描画4: スパーク＆飛び散る粉々微細ドット粒（colFront より下側のみに限定）
           if (particles.length < 520) {
@@ -13866,19 +14394,56 @@ const APP_VERSION = "v2026.12.26-r8.95";
       const erodeCanvas = document.createElement("canvas");
       const erodeCtx = erodeCanvas.getContext("2d");
 
-      const HOLD_TRIGGER_MS = 680;
+      const HOLD_TRIGGER_MS = 1400;
       const FULL_CHARGE_MS = 9000;
+      const packRGBA = (r, g, b, a) => new Uint32Array(new Uint8ClampedArray([r, g, b, a]).buffer)[0];
+      const COL_SCRATCH_LOW = packRGBA(224, 242, 254, 95);
+      const COL_SCRATCH_MID = packRGBA(125, 211, 252, 165);
+      const COL_SCRATCH_HOT = packRGBA(253, 224, 71, 220);
+      const YOCHI_CUTTER_LINES = [
+        "うあーーー！！！",
+        "酔いがまわるーーー",
+        "うぷっっっ！！",
+        "ぐるぐるしてるぅぅぅぅぅ〜〜〜",
+        "だ〜いご〜ろ〜う〜〜〜",
+        "ひっく⋯⋯まだ回ってるもり〜！",
+        "目がぁ〜目がぁ〜まわるぅ〜！！",
+        "ぷしゅっ⋯⋯もう飲めない⋯⋯うそ、飲む！",
+        "天井と床が入れ替わったよぉ〜！",
+        "とめてぇ〜！いや、もっとまわせぇ〜！",
+        "羽毛がぜんぶ飛んでくもり〜！！",
+        "シニカルさーん、たすけてぇ〜〜〜",
+        "ゆのみーん、お水じゃなくてビールぅ〜！",
+        "おっ、画面が削れていくぅ〜♪",
+        "ほろ酔いカッター、さいきょーもり！！",
+        "うぉぉぉ⋯⋯三半規管がぁぁぁ〜！！",
+        "あははは！ぜんぶピカピカにしてやる〜！",
+        "夜勤あけのテンション、MAXもりーー！！",
+        "どこが上でどこが下だか⋯⋯うぷっ！",
+        "まだまだ止まらないもりよぉぉぉ〜〜〜！"
+      ];
+      const YOCHI_STAGGER_EXIT_LINES = [
+        "ふらふらぁ⋯⋯かえってねるもり⋯⋯",
+        "うぷっ⋯⋯まわりすぎたぁ⋯⋯",
+        "世界がぐるぐるしてるぅ⋯⋯⋯⋯",
+        "ひっく⋯⋯つぎはもっと速く回るよぉ〜",
+        "めがまわる⋯⋯シニカルさんおんぶしてぇ〜",
+        "だ〜いご〜ろ〜う⋯⋯ぷしゅっ⋯⋯"
+      ];
       let holdTimer = null, chargeRaf = null, cutRaf = null;
+      let staggerRaf = null;
       let chargeStartTs = 0, chargePct = 0, lastVibeTs = 0;
       let gridCols = 1, gridRows = 1;
-      let erodeImgData = null, erodeBuf32 = null, cutGrid = null;
-      let surpriseBuf32 = null, surpriseReqId = 0;
+      let erodeImgData = null, erodeBuf32 = null, hpGrid = null, frameStamp = null, stampCounter = 0;
+      let surpriseDarkBuf32 = null, surpriseBrightCanvas = null, surpriseReqId = 0;
+      let revealFull = false, revealBloomStart = 0;
       let yochiImg1 = null, yochiImg2 = null;
       let cutterX = 180, cutterY = 360, targetX = 180, targetY = 360, prevX = 180, prevY = 360;
       let spinAngle = 0, spinVel = 0.25, cutterRadius = 32;
       let remainMs = 0, totalElapsedMs = 0, lastTs = 0, carvedPx = 0, totalPx = 1;
       let dragging = false, activePointerId = null, lastCrunchTs = 0, lastCutVibeTs = 0, completeAnnounced = false;
       let particles = [];
+      let activeSpeech = null, nextSpeechAt = 0;
       let humOsc = null, humOsc2 = null, humGain = null;
 
       const isBlocked = () => {
@@ -13951,10 +14516,91 @@ const APP_VERSION = "v2026.12.26-r8.95";
         erodeImgData = erodeCtx.createImageData(gridCols, gridRows);
         erodeBuf32 = new Uint32Array(erodeImgData.data.buffer);
         totalPx = gridCols * gridRows;
-        cutGrid = new Uint8Array(totalPx);
+        hpGrid = new Uint8Array(totalPx);
+        hpGrid.fill(9); // 従来の3倍レベルに硬い！
+        frameStamp = new Uint16Array(totalPx);
+        stampCounter = 0;
         carvedPx = 0;
+        revealFull = false;
+        revealBloomStart = 0;
       };
-      const cleanupCutter = () => {
+      const removeStaggerOverlay = () => {
+        if (staggerRaf) { cancelAnimationFrame(staggerRaf); staggerRaf = null; }
+        document.getElementById("yochiStaggerOverlay")?.remove();
+      };
+      const spawnYochiPostCutterStagger = (startX, startY) => {
+        removeStaggerOverlay();
+        const w = window.innerWidth || 360;
+        const h = window.innerHeight || 720;
+        const pick = (k) => (state.images && state.images[k]) || EMBEDDED_IMAGES[k] || "";
+        const frames = [pick("runnerYochiRunL1"), pick("runnerYochiRunL2"), pick("runnerYochiRunL3"), pick("runnerYochiRunL4")].filter(Boolean);
+        const flySrc = pick("runnerYochiFly1") || frames[0] || "";
+        if (!frames.length && !flySrc) return;
+
+        const overlay = document.createElement("div");
+        overlay.className = "yochi-stagger-overlay";
+        overlay.id = "yochiStaggerOverlay";
+        overlay.setAttribute("aria-hidden", "true");
+
+        const actor = document.createElement("div");
+        actor.className = "yochi-stagger-actor";
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = frames[0] || flySrc;
+        actor.appendChild(img);
+
+        const dizzy = document.createElement("span");
+        dizzy.className = "yochi-stagger-dizzy";
+        dizzy.textContent = "💫";
+
+        const bubble = document.createElement("div");
+        bubble.className = "yochi-stagger-bubble";
+        bubble.textContent = YOCHI_STAGGER_EXIT_LINES[Math.floor(Math.random() * YOCHI_STAGGER_EXIT_LINES.length)];
+
+        overlay.appendChild(actor);
+        overlay.appendChild(dizzy);
+        overlay.appendChild(bubble);
+        document.body.appendChild(overlay);
+
+        const actorW = 112, actorH = 112;
+        const sx = Math.max(40, Math.min(w - 40, Number.isFinite(startX) ? startX : w * 0.5));
+        const sy = Math.max(120, Math.min(h - 140, Number.isFinite(startY) ? startY : h * 0.45));
+        const goRight = sx >= w * 0.5 ? true : (Math.random() < 0.5);
+        const exitX = goRight ? (w + actorW + 30) : (-actorW - 30);
+        const t0 = performance.now();
+        const DUR_MS = 4200;
+        let curSrc = img.src;
+
+        const stepStagger = (now) => {
+          const el = now - t0;
+          const p = Math.min(1, el / DUR_MS);
+          if (p >= 1) {
+            removeStaggerOverlay();
+            return;
+          }
+          // フラフラよろけながら画面外へ退場
+          const staggerWobble = Math.sin(el * 0.0085) * 20;
+          const cx = sx + (exitX - sx) * Math.pow(p, 1.05) + staggerWobble * (1 - p * 0.4);
+          const cy = sy + Math.sin(el * 0.011) * 14 + Math.abs(Math.sin(el * 0.007)) * 10 - actorH * 0.5;
+          const tilt = Math.sin(el * 0.009) * 24 + (goRight ? 8 : -8);
+          const frameIdx = Math.floor(el / 190) % Math.max(1, frames.length);
+          const wantSrc = (Math.sin(el * 0.005) > 0.72 && flySrc) ? flySrc : (frames[frameIdx] || flySrc);
+          if (wantSrc && curSrc !== wantSrc) { curSrc = wantSrc; img.src = wantSrc; }
+          const flipX = goRight ? -1 : 1;
+          actor.style.transform = `translate3d(${(cx - actorW * 0.5).toFixed(1)}px, ${cy.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scaleX(${flipX})`;
+          dizzy.style.transform = `translate3d(${(cx + Math.cos(el * 0.014) * 22 - 10).toFixed(1)}px, ${(cy - 12 + Math.sin(el * 0.014) * 6).toFixed(1)}px, 0) rotate(${(el * 0.35).toFixed(0)}deg)`;
+          const bw = bubble.offsetWidth || 180;
+          const bh = bubble.offsetHeight || 34;
+          const bx = Math.max(10, Math.min(w - bw - 10, cx - bw * 0.5));
+          const by = Math.max(12, cy - bh - 16);
+          bubble.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
+          staggerRaf = requestAnimationFrame(stepStagger);
+        };
+        staggerRaf = requestAnimationFrame(stepStagger);
+      };
+      const cleanupCutter = (withStagger = false) => {
+        const lastX = cutterX;
+        const lastY = cutterY;
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
         if (chargeRaf) { cancelAnimationFrame(chargeRaf); chargeRaf = null; }
         if (cutRaf) { cancelAnimationFrame(cutRaf); cutRaf = null; }
@@ -13962,19 +14608,22 @@ const APP_VERSION = "v2026.12.26-r8.95";
         yochiCutterPhase = "idle";
         dragging = false;
         activePointerId = null;
-        surpriseBuf32 = null;
+        surpriseDarkBuf32 = null;
+        surpriseBrightCanvas = null;
         surpriseReqId++;
-        erodeImgData = null; erodeBuf32 = null; cutGrid = null;
+        erodeImgData = null; erodeBuf32 = null; hpGrid = null; frameStamp = null;
+        revealFull = false; revealBloomStart = 0;
         particles = [];
+        activeSpeech = null;
         canvas.classList.remove("active", "cutting");
         hudEl.classList.remove("active");
         ctx2d.clearRect(0, 0, canvas.width, canvas.height);
         erodeCtx.clearRect(0, 0, erodeCanvas.width, erodeCanvas.height);
+        if (withStagger) spawnYochiPostCutterStagger(lastX, lastY);
       };
       const drawYochiSprite = (x, y, sz, angle, flapIdx, glowAlpha, spinSpeedRatio) => {
         ctx2d.save();
         ctx2d.translate(x, y);
-        // 回転ブレード光輪
         if (spinSpeedRatio > 0.02) {
           const ringR = sz * 0.56;
           const rg = ctx2d.createRadialGradient(0, 0, ringR * 0.3, 0, 0, ringR * 1.25);
@@ -13984,7 +14633,6 @@ const APP_VERSION = "v2026.12.26-r8.95";
           rg.addColorStop(1, "rgba(56, 189, 248, 0)");
           ctx2d.fillStyle = rg;
           ctx2d.beginPath(); ctx2d.arc(0, 0, ringR * 1.25, 0, Math.PI * 2); ctx2d.fill();
-          // 6枚カッター刃の軌跡
           ctx2d.save();
           ctx2d.rotate(angle);
           ctx2d.strokeStyle = spinSpeedRatio > 0.65 ? "#fff6a1" : "#bae6fd";
@@ -14018,8 +14666,37 @@ const APP_VERSION = "v2026.12.26-r8.95";
         }
         ctx2d.restore();
       };
+      const drawYochiSpeechBubble = (wNow, hNow, now) => {
+        if (!activeSpeech) return;
+        const el = now - activeSpeech.startTs;
+        if (el >= activeSpeech.durMs) { activeSpeech = null; return; }
+        const alpha = el < 140 ? el / 140 : (el > activeSpeech.durMs - 260 ? (activeSpeech.durMs - el) / 260 : 1);
+        ctx2d.save();
+        ctx2d.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx2d.font = "900 13px system-ui, sans-serif";
+        const tw = Math.min(wNow - 40, ctx2d.measureText(activeSpeech.text).width + 24);
+        const bh = 30;
+        const bx = Math.max(10, Math.min(wNow - tw - 10, cutterX - tw * 0.5));
+        const by = Math.max(66, Math.min(hNow - bh - 14, cutterY - cutterRadius * 1.15 - bh - 12));
+        ctx2d.fillStyle = "rgba(255, 252, 240, 0.96)";
+        ctx2d.strokeStyle = "#38bdf8";
+        ctx2d.lineWidth = 2.2;
+        ctx2d.beginPath(); ctx2d.roundRect(bx, by, tw, bh, 14); ctx2d.fill(); ctx2d.stroke();
+        const tx = Math.max(bx + 14, Math.min(bx + tw - 14, cutterX));
+        ctx2d.fillStyle = "rgba(255, 252, 240, 0.96)";
+        ctx2d.beginPath();
+        ctx2d.moveTo(tx - 6, by + bh - 1);
+        ctx2d.lineTo(tx + 6, by + bh - 1);
+        ctx2d.lineTo(tx, by + bh + 9);
+        ctx2d.closePath(); ctx2d.fill(); ctx2d.stroke();
+        ctx2d.fillStyle = "#1e1b4b";
+        ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+        ctx2d.fillText(activeSpeech.text, bx + tw * 0.5, by + bh * 0.5 + 0.5, tw - 14);
+        ctx2d.restore();
+      };
       const startCharge = () => {
         if (isBlocked()) return;
+        removeStaggerOverlay();
         loadYochiSprites();
         yochiCutterPhase = "charging";
         stop1LongPressConsumed = true;
@@ -14032,14 +14709,16 @@ const APP_VERSION = "v2026.12.26-r8.95";
         canvas.height = Math.max(1, Math.floor(h * dpr));
         ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
         canvas.classList.add("active");
-        hudEl.classList.add("active");
-        if (hudText) hudText.textContent = "🐦 よちもりチャージ中⋯⋯ 0%";
+        // チャージ中はHUDを非表示にし、巨大化表示をエネルギーバーすぐ上に描画！
+        hudEl.classList.remove("active");
         if (closeBtn) closeBtn.style.display = "none";
         const reqId = ++surpriseReqId;
-        surpriseBuf32 = null;
-        loadSurprisePixelBuffer(Math.max(1, Math.floor(w)), Math.max(1, Math.floor(h)), ({ buf32 }) => {
+        surpriseDarkBuf32 = null;
+        surpriseBrightCanvas = null;
+        loadSurprisePixelBuffer(Math.max(1, Math.floor(w)), Math.max(1, Math.floor(h)), ({ darkBuf32, brightCanvas }) => {
           if (reqId !== surpriseReqId) return;
-          surpriseBuf32 = buf32;
+          surpriseDarkBuf32 = darkBuf32;
+          surpriseBrightCanvas = brightCanvas;
         });
         forceVibrate([40, 25, 55]);
         startHumSound(180, 0.055);
@@ -14050,30 +14729,72 @@ const APP_VERSION = "v2026.12.26-r8.95";
           const wNow = window.innerWidth, hNow = window.innerHeight;
           ctx2d.clearRect(0, 0, wNow, hNow);
           const cx = wNow * 0.5;
-          const cy = hNow * 0.45;
-          const sz = 44 + chargePct * 142;
+          const cy = hNow * 0.43;
+          const sz = 44 + chargePct * 148;
           const tremor = chargePct > 0.25 ? (chargePct * chargePct * 5.5) : 0;
           const jx = (Math.random() - 0.5) * tremor;
           const jy = (Math.random() - 0.5) * tremor;
           const windupAng = Math.sin(el * (0.008 + chargePct * 0.025)) * (0.14 + chargePct * 0.35);
           const flap = Math.floor(el / Math.max(70, 230 - chargePct * 160)) % 2;
           drawYochiSprite(cx + jx, cy + jy, sz, windupAng, flap, 0.3 + chargePct * 0.7, chargePct * 0.25);
-          // 足元ゲージバー
-          const bw = Math.min(240, wNow * 0.64), bh = 12;
-          const bx = cx - bw * 0.5, by = cy + sz * 0.58 + 14;
-          ctx2d.fillStyle = "rgba(9, 13, 24, 0.85)";
+
+          // 画面ギリギリ全幅エネルギーバー＋超細かい100目盛り＋すぐ上に巨大化表示ピル！
+          const bw = Math.max(200, wNow - 24), bh = 24;
+          const bx = 12, by = Math.min(hNow - 62, Math.max(cy + sz * 0.56 + 38, hNow * 0.74));
+
+          const pillMsg = chargePct >= 0.99
+            ? "🌪️ MAX！！指を離してよちもりカッター発進！！"
+            : `🐦 よちもり巨大化中⋯⋯ ${Math.round(chargePct * 100)}%`;
+          ctx2d.save();
+          ctx2d.font = "900 13px system-ui, sans-serif";
+          const pw = Math.min(wNow - 20, ctx2d.measureText(pillMsg).width + 28);
+          const ph = 28;
+          const pxPill = cx - pw * 0.5;
+          const pyPill = by - 36;
+          ctx2d.fillStyle = "rgba(8, 15, 30, 0.92)";
           ctx2d.strokeStyle = chargePct >= 0.99 ? "#fde047" : "#7dd3fc";
           ctx2d.lineWidth = 2;
-          ctx2d.beginPath(); ctx2d.roundRect(bx, by, bw, bh, 6); ctx2d.fill(); ctx2d.stroke();
-          const fg = ctx2d.createLinearGradient(bx, by, bx + bw, by);
-          fg.addColorStop(0, "#38bdf8"); fg.addColorStop(0.65, "#fde047"); fg.addColorStop(1, "#f43f5e");
+          ctx2d.shadowColor = chargePct >= 0.99 ? "rgba(253, 224, 71, 0.75)" : "rgba(56, 189, 248, 0.55)";
+          ctx2d.shadowBlur = 12;
+          ctx2d.beginPath(); ctx2d.roundRect(pxPill, pyPill, pw, ph, 14); ctx2d.fill(); ctx2d.stroke();
+          ctx2d.shadowBlur = 0;
+          ctx2d.fillStyle = chargePct >= 0.99 ? "#fff6a1" : "#f0f9ff";
+          ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+          ctx2d.fillText(pillMsg, cx, pyPill + ph * 0.5 + 0.5, pw - 16);
+          ctx2d.restore();
+
+          ctx2d.save();
+          ctx2d.fillStyle = "rgba(9, 13, 24, 0.90)";
+          ctx2d.strokeStyle = chargePct >= 0.99 ? "#fde047" : "#7dd3fc";
+          ctx2d.lineWidth = 2.2;
+          ctx2d.beginPath(); ctx2d.roundRect(bx, by, bw, bh, 8); ctx2d.fill(); ctx2d.stroke();
+          const innerX = bx + 3, innerY = by + 3, innerW = bw - 6, innerH = bh - 6;
+          const fg = ctx2d.createLinearGradient(innerX, 0, innerX + innerW, 0);
+          fg.addColorStop(0, "#38bdf8"); fg.addColorStop(0.55, "#fde047"); fg.addColorStop(1, "#f43f5e");
           ctx2d.fillStyle = fg;
-          ctx2d.beginPath(); ctx2d.roundRect(bx + 2, by + 2, Math.max(0, (bw - 4) * chargePct), bh - 4, 4); ctx2d.fill();
-          if (hudText) {
-            hudText.textContent = chargePct >= 0.99
-              ? "🌪️ MAX！！指を離してよちもりカッター発進！！"
-              : `🐦 よちもり巨大化中⋯⋯ ${Math.round(chargePct * 100)}%`;
+          ctx2d.beginPath(); ctx2d.roundRect(innerX, innerY, Math.max(0, innerW * chargePct), innerH, 5); ctx2d.fill();
+          // 100段階の極細目盛り
+          for (let ti = 0; ti <= 100; ti++) {
+            const tx = innerX + (innerW * ti) / 100;
+            const isMaj = ti % 10 === 0;
+            const isMid = ti % 5 === 0;
+            const th = isMaj ? innerH : (isMid ? innerH * 0.62 : innerH * 0.34);
+            ctx2d.strokeStyle = isMaj ? "rgba(255,255,255,0.88)" : (isMid ? "rgba(255,255,255,0.52)" : "rgba(255,255,255,0.28)");
+            ctx2d.lineWidth = isMaj ? 1.4 : 0.8;
+            ctx2d.beginPath();
+            ctx2d.moveTo(tx, by + bh - 3);
+            ctx2d.lineTo(tx, by + bh - 3 - th);
+            ctx2d.stroke();
           }
+          ctx2d.font = "800 10px system-ui, sans-serif";
+          ctx2d.fillStyle = "#e0f2fe";
+          ctx2d.textAlign = "center"; ctx2d.textBaseline = "top";
+          [0, 25, 50, 75, 100].forEach((mk) => {
+            const tx = innerX + (innerW * mk) / 100;
+            ctx2d.fillText(`${mk}`, Math.max(bx + 10, Math.min(bx + bw - 12, tx)), by + bh + 5);
+          });
+          ctx2d.restore();
+
           if (humOsc && humOsc2) {
             const ac = getAudioCtx();
             if (ac) {
@@ -14091,33 +14812,43 @@ const APP_VERSION = "v2026.12.26-r8.95";
         };
         chargeRaf = requestAnimationFrame(stepCharge);
       };
-      const carveAtPoint = (cx, cy, rad, ang, dirty) => {
-        if (!cutGrid || !erodeBuf32) return 0;
+      const carveAtPoint = (cx, cy, rad, ang, dirty, frameHits) => {
+        if (!hpGrid || !erodeBuf32 || !frameStamp) return 0;
         const rMax = rad + 6;
         const x0 = Math.max(0, Math.floor(cx - rMax));
         const x1 = Math.min(gridCols - 1, Math.ceil(cx + rMax));
         const y0 = Math.max(0, Math.floor(cy - rMax));
         const y1 = Math.min(gridRows - 1, Math.ceil(cy + rMax));
         const rBase2 = rad * rad;
-        let newlyCut = 0;
+        let newlyHit = 0;
         for (let gy = y0; gy <= y1; gy++) {
           const dy = gy - cy;
           const dy2 = dy * dy;
           const rowBase = gy * gridCols;
           for (let gx = x0; gx <= x1; gx++) {
             const idx = rowBase + gx;
-            if (cutGrid[idx]) continue;
+            if (hpGrid[idx] === 0 || frameStamp[idx] === stampCounter) continue;
             const dx = gx - cx;
             const d2 = dx * dx + dy2;
             if (d2 > rMax * rMax) continue;
-            // ギザギザ6枚カッター刃で1px単位にバリバリ削る！
             const theta = Math.atan2(dy, dx) - ang;
             const tooth = 1 + 0.14 * Math.sin(theta * 6);
             if (d2 <= rBase2 * tooth * tooth) {
-              cutGrid[idx] = 1;
-              erodeBuf32[idx] = (surpriseBuf32 && idx < surpriseBuf32.length) ? surpriseBuf32[idx] : 0xff140a07;
-              carvedPx++;
-              newlyCut++;
+              frameStamp[idx] = stampCounter;
+              const nextHp = hpGrid[idx] - 1;
+              hpGrid[idx] = nextHp;
+              if (nextHp === 0) {
+                erodeBuf32[idx] = (surpriseDarkBuf32 && idx < surpriseDarkBuf32.length) ? surpriseDarkBuf32[idx] : 0xff140a07;
+                carvedPx++;
+              } else if (nextHp <= 3) {
+                erodeBuf32[idx] = COL_SCRATCH_HOT;
+              } else if (nextHp <= 6) {
+                erodeBuf32[idx] = COL_SCRATCH_MID;
+              } else {
+                erodeBuf32[idx] = COL_SCRATCH_LOW;
+              }
+              newlyHit++;
+              if (frameHits) frameHits.push(gx, gy);
               if (gx < dirty.minX) dirty.minX = gx;
               if (gx > dirty.maxX) dirty.maxX = gx;
               if (gy < dirty.minY) dirty.minY = gy;
@@ -14125,23 +14856,24 @@ const APP_VERSION = "v2026.12.26-r8.95";
             }
           }
         }
-        return newlyCut;
+        return newlyHit;
       };
       const startCutting = (finalCharge) => {
         if (chargeRaf) { cancelAnimationFrame(chargeRaf); chargeRaf = null; }
         yochiCutterPhase = "cutting";
         sizeCanvas();
         const w = window.innerWidth, h = window.innerHeight;
-        if (!surpriseBuf32 || surpriseBuf32.length !== gridCols * gridRows) {
+        if (!surpriseDarkBuf32 || surpriseDarkBuf32.length !== gridCols * gridRows) {
           const reqId = ++surpriseReqId;
-          loadSurprisePixelBuffer(gridCols, gridRows, ({ buf32 }) => {
+          loadSurprisePixelBuffer(gridCols, gridRows, ({ darkBuf32, brightCanvas }) => {
             if (reqId !== surpriseReqId || yochiCutterPhase !== "cutting") return;
-            if (buf32.length !== gridCols * gridRows) return;
-            surpriseBuf32 = buf32;
-            if (cutGrid && erodeBuf32 && erodeImgData) {
+            if (darkBuf32.length !== gridCols * gridRows) return;
+            surpriseDarkBuf32 = darkBuf32;
+            surpriseBrightCanvas = brightCanvas;
+            if (hpGrid && erodeBuf32 && erodeImgData) {
               let changed = false;
-              for (let i = 0; i < cutGrid.length; i++) {
-                if (cutGrid[i]) { erodeBuf32[i] = buf32[i]; changed = true; }
+              for (let i = 0; i < hpGrid.length; i++) {
+                if (hpGrid[i] === 0) { erodeBuf32[i] = darkBuf32[i]; changed = true; }
               }
               if (changed) erodeCtx.putImageData(erodeImgData, 0, 0);
             }
@@ -14151,69 +14883,90 @@ const APP_VERSION = "v2026.12.26-r8.95";
         targetX = cutterX; targetY = cutterY;
         prevX = cutterX; prevY = cutterY;
         spinAngle = 0;
-        // 長押し時間によって回転速度がめっちゃ変わる！（爆速回転！）
         spinVel = 0.18 + Math.pow(finalCharge, 1.35) * 1.12;
         cutterRadius = Math.round(28 + finalCharge * 38);
-        remainMs = 22000 + finalCharge * 45000;
+        remainMs = 24000 + finalCharge * 46000;
         totalElapsedMs = 0;
         lastTs = performance.now();
         dragging = false;
         completeAnnounced = false;
         particles = [];
+        activeSpeech = null;
+        nextSpeechAt = lastTs + 600;
         canvas.classList.add("active", "cutting");
         hudEl.classList.add("active");
         if (closeBtn) closeBtn.style.display = "inline-flex";
-        if (hudText) hudText.textContent = "🌪️ 指で動かしてバリバリ削ろう！ 0%";
+        if (hudText) hudText.textContent = "🌪️ よちもりカッター！ 0% 削ったよ！";
         forceVibrate([70, 30, 120]);
         startHumSound(240 + finalCharge * 420, 0.065);
 
         const stepCut = (now) => {
-          if (yochiCutterPhase !== "cutting" || !cutGrid || !erodeBuf32 || !erodeImgData) return;
+          if (yochiCutterPhase !== "cutting" || !hpGrid || !erodeBuf32 || !erodeImgData) return;
           const dt = Math.min(50, Math.max(0, now - lastTs));
           lastTs = now;
           totalElapsedMs += dt;
           remainMs -= dragging ? dt * 0.25 : dt;
           if (remainMs <= 0 || totalElapsedMs > 150000) {
-            cleanupCutter();
+            cleanupCutter(true);
             return;
           }
           const dtScale = dt / 16.67;
           spinAngle += spinVel * dtScale;
           prevX = cutterX; prevY = cutterY;
-          const follow = dragging ? 0.48 : 0.18;
+          const follow = dragging ? 0.44 : 0.16;
           cutterX += (targetX - cutterX) * follow;
           cutterY += (targetY - cutterY) * follow;
 
+          stampCounter = (stampCounter + 1) & 0xffff;
+          if (stampCounter === 0) { frameStamp.fill(0); stampCounter = 1; }
+
           const distMove = Math.hypot(cutterX - prevX, cutterY - prevY);
-          const steps = Math.max(1, Math.min(10, Math.ceil(distMove / Math.max(8, cutterRadius * 0.35))));
+          const steps = Math.max(1, Math.min(4, Math.ceil(distMove / Math.max(14, cutterRadius * 0.45))));
           const dirty = { minX: gridCols, minY: gridRows, maxX: -1, maxY: -1 };
-          let cutThisFrame = 0;
+          let hitThisFrame = 0;
           for (let s = 1; s <= steps; s++) {
             const t = s / steps;
             const ix = prevX + (cutterX - prevX) * t;
             const iy = prevY + (cutterY - prevY) * t;
-            cutThisFrame += carveAtPoint(ix, iy, cutterRadius, spinAngle + t * spinVel, dirty);
+            hitThisFrame += carveAtPoint(ix, iy, cutterRadius, spinAngle + t * spinVel, dirty, null);
           }
           if (dirty.maxX >= dirty.minX && dirty.maxY >= dirty.minY) {
             const dW = dirty.maxX - dirty.minX + 1;
             const dH = dirty.maxY - dirty.minY + 1;
             erodeCtx.putImageData(erodeImgData, 0, 0, dirty.minX, dirty.minY, dW, dH);
           }
-          if (cutThisFrame > 0) {
-            const spCnt = Math.min(18, 3 + Math.floor(cutThisFrame / 90));
+          if (hitThisFrame > 0) {
+            const spCnt = Math.min(20, 4 + Math.floor(hitThisFrame / 180));
             const spColors = ["#ffffff", "#fde047", "#7dd3fc", "#f9a8d4", "#fb923c"];
             for (let k = 0; k < spCnt; k++) {
-              if (particles.length >= 420) break;
+              if (particles.length >= 440) break;
               const a = Math.random() * Math.PI * 2;
-              const spd = 2.6 + Math.random() * (4.5 + finalCharge * 5.5);
+              const spd = 2.8 + Math.random() * (4.8 + finalCharge * 5.8);
               particles.push({
                 x: cutterX + Math.cos(a) * cutterRadius * 0.85,
                 y: cutterY + Math.sin(a) * cutterRadius * 0.85,
                 vx: Math.cos(a) * spd,
-                vy: Math.sin(a) * spd - 1.5,
-                size: 1.5 + Math.random() * 2.8,
+                vy: Math.sin(a) * spd - 1.7,
+                size: 1.8 + Math.random() * 2.8,
                 color: spColors[Math.floor(Math.random() * spColors.length)],
-                alpha: 1
+                alpha: 1,
+                emoji: null
+              });
+            }
+            // たまに⭐や🌟の絵文字火花を飛ばす！
+            if (Math.random() < 0.24 && particles.length < 440) {
+              const a = Math.random() * Math.PI * 2;
+              const spd = 2.6 + Math.random() * 5.4;
+              particles.push({
+                x: cutterX + Math.cos(a) * cutterRadius * 0.8,
+                y: cutterY + Math.sin(a) * cutterRadius * 0.8,
+                vx: Math.cos(a) * spd,
+                vy: Math.sin(a) * spd - 2.4,
+                size: 14 + Math.random() * 8,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.28,
+                alpha: 1,
+                emoji: Math.random() < 0.5 ? "⭐" : "🌟"
               });
             }
             if (now - lastCrunchTs > Math.max(38, 80 - finalCharge * 40)) {
@@ -14225,34 +14978,86 @@ const APP_VERSION = "v2026.12.26-r8.95";
               vibrate(10 + Math.round(finalCharge * 10));
             }
           }
+
+          // ランダムでよちもり回転セリフ（約20種）を吹き出し表示！
+          if (now >= nextSpeechAt) {
+            activeSpeech = {
+              text: YOCHI_CUTTER_LINES[Math.floor(Math.random() * YOCHI_CUTTER_LINES.length)],
+              startTs: now,
+              durMs: 2200
+            };
+            nextSpeechAt = now + 2100 + Math.random() * 1100;
+          }
+
           const pct = Math.min(100, Math.round((carvedPx / Math.max(1, totalPx)) * 100));
-          if (pct >= 92 && !completeAnnounced) {
+          if (!revealFull && carvedPx >= Math.floor(totalPx * 0.96)) {
+            revealFull = true;
+            revealBloomStart = now;
             completeAnnounced = true;
+            for (let i = 0; i < hpGrid.length; i++) {
+              if (hpGrid[i] > 0) {
+                hpGrid[i] = 0;
+                erodeBuf32[i] = (surpriseDarkBuf32 && i < surpriseDarkBuf32.length) ? surpriseDarkBuf32[i] : 0xff140a07;
+              }
+            }
+            carvedPx = totalPx;
+            erodeCtx.putImageData(erodeImgData, 0, 0);
             playSevenAlignFanfare();
-            forceVibrate([80, 35, 130]);
+            forceVibrate([80, 35, 140]);
+            for (let k = 0; k < 28; k++) {
+              const a = Math.random() * Math.PI * 2;
+              const spd = 3 + Math.random() * 7;
+              particles.push({
+                x: window.innerWidth * 0.5, y: window.innerHeight * 0.45,
+                vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 2,
+                size: 16 + Math.random() * 10, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25,
+                alpha: 1, emoji: k % 2 === 0 ? "⭐" : "🌟"
+              });
+            }
           }
           if (hudText) {
-            hudText.textContent = pct >= 92
-              ? `✨ ピカピカ完クリ ${pct}%！！見えたー！！ ✨`
+            hudText.textContent = revealFull
+              ? "✨ ピカピカ完クリ 100%！！見えたー！！ ✨"
               : `🌪️ よちもりカッター！ ${pct}% 削ったよ！`;
           }
+
           const wNow = window.innerWidth, hNow = window.innerHeight;
           ctx2d.clearRect(0, 0, wNow, hNow);
           ctx2d.drawImage(erodeCanvas, 0, 0, wNow, hNow);
+          if (revealFull && surpriseBrightCanvas) {
+            const bt = Math.min(1, (now - revealBloomStart) / 850);
+            const easeB = 1 - Math.pow(1 - bt, 3);
+            ctx2d.save();
+            ctx2d.globalAlpha = easeB;
+            ctx2d.drawImage(surpriseBrightCanvas, 0, 0, wNow, hNow);
+            ctx2d.restore();
+          }
           const drawSz = cutterRadius * 2.2;
           drawYochiSprite(cutterX, cutterY, drawSz, spinAngle, Math.floor(now / 65) % 2, 0.8, 0.25 + finalCharge * 0.75);
           for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
             p.x += p.vx * dtScale;
             p.y += p.vy * dtScale;
-            p.vy += 0.26 * dtScale;
-            p.alpha -= 0.036 * dtScale;
+            p.vy += (p.emoji ? 0.14 : 0.26) * dtScale;
+            p.alpha -= (p.emoji ? 0.022 : 0.036) * dtScale;
             if (p.alpha <= 0.02) { particles.splice(i, 1); continue; }
             ctx2d.globalAlpha = Math.max(0, p.alpha);
-            ctx2d.fillStyle = p.color;
-            ctx2d.fillRect(p.x, p.y, p.size, p.size);
+            if (p.emoji) {
+              p.rot = (p.rot || 0) + (p.vrot || 0) * dtScale;
+              ctx2d.save();
+              ctx2d.translate(p.x, p.y);
+              ctx2d.rotate(p.rot);
+              ctx2d.font = `${Math.round(p.size)}px sans-serif`;
+              ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+              ctx2d.fillText(p.emoji, 0, 0);
+              ctx2d.restore();
+            } else {
+              ctx2d.fillStyle = p.color;
+              ctx2d.fillRect(p.x, p.y, p.size, p.size);
+            }
           }
           ctx2d.globalAlpha = 1;
+          drawYochiSpeechBubble(wNow, hNow, now);
           cutRaf = requestAnimationFrame(stepCut);
         };
         cutRaf = requestAnimationFrame(stepCut);
@@ -14302,10 +15107,10 @@ const APP_VERSION = "v2026.12.26-r8.95";
       canvas.addEventListener("pointercancel", endDrag);
       closeBtn?.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        cleanupCutter();
+        cleanupCutter(true);
         playPlasticClick(1);
       });
-      window._cancelYochiCutter = cleanupCutter;
+      window._cancelYochiCutter = () => { cleanupCutter(false); removeStaggerOverlay(); };
     }
 
     function bindRightStopCannon() {
@@ -14317,14 +15122,14 @@ const APP_VERSION = "v2026.12.26-r8.95";
       const erodeCanvas = document.createElement("canvas");
       const erodeCtx = erodeCanvas.getContext("2d");
 
-      const HOLD_TRIGGER_MS = 680;
+      const HOLD_TRIGGER_MS = 1400;
       const FULL_CHARGE_MS = 9200; // レーザーメーターと同じ約9.2秒の超ゆっくり5段階チャージ！
       const LEVEL_NAMES = ["", "LV.1 小砲弾", "LV.2 中砲弾", "LV.3 大砲弾", "LV.4 特大砲弾", "LV.5 MAX 超巨大砲弾！！"];
-      let holdTimer = null, rafId = null, restoreTimer = null;
+      let holdTimer = null, rafId = null, restoreTimer = null, revealBrightTimer = null;
       let chargeStartTs = 0, chargePct = 0, curLevel = 1, prevLevel = 0, lastVibeTs = 0;
       let gridCols = 1, gridRows = 1;
       let erodeImgData = null, erodeBuf32 = null;
-      let surpriseBuf32 = null, surpriseSrc = "", surpriseReqId = 0;
+      let surpriseDarkBuf32 = null, surpriseSrc = "", surpriseReqId = 0;
       let sparks = [], smokes = [], rings = [], shards = [];
       let chargeOsc = null, chargeGain = null;
 
@@ -14388,9 +15193,10 @@ const APP_VERSION = "v2026.12.26-r8.95";
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         if (restoreTimer) { clearTimeout(restoreTimer); restoreTimer = null; }
+        if (revealBrightTimer) { clearTimeout(revealBrightTimer); revealBrightTimer = null; }
         stopChargeAudio();
         cannonPhase = "idle";
-        surpriseBuf32 = null; surpriseSrc = ""; surpriseReqId++;
+        surpriseDarkBuf32 = null; surpriseSrc = ""; surpriseReqId++;
         erodeImgData = null; erodeBuf32 = null;
         sparks = []; smokes = []; rings = []; shards = [];
         document.getElementById("viewportFit")?.classList.remove("cannon-blasted");
@@ -14401,78 +15207,193 @@ const APP_VERSION = "v2026.12.26-r8.95";
         erodeCtx.clearRect(0, 0, erodeCanvas.width, erodeCanvas.height);
       };
       const drawBarrel = (w, h, riseP, heatP, recoilPx, jx, jy) => {
-        const bw = 62 + heatP * 26;
-        const bh = 138 + heatP * 24;
+        // 溜めるほど横にドーンと巨大化する中世ヨーロッパ攻城砲！
+        const bw = 56 + Math.pow(heatP, 1.15) * Math.min(185, w * 0.44);
+        const bh = 148 + heatP * 52;
         const bx = w * 0.5 + jx;
-        const by = h + 28 - riseP * (bh * 0.88) + recoilPx + jy;
+        const by = h + 28 - riseP * (bh * 0.86) + recoilPx + jy;
         ctx2d.save();
         ctx2d.translate(bx, by);
-        // 筒本体の赤熱グラデーション
-        const redAmt = Math.round(35 + heatP * 220);
-        const greenAmt = Math.round(35 + Math.pow(heatP, 2.2) * 165);
-        const blueAmt = Math.round(45 + Math.pow(heatP, 3.6) * 140);
-        const g = ctx2d.createLinearGradient(-bw * 0.5, 0, bw * 0.5, 0);
-        g.addColorStop(0, `rgb(${Math.round(redAmt * 0.42)}, ${Math.round(greenAmt * 0.35)}, ${Math.round(blueAmt * 0.4)})`);
-        g.addColorStop(0.32, `rgb(${redAmt}, ${greenAmt}, ${blueAmt})`);
-        g.addColorStop(0.55, `rgb(${Math.min(255, redAmt + 45)}, ${Math.min(255, greenAmt + 45)}, ${Math.min(255, blueAmt + 35)})`);
-        g.addColorStop(1, `rgb(${Math.round(redAmt * 0.35)}, ${Math.round(greenAmt * 0.28)}, ${Math.round(blueAmt * 0.35)})`);
+        // 鋳鉄の重厚シェーディング＋鍛冶熱グロー
+        const g = ctx2d.createLinearGradient(-bw * 0.56, 0, bw * 0.56, 0);
+        g.addColorStop(0, "#0b0e14");
+        g.addColorStop(0.18, "#292e3a");
+        g.addColorStop(0.38, "#646d7d");
+        g.addColorStop(0.52, "#3a404c");
+        g.addColorStop(0.76, "#1f242d");
+        g.addColorStop(1, "#07090d");
         ctx2d.fillStyle = g;
-        ctx2d.strokeStyle = heatP > 0.8 ? "#fff6a1" : "#f59e0b";
-        ctx2d.lineWidth = 2.6;
         ctx2d.beginPath();
-        ctx2d.moveTo(-bw * 0.46, 0);
-        ctx2d.lineTo(bw * 0.46, 0);
-        ctx2d.lineTo(bw * 0.58, bh);
-        ctx2d.lineTo(-bw * 0.58, bh);
+        ctx2d.moveTo(-bw * 0.45, 4);
+        ctx2d.lineTo(bw * 0.45, 4);
+        ctx2d.lineTo(bw * 0.59, bh);
+        ctx2d.lineTo(-bw * 0.59, bh);
         ctx2d.closePath();
+        ctx2d.fill();
+        // 鋳造アイアン槌目＆熱の赤い差し込み
+        if (heatP > 0.08) {
+          ctx2d.save();
+          ctx2d.clip();
+          const hg = ctx2d.createLinearGradient(0, 0, 0, bh * 0.9);
+          hg.addColorStop(0, `rgba(255, 160, 48, ${(heatP * 0.72).toFixed(2)})`);
+          hg.addColorStop(0.38, `rgba(220, 38, 38, ${(heatP * 0.52).toFixed(2)})`);
+          hg.addColorStop(1, `rgba(124, 45, 18, ${(heatP * 0.25).toFixed(2)})`);
+          ctx2d.fillStyle = hg;
+          ctx2d.fillRect(-bw * 0.65, 0, bw * 1.3, bh);
+          ctx2d.restore();
+        }
+        ctx2d.strokeStyle = heatP > 0.8 ? "#fde68a" : "#785a28";
+        ctx2d.lineWidth = 2.4;
+        ctx2d.beginPath();
+        ctx2d.moveTo(-bw * 0.45, 4);
+        ctx2d.lineTo(bw * 0.45, 4);
+        ctx2d.lineTo(bw * 0.59, bh);
+        ctx2d.lineTo(-bw * 0.59, bh);
+        ctx2d.closePath();
+        ctx2d.stroke();
+        // 3段の古美青銅補強フープ＋立体リベット鋲
+        const drawHoop = (yFrac, hPx, wMul) => {
+          const hy = bh * yFrac;
+          const hw = bw * wMul;
+          const brG = ctx2d.createLinearGradient(-hw * 0.5, hy, hw * 0.5, hy);
+          brG.addColorStop(0, "#3b280e");
+          brG.addColorStop(0.28, heatP > 0.75 ? "#fde047" : "#c89b3c");
+          brG.addColorStop(0.48, "#fff2b2");
+          brG.addColorStop(0.72, "#9a6f25");
+          brG.addColorStop(1, "#2a1a07");
+          ctx2d.fillStyle = brG;
+          ctx2d.strokeStyle = "#1c1205";
+          ctx2d.lineWidth = 1.2;
+          ctx2d.beginPath(); ctx2d.roundRect(-hw * 0.5, hy, hw, hPx, 3); ctx2d.fill(); ctx2d.stroke();
+          // 鋲（リベット）
+          const rivets = Math.max(4, Math.min(9, Math.round(hw / 22)));
+          for (let ri = 0; ri < rivets; ri++) {
+            const rx = -hw * 0.42 + (hw * 0.84 * ri) / Math.max(1, rivets - 1);
+            ctx2d.fillStyle = "#452d0d";
+            ctx2d.beginPath(); ctx2d.arc(rx, hy + hPx * 0.52, 2.6, 0, Math.PI * 2); ctx2d.fill();
+            ctx2d.fillStyle = "#fef08a";
+            ctx2d.beginPath(); ctx2d.arc(rx - 0.6, hy + hPx * 0.44, 1.3, 0, Math.PI * 2); ctx2d.fill();
+          }
+        };
+        drawHoop(0.16, 11, 0.99);
+        drawHoop(0.46, 12, 1.07);
+        drawHoop(0.74, 14, 1.15);
+        // 砲身中央の王家フルール・ド・リス風エンブレム
+        ctx2d.save();
+        ctx2d.translate(0, bh * 0.34);
+        ctx2d.scale(Math.min(1.5, 0.72 + heatP * 0.75), Math.min(1.5, 0.72 + heatP * 0.75));
+        ctx2d.fillStyle = heatP > 0.7 ? "#fef08a" : "#d4af37";
+        ctx2d.strokeStyle = "#2a1a07";
+        ctx2d.lineWidth = 1.2;
+        ctx2d.beginPath();
+        ctx2d.moveTo(0, -14);
+        ctx2d.quadraticCurveTo(8, -4, 3, 4);
+        ctx2d.lineTo(11, -3);
+        ctx2d.quadraticCurveTo(14, 6, 4, 8);
+        ctx2d.lineTo(0, 14);
+        ctx2d.lineTo(-4, 8);
+        ctx2d.quadraticCurveTo(-14, 6, -11, -3);
+        ctx2d.lineTo(-3, 4);
+        ctx2d.quadraticCurveTo(-8, -4, 0, -14);
         ctx2d.fill(); ctx2d.stroke();
-        // 金色リング補強帯
-        ctx2d.fillStyle = heatP > 0.8 ? "#fde047" : "#d97706";
-        ctx2d.fillRect(-bw * 0.52, bh * 0.24, bw * 1.04, 10);
-        ctx2d.fillRect(-bw * 0.56, bh * 0.56, bw * 1.12, 12);
-        // 砲口の灼熱コア
-        const mg = ctx2d.createRadialGradient(0, 2, 2, 0, 2, bw * 0.58);
-        mg.addColorStop(0, `rgba(255, 255, 255, ${(0.25 + heatP * 0.75).toFixed(2)})`);
-        mg.addColorStop(0.45, `rgba(255, 160, 40, ${(0.2 + heatP * 0.75).toFixed(2)})`);
+        ctx2d.restore();
+        // 厚みのある青銅マズルリング＆深い砲口ボア
+        const lipG = ctx2d.createLinearGradient(-bw * 0.54, 0, bw * 0.54, 0);
+        lipG.addColorStop(0, "#2f1f08"); lipG.addColorStop(0.35, "#d4af37"); lipG.addColorStop(0.55, "#fff4c2"); lipG.addColorStop(1, "#2f1f08");
+        ctx2d.fillStyle = lipG;
+        ctx2d.strokeStyle = heatP > 0.8 ? "#fff6a1" : "#1c1205";
+        ctx2d.lineWidth = 1.8;
+        ctx2d.beginPath(); ctx2d.ellipse(0, 4, bw * 0.52, 16 + heatP * 7, 0, 0, Math.PI * 2); ctx2d.fill(); ctx2d.stroke();
+        const mg = ctx2d.createRadialGradient(0, 3, 2, 0, 3, bw * 0.58);
+        mg.addColorStop(0, `rgba(255, 255, 255, ${(0.18 + heatP * 0.82).toFixed(2)})`);
+        mg.addColorStop(0.45, `rgba(255, 140, 30, ${(0.16 + heatP * 0.78).toFixed(2)})`);
         mg.addColorStop(1, "rgba(239, 68, 68, 0)");
         ctx2d.fillStyle = mg;
-        ctx2d.beginPath(); ctx2d.ellipse(0, 2, bw * 0.56, 18 + heatP * 14, 0, 0, Math.PI * 2); ctx2d.fill();
-        ctx2d.fillStyle = "#090b12";
-        ctx2d.beginPath(); ctx2d.ellipse(0, 2, bw * 0.36, 9, 0, 0, Math.PI * 2); ctx2d.fill();
-        if (heatP > 0.15) {
-          ctx2d.fillStyle = `rgba(255, ${Math.round(230 - (1 - heatP) * 140)}, ${Math.round(heatP * 180)}, ${(heatP * 0.92).toFixed(2)})`;
-          ctx2d.beginPath(); ctx2d.ellipse(0, 2, bw * 0.28 * heatP, 6.5 * heatP, 0, 0, Math.PI * 2); ctx2d.fill();
+        ctx2d.beginPath(); ctx2d.ellipse(0, 3, bw * 0.58, 22 + heatP * 16, 0, 0, Math.PI * 2); ctx2d.fill();
+        ctx2d.fillStyle = "#06070c";
+        ctx2d.beginPath(); ctx2d.ellipse(0, 3, bw * 0.36, 10 + heatP * 4, 0, 0, Math.PI * 2); ctx2d.fill();
+        if (heatP > 0.12) {
+          ctx2d.fillStyle = `rgba(255, ${Math.round(235 - (1 - heatP) * 145)}, ${Math.round(heatP * 195)}, ${(heatP * 0.94).toFixed(2)})`;
+          ctx2d.beginPath(); ctx2d.ellipse(0, 3, bw * 0.28 * heatP, (7 + heatP * 3) * heatP, 0, 0, Math.PI * 2); ctx2d.fill();
         }
         ctx2d.restore();
         return { muzzleX: bx, muzzleY: by };
       };
       const drawFiveStageMeter = (w, h, pct, lv) => {
-        const mw = 22, mh = Math.min(240, h * 0.36);
-        const mx = w - mw - 14, my = h * 0.44 - mh * 0.5;
+        // 中世ヨーロッパ風・画面縦いっぱいのゴシック装飾＆極細100目盛りエネルギーバー！
+        const mw = 30;
+        const mh = Math.max(260, h - 132);
+        const mx = w - mw - 14;
+        const my = Math.round((h - mh) * 0.5) + 14;
         ctx2d.save();
-        ctx2d.fillStyle = "rgba(10, 12, 22, 0.86)";
-        ctx2d.strokeStyle = lv >= 5 ? "#fde047" : "rgba(251, 146, 60, 0.85)";
-        ctx2d.lineWidth = 2;
-        ctx2d.beginPath(); ctx2d.roundRect(mx - 4, my - 4, mw + 8, mh + 8, 10); ctx2d.fill(); ctx2d.stroke();
-        const segGap = 4;
-        const segH = (mh - segGap * 4) / 5;
-        for (let s = 0; s < 5; s++) {
-          const sy = my + mh - (s + 1) * segH - s * segGap;
-          const segStart = s * 0.2, segEnd = (s + 1) * 0.2;
-          const fillP = Math.max(0, Math.min(1, (pct - segStart) / (segEnd - segStart)));
-          ctx2d.fillStyle = "rgba(255, 255, 255, 0.08)";
-          ctx2d.beginPath(); ctx2d.roundRect(mx, sy, mw, segH, 4); ctx2d.fill();
-          if (fillP > 0) {
-            const cols = ["#fbbf24", "#f97316", "#ef4444", "#ec4899", "#fff6a1"];
-            ctx2d.fillStyle = cols[s];
-            const fh = segH * fillP;
-            ctx2d.beginPath(); ctx2d.roundRect(mx, sy + segH - fh, mw, fh, 4); ctx2d.fill();
-          }
+        // 金縁ゴシック外枠
+        const frameG = ctx2d.createLinearGradient(mx - 6, my, mx + mw + 6, my);
+        frameG.addColorStop(0, "#5e3c10"); frameG.addColorStop(0.32, "#d4af37"); frameG.addColorStop(0.55, "#fef08a"); frameG.addColorStop(1, "#5e3c10");
+        ctx2d.fillStyle = "#0c070a";
+        ctx2d.strokeStyle = lv >= 5 ? "#fff6a1" : frameG;
+        ctx2d.lineWidth = 3.2;
+        ctx2d.beginPath(); ctx2d.roundRect(mx - 5, my - 5, mw + 10, mh + 10, 6); ctx2d.fill(); ctx2d.stroke();
+        // 上下のゴシック尖塔フィニアル
+        ctx2d.fillStyle = lv >= 5 ? "#fde047" : "#d4af37";
+        ctx2d.strokeStyle = "#2b1905";
+        ctx2d.lineWidth = 1.4;
+        const drawFinial = (fy, dir) => {
+          ctx2d.beginPath();
+          ctx2d.moveTo(mx + mw * 0.5, fy + dir * 20);
+          ctx2d.lineTo(mx + mw * 0.5 + 11, fy + dir * 6);
+          ctx2d.lineTo(mx + mw * 0.5, fy);
+          ctx2d.lineTo(mx + mw * 0.5 - 11, fy + dir * 6);
+          ctx2d.closePath(); ctx2d.fill(); ctx2d.stroke();
+        };
+        drawFinial(my - 5, -1);
+        drawFinial(my + mh + 5, 1);
+        // 内側のロイヤルクリムゾン〜灼熱ゴールド充填
+        const fillH = mh * pct;
+        if (fillH > 0) {
+          const rg = ctx2d.createLinearGradient(0, my + mh, 0, my);
+          rg.addColorStop(0, "#7f1d1d");
+          rg.addColorStop(0.38, "#dc2626");
+          rg.addColorStop(0.72, "#f59e0b");
+          rg.addColorStop(1, "#fff6a1");
+          ctx2d.fillStyle = rg;
+          ctx2d.fillRect(mx, my + mh - fillH, mw, fillH);
         }
-        ctx2d.font = "900 11px system-ui, sans-serif";
-        ctx2d.textAlign = "center";
-        ctx2d.fillStyle = lv >= 5 ? "#fff6a1" : "#fed7aa";
-        ctx2d.fillText(`LV.${lv}`, mx + mw * 0.5, my - 10);
+        // ガラス光沢
+        const gl = ctx2d.createLinearGradient(mx, 0, mx + mw, 0);
+        gl.addColorStop(0, "rgba(255,255,255,0.20)");
+        gl.addColorStop(0.28, "rgba(255,255,255,0.04)");
+        gl.addColorStop(1, "rgba(0,0,0,0.28)");
+        ctx2d.fillStyle = gl;
+        ctx2d.fillRect(mx, my, mw, mh);
+        // 100段階の極細刻印目盛り
+        for (let ti = 0; ti <= 100; ti++) {
+          const ty = my + mh - (mh * ti) / 100;
+          const isStage = ti % 20 === 0;
+          const isMaj = ti % 10 === 0;
+          const isMid = ti % 5 === 0;
+          const tickW = isStage ? mw : (isMaj ? mw * 0.72 : (isMid ? mw * 0.45 : mw * 0.24));
+          ctx2d.strokeStyle = isStage ? "#fde047" : (isMaj ? "rgba(254,240,138,0.85)" : "rgba(255,255,255,0.34)");
+          ctx2d.lineWidth = isStage ? 2.0 : (isMaj ? 1.2 : 0.7);
+          ctx2d.beginPath(); ctx2d.moveTo(mx, ty); ctx2d.lineTo(mx + tickW, ty); ctx2d.stroke();
+        }
+        // ローマ数字ランク刻印（I〜V）
+        const romans = ["I", "II", "III", "IV", "V"];
+        ctx2d.font = "900 12px Georgia, serif";
+        ctx2d.textAlign = "right"; ctx2d.textBaseline = "middle";
+        for (let s = 0; s < 5; s++) {
+          const sy = my + mh - ((s + 0.5) * mh) / 5;
+          const active = lv >= s + 1;
+          ctx2d.fillStyle = active ? "#fff6a1" : "rgba(212, 175, 55, 0.5)";
+          ctx2d.strokeStyle = "#09060a";
+          ctx2d.lineWidth = 3;
+          ctx2d.strokeText(romans[s], mx - 10, sy);
+          ctx2d.fillText(romans[s], mx - 10, sy);
+        }
+        // 四隅の真鍮リベット
+        [[mx - 3, my - 3], [mx + mw + 3, my - 3], [mx - 3, my + mh + 3], [mx + mw + 3, my + mh + 3]].forEach(([rx, ry]) => {
+          ctx2d.fillStyle = "#fde047";
+          ctx2d.beginPath(); ctx2d.arc(rx, ry, 2.2, 0, Math.PI * 2); ctx2d.fill();
+        });
         ctx2d.restore();
       };
       const startCharge = () => {
@@ -14494,10 +15415,10 @@ const APP_VERSION = "v2026.12.26-r8.95";
         erodeImgData = erodeCtx.createImageData(gridCols, gridRows);
         erodeBuf32 = new Uint32Array(erodeImgData.data.buffer);
         const reqId = ++surpriseReqId;
-        surpriseBuf32 = null;
-        surpriseSrc = loadSurprisePixelBuffer(gridCols, gridRows, ({ buf32, src }) => {
+        surpriseDarkBuf32 = null;
+        surpriseSrc = loadSurprisePixelBuffer(gridCols, gridRows, ({ darkBuf32, src }) => {
           if (reqId !== surpriseReqId) return;
-          surpriseBuf32 = buf32;
+          surpriseDarkBuf32 = darkBuf32;
           surpriseSrc = src;
         });
         canvas.classList.add("active");
@@ -14593,7 +15514,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
             const rEdge = rad + jag;
             const idx = rowBase + gx;
             if (d <= rEdge) {
-              erodeBuf32[idx] = (surpriseBuf32 && idx < surpriseBuf32.length) ? surpriseBuf32[idx] : 0xff0d0806;
+              erodeBuf32[idx] = (surpriseDarkBuf32 && idx < surpriseDarkBuf32.length) ? surpriseDarkBuf32[idx] : 0xff0d0806;
             } else if (d <= rEdge + 4) {
               erodeBuf32[idx] = emberCol;
             } else if (d <= rEdge + 11) {
@@ -14701,8 +15622,11 @@ const APP_VERSION = "v2026.12.26-r8.95";
               if (lv >= 3) triggerCertainStopShakeAndVibe(1);
               forceVibrate(lv >= 5 ? [240, 45, 340, 45, 280] : [140, 35, 210]);
               if (lv >= 5) {
-                showSurpriseRevealDom(surpriseSrc);
+                showSurpriseRevealDom(surpriseSrc, false);
                 document.getElementById("viewportFit")?.classList.add("cannon-blasted");
+                revealBrightTimer = setTimeout(() => {
+                  if (cannonPhase === "aftermath") setSurpriseRevealBright(true);
+                }, 580);
                 hudEl.textContent = "💥 どがーーーーん！！スロット完全爆破！！（タップで戻る）";
               } else {
                 blastCraterIntoBuffer(targetX, targetY, craterR);
@@ -14826,7 +15750,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
     function bindPhoneShakeCrumble() {
       let lastX = null, lastY = null, lastZ = null;
       let peakTimes = [], lastPeakTs = 0;
-      let crumbledEls = [], restoreTimer = null;
+      let crumbledEls = [], restoreTimer = null, revealBrightTimer = null;
       let iosPermTried = false;
 
       const playCrumbleSound = () => {
@@ -14850,6 +15774,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
         phoneCrumbleActive = false;
         hideSurpriseRevealDom();
         if (restoreTimer) { clearTimeout(restoreTimer); restoreTimer = null; }
+        if (revealBrightTimer) { clearTimeout(revealBrightTimer); revealBrightTimer = null; }
         window.removeEventListener("pointerdown", onRestoreTap, true);
         crumbledEls.forEach((el) => {
           el.classList.remove("shake-crumbled");
@@ -15163,10 +16088,13 @@ const APP_VERSION = "v2026.12.26-r8.95";
           return;
         }
         phoneCrumbleActive = true;
-        showSurpriseRevealDom();
+        const isBigModeNow = state.mode === "BIG";
+        showSurpriseRevealDom("", false);
+        revealBrightTimer = setTimeout(() => {
+          if (phoneCrumbleActive) setSurpriseRevealBright(true);
+        }, isBigModeNow ? 6400 : 3400);
         playCrumbleSound();
         forceVibrate([70, 30, 95, 30, 120]);
-        const isBigModeNow = state.mode === "BIG";
         const nodes = document.querySelectorAll(".chibi-face, .header, .counter-side, .bonus-lcd, .big-summary-card, .symbol, .meter-box, .lamp-cluster, .stop-socket, .bet-socket, .lever-socket, #topBezel, #reelStage, #cabinetDeck");
         const vh = window.innerHeight || 800;
         crumbledEls = [];
@@ -15601,10 +16529,15 @@ const APP_VERSION = "v2026.12.26-r8.95";
       chibiSpeechVisible = false;
       const b = document.getElementById("chibiRunnerSpeech");
       if (b) b.classList.remove("show", "hot", "tail-left", "tail-right", "tail-down");
+      if (!chibiRunnerActive) {
+        document.getElementById("reelRunnerSpeechLayer")?.classList.remove("is-giant-run");
+        positionChibiRunnerLayer();
+      }
     }
-    function showChibiRunnerSpeech(text, stopX, actorW, layerW, isHot = false) {
+    function showChibiRunnerSpeech(text, stopX, actorW, layerW, isHot = false, isGiant = false) {
       const b = document.getElementById("chibiRunnerSpeech");
       if (!b || !text) return;
+      document.getElementById("reelRunnerSpeechLayer")?.classList.toggle("is-giant-run", !!isGiant);
       positionChibiRunnerLayer();
       const centerX = stopX + actorW * 0.5;
       b.textContent = text;
@@ -15635,9 +16568,11 @@ const APP_VERSION = "v2026.12.26-r8.95";
       const deck = document.getElementById("cabinetDeck");
       if (!layer || !deck) return;
       const layerH = layer.offsetHeight || 152;
-      const topPx = `${Math.max(0, Math.round(deck.offsetTop - layerH + 6))}px`;
-      layer.style.top = topPx;
-      if (speechLayer) speechLayer.style.top = topPx;
+      layer.style.top = `${Math.max(0, Math.round(deck.offsetTop - layerH + 6))}px`;
+      if (speechLayer) {
+        const speechH = speechLayer.offsetHeight || 152;
+        speechLayer.style.top = `${Math.max(0, Math.round(deck.offsetTop - speechH + 6))}px`;
+      }
     }
     function getChibiRunnerProfile(charId) {
       const pick = (k) => (state.images && state.images[k]) || EMBEDDED_IMAGES[k] || "";
@@ -15916,7 +16851,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
       const layer = document.getElementById("reelRunnerLayer");
       const speechLayer = document.getElementById("reelRunnerSpeechLayer");
       if (layer) { layer.innerHTML = ""; layer.classList.remove("is-giant-run"); }
-      if (speechLayer) speechLayer.classList.remove("is-giant-run");
+      if (speechLayer && !chibiSpeechVisible) speechLayer.classList.remove("is-giant-run");
       positionChibiRunnerLayer();
     }
     function triggerChibiRunner(force = false, forcedChar = null, forcedCount = null) {
@@ -15979,22 +16914,20 @@ const APP_VERSION = "v2026.12.26-r8.95";
       chibiRunnerBeatSounded = -1;
       layer.innerHTML = "";
 
-      // たまーーーに画面に出るちびキャラ全員を統一して2倍サイズに！（通常サイズとは絶対に混ざらない）
+      // たまーーーに画面に出るちびキャラ全員を統一して2倍サイズに！（ネイティブ2倍レイアウトでクッキリ鮮明！）
       const isGiantRun = Math.random() < (force ? 0.25 : 0.10);
-      const giantMult = isGiantRun ? 2.0 : 1.0;
-      const speechLayerEl = document.getElementById("reelRunnerSpeechLayer");
       layer.classList.toggle("is-giant-run", isGiantRun);
-      if (speechLayerEl) speechLayerEl.classList.toggle("is-giant-run", isGiantRun);
       positionChibiRunnerLayer();
 
       const w = Math.max(260, layer.clientWidth || document.getElementById("cabinetDeck")?.clientWidth || 360);
-      const actorW = 88;
+      const actorW = isGiantRun ? 176 : 88;
+      const shadowW = isGiantRun ? 104 : 52;
       const allSameDir = count === 1 || Math.random() < 0.65;
       const baseGoRight = Math.random() < 0.5;
-      const scaleBase = (count >= 7 ? 0.72 : (count >= 5 ? 0.78 : (count === 4 ? 0.84 : (count === 3 ? 0.90 : (count === 2 ? 0.96 : 1.0))))) * giantMult;
+      const scaleBase = (count >= 7 ? 0.72 : (count >= 5 ? 0.78 : (count === 4 ? 0.84 : (count === 3 ? 0.90 : (count === 2 ? 0.96 : 1.0)))));
 
-      const usableMin = isGiantRun ? 28 : 10;
-      const usableMax = Math.max(usableMin + 12, w - actorW - (isGiantRun ? 28 : 10));
+      const usableMin = isGiantRun ? 8 : 10;
+      const usableMax = Math.max(usableMin + 12, w - actorW - (isGiantRun ? 8 : 10));
       const span = usableMax - usableMin;
       const laneStops = [];
       for (let i = 0; i < count; i++) {
@@ -16035,7 +16968,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
         });
       };
 
-      const offPad = isGiantRun ? Math.round(actorW * 0.95) : 14;
+      const offPad = isGiantRun ? 24 : 14;
       const runners = selectedIds.map((charId, idx) => {
         const prof = getChibiRunnerProfile(charId);
         const goRight = allSameDir ? baseGoRight : (idx % 2 === 0 ? baseGoRight : !baseGoRight);
@@ -16088,7 +17021,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
           scaleBase: charScale, done: false
         };
         actor.style.transform = `translate3d(${startX.toFixed(1)}px, 0, 0) scale(${charScale.toFixed(2)})`;
-        shadow.style.transform = `translate3d(${(startX + (actorW - 52) * 0.5).toFixed(1)}px, 0, 0) scale(${charScale.toFixed(2)})`;
+        shadow.style.transform = `translate3d(${(startX + (actorW - shadowW) * 0.5).toFixed(1)}px, 0, 0) scale(${charScale.toFixed(2)})`;
         return rObj;
       });
       chibiRunnerRunners = runners;
@@ -16212,7 +17145,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
                 line = pool[Math.floor(Math.random() * pool.length)] || ownLines[0];
                 hotFlag = isHotNow && !useOwn;
               }
-              showChibiRunnerSpeech(line, r.stopX, actorW, w, hotFlag);
+              showChibiRunnerSpeech(line, r.stopX, actorW, w, hotFlag, isGiantRun);
             }
             const at = el - r.RUN_MS;
             const beatIdx = Math.min(r.ACT_COUNT - 1, Math.floor(at / r.ACT_EACH_MS));
@@ -16368,7 +17301,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
             }
           }
           r.actor.style.transform = `translate3d(${x.toFixed(1)}px, ${(-y).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${(scaleX * r.scaleBase).toFixed(2)}, ${(scaleY * r.scaleBase).toFixed(2)})`;
-          r.shadow.style.transform = `translate3d(${(x + (actorW - 52) * 0.5).toFixed(1)}px, 0, 0) scale(${(shadowScale * r.scaleBase).toFixed(2)})`;
+          r.shadow.style.transform = `translate3d(${(x + (actorW - shadowW) * 0.5).toFixed(1)}px, 0, 0) scale(${(shadowScale * r.scaleBase).toFixed(2)})`;
           r.shadow.style.opacity = Math.max(0.18, shadowScale).toFixed(2);
         });
 
@@ -16487,10 +17420,17 @@ const APP_VERSION = "v2026.12.26-r8.95";
     // =========================================================
     const HALL_START_BET = 100;
     const HALL_SPOOKY_SHARED_LINES = [
-      "メダルが無い場合⋯⋯、どうなるか、おわかりですね⋯⋯",
+      "⋯⋯メダルが無い場合、⋯⋯どうなるのか、おわかりですよね⋯⋯？",
       "ここには⋯⋯、地下施設があるそうですよ⋯⋯",
       "良い意味でも、悪い意味でも、ここには『全て』が揃っておりますので⋯⋯、ご安心を⋯⋯",
-      "「⋯⋯⋯⋯」(無言で見つめている)"
+      "「⋯⋯⋯⋯」(無言で見つめている)",
+      "⋯⋯⋯⋯では、あちらの『特別室』の方へご案内いたします⋯⋯",
+      "帰る？　　⋯⋯ここから、出る方法はありません⋯⋯",
+      "⋯⋯だめですよ、全てを使わないと⋯⋯",
+      "⋯⋯どうやって、ここまで来たのか、\n⋯⋯覚えていませんよね？",
+      "さあ、全てをかけましょう⋯⋯、なにもかも⋯⋯",
+      "⋯⋯怖がらなくても、大丈夫⋯⋯、時間はいくらでもありますので⋯⋯",
+      "⋯⋯後ろを、振り返ってはだめですよ⋯⋯、ぜったいに⋯⋯"
     ];
     const HALL_DEALERS = {
       kijitora: {
@@ -17407,6 +18347,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
       hallPrefetchedOpenDealer = null;
       primeHallNextSwapDealer(hallState.dealer.src);
       assignHallSpeech("idle");
+      document.body.classList.add("hall-modal-open");
       document.getElementById("meoshiHallModal")?.classList.add("open");
       if (hallState.dealer.isRare) {
         playKyuinSound();
@@ -17429,6 +18370,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
       document.getElementById("hallShell")?.classList.remove("is-spinning");
       document.getElementById("hallDealerLightbox")?.classList.remove("open");
       document.getElementById("meoshiHallModal")?.classList.remove("open");
+      document.body.classList.remove("hall-modal-open");
       primeHallInitialDealer();
     }
 
@@ -18278,11 +19220,14 @@ const APP_VERSION = "v2026.12.26-r8.95";
           clone.querySelector(`#${id}`)?.classList.remove("open");
         });
         clone.querySelector("#titleScreen")?.classList.remove("hidden");
+        clone.body?.classList.remove("hall-modal-open");
         ["cutin", "flashOverlay", "blackoutStage", "gagoonBanner", "directExclaimBanner", "bigAnnounceOverlay", "tripleSevenBanner", "starBoomBanner", "rescueMsgOverlay", "aimSevenWinOverlay", "leverIconFloodCanvas", "numStyleToast", "lastChanceBanner", "barPickBanner", "aimSevenBanner", "question3Banner", "winMaiPopup", "bellNavi", "cinemaStopDock", "meoshiBanner", "meoshiIntroOverlay", "shatterStage", "cinemaRainbowAura", "surpriseRevealBg", "yochiCutterCanvas", "yochiCutterHud", "cannonFxCanvas", "cannonHud"].forEach((id) => {
           clone.querySelector(`#${id}`)?.classList.remove("show", "active", "q3-centered", "mode-grow", "mode-pop", "sticky-tap", "chance-wedge", "aim-seven-mode", "last-chance-mode", "long", "boost-result-rise", "countdown-line", "last-chance-lose-grow", "last-chance-line", "last-bet-big", "single-line-fit", "wm-boost-two-line", "hold-until-lever", "special-hold-big", "notice-hold-big", "bar-judge-mark", "bar-judge-ok", "bar-judge-ng", "bar-medals-big", "bar-result-big", "donmai-fit");
         });
         clone.querySelector("#distancePopup")?.classList.remove("open");
         clone.querySelector("#viewportFit")?.classList.remove("normal-wide-panels");
+        clone.querySelector("#surpriseRevealBg")?.classList.remove("is-revealed");
+        clone.querySelector("#yochiStaggerOverlay")?.remove();
         clone.querySelector("#shopViewerImg")?.style.removeProperty("transform");
         clone.querySelector("#shopViewerImg")?.classList.remove("is-animating");
         clone.querySelector("#shopViewerStage")?.classList.remove("is-zoomed", "is-dragging");
@@ -18333,7 +19278,7 @@ const APP_VERSION = "v2026.12.26-r8.95";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.95"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.96"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
