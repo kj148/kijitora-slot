@@ -3684,6 +3684,34 @@
       color: #082f49;
       background: linear-gradient(90deg, #67e8f9, #a5f3fc);
     }
+    .shop-item.boss-trophy-card {
+      border: 1.5px solid #fb7185;
+      background: linear-gradient(160deg, rgba(48, 12, 32, 0.96), rgba(10, 14, 30, 0.98));
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.28);
+    }
+    .shop-item.boss-trophy-card.is-bossboss {
+      border-color: #fde047;
+      background: linear-gradient(160deg, rgba(88, 28, 135, 0.94), rgba(124, 45, 18, 0.92), rgba(15, 18, 34, 0.98));
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.42), 0 0 28px rgba(244, 114, 182, 0.30);
+    }
+    .shop-item.boss-trophy-card .shop-thumb-wrap {
+      background: radial-gradient(circle at 50% 45%, rgba(30, 41, 59, 0.92), #060914 78%);
+    }
+    .shop-item.boss-trophy-card .shop-thumb-wrap img {
+      object-fit: contain;
+      padding: 6px;
+    }
+    .shop-boss-badge {
+      align-self: flex-start;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 0.64rem; font-weight: 900;
+      color: #fff1f2;
+      background: linear-gradient(90deg, #e11d48, #9333ea);
+    }
+    .shop-boss-badge.is-bossboss {
+      color: #451a03;
+      background: linear-gradient(90deg, #fde047, #f9a8d4, #fde047);
+    }
     .shop-item.outfit-card {
       background: linear-gradient(160deg, rgba(42, 16, 46, 0.96), rgba(14, 18, 34, 0.96));
       border: 1.5px solid rgba(244, 114, 182, 0.72);
@@ -4828,7 +4856,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.27-r8.99</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.27-r9.00</div>
     </div>
   </div>
 
@@ -4896,7 +4924,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r8.99</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.00</div>
       </div>
     </div>
   </section>
@@ -5434,7 +5462,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.27-r8.99";
+const APP_VERSION = "v2026.12.27-r9.00";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -5740,7 +5768,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
       spinning: [false, false, false], positions: [0, 0, 0], speed: [0, 0, 0], targetSpeed: [0, 0, 0],
       launchOffset: [0, 0, 0], reelDelayUntil: [0, 0, 0], reelLaunchStartAt: [0, 0, 0],
       currentFlag: "MISS", bonusStock: null, resultIndex: 0, lastResultPay: 0,
-      ownedShopIds: [], unlockedHallShopIds: [], ownedKeeperOutfits: [], activeKeeperOutfit: "", shopCatalog: [], shopOutfitCatalog: [], pickedShopItems: [], currentViewer: null, pendingBuyItem: null,
+      ownedShopIds: [], unlockedHallShopIds: [], unlockedBossShopIds: [], ownedKeeperOutfits: [], activeKeeperOutfit: "", shopCatalog: [], shopOutfitCatalog: [], pickedShopItems: [], currentViewer: null, pendingBuyItem: null,
       panelBgBrightness: 100,
       shopTab: "buy", shopViewerList: [], shopViewerIdx: 0,
       blackoutStepPlan: 0, blackoutStepDone: 0,
@@ -7157,7 +7185,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
           activeSlot: state.activeSlot, soundOn: state.soundOn, vibeOn: state.vibeOn,
           bigType: state.bigType, mode: state.mode, bigRemain: state.bigRemain, bigTotalPay: state.bigTotalPay,
           czRemain: state.czRemain, ceilingSpins: state.ceilingSpins, bigAddBoostPending: normalizeBoostStock(state.bigAddBoostPending), bigAddBoostActive: state.bigAddBoostActive,
-          bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, panelBgBrightness: state.panelBgBrightness, bigNumStyle: state.bigNumStyle, regNumStyle: state.regNumStyle, lifetimeSpins: state.lifetimeSpins, ownedShopIds: state.ownedShopIds, unlockedHallShopIds: state.unlockedHallShopIds, ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit
+          bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, panelBgBrightness: state.panelBgBrightness, bigNumStyle: state.bigNumStyle, regNumStyle: state.regNumStyle, lifetimeSpins: state.lifetimeSpins, ownedShopIds: state.ownedShopIds, unlockedHallShopIds: state.unlockedHallShopIds, unlockedBossShopIds: state.unlockedBossShopIds, ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit
         },
         images: nonEmptyImages
       };
@@ -7204,7 +7232,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
     }
 
     function restoreBundleFromStorage() { try { const raw = JSON.parse(localStorage.getItem(PREF_KEY) || "null"); if (!raw) return; if (raw.images) state.images = normalizeImagesObject(raw.images); if (raw.settings) applySettingsBundle(raw.settings); } catch (_) {} }
-    function applySettingsBundle(s) { if (typeof s.activeSlot === "number") state.activeSlot = (s.activeSlot === 1 ? 1 : 0); if (typeof s.soundOn === "boolean") state.soundOn = s.soundOn; if (typeof s.vibeOn === "boolean") state.vibeOn = s.vibeOn; if (s.bigType && BIG_TYPES[s.bigType]) state.bigType = s.bigType; if (s.mode === "BIG" || s.mode === "NORMAL") state.mode = s.mode; if (typeof s.bigRemain === "number") { state.bigRemain = s.bigRemain; state.displayedBigRemain = s.bigRemain; } if (typeof s.bigTotalPay === "number") state.bigTotalPay = s.bigTotalPay; if (typeof s.czRemain === "number") state.czRemain = s.czRemain; if (typeof s.ceilingSpins === "number") state.ceilingSpins = s.ceilingSpins; state.bigAddBoostPending = normalizeBoostStock(s.bigAddBoostPending); state.bigAddBoostActive = !!s.bigAddBoostActive; state.bonusStock = s.bonusStock || null; state.oneGameRenStock = normalizeRenStockCount(s.oneGameRenStock); state.oneGameRenBigType = (s.oneGameRenBigType && BIG_TYPES[s.oneGameRenBigType]) ? s.oneGameRenBigType : null; state.oneGameRenQueue = Array.isArray(s.oneGameRenQueue) ? s.oneGameRenQueue.filter((t) => BIG_TYPES[t]) : []; while (state.oneGameRenQueue.length < state.oneGameRenStock) state.oneGameRenQueue.push(state.oneGameRenBigType || state.bigType); state.renChainActive = !!s.renChainActive; if (typeof s.pendingGoldRedBlueTicket === "boolean") state.pendingGoldRedBlueTicket = s.pendingGoldRedBlueTicket; if (typeof s.normalStage === "string" && STAGE_META[s.normalStage]) state.normalStage = s.normalStage; if (typeof s.bigNumStyle === "number") state.bigNumStyle = s.bigNumStyle; if (typeof s.regNumStyle === "number") state.regNumStyle = s.regNumStyle; if (typeof s.lifetimeSpins === "number" && s.lifetimeSpins > state.lifetimeSpins) saveLifetimeSpins(s.lifetimeSpins); if (typeof s.panelBgBrightness === "number" && Number.isFinite(s.panelBgBrightness)) state.panelBgBrightness = Math.max(30, Math.min(200, Math.round(s.panelBgBrightness))); if (Array.isArray(s.ownedShopIds)) state.ownedShopIds = s.ownedShopIds; if (Array.isArray(s.unlockedHallShopIds)) state.unlockedHallShopIds = Array.from(new Set([...(state.unlockedHallShopIds || []), ...s.unlockedHallShopIds])); if (Array.isArray(s.ownedKeeperOutfits)) state.ownedKeeperOutfits = s.ownedKeeperOutfits; if (typeof s.activeKeeperOutfit === "string") state.activeKeeperOutfit = s.activeKeeperOutfit; applyPanelBgBrightness(state.panelBgBrightness); document.getElementById("soundBtn").textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; document.getElementById("vibeBtn").textContent = state.vibeOn ? "📳 バイブ: ON" : "📴 バイブ: OFF"; }
+    function applySettingsBundle(s) { if (typeof s.activeSlot === "number") state.activeSlot = (s.activeSlot === 1 ? 1 : 0); if (typeof s.soundOn === "boolean") state.soundOn = s.soundOn; if (typeof s.vibeOn === "boolean") state.vibeOn = s.vibeOn; if (s.bigType && BIG_TYPES[s.bigType]) state.bigType = s.bigType; if (s.mode === "BIG" || s.mode === "NORMAL") state.mode = s.mode; if (typeof s.bigRemain === "number") { state.bigRemain = s.bigRemain; state.displayedBigRemain = s.bigRemain; } if (typeof s.bigTotalPay === "number") state.bigTotalPay = s.bigTotalPay; if (typeof s.czRemain === "number") state.czRemain = s.czRemain; if (typeof s.ceilingSpins === "number") state.ceilingSpins = s.ceilingSpins; state.bigAddBoostPending = normalizeBoostStock(s.bigAddBoostPending); state.bigAddBoostActive = !!s.bigAddBoostActive; state.bonusStock = s.bonusStock || null; state.oneGameRenStock = normalizeRenStockCount(s.oneGameRenStock); state.oneGameRenBigType = (s.oneGameRenBigType && BIG_TYPES[s.oneGameRenBigType]) ? s.oneGameRenBigType : null; state.oneGameRenQueue = Array.isArray(s.oneGameRenQueue) ? s.oneGameRenQueue.filter((t) => BIG_TYPES[t]) : []; while (state.oneGameRenQueue.length < state.oneGameRenStock) state.oneGameRenQueue.push(state.oneGameRenBigType || state.bigType); state.renChainActive = !!s.renChainActive; if (typeof s.pendingGoldRedBlueTicket === "boolean") state.pendingGoldRedBlueTicket = s.pendingGoldRedBlueTicket; if (typeof s.normalStage === "string" && STAGE_META[s.normalStage]) state.normalStage = s.normalStage; if (typeof s.bigNumStyle === "number") state.bigNumStyle = s.bigNumStyle; if (typeof s.regNumStyle === "number") state.regNumStyle = s.regNumStyle; if (typeof s.lifetimeSpins === "number" && s.lifetimeSpins > state.lifetimeSpins) saveLifetimeSpins(s.lifetimeSpins); if (typeof s.panelBgBrightness === "number" && Number.isFinite(s.panelBgBrightness)) state.panelBgBrightness = Math.max(30, Math.min(200, Math.round(s.panelBgBrightness))); if (Array.isArray(s.ownedShopIds)) state.ownedShopIds = s.ownedShopIds; if (Array.isArray(s.unlockedHallShopIds)) state.unlockedHallShopIds = Array.from(new Set([...(state.unlockedHallShopIds || []), ...s.unlockedHallShopIds])); if (Array.isArray(s.unlockedBossShopIds)) state.unlockedBossShopIds = Array.from(new Set([...(state.unlockedBossShopIds || []), ...s.unlockedBossShopIds])); if (Array.isArray(s.ownedKeeperOutfits)) state.ownedKeeperOutfits = s.ownedKeeperOutfits; if (typeof s.activeKeeperOutfit === "string") state.activeKeeperOutfit = s.activeKeeperOutfit; applyPanelBgBrightness(state.panelBgBrightness); document.getElementById("soundBtn").textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; document.getElementById("vibeBtn").textContent = state.vibeOn ? "📳 バイブ: ON" : "📴 バイブ: OFF"; }
     function exportJsonBundle() { persistBundleToStorage(); const blob = new Blob([JSON.stringify({ ...buildConfigBundle(true), images: normalizeImagesObject(state.images) }, null, 2)], { type: "application/json;charset=utf-8" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `きじすろ_${APP_VERSION}_images_settings.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     function importJsonBundleFile(file) { if (!file) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(String(r.result || "")); if (d.images) state.images = normalizeImagesObject(d.images); if (d.settings) applySettingsBundle(d.settings); persistBundleToStorage(true); buildStrips(); renderModalSlots(); renderSaveSlots(); updateHUD(); alert("読み込んだよ！"); } catch (_) { alert("読み込み失敗"); } }; r.readAsText(file); }
 
@@ -7316,7 +7344,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
     function saveToSlot(slotIdx, silent = false) {
       const idx = slotIdx === 1 ? 1 : 0;
       const slots = loadSaves();
-      slots[idx] = { savedAt: new Date().toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }), savedTs: Date.now(), credit: state.credit, totalSpins: state.totalSpins, bigCount: state.bigCount, bigSessionCount: state.bigSessionCount, regCount: state.regCount, oneGameRenCount: state.oneGameRenCount, maxWin: state.maxWin, diffCount: state.diffCount, mode: state.mode, bigType: state.bigType, bigRemain: state.bigRemain, bigTotalPay: state.bigTotalPay, czRemain: state.czRemain, ceilingSpins: state.ceilingSpins, bigAddBoostPending: normalizeBoostStock(state.bigAddBoostPending), bigAddBoostActive: state.bigAddBoostActive, bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, ownedShopIds: state.ownedShopIds, unlockedHallShopIds: (state.unlockedHallShopIds || []).slice(), ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit, spinHistory: (state.spinHistory || []).slice(0, 60), stats: state.stats };
+      slots[idx] = { savedAt: new Date().toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }), savedTs: Date.now(), credit: state.credit, totalSpins: state.totalSpins, bigCount: state.bigCount, bigSessionCount: state.bigSessionCount, regCount: state.regCount, oneGameRenCount: state.oneGameRenCount, maxWin: state.maxWin, diffCount: state.diffCount, mode: state.mode, bigType: state.bigType, bigRemain: state.bigRemain, bigTotalPay: state.bigTotalPay, czRemain: state.czRemain, ceilingSpins: state.ceilingSpins, bigAddBoostPending: normalizeBoostStock(state.bigAddBoostPending), bigAddBoostActive: state.bigAddBoostActive, bonusStock: state.bonusStock, oneGameRenStock: normalizeRenStockCount(state.oneGameRenStock), oneGameRenQueue: Array.isArray(state.oneGameRenQueue) ? state.oneGameRenQueue.slice() : [], oneGameRenBigType: state.oneGameRenBigType, renChainActive: !!state.renChainActive, pendingGoldRedBlueTicket: state.pendingGoldRedBlueTicket, normalStage: state.normalStage, ownedShopIds: state.ownedShopIds, unlockedHallShopIds: (state.unlockedHallShopIds || []).slice(), unlockedBossShopIds: (state.unlockedBossShopIds || []).slice(), ownedKeeperOutfits: state.ownedKeeperOutfits, activeKeeperOutfit: state.activeKeeperOutfit, spinHistory: (state.spinHistory || []).slice(0, 60), stats: state.stats };
       const ok = writeSaves(slots);
       state.activeSlot = idx;
       try { localStorage.setItem(LAST_SLOT_KEY, String(idx)); } catch (_) {}
@@ -7348,7 +7376,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
     function loadFromSlot(slotIdx) { const idx = slotIdx === 1 ? 1 : 0; const d = loadSaves()[idx]; if (!d) return false; state.activeSlot = idx; try { localStorage.setItem(LAST_SLOT_KEY, String(idx)); } catch (_) {} state.credit = d.credit ?? 50; state.displayedCredit = state.credit; state.totalSpins = d.totalSpins ?? 0; state.bigCount = d.bigCount ?? 0; state.regCount = d.regCount ?? 0; state.oneGameRenCount = d.oneGameRenCount ?? 0; state.maxWin = d.maxWin ?? 0; state.diffCount = d.diffCount ?? 0; state.mode = d.mode || "NORMAL"; state.bigType = d.bigType || "kijitora"; state.bigRemain = d.bigRemain ?? 0; state.displayedBigRemain = state.bigRemain; state.bigTotalPay = d.bigTotalPay ?? 0;
       state.oneGameRenCount = d.oneGameRenCount ?? 0;
       state.maxWin = d.maxWin ?? 0;
-      state.bigSessionCount = d.mode === "BIG" ? Math.max(1, d.bigSessionCount ?? 1) : 0; state.czRemain = d.czRemain ?? 0; state.ceilingSpins = d.ceilingSpins ?? 0; state.bigAddBoostPending = normalizeBoostStock(d.bigAddBoostPending); state.bigAddBoostActive = !!d.bigAddBoostActive; state.bonusStock = d.bonusStock || null; state.oneGameRenStock = normalizeRenStockCount(d.oneGameRenStock); state.oneGameRenBigType = (d.oneGameRenBigType && BIG_TYPES[d.oneGameRenBigType]) ? d.oneGameRenBigType : null; state.oneGameRenQueue = Array.isArray(d.oneGameRenQueue) ? d.oneGameRenQueue.filter((t) => BIG_TYPES[t]) : []; while (state.oneGameRenQueue.length < state.oneGameRenStock) state.oneGameRenQueue.push(state.oneGameRenBigType || state.bigType); state.renChainActive = !!d.renChainActive; if (typeof d.pendingGoldRedBlueTicket === "boolean") state.pendingGoldRedBlueTicket = d.pendingGoldRedBlueTicket; if (typeof d.normalStage === "string" && STAGE_META[d.normalStage]) state.normalStage = d.normalStage; state.oneGameRenLaunching = false; state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null; state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false; state.bigFinishing = false; state.lockedReachLine = null; state.goldRedBlueHoldAfter = false; if (Array.isArray(d.ownedShopIds)) state.ownedShopIds = Array.from(new Set([...(state.ownedShopIds || []), ...d.ownedShopIds])); if (Array.isArray(d.unlockedHallShopIds)) state.unlockedHallShopIds = Array.from(new Set([...(state.unlockedHallShopIds || []), ...d.unlockedHallShopIds])); if (Array.isArray(d.ownedKeeperOutfits)) state.ownedKeeperOutfits = Array.from(new Set([...(state.ownedKeeperOutfits || []), ...d.ownedKeeperOutfits])); if (typeof d.activeKeeperOutfit === "string" && d.activeKeeperOutfit) state.activeKeeperOutfit = d.activeKeeperOutfit; state.spinHistory = Array.isArray(d.spinHistory) ? d.spinHistory.slice(0, 60) : []; state.stats = normalizeStats(d.stats); if (state.stats.slumpPoints.length <= 1 && state.totalSpins > 0) state.stats.slumpPoints = [{ g: 0, diff: 0 }, { g: state.totalSpins, diff: state.diffCount }]; cancelBetAnim(); closeDiffHistoryRail(); state.cockpitTransformed = (state.mode === "BIG"); document.getElementById("topBezel")?.classList.remove("cockpit-eject", "cockpit-dock"); document.getElementById("cabinetDeck")?.classList.remove("cockpit-eject", "cockpit-dock"); state.bet = 0; state.payout = 0; state.remainingPayout = 0; clearCertainReelBlackout(); exitCinemaMode(true); applyBigTheme(); renderDiffHistoryRail(); updateHUD(); return true; }
+      state.bigSessionCount = d.mode === "BIG" ? Math.max(1, d.bigSessionCount ?? 1) : 0; state.czRemain = d.czRemain ?? 0; state.ceilingSpins = d.ceilingSpins ?? 0; state.bigAddBoostPending = normalizeBoostStock(d.bigAddBoostPending); state.bigAddBoostActive = !!d.bigAddBoostActive; state.bonusStock = d.bonusStock || null; state.oneGameRenStock = normalizeRenStockCount(d.oneGameRenStock); state.oneGameRenBigType = (d.oneGameRenBigType && BIG_TYPES[d.oneGameRenBigType]) ? d.oneGameRenBigType : null; state.oneGameRenQueue = Array.isArray(d.oneGameRenQueue) ? d.oneGameRenQueue.filter((t) => BIG_TYPES[t]) : []; while (state.oneGameRenQueue.length < state.oneGameRenStock) state.oneGameRenQueue.push(state.oneGameRenBigType || state.bigType); state.renChainActive = !!d.renChainActive; if (typeof d.pendingGoldRedBlueTicket === "boolean") state.pendingGoldRedBlueTicket = d.pendingGoldRedBlueTicket; if (typeof d.normalStage === "string" && STAGE_META[d.normalStage]) state.normalStage = d.normalStage; state.oneGameRenLaunching = false; state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null; state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false; state.bigFinishing = false; state.lockedReachLine = null; state.goldRedBlueHoldAfter = false; if (Array.isArray(d.ownedShopIds)) state.ownedShopIds = Array.from(new Set([...(state.ownedShopIds || []), ...d.ownedShopIds])); if (Array.isArray(d.unlockedHallShopIds)) state.unlockedHallShopIds = Array.from(new Set([...(state.unlockedHallShopIds || []), ...d.unlockedHallShopIds])); if (Array.isArray(d.unlockedBossShopIds)) state.unlockedBossShopIds = Array.from(new Set([...(state.unlockedBossShopIds || []), ...d.unlockedBossShopIds])); if (Array.isArray(d.ownedKeeperOutfits)) state.ownedKeeperOutfits = Array.from(new Set([...(state.ownedKeeperOutfits || []), ...d.ownedKeeperOutfits])); if (typeof d.activeKeeperOutfit === "string" && d.activeKeeperOutfit) state.activeKeeperOutfit = d.activeKeeperOutfit; state.spinHistory = Array.isArray(d.spinHistory) ? d.spinHistory.slice(0, 60) : []; state.stats = normalizeStats(d.stats); if (state.stats.slumpPoints.length <= 1 && state.totalSpins > 0) state.stats.slumpPoints = [{ g: 0, diff: 0 }, { g: state.totalSpins, diff: state.diffCount }]; cancelBetAnim(); closeDiffHistoryRail(); state.cockpitTransformed = (state.mode === "BIG"); document.getElementById("topBezel")?.classList.remove("cockpit-eject", "cockpit-dock"); document.getElementById("cabinetDeck")?.classList.remove("cockpit-eject", "cockpit-dock"); state.bet = 0; state.payout = 0; state.remainingPayout = 0; clearCertainReelBlackout(); exitCinemaMode(true); applyBigTheme(); renderDiffHistoryRail(); updateHUD(); return true; }
     function deleteSlot(slotIdx) { const idx = slotIdx === 1 ? 1 : 0; const slots = loadSaves(); slots[idx] = null; writeSaves(slots); renderSaveSlots(); syncShopButtonVisibility(); }
     function openDeleteConfirm(slotIdx) {
       const idx = slotIdx === 1 ? 1 : 0;
@@ -7421,7 +7449,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
     }
 
     function getMaxMedalForShop() { return Math.max(state.credit, loadSaves().reduce((m, s) => Math.max(m, s?.credit || 0), 0)); }
-    function syncShopButtonVisibility() { const wrap = document.getElementById("titleShopWrap"); if (wrap) wrap.style.display = (getMaxMedalForShop() >= Math.min(1600, GOLD_RED_BLUE_TICKET_PRICE) || !!state.pendingGoldRedBlueTicket || ((state.unlockedHallShopIds || []).length > 0)) ? "flex" : "none"; }
+    function syncShopButtonVisibility() { const wrap = document.getElementById("titleShopWrap"); if (wrap) wrap.style.display = (getMaxMedalForShop() >= Math.min(1600, GOLD_RED_BLUE_TICKET_PRICE) || !!state.pendingGoldRedBlueTicket || ((state.unlockedHallShopIds || []).length > 0) || ((state.unlockedBossShopIds || []).length > 0)) ? "flex" : "none"; }
     function resolveShopSlotIndex(slots) {
       const has0 = !!slots[0], has1 = !!slots[1];
       if (!has0 && !has1) return null;
@@ -7450,6 +7478,9 @@ const APP_VERSION = "v2026.12.27-r8.99";
         }
         if (Array.isArray(slots[idx].unlockedHallShopIds)) {
           state.unlockedHallShopIds = Array.from(new Set([...(state.unlockedHallShopIds || []), ...slots[idx].unlockedHallShopIds]));
+        }
+        if (Array.isArray(slots[idx].unlockedBossShopIds)) {
+          state.unlockedBossShopIds = Array.from(new Set([...(state.unlockedBossShopIds || []), ...slots[idx].unlockedBossShopIds]));
         }
         if (Array.isArray(slots[idx].ownedKeeperOutfits)) {
           state.ownedKeeperOutfits = Array.from(new Set([...(state.ownedKeeperOutfits || []), ...slots[idx].ownedKeeperOutfits]));
@@ -7511,6 +7542,53 @@ const APP_VERSION = "v2026.12.27-r8.99";
       { id: "hall_yunomin_rare_bunny",     name: "ゆのみん（黒バニーレア）",        price: 10000, src: "./assets/hall/yunomin_rare_bunny.webp",     isHallDealer: true, isRareHallCard: true  },
       { id: "hall_yunomin_rare_bunny_2",   name: "ゆのみん（白バニーレア）",        price: 10000, src: "./assets/hall/yunomin_rare_bunny_2.webp",   isHallDealer: true, isRareHallCard: true  }
     ];
+    const BOSS_SHOP_CATALOG = [
+      { id: "boss_shop_01",        name: "蜘蛛要塞アラクネ",                           price: 5000,  src: "./assets/bosses/gallery/boss_01.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_02",        name: "天空戦艦レヴァイアサン",                     price: 5000,  src: "./assets/bosses/gallery/boss_02.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_03",        name: "猫神兵器キジトラー",                         price: 5000,  src: "./assets/bosses/gallery/boss_03.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_04",        name: "双発重爆ヴァルキリー",                       price: 5000,  src: "./assets/bosses/gallery/boss_04.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_05",        name: "漆黒隠密ナイトメア",                         price: 5000,  src: "./assets/bosses/gallery/boss_05.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_06",        name: "極彩円盤バビロン",                           price: 5000,  src: "./assets/bosses/gallery/boss_06.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_07",        name: "古代円盤エメラルド",                         price: 5000,  src: "./assets/bosses/gallery/boss_07.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_08",        name: "バイオ魔導触手要塞",                         price: 5000,  src: "./assets/bosses/gallery/boss_08.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_09",        name: "黄金機械蜂クイーン",                         price: 5000,  src: "./assets/bosses/gallery/boss_09.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_10",        name: "重装タイタンメック",                         price: 5000,  src: "./assets/bosses/gallery/boss_10.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_11",        name: "星型バトルスター要塞",                       price: 5000,  src: "./assets/bosses/gallery/boss_11.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_12",        name: "白緑ヴァルキリー機甲",                       price: 5000,  src: "./assets/bosses/gallery/boss_12.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_13",        name: "エルフメイド重装機甲",                       price: 5000,  src: "./assets/bosses/gallery/boss_13.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_14",        name: "紅蓮アイドル機甲",                           price: 5000,  src: "./assets/bosses/gallery/boss_14.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_15",        name: "蒼穹バニー機甲",                             price: 5000,  src: "./assets/bosses/gallery/boss_15.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_16",        name: "純白セラフィムバニー機甲",                   price: 5000,  src: "./assets/bosses/gallery/boss_16.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_17",        name: "漆黒執事機甲シニカル",                       price: 5000,  src: "./assets/bosses/gallery/boss_17.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_18",        name: "スチームパンク翼機甲",                       price: 5000,  src: "./assets/bosses/gallery/boss_18.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_19",        name: "黄金機械竜カイザー",                         price: 5000,  src: "./assets/bosses/gallery/boss_19.webp",        isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_20_open",   name: "最終兵器 きじとらーちゃん（搭乗オープン）",   price: 10000, src: "./assets/bosses/gallery/boss_20_open.webp",   isBossTrophy: true, isBossBossCard: true  },
+      { id: "boss_shop_20_closed", name: "最終兵器 きじとらーちゃん（フルアーマー）",   price: 10000, src: "./assets/bosses/gallery/boss_20_closed.webp", isBossTrophy: true, isBossBossCard: true  }
+    ];
+    function unlockDefeatedBossShop(bossIdx) {
+      if (!Array.isArray(state.unlockedBossShopIds)) state.unlockedBossShopIds = [];
+      const ids = (bossIdx === 19)
+        ? ["boss_shop_20_open", "boss_shop_20_closed"]
+        : [`boss_shop_${String((bossIdx || 0) + 1).padStart(2, "0")}`];
+      let unlockedAny = false;
+      ids.forEach((id) => {
+        if (!state.unlockedBossShopIds.includes(id)) {
+          state.unlockedBossShopIds.push(id);
+          unlockedAny = true;
+        }
+      });
+      if (unlockedAny) {
+        const slots = loadSaves();
+        const targetIdx = resolveShopSlotIndex(slots);
+        if (targetIdx !== null && slots[targetIdx]) {
+          slots[targetIdx] = { ...slots[targetIdx], unlockedBossShopIds: state.unlockedBossShopIds.slice() };
+          writeSaves(slots);
+        }
+        persistBundleToStorage();
+        syncShopButtonVisibility();
+      }
+      return unlockedAny;
+    }
     const BIG_PANEL_CUSTOM_SRCS = Array.from({ length: 46 }, (_, i) => `./assets/big_panels/bp_${String(i + 1).padStart(2, "0")}.webp`);
     function getBigPanelShopItems() {
       return BIG_PANEL_CUSTOM_SRCS.map((src, i) => ({
@@ -7535,9 +7613,11 @@ const APP_VERSION = "v2026.12.27-r8.99";
       const map = new Map();
       const hallOwnedOrUnlocked = new Set([...(state.unlockedHallShopIds || []), ...(state.ownedShopIds || [])]);
       const hallItems = HALL_DEALER_SHOP_CATALOG.filter((it) => hallOwnedOrUnlocked.has(it.id));
+      const bossOwnedOrUnlocked = new Set([...(state.unlockedBossShopIds || []), ...(state.ownedShopIds || [])]);
+      const bossItems = BOSS_SHOP_CATALOG.filter((it) => bossOwnedOrUnlocked.has(it.id));
       const bigPanelItems = getBigPanelShopItems();
       const resultItems = getResultShopItems();
-      [...hallItems, ...(state.shopCatalog || []), ...(state.pickedShopItems || []), ...bigPanelItems, ...resultItems].forEach((it) => {
+      [...hallItems, ...bossItems, ...(state.shopCatalog || []), ...(state.pickedShopItems || []), ...bigPanelItems, ...resultItems].forEach((it) => {
         if (it && it.id && !map.has(it.id)) map.set(it.id, it);
       });
       return Array.from(map.values());
@@ -7964,8 +8044,10 @@ const APP_VERSION = "v2026.12.27-r8.99";
       }
       const unownedPool = (state.pickedShopItems.length > 0 ? state.pickedShopItems : state.shopCatalog).filter((item) => !state.ownedShopIds.includes(item.id));
       const unlockedHallSet = new Set(state.unlockedHallShopIds || []);
+      const unlockedBossSet = new Set(state.unlockedBossShopIds || []);
       const ownedIdSet = new Set(state.ownedShopIds || []);
       const unlockedHallItems = HALL_DEALER_SHOP_CATALOG.filter((it) => unlockedHallSet.has(it.id) && !ownedIdSet.has(it.id));
+      const unlockedBossItems = BOSS_SHOP_CATALOG.filter((it) => unlockedBossSet.has(it.id) && !ownedIdSet.has(it.id));
       const unownedBigPanelItems = getBigPanelShopItems().filter((it) => !ownedIdSet.has(it.id));
       const unownedResultItems = getResultShopItems().filter((it) => !ownedIdSet.has(it.id));
       const ownedList = getOwnedShopItems();
@@ -7981,7 +8063,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
       const isAlbum = state.shopTab === "album";
       const buyTabBtn = document.getElementById("shopTabBuyBtn");
       const albumTabBtn = document.getElementById("shopTabAlbumBtn");
-      if (buyTabBtn) { buyTabBtn.textContent = `🛍️ ショップ (${unlockedHallItems.length + available.length + unownedBigPanelItems.length + unownedResultItems.length + unownedOutfits.length})`; buyTabBtn.classList.toggle("active", !isAlbum); }
+      if (buyTabBtn) { buyTabBtn.textContent = `🛍️ ショップ (${unlockedHallItems.length + unlockedBossItems.length + available.length + unownedBigPanelItems.length + unownedResultItems.length + unownedOutfits.length})`; buyTabBtn.classList.toggle("active", !isAlbum); }
       if (albumTabBtn) { albumTabBtn.textContent = `📖 アルバム (${ownedList.length + ownedOutfits.length})`; albumTabBtn.classList.toggle("active", isAlbum); }
       const keeperMsg = document.getElementById("keeperMsg");
       if (keeperMsg) {
@@ -8054,7 +8136,33 @@ const APP_VERSION = "v2026.12.27-r8.99";
           grid.appendChild(card);
         });
       }
-      if (!available.length && !unlockedHallItems.length && !unownedResultItems.length) {
+      if (unlockedBossItems.length > 0) {
+        unlockedBossItems.forEach((item) => {
+          const price = item.price;
+          const card = document.createElement("div");
+          card.className = `shop-item boss-trophy-card${item.isBossBossCard ? " is-bossboss" : ""}`;
+          const tw = document.createElement("div"); tw.className = "shop-thumb-wrap";
+          const im = document.createElement("img"); im.src = item.src; im.alt = item.name; im.decoding = "async";
+          tw.appendChild(im);
+          const badge = document.createElement("div");
+          badge.className = `shop-boss-badge${item.isBossBossCard ? " is-bossboss" : ""}`;
+          badge.textContent = item.isBossBossCard ? "👑 ボスボス撃破限定" : "👾 ボス撃破解禁";
+          const nameEl = document.createElement("div"); nameEl.className = "shop-item-name"; nameEl.textContent = item.name;
+          const priceEl = document.createElement("div"); priceEl.className = "shop-item-price"; priceEl.textContent = `${price.toLocaleString()} 枚`;
+          const btn = document.createElement("button"); btn.className = "shop-item-btn"; btn.textContent = "購入する";
+          btn.addEventListener("click", () => {
+            if (state.credit < price) { showShopNotice("メダルがたりないぷぺー⋯⋯"); return; }
+            state.shopBuyConfirmStage = 0;
+            state.pendingBuyItem = { ...item, price };
+            document.getElementById("shopConfirmText").textContent = `「${item.name}」を ${price.toLocaleString()} 枚で買うのか？ぷぺー`;
+            document.getElementById("confirmShopBuyBtn").textContent = "✅ 購入する";
+            document.getElementById("shopConfirmModal").classList.add("open");
+          });
+          card.appendChild(tw); card.appendChild(badge); card.appendChild(nameEl); card.appendChild(priceEl); card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+      if (!available.length && !unlockedHallItems.length && !unlockedBossItems.length && !unownedResultItems.length) {
         const e = document.createElement("div"); e.className = "shop-empty";
         e.textContent = `イラストアイテムはありません（${activeShopDir}/item_xxx 未検出）`;
         grid.appendChild(e);
@@ -12977,7 +13085,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r8.99"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.00"])[0];
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -13160,8 +13268,53 @@ const APP_VERSION = "v2026.12.27-r8.99";
         "./assets/bosses/boss_03.webp",
         "./assets/bosses/boss_04.webp",
         "./assets/bosses/boss_05.webp",
-        "./assets/bosses/boss_06.webp"
+        "./assets/bosses/boss_06.webp",
+        "./assets/bosses/boss_07.webp",
+        "./assets/bosses/boss_08.webp",
+        "./assets/bosses/boss_09.webp",
+        "./assets/bosses/boss_10.webp",
+        "./assets/bosses/boss_11.webp",
+        "./assets/bosses/boss_12.webp",
+        "./assets/bosses/boss_13.webp",
+        "./assets/bosses/boss_14.webp",
+        "./assets/bosses/boss_15.webp",
+        "./assets/bosses/boss_16.webp",
+        "./assets/bosses/boss_17.webp",
+        "./assets/bosses/boss_18.webp",
+        "./assets/bosses/boss_19.webp"
       ];
+      const KIJITORA_BOSS_IDX = 19;
+      const KIJITORA_BOSS_OPEN_SRC = "./assets/bosses/boss_20_open.webp";
+      const KIJITORA_BOSS_CLOSED_SRC = "./assets/bosses/boss_20_closed.webp";
+      const KIJITORA_BOSS_NAME = "アラクト教皇国 最終兵器 きじとらーちゃん！！(クソデカボイス)";
+      const KIJITORA_BOSS_BATTLE_LINES = [
+        "うははははははw",
+        "だっしゃー！！おらー！！(クソデカボイス)",
+        "あちちw",
+        "ぶはははは🌟",
+        "効かぬ！効かぬわ！！！！(クソデカボイス)",
+        "焼き尽くしてしんぜよう⋯⋯(クソデカボイス)",
+        "やるぜー！！！！",
+        "ぶへぁーー！！(クソデカボイス)",
+        "うう⋯⋯",
+        "(๑•̀ㅂ•́)و🌟",
+        "(｢・ω・)｢ がおぴ🌟",
+        "ヽ(๑òωó๑)ﾉうぇーい🌟",
+        "わーたーしーーがーー！きたー！！！(クソデカボイス)",
+        "ヽ(๑δヮδ๑)ﾉ(クソデカボイス)",
+        "_( ˙꒳˙ _ )ﾁｮｺﾝ",
+        "(・ⅹ・）いてぇ⋯⋯"
+      ];
+      const KIJITORA_BOSS_DEFEAT_LINES = [
+        "(*´艸｀*)つっよ🌟(クソデカボイス)",
+        "･*･:≡(　    ε:)🌟にげるぜー！！！",
+        "たいひー！！！(クソデカボイス)",
+        "あちちw",
+        "ごめんてw(クソデカボイス)",
+        "(´；ω；｀)",
+        "ぐわぁーーーーーw"
+      ];
+      const SCORE_RANK_CHARS = ["KIJITORA", "KUROMITSU", "PARURUN", "PUPE", "YUNOMIN", "YOCHIMORI", "CYNICAL"];
       const LASER_BOSS_NAME_PREFIXES = [
         "紅蓮殲滅", "超弩級", "漆黒魔導", "蒼穹破壊", "終焉機甲", "神罰重装",
         "極光暴走", "真・禁忌", "零式機動", "無限侵攻", "煉獄鉄騎", "星屑殲滅",
@@ -13173,7 +13326,20 @@ const APP_VERSION = "v2026.12.27-r8.99";
         ["猫神兵器キジトラー", "鋼鉄巨猫パンサー", "機甲猫帝レオニダス", "魔装猫獣フェンリル", "殲滅猫神バステト", "重装虎機ティグリス", "電脳猫王ニャルラト", "鉄爪獣機ジャガー"],
         ["双発重爆ヴァルキリー", "強襲空母ガルーダ", "紅翼戦機フェニックス", "重装爆撃ドラグーン", "殲滅戦機ファルコン", "双胴要塞ワイバーン", "超音速機グリフォン", "制空重機イカロス"],
         ["漆黒隠密ナイトメア", "冥界殲滅ファントム", "黒翼隠密レイヴン", "音速暗殺シャドウ", "無音殲滅スペクター", "黒鋼戦機エクリプス", "深淵翼機ルシファー", "零影隠密ミラージュ"],
-        ["極彩円盤バビロン", "電脳要塞アヴァロン", "虹光母船オリュンポス", "星間円盤エデン", "超次元要塞アストラル", "極光円盤ネビュラ", "電脳神殿カレイド", "虹彩要塞アルカディア"]
+        ["極彩円盤バビロン", "電脳要塞アヴァロン", "虹光母船オリュンポス", "星間円盤エデン", "超次元要塞アストラル", "極光円盤ネビュラ", "電脳神殿カレイド", "虹彩要塞アルカディア"],
+        ["古代円盤エメラルド", "翠玉神殿オリハルコン", "緑光円盤ムーンストーン", "星紋要塞アトランティカ", "翠星母艦クロノス"],
+        ["バイオ触手フォートレス", "魔導樹城ユグドラシル", "鋼蔓要塞アルラウネ", "深緑魔核マンドラゴラ", "殲滅機構ガイアコア"],
+        ["黄金機械蜂クイーン", "首領蜂インペリアル", "極黄蜂機ホーネット", "金鱗爆蜂ヴェスパ", "女王蜂機アピス"],
+        ["重装タイタンメック", "鋼鉄巨兵コロッサス", "破城重機ゴーレム", "重装甲神ギガント", "鉄壁機兵アトラス"],
+        ["星型バトルスター", "多角要塞ポラリス", "殲滅星艦シリウス", "重装星城ベガ", "紅核星機アルタイル"],
+        ["白緑ヴァルキリー", "聖翼機甲アルテミス", "翠白戦姫アテナ", "疾風機甲シルフィード", "白翼重装フレイヤ"],
+        ["エルフメイド機甲", "王城殲滅ゆのみん機", "紅茶重装メイドフレーム", "翠装護衛エルフギア", "礼装砲艦マイスター"],
+        ["紅蓮アイドル機甲", "閃光歌姫ルビーフレーム", "紅翼星姫スカーレット", "爆音重装アイドルギア", "紅蓮舞姫ヴァーミリオン"],
+        ["蒼穹バニー機甲", "月兎殲滅サファイア", "蒼鋼兎機ラピス", "青閃重装ルナフレーム", "蒼翼兎王コバルト"],
+        ["純白セラフィムバニー", "白銀天使ホワイトラビット", "聖兎機甲セラフィア", "極白翼機ルミナス", "純白聖兎アルビオン"],
+        ["漆黒執事機甲シニカル", "燕尾殲滅バトラー", "黒鉄執事ジェントルギア", "礼装重機マスターフレーム", "暗黒執事ロード"],
+        ["スチームパンク翼機甲", "蒸気天使クロノフレーム", "歯車魔装ペストドクター", "真鍮翼機スチームギア", "煤煙重機アルケミスト"],
+        ["黄金機械竜カイザー", "金龍帝機バハムート", "輝竜神機エルドラド", "黄金翼竜ファヴニール", "覇王金竜ソラリス"]
       ];
       const LASER_BOSS_NAME_SUFFIXES = [
         "改", "Ω", "Mk-IX", "・ゼロ", "・インフェルノ", "・極",
@@ -13189,6 +13355,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
       ];
       const recentLaserBossNames = [];
       const generateLaserBossName = (bossIdx, isBossBoss = false) => {
+        if (bossIdx === KIJITORA_BOSS_IDX) return KIJITORA_BOSS_NAME;
         const cores = LASER_BOSS_NAME_CORES[bossIdx % LASER_BOSS_NAME_CORES.length] || LASER_BOSS_NAME_CORES[0];
         const prefPool = isBossBoss ? BOSS_BOSS_PREFIXES : LASER_BOSS_NAME_PREFIXES;
         const sufPool = isBossBoss ? BOSS_BOSS_SUFFIXES : LASER_BOSS_NAME_SUFFIXES;
@@ -13282,13 +13449,169 @@ const APP_VERSION = "v2026.12.27-r8.99";
             { key: "outer", src: "./assets/bosses/parts/boss_06_outer.webp", px: 0.50, py: 0.50, mode: "spin",        speed: 0.95 },
             { key: "inner", src: "./assets/bosses/parts/boss_06_inner.webp", px: 0.50, py: 0.50, mode: "counterSpin", speed: 2.25 }
           ]
+        },
+        // 6: Ancient Emerald UFO
+        {
+          body: null,
+          parts: [
+            { key: "outer", src: "./assets/bosses/parts/boss_07_outer.webp", px: 0.50, py: 0.50, mode: "spin",        speed: 0.85 },
+            { key: "inner", src: "./assets/bosses/parts/boss_07_inner.webp", px: 0.50, py: 0.50, mode: "counterSpin", speed: 2.15 }
+          ]
+        },
+        // 7: Bio Tentacle Fortress
+        {
+          body: "./assets/bosses/parts/boss_08_body.webp",
+          parts: [
+            { key: "core", src: "./assets/bosses/parts/boss_08_core.webp", px: 0.50, py: 0.45, mode: "spin",  speed: 1.15 },
+            { key: "gunL", src: "./assets/bosses/parts/boss_08_gunL.webp", px: 0.27, py: 0.32, mode: "swing", amp: 0.30, freq: 2.1, phase: 0.0 },
+            { key: "gunR", src: "./assets/bosses/parts/boss_08_gunR.webp", px: 0.73, py: 0.32, mode: "swing", amp: -0.30, freq: 2.1, phase: 0.0 },
+            { key: "legL", src: "./assets/bosses/parts/boss_08_legL.webp", px: 0.28, py: 0.70, mode: "swing", amp: -0.20, freq: 1.6, phase: 1.0 },
+            { key: "legR", src: "./assets/bosses/parts/boss_08_legR.webp", px: 0.72, py: 0.70, mode: "swing", amp: 0.20, freq: 1.6, phase: 1.0 }
+          ]
+        },
+        // 8: Golden Mecha Bee
+        {
+          body: "./assets/bosses/parts/boss_09_body.webp",
+          parts: [
+            { key: "wingL",   src: "./assets/bosses/parts/boss_09_wingL.webp",   px: 0.42, py: 0.35, mode: "swing", amp: 0.34, freq: 9.2, phase: 0.0 },
+            { key: "wingR",   src: "./assets/bosses/parts/boss_09_wingR.webp",   px: 0.58, py: 0.35, mode: "swing", amp: -0.34, freq: 9.2, phase: 0.0 },
+            { key: "abdomen", src: "./assets/bosses/parts/boss_09_abdomen.webp", px: 0.50, py: 0.61, mode: "swing", amp: 0.14, freq: 2.4, phase: 0.5 }
+          ]
+        },
+        // 9: Heavy Titan Mech
+        {
+          body: "./assets/bosses/parts/boss_10_body.webp",
+          parts: [
+            { key: "armL", src: "./assets/bosses/parts/boss_10_armL.webp", px: 0.30, py: 0.40, mode: "swing",   amp: 0.26, freq: 2.0, phase: 0.0 },
+            { key: "armR", src: "./assets/bosses/parts/boss_10_armR.webp", px: 0.70, py: 0.40, mode: "swing",   amp: -0.26, freq: 2.0, phase: 0.0 },
+            { key: "podL", src: "./assets/bosses/parts/boss_10_podL.webp", px: 0.28, py: 0.22, mode: "recoilY", amp: 7, freq: 4.2, phase: 0.0 },
+            { key: "podR", src: "./assets/bosses/parts/boss_10_podR.webp", px: 0.72, py: 0.22, mode: "recoilY", amp: 7, freq: 4.2, phase: 1.57 }
+          ]
+        },
+        // 10: Battle Star Fortress
+        {
+          body: "./assets/bosses/parts/boss_11_body.webp",
+          parts: [
+            { key: "core",    src: "./assets/bosses/parts/boss_11_core.webp",    px: 0.50, py: 0.49, mode: "spin",    speed: 2.1 },
+            { key: "wingL",   src: "./assets/bosses/parts/boss_11_wingL.webp",   px: 0.27, py: 0.50, mode: "swing",   amp: 0.22, freq: 2.1, phase: 0.2 },
+            { key: "wingR",   src: "./assets/bosses/parts/boss_11_wingR.webp",   px: 0.73, py: 0.50, mode: "swing",   amp: -0.22, freq: 2.1, phase: 0.2 },
+            { key: "cannonL", src: "./assets/bosses/parts/boss_11_cannonL.webp", px: 0.35, py: 0.70, mode: "recoilY", amp: 9, freq: 4.8, phase: 0.0 },
+            { key: "cannonR", src: "./assets/bosses/parts/boss_11_cannonR.webp", px: 0.65, py: 0.70, mode: "recoilY", amp: 9, freq: 4.8, phase: 1.57 }
+          ]
+        },
+        // 11: White-Green Valkyrie Mech
+        {
+          body: "./assets/bosses/parts/boss_12_body.webp",
+          parts: [
+            { key: "wingL", src: "./assets/bosses/parts/boss_12_wingL.webp", px: 0.30, py: 0.36, mode: "swing",   amp: 0.28, freq: 2.5, phase: 0.0 },
+            { key: "wingR", src: "./assets/bosses/parts/boss_12_wingR.webp", px: 0.70, py: 0.36, mode: "swing",   amp: -0.28, freq: 2.5, phase: 0.0 },
+            { key: "gunL",  src: "./assets/bosses/parts/boss_12_gunL.webp",  px: 0.30, py: 0.56, mode: "recoilY", amp: 8, freq: 4.4, phase: 0.0 },
+            { key: "gunR",  src: "./assets/bosses/parts/boss_12_gunR.webp",  px: 0.70, py: 0.56, mode: "recoilY", amp: 8, freq: 4.4, phase: 1.57 }
+          ]
+        },
+        // 12: Elf Maid Full-Armor Mech
+        {
+          body: "./assets/bosses/parts/boss_13_body.webp",
+          parts: [
+            { key: "bitL",  src: "./assets/bosses/parts/boss_13_bitL.webp",  px: 0.095, py: 0.41, mode: "float",   ampX: 8, ampY: 16, freq: 2.2, phase: 0.0, rotAmp: 0.16 },
+            { key: "bitR",  src: "./assets/bosses/parts/boss_13_bitR.webp",  px: 0.905, py: 0.41, mode: "float",   ampX: 8, ampY: 16, freq: 2.2, phase: 2.1, rotAmp: 0.16 },
+            { key: "wingL", src: "./assets/bosses/parts/boss_13_wingL.webp", px: 0.30, py: 0.26, mode: "swing",   amp: 0.24, freq: 2.4, phase: 0.0 },
+            { key: "wingR", src: "./assets/bosses/parts/boss_13_wingR.webp", px: 0.70, py: 0.26, mode: "swing",   amp: -0.24, freq: 2.4, phase: 0.0 },
+            { key: "gunL",  src: "./assets/bosses/parts/boss_13_gunL.webp",  px: 0.28, py: 0.50, mode: "recoilY", amp: 8, freq: 4.5, phase: 0.0 },
+            { key: "gunR",  src: "./assets/bosses/parts/boss_13_gunR.webp",  px: 0.72, py: 0.50, mode: "recoilY", amp: 8, freq: 4.5, phase: 1.57 }
+          ]
+        },
+        // 13: Crimson Idol Mech
+        {
+          body: "./assets/bosses/parts/boss_14_body.webp",
+          parts: [
+            { key: "wingL", src: "./assets/bosses/parts/boss_14_wingL.webp", px: 0.31, py: 0.36, mode: "swing",   amp: 0.28, freq: 2.7, phase: 0.0 },
+            { key: "wingR", src: "./assets/bosses/parts/boss_14_wingR.webp", px: 0.69, py: 0.36, mode: "swing",   amp: -0.28, freq: 2.7, phase: 0.0 },
+            { key: "gunL",  src: "./assets/bosses/parts/boss_14_gunL.webp",  px: 0.30, py: 0.56, mode: "recoilY", amp: 8, freq: 4.7, phase: 0.0 },
+            { key: "gunR",  src: "./assets/bosses/parts/boss_14_gunR.webp",  px: 0.70, py: 0.56, mode: "recoilY", amp: 8, freq: 4.7, phase: 1.57 }
+          ]
+        },
+        // 14: Azure Bunny Mech
+        {
+          body: "./assets/bosses/parts/boss_15_body.webp",
+          parts: [
+            { key: "wingL", src: "./assets/bosses/parts/boss_15_wingL.webp", px: 0.31, py: 0.42, mode: "swing", amp: 0.24, freq: 2.2, phase: 0.0 },
+            { key: "wingR", src: "./assets/bosses/parts/boss_15_wingR.webp", px: 0.69, py: 0.42, mode: "swing", amp: -0.24, freq: 2.2, phase: 0.0 },
+            { key: "earL",  src: "./assets/bosses/parts/boss_15_earL.webp",  px: 0.42, py: 0.26, mode: "swing", amp: 0.22, freq: 3.1, phase: 0.4 },
+            { key: "earR",  src: "./assets/bosses/parts/boss_15_earR.webp",  px: 0.58, py: 0.26, mode: "swing", amp: -0.22, freq: 3.1, phase: 0.4 }
+          ]
+        },
+        // 15: Pure White Seraphim Bunny Mech
+        {
+          body: "./assets/bosses/parts/boss_16_body.webp",
+          parts: [
+            { key: "bitL",  src: "./assets/bosses/parts/boss_16_bitL.webp",  px: 0.084, py: 0.495, mode: "float", ampX: 8, ampY: 16, freq: 2.4, phase: 0.0, rotAmp: 0.16 },
+            { key: "bitR",  src: "./assets/bosses/parts/boss_16_bitR.webp",  px: 0.912, py: 0.495, mode: "float", ampX: 8, ampY: 16, freq: 2.4, phase: 2.6, rotAmp: 0.16 },
+            { key: "wingL", src: "./assets/bosses/parts/boss_16_wingL.webp", px: 0.31, py: 0.34, mode: "swing", amp: 0.26, freq: 2.4, phase: 0.0 },
+            { key: "wingR", src: "./assets/bosses/parts/boss_16_wingR.webp", px: 0.69, py: 0.34, mode: "swing", amp: -0.26, freq: 2.4, phase: 0.0 },
+            { key: "earL",  src: "./assets/bosses/parts/boss_16_earL.webp",  px: 0.42, py: 0.27, mode: "swing", amp: 0.22, freq: 3.0, phase: 0.3 },
+            { key: "earR",  src: "./assets/bosses/parts/boss_16_earR.webp",  px: 0.58, py: 0.27, mode: "swing", amp: -0.22, freq: 3.0, phase: 0.3 }
+          ]
+        },
+        // 16: Black Butler Cynical Mech
+        {
+          body: "./assets/bosses/parts/boss_17_body.webp",
+          parts: [
+            { key: "bitL",  src: "./assets/bosses/parts/boss_17_bitL.webp",  px: 0.08, py: 0.40, mode: "float",   ampX: 9, ampY: 18, freq: 2.1, phase: 0.0, rotAmp: 0.18 },
+            { key: "bitR",  src: "./assets/bosses/parts/boss_17_bitR.webp",  px: 0.915, py: 0.40, mode: "float",  ampX: 9, ampY: 18, freq: 2.1, phase: 1.9, rotAmp: 0.18 },
+            { key: "wingL", src: "./assets/bosses/parts/boss_17_wingL.webp", px: 0.32, py: 0.25, mode: "swing",   amp: 0.24, freq: 2.0, phase: 0.0 },
+            { key: "wingR", src: "./assets/bosses/parts/boss_17_wingR.webp", px: 0.68, py: 0.25, mode: "swing",   amp: -0.24, freq: 2.0, phase: 0.0 },
+            { key: "gunL",  src: "./assets/bosses/parts/boss_17_gunL.webp",  px: 0.28, py: 0.50, mode: "recoilY", amp: 9, freq: 4.3, phase: 0.0 },
+            { key: "gunR",  src: "./assets/bosses/parts/boss_17_gunR.webp",  px: 0.72, py: 0.50, mode: "recoilY", amp: 9, freq: 4.3, phase: 1.57 }
+          ]
+        },
+        // 17: Steampunk Plague-Mask Angel Mech
+        {
+          body: "./assets/bosses/parts/boss_18_body.webp",
+          parts: [
+            { key: "wingL", src: "./assets/bosses/parts/boss_18_wingL.webp", px: 0.30, py: 0.34, mode: "swing",   amp: 0.30, freq: 2.2, phase: 0.0 },
+            { key: "wingR", src: "./assets/bosses/parts/boss_18_wingR.webp", px: 0.70, py: 0.34, mode: "swing",   amp: -0.30, freq: 2.2, phase: 0.0 },
+            { key: "gunL",  src: "./assets/bosses/parts/boss_18_gunL.webp",  px: 0.29, py: 0.55, mode: "recoilY", amp: 8, freq: 4.2, phase: 0.0 },
+            { key: "gunR",  src: "./assets/bosses/parts/boss_18_gunR.webp",  px: 0.71, py: 0.55, mode: "recoilY", amp: 8, freq: 4.2, phase: 1.57 }
+          ]
+        },
+        // 18: Golden Mecha Dragon
+        {
+          body: "./assets/bosses/parts/boss_19_body.webp",
+          parts: [
+            { key: "wingL", src: "./assets/bosses/parts/boss_19_wingL.webp", px: 0.36, py: 0.31, mode: "swing", amp: 0.30, freq: 2.6, phase: 0.0 },
+            { key: "wingR", src: "./assets/bosses/parts/boss_19_wingR.webp", px: 0.64, py: 0.31, mode: "swing", amp: -0.30, freq: 2.6, phase: 0.0 },
+            { key: "armL",  src: "./assets/bosses/parts/boss_19_armL.webp",  px: 0.32, py: 0.52, mode: "swing", amp: 0.22, freq: 2.2, phase: 0.5 },
+            { key: "armR",  src: "./assets/bosses/parts/boss_19_armR.webp",  px: 0.68, py: 0.52, mode: "swing", amp: -0.22, freq: 2.2, phase: 0.5 },
+            { key: "tail",  src: "./assets/bosses/parts/boss_19_tail.webp",  px: 0.50, py: 0.77, mode: "swing", amp: 0.24, freq: 2.9, phase: 0.0 }
+          ]
+        },
+        // 19: アラクト教皇国 最終兵器 きじとらーちゃん (Boss-Boss Exclusive!)
+        {
+          body: "./assets/bosses/parts/boss_20_body_open.webp",
+          hatch: "./assets/bosses/parts/boss_20_hatch.webp",
+          thrusters: [
+            { x: 0.33, y: 0.71, r: 0.044 }, { x: 0.67, y: 0.71, r: 0.044 }
+          ],
+          parts: [
+            { key: "bitTL", src: "./assets/bosses/parts/boss_20_bitTL.webp", px: 0.365, py: 0.092, mode: "float",   ampX: 10, ampY: 16, freq: 2.3, phase: 0.0, rotAmp: 0.16 },
+            { key: "bitTR", src: "./assets/bosses/parts/boss_20_bitTR.webp", px: 0.631, py: 0.099, mode: "float",   ampX: 10, ampY: 16, freq: 2.3, phase: 1.8, rotAmp: 0.16 },
+            { key: "bitML", src: "./assets/bosses/parts/boss_20_bitML.webp", px: 0.090, py: 0.412, mode: "float",   ampX: 12, ampY: 18, freq: 2.1, phase: 3.1, rotAmp: 0.18 },
+            { key: "bitMR", src: "./assets/bosses/parts/boss_20_bitMR.webp", px: 0.909, py: 0.419, mode: "float",   ampX: 12, ampY: 18, freq: 2.1, phase: 4.5, rotAmp: 0.18 },
+            { key: "railL", src: "./assets/bosses/parts/boss_20_railL.webp", px: 0.32,  py: 0.28,  mode: "recoilY", amp: 9, freq: 4.1, phase: 0.0 },
+            { key: "railR", src: "./assets/bosses/parts/boss_20_railR.webp", px: 0.68,  py: 0.28,  mode: "recoilY", amp: 9, freq: 4.1, phase: 1.57 },
+            { key: "armL",  src: "./assets/bosses/parts/boss_20_armL.webp",  px: 0.27,  py: 0.49,  mode: "swing",   amp: 0.18, freq: 1.9, phase: 0.3 },
+            { key: "armR",  src: "./assets/bosses/parts/boss_20_armR.webp",  px: 0.73,  py: 0.49,  mode: "swing",   amp: -0.18, freq: 1.9, phase: 0.3 }
+          ]
         }
       ];
-      const LASER_SHIP_POOL = ["🚀", "✈️", "🛸", "🚀", "✈️", "🛩️", "🐱", "(๑•̀ㅂ•́)و", "🚀", "✈️"];
+            const LASER_SHIP_POOL = ["🚀", "✈️", "🛸", "🚀", "✈️", "🛩️", "🐱", "(๑•̀ㅂ•́)و", "🚀", "✈️"];
       const BOSS_PX_HP = 36;      // 通常の2倍の超硬装甲！
       const BOSS_CORE_PX_HP = 96; // 真ん中のコアは別格の極硬装甲！
       const BOSS_INTRO_MS = 3800; // 素早くカットイン→じっくり読める長めホールド！
       const BOSS_BOSS_INTRO_MS = 4100;
+      const BOSS_KIJITORA_INTRO_MS = 4600;
+      const DEFEAT_BANNER_MS = 6800;
       const BOSS_ANIM_PAD = 112;
       const COL_CORE_HIGH = packRGBA(240, 253, 255, 255);
       const COL_CORE_MID = packRGBA(244, 114, 182, 255);
@@ -13309,6 +13632,48 @@ const APP_VERSION = "v2026.12.27-r8.99";
       let bossBossActiveMs = 0;
       let megaDangerLevel = 0;
       let bossLiveBattleMs = 0;
+      let laserStars = [];
+      const initLaserStars = (w, h) => {
+        laserStars = [];
+        const palette = ["#ffffff", "#bae6fd", "#fde68a", "#e9d5ff"];
+        for (let i = 0; i < 135; i++) {
+          const tier = i < 65 ? 0 : (i < 113 ? 1 : 2);
+          laserStars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            spd: tier === 0 ? (0.9 + Math.random() * 0.9) : (tier === 1 ? (2.2 + Math.random() * 2.0) : (5.0 + Math.random() * 3.5)),
+            sz: tier === 0 ? (1.0 + Math.random() * 0.9) : (tier === 1 ? (1.6 + Math.random() * 1.1) : (2.2 + Math.random() * 1.2)),
+            streak: tier === 2 ? (8 + Math.random() * 10) : (tier === 1 ? (2.5 + Math.random() * 3) : 0),
+            alpha: tier === 0 ? (0.35 + Math.random() * 0.3) : (tier === 1 ? (0.58 + Math.random() * 0.3) : (0.82 + Math.random() * 0.18)),
+            col: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      };
+      const playScoreTickSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const t = ac.currentTime;
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = "square"; o.frequency.setValueAtTime(760 + Math.random() * 180, t);
+          o.frequency.exponentialRampToValueAtTime(1180, t + 0.045);
+          g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+          o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.065);
+        } catch (_) {}
+      };
+      const playScoreRankSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const t = ac.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = "triangle"; o.frequency.setValueAtTime(f, t + idx * 0.055);
+            g.gain.setValueAtTime(0.001, t + idx * 0.055);
+            g.gain.linearRampToValueAtTime(0.085, t + idx * 0.055 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.055 + 0.36);
+            o.connect(g); g.connect(ac.destination); o.start(t + idx * 0.055); o.stop(t + idx * 0.055 + 0.38);
+          });
+        } catch (_) {}
+      };
       const COL_VOID_A = packRGBA(4, 6, 13, 255);
       const COL_VOID_B = packRGBA(7, 11, 22, 255);
       let laserSurpriseDarkBuf32 = null;
@@ -13557,10 +13922,14 @@ const APP_VERSION = "v2026.12.27-r8.99";
       const loadBossPartImages = (bossIdx) => {
         const rig = BOSS_PART_RIGS[bossIdx];
         if (!rig) { bossRigImgs = null; return; }
-        const loaded = { body: null, parts: {} };
+        const loaded = { body: null, hatch: null, parts: {} };
         if (rig.body) {
           const bim = new Image(); bim.decoding = "async"; bim.src = rig.body;
           loaded.body = bim;
+        }
+        if (rig.hatch) {
+          const him = new Image(); him.decoding = "async"; him.src = rig.hatch;
+          loaded.hatch = him;
         }
         rig.parts.forEach((pt) => {
           const pim = new Image(); pim.decoding = "async"; pim.src = pt.src;
@@ -13629,10 +13998,54 @@ const APP_VERSION = "v2026.12.27-r8.99";
             } else if (pt.mode === "recoilY") {
               const dy = Math.sin(t * pt.freq * energyMul + (pt.phase || 0)) * pt.amp;
               bossAnimCtx.translate(0, dy);
+            } else if (pt.mode === "float") {
+              const ph = pt.phase || 0;
+              const dxF = Math.sin(t * pt.freq + ph) * (pt.ampX || 8);
+              const dyF = Math.cos(t * pt.freq * 1.28 + ph) * (pt.ampY || 14);
+              const rF = Math.sin(t * pt.freq * 0.75 + ph) * (pt.rotAmp || 0.14);
+              bossAnimCtx.translate(dxF, dyF);
+              bossAnimCtx.rotate(rF);
             }
             bossAnimCtx.drawImage(pim, -px, -py, bw, bh);
             bossAnimCtx.restore();
           });
+
+          // 最終兵器きじとらーちゃん: 登場時はオープン、戦闘開始で装甲ハッチが上からガシャーン！と閉まり、撃破でパカッと開く！
+          if (rig.hatch && bossRigImgs.hatch && bossRigImgs.hatch.complete && bossRigImgs.hatch.naturalWidth > 0) {
+            if (boss.state === "active") {
+              const rawT = Math.max(0, Math.min(1, (now - (boss.hatchStartTs || now)) / 850));
+              const eased = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+              if (rawT < 1) {
+                bossAnimCtx.save();
+                bossAnimCtx.beginPath();
+                bossAnimCtx.rect(bw * 0.36, bh * 0.20, bw * 0.28, bh * 0.265);
+                bossAnimCtx.clip();
+                bossAnimCtx.drawImage(bossRigImgs.hatch, 0, -(1 - eased) * bh * 0.21, bw, bh);
+                bossAnimCtx.restore();
+              } else {
+                bossAnimCtx.drawImage(bossRigImgs.hatch, 0, 0, bw, bh);
+                const vx = bw * 0.50, vy = bh * 0.325;
+                const vr = Math.min(bw, bh) * (0.048 + Math.sin(t * 9) * 0.012);
+                const vg = bossAnimCtx.createRadialGradient(vx, vy, 2, vx, vy, vr);
+                vg.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+                vg.addColorStop(0.42, "rgba(192, 132, 252, 0.85)");
+                vg.addColorStop(1, "rgba(147, 51, 234, 0)");
+                bossAnimCtx.fillStyle = vg;
+                bossAnimCtx.beginPath(); bossAnimCtx.arc(vx, vy, vr, 0, Math.PI * 2); bossAnimCtx.fill();
+              }
+            } else if (boss.state === "dying") {
+              const openT = Math.max(0, Math.min(1, (now - (boss.dyingTs || now)) / 300));
+              if (openT < 1) {
+                bossAnimCtx.save();
+                bossAnimCtx.globalAlpha = 1 - openT;
+                bossAnimCtx.beginPath();
+                bossAnimCtx.rect(bw * 0.36, bh * 0.20, bw * 0.28, bh * 0.265);
+                bossAnimCtx.clip();
+                bossAnimCtx.drawImage(bossRigImgs.hatch, 0, -openT * bh * 0.20, bw, bh);
+                bossAnimCtx.restore();
+              }
+            }
+          }
         } else {
           bossAnimCtx.drawImage(bossPixelCanvas, 0, 0, bw, bh);
         }
@@ -13690,10 +14103,13 @@ const APP_VERSION = "v2026.12.27-r8.99";
         }
       };
       const spawnLaserBoss = (w, h, forcedIdx = null, asBossBoss = false) => {
-        const bossIdx = (typeof forcedIdx === "number")
-          ? (forcedIdx % LASER_BOSS_SRCS.length)
-          : Math.floor(Math.random() * LASER_BOSS_SRCS.length);
-        const src = LASER_BOSS_SRCS[bossIdx];
+        const isKiji = (forcedIdx === KIJITORA_BOSS_IDX);
+        const bossIdx = isKiji
+          ? KIJITORA_BOSS_IDX
+          : ((typeof forcedIdx === "number")
+              ? (forcedIdx % LASER_BOSS_SRCS.length)
+              : Math.floor(Math.random() * LASER_BOSS_SRCS.length));
+        const src = isKiji ? KIJITORA_BOSS_OPEN_SRC : LASER_BOSS_SRCS[bossIdx];
         const im = new Image();
         im.decoding = "async";
         im.src = src;
@@ -13707,14 +14123,17 @@ const APP_VERSION = "v2026.12.27-r8.99";
         if (asBossBoss) bossBossActiveMs = 0;
         // 通常ボス＝2倍サイズ／ボスボス＝さらに1.5倍（画面からはみ出してOK！）
         const maxSize = asBossBoss ? Math.round(Math.min(680, w * 1.46)) : Math.round(Math.min(440, w * 0.94));
-        const maxHeight = asBossBoss ? Math.round(Math.min(620, h * 0.72)) : Math.round(Math.min(440, h * 0.54));
+        const maxHeight = isKiji
+          ? Math.round(Math.min(680, h * 0.78))
+          : (asBossBoss ? Math.round(Math.min(620, h * 0.72)) : Math.round(Math.min(440, h * 0.54)));
         const initY = asBossBoss
-          ? Math.round(h * 0.25)
+          ? Math.round(h * 0.27)
           : Math.round(Math.max(maxHeight * 0.5 + 56, h * 0.31));
         const hpMax = asBossBoss ? 26000 : 8000;
         boss = {
           idx: bossIdx,
           isBossBoss: !!asBossBoss,
+          isKijitoraWeapon: isKiji,
           src,
           name: generateLaserBossName(bossIdx, !!asBossBoss),
           x: w * 0.5, y: initY, baseY: initY,
@@ -13727,6 +14146,9 @@ const APP_VERSION = "v2026.12.27-r8.99";
           fullyRevealed: !!asBossBoss,
           revealHits: 0,
           introStartTs: asBossBoss ? performance.now() : 0,
+          hatchStartTs: 0, hatchLocked: false, cutinBeat: 0,
+          speechText: "", speechUntil: 0, nextSpeechAt: 0, speechDeck: [],
+          clashCount: 0, scoreBoard: null, justUnlockedShop: false,
           patrolT: 0,
           patternIdx: Math.floor(Math.random() * 3),
           patternTimer: 0, shotAcc: 0, spiralAng: 0,
@@ -13747,8 +14169,13 @@ const APP_VERSION = "v2026.12.27-r8.99";
         if (im.complete && im.naturalWidth > 0) ensureBossPixelGrid();
       };
       const spawnBossBoss = (w, h, prevIdx) => {
-        let pickIdx = Math.floor(Math.random() * LASER_BOSS_SRCS.length);
-        if (pickIdx === prevIdx) pickIdx = (pickIdx + 1) % LASER_BOSS_SRCS.length;
+        let pickIdx;
+        if (Math.random() < 0.50) {
+          pickIdx = KIJITORA_BOSS_IDX;
+        } else {
+          pickIdx = Math.floor(Math.random() * LASER_BOSS_SRCS.length);
+          if (pickIdx === prevIdx) pickIdx = (pickIdx + 1) % LASER_BOSS_SRCS.length;
+        }
         spawnLaserBoss(w, h, pickIdx, true);
         playBossWarningSiren();
         setTimeout(playBossWarningSiren, 320);
@@ -14045,6 +14472,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
         bossBossActiveMs = 0;
         bossLiveBattleMs = 0;
         megaDangerLevel = 0;
+        laserStars = [];
         colorZones = [];
         hardSpots = [];
         shatterFlashes = [];
@@ -14198,6 +14626,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
         laserShipEmoji = LASER_SHIP_POOL[Math.floor(Math.random() * LASER_SHIP_POOL.length)];
         bossBossActiveMs = 0;
         megaDangerLevel = 0;
+        initLaserStars(window.innerWidth, window.innerHeight);
         spawnLaserBoss(window.innerWidth, window.innerHeight);
         startWidth = 8; // 最初は極細レーザー！
         targetMaxWidth = Math.round((44 + finalCharge * 28) * 2); // 最終的に従来の2倍の極太！
@@ -14222,7 +14651,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
           fireTotalElapsedMs += dt;
           // 指で左右操作中は減り方をさらに緩やかにして長くたっぷり楽しめる（最大150秒）
           fireRemainMs -= firePointerActive ? dt * 0.25 : dt;
-          const bossBattleLive = !!(boss && (boss.state === "intro" || boss.state === "active" || boss.state === "dying"));
+          const bossBattleLive = !!(boss && (boss.state === "intro" || boss.state === "active" || boss.state === "dying" || boss.state === "intrude_beam" || (boss.state === "dead" && boss.boomBannerTs && now - boss.boomBannerTs < DEFEAT_BANNER_MS)));
           if (!bossBattleLive && (fireRemainMs <= 0 || fireTotalElapsedMs > 180000)) {
             restoreLaserDestruction();
             return;
@@ -14506,8 +14935,8 @@ const APP_VERSION = "v2026.12.27-r8.99";
                 if (boss.laserType === "megabeam") {
                   bossLasers.push({
                     type: "megabeam", ox: coreWorldX, oy: coreWorldY, ang: 0,
-                    halfW: boss.isBossBoss ? 48 : 34, bornTs: now, lifeMs: boss.isBossBoss ? 4200 : 3800,
-                    clashPush: 0.40,
+                    halfW: boss.isBossBoss ? 48 : 34, bornTs: now, lifeMs: boss.isBossBoss ? 7400 : 6500,
+                    clashPush: 0.38, everClashed: false, countedClash: false, lastClashX: coreWorldX, lastClashY: coreWorldY,
                     colorA: boss.isBossBoss ? "#9333ea" : "#ff1e56",
                     colorB: boss.isBossBoss ? "#fde047" : "#f472b6"
                   });
@@ -14516,7 +14945,8 @@ const APP_VERSION = "v2026.12.27-r8.99";
                 } else if (boss.laserType === "wiper") {
                   bossLasers.push({
                     type: "wiper", ox: coreWorldX, oy: coreWorldY, ang: boss.laserWiperDir * -0.86,
-                    halfW: boss.isBossBoss ? 25 : 19, bornTs: now, lifeMs: 3400,
+                    halfW: boss.isBossBoss ? 50 : 38, bornTs: now, lifeMs: 3400,
+                    everClashed: false, countedClash: false, lastClashX: coreWorldX, lastClashY: coreWorldY,
                     colorA: "#f97316", colorB: "#ef4444"
                   });
                   playHardSpotShatterCrack();
@@ -14526,7 +14956,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
               }
             } else if (boss.laserMode === "fire") {
               const fireEl = now - boss.laserPhaseTs;
-              const fireDur = boss.laserType === "megabeam" ? (boss.isBossBoss ? 4200 : 3800) : (boss.laserType === "wiper" ? 3400 : 3100);
+              const fireDur = boss.laserType === "megabeam" ? (boss.isBossBoss ? 7400 : 6500) : (boss.laserType === "wiper" ? 3400 : 3100);
               if (boss.laserType === "barrage" && fireEl < fireDur - 350) {
                 boss.laserBarrageAcc += dt;
                 if (boss.laserBarrageAcc >= (boss.isBossBoss ? 175 : 230)) {
@@ -14537,7 +14967,8 @@ const APP_VERSION = "v2026.12.27-r8.99";
                   bossLasers.push({
                     type: "barrage", ox: oxB, oy: oyB,
                     ang: Math.max(-0.85, Math.min(0.85, aimAng)),
-                    halfW: boss.isBossBoss ? 14 : 11.5, bornTs: now, lifeMs: 820,
+                    halfW: boss.isBossBoss ? 28 : 23, bornTs: now, lifeMs: 820,
+                    everClashed: false, countedClash: false, lastClashX: oxB, lastClashY: oyB,
                     colorA: Math.random() < 0.5 ? "#ec4899" : "#a855f7",
                     colorB: "#f43f5e"
                   });
@@ -14554,7 +14985,33 @@ const APP_VERSION = "v2026.12.27-r8.99";
             for (let i = bossLasers.length - 1; i >= 0; i--) {
               const ray = bossLasers[i];
               const rEl = now - ray.bornTs;
-              if (rEl >= ray.lifeMs) { bossLasers.splice(i, 1); continue; }
+              if (rEl >= ray.lifeMs) {
+                if (ray.type === "megabeam" && ray.everClashed) {
+                  forceVibrate([120, 30, 180]);
+                  playBeamClashCrack();
+                  const fx = ray.lastClashX || boss.x;
+                  const fy = ray.lastClashY || (shipOriginY - 24);
+                  impactRings.push({ x: fx, y: fy, r: 14, vr: 11.5, alpha: 1, fade: 0.032, color: "#fde047", lw: 5.0 });
+                  impactRings.push({ x: fx, y: fy, r: 8, vr: 8.2, alpha: 0.96, fade: 0.036, color: "#38bdf8", lw: 3.6 });
+                  const finCols = ["#ffffff", "#fde047", "#38bdf8", "#f472b6", "#fb923c"];
+                  for (let fk = 0; fk < 52; fk++) {
+                    if (particles.length >= 650) break;
+                    const fa = Math.random() * Math.PI * 2;
+                    const fspd = 3.8 + Math.random() * 14.5;
+                    particles.push({
+                      x: fx + (Math.random() - 0.5) * 20,
+                      y: fy + (Math.random() - 0.5) * 20,
+                      vx: Math.cos(fa) * fspd,
+                      vy: Math.sin(fa) * fspd - 1.5,
+                      size: 2.6 + Math.random() * 4.2,
+                      color: finCols[fk % finCols.length],
+                      alpha: 1, life: 0.55 + Math.random() * 0.45
+                    });
+                  }
+                }
+                bossLasers.splice(i, 1);
+                continue;
+              }
               const rP = rEl / ray.lifeMs;
               ray.fade = rP < 0.08 ? rP / 0.08 : (rP > 0.90 ? (1 - rP) / 0.10 : 1);
               if (ray.type === "megabeam") {
@@ -14577,18 +15034,23 @@ const APP_VERSION = "v2026.12.27-r8.99";
                 const distX = Math.abs(beamX - ray.ox);
                 if (distX <= halfW * 0.95 + ray.halfW * 0.95) {
                   ray.clashed = true;
-                  // 撃ち返さず、だんだん自機のすぐ目の前ギリギリ(0.915)まで押し込まれて最後の一瞬まで耐えきる！
-                  const targetPush = Math.min(0.915, 0.40 + Math.pow(Math.min(1, rP / 0.86), 0.85) * 0.515);
-                  const jitterPush = (Math.random() - 0.5) * 0.018;
-                  ray.clashPush = Math.max(0.38, Math.min(0.925, targetPush + jitterPush));
-                  const clashY = Math.max(ray.oy + 36, Math.min(shipOriginY - 12, ray.oy + (shipOriginY - ray.oy) * ray.clashPush));
+                  // 撃ち返さず、目の前ギリギリ(0.918)まで押し込まれてそのまま終盤まで耐えきる！
+                  const approach = Math.min(1, rP / 0.72);
+                  const targetPush = 0.38 + Math.pow(approach, 0.85) * 0.538;
+                  const jitterPush = (Math.random() - 0.5) * (approach >= 1 ? 0.016 : 0.020);
+                  ray.clashPush = Math.max(0.36, Math.min(0.930, targetPush + jitterPush));
+                  const clashY = Math.max(ray.oy + 36, Math.min(shipOriginY - 10, ray.oy + (shipOriginY - ray.oy) * ray.clashPush));
                   const clashX = beamX * 0.55 + ray.ox * 0.45;
+                  ray.everClashed = true;
+                  ray.lastClashX = clashX;
+                  ray.lastClashY = clashY;
+                  if (!ray.countedClash) { ray.countedClash = true; boss.clashCount = (boss.clashCount || 0) + 1; }
                   ray.endX = ray.ox;
                   ray.endY = clashY;
                   if (clashY > playerLaserClashStopY) playerLaserClashStopY = clashY;
-                  const danger = Math.max(0, Math.min(1, (ray.clashPush - 0.52) / 0.395));
+                  const danger = Math.max(0, Math.min(1, (ray.clashPush - 0.50) / 0.418));
                   if (danger > megaDangerLevel) megaDangerLevel = danger;
-                  clashPoints.push({ x: clashX, y: clashY, mega: true, r: 46 + danger * 24 + Math.random() * 18 });
+                  clashPoints.push({ x: clashX, y: clashY, mega: true, r: 48 + danger * 26 + Math.random() * 18 });
                 }
               } else {
                 if (Math.abs(dx) > 0.05) {
@@ -14597,9 +15059,13 @@ const APP_VERSION = "v2026.12.27-r8.99";
                     const iy = ray.oy + tHit * dy;
                     if (iy >= ray.oy + 8 && iy <= shipOriginY + 6) {
                       ray.clashed = true;
+                      ray.everClashed = true;
+                      ray.lastClashX = beamX;
+                      ray.lastClashY = iy;
+                      if (!ray.countedClash) { ray.countedClash = true; boss.clashCount = (boss.clashCount || 0) + 1; }
                       ray.endX = beamX;
                       ray.endY = iy;
-                      clashPoints.push({ x: beamX, y: iy, mega: false, r: 28 + Math.random() * 12 });
+                      clashPoints.push({ x: beamX, y: iy, mega: false, r: 30 + Math.random() * 14 });
                     }
                   }
                 } else if (Math.abs(beamX - ray.ox) <= halfW + ray.halfW) {
@@ -14680,9 +15146,18 @@ const APP_VERSION = "v2026.12.27-r8.99";
               }
             } else if (boss.state === "intro") {
               fireRemainMs = Math.max(fireRemainMs, 36000);
-              const introDur = boss.isBossBoss ? BOSS_BOSS_INTRO_MS : BOSS_INTRO_MS;
+              const introDur = boss.isKijitoraWeapon ? BOSS_KIJITORA_INTRO_MS : (boss.isBossBoss ? BOSS_BOSS_INTRO_MS : BOSS_INTRO_MS);
+              if (boss.isKijitoraWeapon) {
+                const kEl = now - boss.introStartTs;
+                if (kEl >= 220 && boss.cutinBeat < 1) { boss.cutinBeat = 1; playHardArmorClang(); forceVibrate(65); }
+                if (kEl >= 850 && boss.cutinBeat < 2) { boss.cutinBeat = 2; playHardArmorClang(); forceVibrate(85); }
+                if (kEl >= 1520 && boss.cutinBeat < 3) { boss.cutinBeat = 3; playBossMegaBoom(); triggerBigShake(); forceVibrate([150, 40, 220]); }
+              }
               if (now - boss.introStartTs >= introDur) {
                 boss.state = "active";
+                boss.hatchStartTs = now;
+                boss.hatchLocked = false;
+                boss.nextSpeechAt = now + 1050;
                 boss.patrolT = 0;
                 boss.shotAcc = 0;
                 boss.patternTimer = 0;
@@ -14690,6 +15165,34 @@ const APP_VERSION = "v2026.12.27-r8.99";
                 boss.laserMode = "idle";
               }
             } else if (boss.state === "hidden" || boss.state === "active") {
+              if (boss.state === "active" && boss.isKijitoraWeapon) {
+                if (!boss.hatchLocked && now - (boss.hatchStartTs || now) >= 850) {
+                  boss.hatchLocked = true;
+                  playHardArmorClang();
+                  playHardSpotShatterCrack();
+                  forceVibrate([70, 30, 110]);
+                  impactRings.push({ x: boss.x, y: boss.y - boss.h * 0.16, r: 10, vr: 7.5, alpha: 0.96, fade: 0.045, color: "#c084fc", lw: 3.8 });
+                  for (let hs = 0; hs < 22; hs++) {
+                    if (particles.length >= 650) break;
+                    const ha = Math.random() * Math.PI * 2;
+                    particles.push({ x: boss.x + (Math.random() - 0.5) * 40, y: boss.y - boss.h * 0.16, vx: Math.cos(ha) * (3 + Math.random() * 6), vy: Math.sin(ha) * (3 + Math.random() * 6), size: 2.2 + Math.random() * 2.8, color: hs % 2 === 0 ? "#c084fc" : "#fde047", alpha: 1, life: 0.45 });
+                  }
+                }
+                if (now >= (boss.nextSpeechAt || 0)) {
+                  if (!boss.speechDeck || boss.speechDeck.length === 0) {
+                    const firstSpecial = "わーたーしーーがーー！きたー！！！(クソデカボイス)";
+                    const rest = KIJITORA_BOSS_BATTLE_LINES.filter((ln) => ln !== firstSpecial).slice();
+                    for (let si = rest.length - 1; si > 0; si--) {
+                      const sj = Math.floor(Math.random() * (si + 1));
+                      const tmp = rest[si]; rest[si] = rest[sj]; rest[sj] = tmp;
+                    }
+                    boss.speechDeck = boss.speechText ? [firstSpecial, ...rest] : [...rest, firstSpecial];
+                  }
+                  boss.speechText = boss.speechDeck.pop();
+                  boss.speechUntil = now + 2450;
+                  boss.nextSpeechAt = now + 2850;
+                }
+              }
               if (boss.state === "active") {
                 fireRemainMs = Math.max(fireRemainMs, 24000);
                 boss.patrolT += dt * 0.001;
@@ -14874,6 +15377,10 @@ const APP_VERSION = "v2026.12.27-r8.99";
                     boss.hp = 0;
                     boss.state = "dying";
                     boss.dyingTs = now;
+                    if (boss.isKijitoraWeapon) {
+                      boss.speechText = KIJITORA_BOSS_DEFEAT_LINES[Math.floor(Math.random() * KIJITORA_BOSS_DEFEAT_LINES.length)];
+                      boss.speechUntil = now + 4600;
+                    }
                     boss.laserMode = "idle";
                     bossLasers = [];
                     lastBossDyingBoomTs = now - 120;
@@ -14947,6 +15454,30 @@ const APP_VERSION = "v2026.12.27-r8.99";
               if (dEl >= (boss.isBossBoss ? 1550 : 1250)) {
                 boss.state = "dead";
                 boss.boomBannerTs = now;
+                boss.justUnlockedShop = unlockDefeatedBossShop(boss.idx);
+                {
+                  const baseBonus = boss.isKijitoraWeapon ? 5000000 : (boss.isBossBoss ? 2500000 : 500000);
+                  const armorPts = Math.round(bossCarvedPx * 10);
+                  const corePts = Math.round(bossCoreCarved * 80);
+                  const clashPts = (boss.clashCount || 0) * 50000;
+                  const spinsVal = Math.max(0, Math.floor(state.totalSpins || 0));
+                  const spinPts = spinsVal * 100;
+                  const bigVal = Math.max(0, Math.floor(state.bigCount || 0));
+                  const bigPts = bigVal * 10000;
+                  const medalPts = Math.max(0, Math.floor(state.credit || 0));
+                  const rows = [
+                    { label: "BOSS DESTROY", sub: "", val: baseBonus },
+                    { label: "ARMOR SHRED",  sub: "", val: armorPts },
+                    { label: "CORE BREAK",   sub: "", val: corePts },
+                    { label: "CLASH BONUS",  sub: (boss.clashCount ? `x${boss.clashCount}` : ""), val: clashPts },
+                    { label: "TOTAL SPINS",  sub: `${spinsVal}G`, val: spinPts },
+                    { label: "BIG BONUS",    sub: `${bigVal}回`, val: bigPts },
+                    { label: "MEDAL CREDIT", sub: "", val: medalPts }
+                  ];
+                  const total = rows.reduce((a, r) => a + r.val, 0);
+                  const rankChar = SCORE_RANK_CHARS[Math.floor(Math.random() * SCORE_RANK_CHARS.length)];
+                  boss.scoreBoard = { rows, total, rankChar, isGod: !!boss.isBossBoss, lastTickIdx: -1, rankSounded: false };
+                }
                 bossLasers = [];
                 if (carveLaserEllipse(boss.x, boss.y, boss.w * 0.72, boss.h * 0.72, bDirty) > 0) bDirtyChanged = true;
                 for (let r = 0; r < (boss.isBossBoss ? 7 : 5); r++) {
@@ -14985,6 +15516,30 @@ const APP_VERSION = "v2026.12.27-r8.99";
             ctx2d.save();
             ctx2d.globalAlpha = easeB;
             ctx2d.drawImage(laserSurpriseBrightCanvas, 0, 0, w, h);
+            ctx2d.restore();
+          }
+
+          // 描画1.2: レーザーで削れた宇宙空間を上から下へ流れる星空（シューティング風！）
+          if (laserStars.length > 0 && hpGrid) {
+            const starDim = laserRevealFull ? 0.35 : 1.0;
+            const starSpdMul = (boss && boss.isBossBoss ? 1.35 : 1.0) * dtScale;
+            ctx2d.save();
+            for (let si = 0; si < laserStars.length; si++) {
+              const st = laserStars[si];
+              st.y += st.spd * starSpdMul;
+              if (st.y > h + 16) { st.y = -12; st.x = Math.random() * w; }
+              const gxS = Math.floor(st.x);
+              const gyS = Math.floor(st.y);
+              if (gxS < 0 || gxS >= gridCols || gyS < 0 || gyS >= gridRows) continue;
+              if (hpGrid[gyS * gridCols + gxS] !== 0) continue;
+              ctx2d.globalAlpha = st.alpha * starDim;
+              ctx2d.fillStyle = st.col;
+              if (st.streak > 0) {
+                ctx2d.fillRect(st.x, st.y - st.streak, st.sz * 0.8, st.streak + st.sz);
+              } else {
+                ctx2d.fillRect(st.x, st.y, st.sz, st.sz);
+              }
+            }
             ctx2d.restore();
           }
 
@@ -15136,7 +15691,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
             } else {
               const bp = (iEl - 380) / 1470;
               const fadeB = bp > 0.72 ? Math.max(0, (1 - bp) / 0.28) : 1;
-              const hwMega = (82 + Math.sin(now * 0.09) * 14) * fadeB;
+              const hwMega = (164 + Math.sin(now * 0.09) * 28) * fadeB;
               const angMega = Math.atan2(ey - sy, ex - sx);
               const lenMega = Math.hypot(ex - sx, ey - sy);
               ctx2d.save();
@@ -15156,12 +15711,6 @@ const APP_VERSION = "v2026.12.27-r8.99";
               ctx2d.fillStyle = "#ffffff";
               ctx2d.fillRect(0, -hwMega * 0.36, lenMega, hwMega * 0.72);
               ctx2d.restore();
-              ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
-              ctx2d.font = "900 22px system-ui, sans-serif";
-              ctx2d.lineWidth = 6; ctx2d.strokeStyle = "#1e0524";
-              ctx2d.strokeText("💥 ！？ 画面外から極極極太レーザー！！ 💥", w * 0.5, h * 0.55, w - 20);
-              ctx2d.fillStyle = "#fff6a1";
-              ctx2d.fillText("💥 ！？ 画面外から極極極太レーザー！！ 💥", w * 0.5, h * 0.55, w - 20);
             }
             ctx2d.restore();
           }
@@ -15237,20 +15786,6 @@ const APP_VERSION = "v2026.12.27-r8.99";
           ctx2d.fillStyle = baseGrad;
           ctx2d.beginPath(); ctx2d.arc(beamX, shipOriginY, Math.max(22, halfW * 1.45), 0, Math.PI * 2); ctx2d.fill();
           ctx2d.restore();
-
-          // ボスボス戦の覚醒倍率表示
-          if (boss && boss.isBossBoss && boss.state === "active" && bossBossAwakenT > 0.02) {
-            const mult = (1 + bossBossAwakenT * 3.8).toFixed(1);
-            ctx2d.save();
-            ctx2d.font = "900 13px system-ui, sans-serif";
-            ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
-            const awLabel = `⚡ レーザー覚醒中 ×${mult} ⚡`;
-            ctx2d.lineWidth = 4; ctx2d.strokeStyle = "#1e1b4b";
-            ctx2d.strokeText(awLabel, w * 0.5, h - 88);
-            ctx2d.fillStyle = "#fff6a1";
-            ctx2d.fillText(awLabel, w * 0.5, h - 88);
-            ctx2d.restore();
-          }
 
           // 描画2.2: ボス溜め撃ちレーザー
           for (let i = 0; i < bossLasers.length; i++) {
@@ -15377,20 +15912,142 @@ const APP_VERSION = "v2026.12.27-r8.99";
             vg.addColorStop(1, `rgba(220, 38, 38, ${(megaDangerLevel * 0.62 * pulseR).toFixed(2)})`);
             ctx2d.fillStyle = vg;
             ctx2d.fillRect(-20, -20, w + 40, h + 40);
-            if (megaDangerLevel > 0.35) {
-              const warnTxt = megaDangerLevel > 0.78 ? "🔥 耐えろ！！ギリギリ！！ 🔥" : "⚠️ やばい！！押し負ける⋯⋯！！ ⚠️";
-              ctx2d.font = "900 22px system-ui, sans-serif";
-              ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
-              ctx2d.lineWidth = 6; ctx2d.strokeStyle = "#450a0a";
-              ctx2d.strokeText(warnTxt, w * 0.5, h * 0.72, w - 24);
-              ctx2d.fillStyle = megaDangerLevel > 0.78 ? "#fff6a1" : "#fecaca";
-              ctx2d.fillText(warnTxt, w * 0.5, h * 0.72, w - 24);
-            }
             ctx2d.restore();
           }
 
-          // 描画2.9: 飛び出しカットイン（通常ボス／ボスボス専用）／大型HPバー／2倍撃破バナー
-          if (boss && boss.state === "intro") {
+          // 描画2.88: 最終兵器きじとらーちゃん セリフ吹き出し
+          if (boss && boss.isKijitoraWeapon && boss.speechText && now < (boss.speechUntil || 0) && boss.state !== "intro") {
+            const spTxt = boss.speechText;
+            const isLoud = spTxt.includes("クソデカボイス");
+            const spRem = (boss.speechUntil - now) / 1000;
+            const spAlpha = spRem < 0.25 ? Math.max(0, spRem / 0.25) : 1;
+            const bxS = boss.state === "dead" ? w * 0.5 : boss.x;
+            const byS = boss.state === "dead" ? Math.max(58, Math.round(h * 0.11)) : Math.max(94, Math.round(boss.y - boss.h * 0.25));
+            const jxS = isLoud ? (Math.random() - 0.5) * 4.5 : 0;
+            const jyS = isLoud ? (Math.random() - 0.5) * 3.5 : 0;
+            ctx2d.save();
+            ctx2d.globalAlpha = spAlpha;
+            let fSz = isLoud ? 16 : 14;
+            const maxBW = Math.max(200, w - 24);
+            ctx2d.font = `900 ${fSz}px system-ui, sans-serif`;
+            let twS = ctx2d.measureText(spTxt).width + 26;
+            while (twS > maxBW && fSz > 9.5) {
+              fSz -= 0.7;
+              ctx2d.font = `900 ${fSz.toFixed(1)}px system-ui, sans-serif`;
+              twS = ctx2d.measureText(spTxt).width + 26;
+            }
+            const pillW = Math.min(maxBW, Math.max(106, twS));
+            const pillH = isLoud ? 38 : 32;
+            const clampedX = Math.max(pillW * 0.5 + 8, Math.min(w - pillW * 0.5 - 8, bxS)) + jxS;
+            const drawYS = byS + jyS;
+            ctx2d.shadowColor = isLoud ? "rgba(253, 224, 71, 0.9)" : "rgba(244, 114, 182, 0.75)";
+            ctx2d.shadowBlur = isLoud ? 18 : 10;
+            ctx2d.fillStyle = "rgba(255, 253, 245, 0.97)";
+            ctx2d.strokeStyle = isLoud ? "#dc2626" : "#f59e0b";
+            ctx2d.lineWidth = isLoud ? 3.4 : 2.6;
+            ctx2d.beginPath();
+            ctx2d.roundRect(clampedX - pillW * 0.5, drawYS - pillH * 0.5, pillW, pillH, 16);
+            ctx2d.fill(); ctx2d.stroke();
+            ctx2d.shadowBlur = 0;
+            ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+            ctx2d.fillStyle = isLoud ? "#991b1b" : "#1e1b4b";
+            ctx2d.fillText(spTxt, clampedX, drawYS + 1, pillW - 16);
+            ctx2d.restore();
+          }
+
+          // 描画2.9: 飛び出しカットイン（最終兵器きじとらー3段階／通常／ボスボス）／大型HPバー／デジタルスコア撃破バナー
+          if (boss && boss.state === "intro" && boss.isKijitoraWeapon) {
+            const introDur = BOSS_KIJITORA_INTRO_MS;
+            const iEl = now - boss.introStartTs;
+            const IN_MS = 160;
+            const OUT_START = introDur - 240;
+            let slideP = 1, shiftX = 0;
+            if (iEl < IN_MS) {
+              slideP = 1 - Math.pow(1 - iEl / IN_MS, 3);
+              shiftX = (1 - slideP) * w;
+            } else if (iEl > OUT_START) {
+              slideP = Math.max(0, 1 - (iEl - OUT_START) / (introDur - OUT_START));
+              shiftX = -(1 - slideP) * w;
+            }
+            ctx2d.save();
+            ctx2d.fillStyle = `rgba(6, 2, 16, ${(0.72 * slideP).toFixed(2)})`;
+            ctx2d.fillRect(0, 0, w, h);
+            const bandY = Math.round(h * 0.50);
+            const bandH = 224;
+            ctx2d.translate(shiftX, 0);
+            const bgBand = ctx2d.createLinearGradient(0, bandY - bandH * 0.5, w, bandY + bandH * 0.5);
+            bgBand.addColorStop(0, "rgba(24, 6, 36, 0.98)");
+            bgBand.addColorStop(0.5, "rgba(147, 51, 234, 0.96)");
+            bgBand.addColorStop(1, "rgba(185, 28, 28, 0.98)");
+            ctx2d.fillStyle = bgBand;
+            ctx2d.fillRect(0, bandY - bandH * 0.5, w, bandH);
+            ctx2d.fillStyle = "#fff6a1";
+            ctx2d.fillRect(0, bandY - bandH * 0.5, w, 8);
+            ctx2d.fillRect(0, bandY + bandH * 0.5 - 8, w, 8);
+            if (bossImg && bossImg.complete && bossImg.naturalWidth > 0) {
+              const showH = Math.min(430, Math.round(h * 0.56));
+              const showW = showH * (bossImg.naturalWidth / Math.max(1, bossImg.naturalHeight));
+              ctx2d.save();
+              ctx2d.shadowColor = "#fde047";
+              ctx2d.shadowBlur = 32;
+              ctx2d.drawImage(bossImg, -Math.round(showW * 0.22), bandY - Math.round(showH * 0.52), showW, showH);
+              ctx2d.restore();
+            }
+            const rightCenter = Math.round(w * 0.56);
+            const rightMaxW = Math.round(w * 0.80);
+            ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+            // 1発目: アラクト教皇国
+            if (iEl >= 220) {
+              const p1 = Math.min(1, (iEl - 220) / 140);
+              const sc1 = 2.2 - 1.2 * (1 - Math.pow(1 - p1, 3));
+              ctx2d.save();
+              ctx2d.translate(rightCenter, bandY - 72);
+              ctx2d.scale(sc1, sc1);
+              ctx2d.font = "900 22px system-ui, sans-serif";
+              ctx2d.lineWidth = 6; ctx2d.strokeStyle = "#1e0524";
+              ctx2d.strokeText("アラクト教皇国", 0, 0, rightMaxW);
+              ctx2d.fillStyle = "#fef08a";
+              ctx2d.fillText("アラクト教皇国", 0, 0, rightMaxW);
+              ctx2d.restore();
+            }
+            // 2発目: 最終兵器
+            if (iEl >= 850) {
+              const p2 = Math.min(1, (iEl - 850) / 140);
+              const sc2 = 2.3 - 1.3 * (1 - Math.pow(1 - p2, 3));
+              ctx2d.save();
+              ctx2d.translate(rightCenter, bandY - 24);
+              ctx2d.scale(sc2, sc2);
+              ctx2d.font = "900 30px system-ui, sans-serif";
+              ctx2d.lineWidth = 7; ctx2d.strokeStyle = "#1e0524";
+              ctx2d.strokeText("最終兵器", 0, 0, rightMaxW);
+              ctx2d.fillStyle = "#f9a8d4";
+              ctx2d.fillText("最終兵器", 0, 0, rightMaxW);
+              ctx2d.restore();
+            }
+            // 3発目: 最大!! きじとらーちゃん！！
+            if (iEl >= 1520) {
+              const p3 = Math.min(1, (iEl - 1520) / 155);
+              const sc3 = 2.8 - 1.8 * (1 - Math.pow(1 - p3, 3));
+              const shake3 = iEl < 1920 ? (Math.random() - 0.5) * 8 : 0;
+              ctx2d.save();
+              ctx2d.translate(w * 0.5 + shake3, bandY + 42);
+              ctx2d.scale(sc3, sc3);
+              ctx2d.font = "900 42px system-ui, sans-serif";
+              ctx2d.shadowColor = "#ec4899"; ctx2d.shadowBlur = 24;
+              ctx2d.lineWidth = 10; ctx2d.strokeStyle = "#2e1065";
+              ctx2d.strokeText("きじとらーちゃん！！", 0, 0, w - 16);
+              ctx2d.fillStyle = "#fff6a1";
+              ctx2d.fillText("きじとらーちゃん！！", 0, 0, w - 16);
+              ctx2d.shadowBlur = 0;
+              ctx2d.font = "900 16px system-ui, sans-serif";
+              ctx2d.lineWidth = 5; ctx2d.strokeStyle = "#140404";
+              ctx2d.strokeText("(クソデカボイス)", 0, 38, w - 24);
+              ctx2d.fillStyle = "#ffffff";
+              ctx2d.fillText("(クソデカボイス)", 0, 38, w - 24);
+              ctx2d.restore();
+            }
+            ctx2d.restore();
+          } else if (boss && boss.state === "intro") {
             const introDur = boss.isBossBoss ? BOSS_BOSS_INTRO_MS : BOSS_INTRO_MS;
             const iEl = now - boss.introStartTs;
             const IN_MS = 160;
@@ -15517,32 +16174,119 @@ const APP_VERSION = "v2026.12.27-r8.99";
             ctx2d.fillStyle = "#ffffff";
             ctx2d.fillText(`HP  ${Math.ceil(boss.hp).toLocaleString()} / ${boss.maxHp.toLocaleString()}`, w * 0.5, byBar + bhBar * 0.5 + 1);
             ctx2d.restore();
-          } else if (boss && boss.state === "dead" && boss.boomBannerTs && now - boss.boomBannerTs < 3400) {
-            const bt = (now - boss.boomBannerTs) / 3400;
-            const pop = bt < 0.14 ? (0.62 + (bt / 0.14) * 0.48) : (bt > 0.84 ? (1 - (bt - 0.84) / 0.16) : 1.0);
-            ctx2d.save();
-            ctx2d.globalAlpha = bt > 0.84 ? Math.max(0, (1 - bt) / 0.16) : 1;
-            ctx2d.translate(w * 0.5, h * 0.40);
-            ctx2d.scale(Math.min(1.10, pop), Math.min(1.10, pop));
+          } else if (boss && boss.state === "dead" && boss.boomBannerTs && now - boss.boomBannerTs < DEFEAT_BANNER_MS) {
+            const bEl = now - boss.boomBannerTs;
+            const alphaB = bEl < 320 ? (bEl / 320) : (bEl > DEFEAT_BANNER_MS - 700 ? Math.max(0, (DEFEAT_BANNER_MS - bEl) / 700) : 1);
+            const popB = bEl < 260 ? (0.72 + (bEl / 260) * 0.30) : 1.0;
             const maxW = Math.max(240, w - 20);
+            ctx2d.save();
+            ctx2d.globalAlpha = alphaB;
+            // ヘッダー（どがーーん！！無し！名前と撃破！！！！！だけ！）
+            ctx2d.save();
+            ctx2d.translate(w * 0.5, Math.round(h * 0.23));
+            ctx2d.scale(Math.min(1.06, popB), Math.min(1.06, popB));
             ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
-            ctx2d.font = "900 44px system-ui, sans-serif";
-            ctx2d.lineWidth = 10; ctx2d.strokeStyle = "#450a0a";
-            ctx2d.strokeText(boss.isBossBoss ? "👑 どがーーーーん！！ 👑" : "💥 どがーーん！！ 💥", 0, -68, maxW);
-            ctx2d.fillStyle = "#fff6a1";
-            ctx2d.fillText(boss.isBossBoss ? "👑 どがーーーーん！！ 👑" : "💥 どがーーん！！ 💥", 0, -68, maxW);
-
-            ctx2d.font = "900 32px system-ui, sans-serif";
-            ctx2d.lineWidth = 9; ctx2d.strokeStyle = "#1e1b4b";
-            ctx2d.strokeText(`「${boss.name}」`, 0, -8, maxW);
+            ctx2d.font = "900 28px system-ui, sans-serif";
+            ctx2d.lineWidth = 8; ctx2d.strokeStyle = "#1e1b4b";
+            ctx2d.strokeText(`「${boss.name}」`, 0, -24, maxW);
             ctx2d.fillStyle = "#ffffff";
-            ctx2d.fillText(`「${boss.name}」`, 0, -8, maxW);
-
-            ctx2d.font = "900 50px system-ui, sans-serif";
+            ctx2d.fillText(`「${boss.name}」`, 0, -24, maxW);
+            ctx2d.font = "900 46px system-ui, sans-serif";
             ctx2d.lineWidth = 11; ctx2d.strokeStyle = boss.isBossBoss ? "#581c87" : "#7c2d12";
-            ctx2d.strokeText(boss.isBossBoss ? "完全撃破！！！！！" : "撃破！！！！！", 0, 56, maxW);
+            ctx2d.strokeText(boss.isBossBoss ? "完全撃破！！！！！" : "撃破！！！！！", 0, 28, maxW);
             ctx2d.fillStyle = boss.isBossBoss ? "#f9a8d4" : "#fde047";
-            ctx2d.fillText(boss.isBossBoss ? "完全撃破！！！！！" : "撃破！！！！！", 0, 56, maxW);
+            ctx2d.fillText(boss.isBossBoss ? "完全撃破！！！！！" : "撃破！！！！！", 0, 28, maxW);
+            ctx2d.restore();
+
+            // デジタル・アーケードスコア集計パネル（スロットのリアル数字入り！）
+            const sb = boss.scoreBoard;
+            if (sb) {
+              const cardW = Math.min(350, w - 20);
+              const cardH = boss.justUnlockedShop ? 316 : 284;
+              const cx = (w - cardW) * 0.5;
+              const cy = Math.round(Math.min(h - cardH - 18, Math.max(h * 0.34, 210)));
+              ctx2d.save();
+              ctx2d.fillStyle = "rgba(6, 10, 26, 0.90)";
+              ctx2d.strokeStyle = sb.isGod ? "#fde047" : "#38bdf8";
+              ctx2d.lineWidth = 2.6;
+              ctx2d.shadowColor = sb.isGod ? "rgba(253, 224, 71, 0.55)" : "rgba(56, 189, 248, 0.50)";
+              ctx2d.shadowBlur = 16;
+              ctx2d.beginPath(); ctx2d.roundRect(cx, cy, cardW, cardH, 16); ctx2d.fill(); ctx2d.stroke();
+              ctx2d.shadowBlur = 0;
+
+              let ry = cy + 22;
+              sb.rows.forEach((row, rIdx) => {
+                const startT = 450 + rIdx * 320;
+                if (bEl < startT) { ry += 25; return; }
+                if (rIdx > sb.lastTickIdx) { sb.lastTickIdx = rIdx; playScoreTickSfx(); }
+                const lP = Math.min(1, (bEl - startT) / 160);
+                const vP = Math.min(1, (bEl - startT) / 260);
+                const visLabel = row.label.slice(0, Math.ceil(row.label.length * lP));
+                const dispVal = Math.round(row.val * (1 - Math.pow(1 - vP, 2)));
+                ctx2d.font = "900 13px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx2d.textAlign = "left"; ctx2d.textBaseline = "middle";
+                ctx2d.fillStyle = rIdx >= 4 ? "#fde047" : "#7dd3fc";
+                ctx2d.fillText(visLabel, cx + 14, ry);
+                if (row.sub && lP >= 0.8) {
+                  ctx2d.fillStyle = "#f9a8d4";
+                  ctx2d.font = "800 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+                  ctx2d.fillText(row.sub, cx + 124, ry);
+                }
+                ctx2d.font = "900 14px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx2d.textAlign = "right";
+                ctx2d.fillStyle = "#ffffff";
+                ctx2d.fillText(dispVal.toLocaleString(), cx + cardW - 14, ry);
+                ry += 25;
+              });
+
+              // TOTAL SCORE
+              if (bEl >= 2900) {
+                ctx2d.strokeStyle = sb.isGod ? "rgba(253, 224, 71, 0.72)" : "rgba(56, 189, 248, 0.72)";
+                ctx2d.lineWidth = 2;
+                ctx2d.beginPath(); ctx2d.moveTo(cx + 12, ry - 4); ctx2d.lineTo(cx + cardW - 12, ry - 4); ctx2d.stroke();
+                const tp = Math.min(1, (bEl - 2900) / 420);
+                const totVal = Math.round(sb.total * (1 - Math.pow(1 - tp, 3)));
+                ctx2d.font = "900 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx2d.textAlign = "left"; ctx2d.fillStyle = "#fef08a";
+                ctx2d.fillText("TOTAL SCORE", cx + 14, ry + 16);
+                ctx2d.textAlign = "right"; ctx2d.fillStyle = "#fff6a1";
+                ctx2d.font = "900 18px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx2d.fillText(totVal.toLocaleString(), cx + cardW - 14, ry + 16);
+              }
+
+              // RANK（7人ローマ字！）
+              if (bEl >= 3450) {
+                if (!sb.rankSounded) { sb.rankSounded = true; playScoreRankSfx(); forceVibrate([80, 30, 120]); }
+                const rp = Math.min(1, (bEl - 3450) / 180);
+                const rScale = 2.0 - 1.0 * (1 - Math.pow(1 - rp, 3));
+                ctx2d.save();
+                ctx2d.translate(w * 0.5, ry + 54);
+                ctx2d.scale(rScale, rScale);
+                ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+                const rankTxt = sb.isGod ? `👑 RANK: GOD ${sb.rankChar} 👑` : `RANK: ${sb.rankChar}`;
+                ctx2d.font = "900 22px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx2d.shadowColor = sb.isGod ? "#f472b6" : "#38bdf8"; ctx2d.shadowBlur = 16;
+                ctx2d.lineWidth = 6; ctx2d.strokeStyle = "#1e1b4b";
+                ctx2d.strokeText(rankTxt, 0, 0, cardW - 16);
+                ctx2d.fillStyle = sb.isGod ? "#fff6a1" : "#67e8f9";
+                ctx2d.fillText(rankTxt, 0, 0, cardW - 16);
+                ctx2d.restore();
+              }
+
+              if (boss.justUnlockedShop && bEl >= 3600) {
+                const pPulse = 0.85 + Math.sin(now * 0.012) * 0.15;
+                ctx2d.save();
+                ctx2d.globalAlpha *= pPulse;
+                ctx2d.fillStyle = "rgba(253, 224, 71, 0.96)";
+                ctx2d.beginPath(); ctx2d.roundRect(w * 0.5 - 122, cy + cardH - 34, 244, 24, 12); ctx2d.fill();
+                ctx2d.font = "900 12px system-ui, sans-serif";
+                ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
+                ctx2d.fillStyle = "#451a03";
+                ctx2d.fillText("🛍️ ショップにイラスト解禁！！", w * 0.5, cy + cardH - 22);
+                ctx2d.restore();
+              }
+              ctx2d.restore();
+            }
             ctx2d.restore();
           }
 
@@ -19141,7 +19885,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
       const slots = loadSaves();
       const targetIdx = resolveShopSlotIndex(slots);
       if (targetIdx !== null && slots[targetIdx]) {
-        slots[targetIdx] = { ...slots[targetIdx], credit: state.credit, unlockedHallShopIds: (state.unlockedHallShopIds || []).slice() };
+        slots[targetIdx] = { ...slots[targetIdx], credit: state.credit, unlockedHallShopIds: (state.unlockedHallShopIds || []).slice(), unlockedBossShopIds: (state.unlockedBossShopIds || []).slice() };
         writeSaves(slots);
         state.activeSlot = targetIdx;
       }
@@ -20654,7 +21398,7 @@ const APP_VERSION = "v2026.12.27-r8.99";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r8.99"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.00"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
