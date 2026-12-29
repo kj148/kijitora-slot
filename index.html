@@ -4159,10 +4159,243 @@
       letter-spacing: -0.02em;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
     }
+    .title-mg-icon-btn.is-yochi {
+      background: linear-gradient(160deg, rgba(2, 132, 199, 0.95), rgba(67, 56, 202, 0.95));
+      border-color: #fde047;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), 0 0 12px rgba(56, 189, 248, 0.48);
+    }
+    .title-mg-icon-btn.is-yochi .title-mg-thumb-wrap { background: #e0f2fe; }
     body.kuro-mg-open #titleScreen,
-    body:has(#kuroMiniGameModal.open) #titleScreen {
+    body:has(#kuroMiniGameModal.open) #titleScreen,
+    body.yochi-mg-open #titleScreen,
+    body:has(#yochiMiniGameModal.open) #titleScreen {
       visibility: hidden !important;
       pointer-events: none !important;
+    }
+    .yochi-mg-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 162;
+      display: none;
+      flex-direction: column;
+      background: #102a43;
+      color: #fff;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .yochi-mg-modal.open { display: flex; }
+    .yochi-mg-stage {
+      position: relative;
+      flex: 1 1 auto;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      background: #3b93d6;
+    }
+    .yochi-mg-stage.shake-now { animation: yochiShakeShort 0.28s ease-in-out; }
+    @keyframes yochiShakeShort {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 4px); }
+      40% { transform: translate(8px, -4px); }
+      60% { transform: translate(-6px, -3px); }
+      80% { transform: translate(6px, 3px); }
+    }
+    .yochi-mg-game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+    .yochi-mg-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      display: block;
+    }
+    .yochi-mg-fx-canvas.interactive {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .yochi-mg-intro-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 34, 68, 0.20) 0%, rgba(12, 34, 68, 0.08) 46%, rgba(15, 23, 56, 0.56) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .yochi-mg-res-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 24, 58, 0.42) 0%, rgba(12, 24, 58, 0.0) 24%, rgba(12, 24, 58, 0.0) 58%, rgba(15, 18, 48, 0.80) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .yochi-mg-intro-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: #0c1f3f;
+      cursor: pointer;
+    }
+    .yochi-mg-intro-overlay.show { display: flex; }
+    .yochi-mg-intro-stack {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      padding: 12px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .yochi-mg-intro-stack.is-impact-shake {
+      animation: kuroIntroImpactShake 0.46s ease;
+    }
+    .yochi-mg-intro-skip {
+      position: relative;
+      z-index: 4;
+      margin-bottom: 14px;
+      padding: 7px 20px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1.5px solid rgba(253, 224, 71, 0.78);
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #fff6a1;
+      opacity: 0.35;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .yochi-mg-intro-skip.ready {
+      opacity: 1;
+      animation: kuroTapPulse 1.0s ease-in-out infinite alternate;
+    }
+    .yochi-mg-beat {
+      opacity: 0;
+      transform: translateX(100%) skewX(-10deg) scale(1.16);
+      max-width: calc(100% - 14px);
+      box-sizing: border-box;
+      padding: 4px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      line-height: 1.12;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: transform 0.36s cubic-bezier(0.16, 1.24, 0.34, 1), opacity 0.28s ease;
+    }
+    .yochi-mg-beat.in {
+      opacity: 1;
+      transform: translateX(0) skewX(-6deg) scale(1);
+    }
+    .yochi-mg-beat.b1 { font-size: clamp(1.0rem, 4.7vw, 1.48rem); color: #fff; background: linear-gradient(90deg, rgba(2, 132, 199, 0.95), rgba(14, 165, 233, 0.95)); border: 2px solid #bae6fd; }
+    .yochi-mg-beat.b2 { font-size: clamp(1.24rem, 5.9vw, 1.88rem); color: #fff6a1; background: linear-gradient(90deg, rgba(67, 56, 202, 0.95), rgba(124, 58, 237, 0.95)); border: 2px solid #fde047; }
+    .yochi-mg-beat.b3 { font-size: clamp(1.28rem, 6.1vw, 1.98rem); color: #fff; background: linear-gradient(90deg, rgba(225, 29, 72, 0.95), rgba(249, 115, 22, 0.95)); border: 2.5px solid #fff; }
+    .yochi-mg-beat.b4 { font-size: clamp(1.42rem, 6.8vw, 2.28rem); color: #fef08a; background: linear-gradient(90deg, #db2777, #ec4899, #f59e0b); border: 3px solid #fff6a1; text-shadow: 0 3px 0 #4c0519; }
+    .yochi-mg-howto-panel {
+      background: linear-gradient(170deg, rgba(12, 74, 110, 0.98), rgba(49, 46, 129, 0.98)) !important;
+      border-color: #fde047 !important;
+    }
+    .yochi-mg-res-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(max(10px, env(safe-area-inset-top)) + 4px) 10px calc(max(10px, env(safe-area-inset-bottom)) + 6px);
+      overflow: hidden;
+      background: #0c1f3f;
+    }
+    .yochi-mg-res-overlay.show { display: flex; }
+    .yochi-mg-res-top {
+      position: relative;
+      z-index: 5;
+      width: min(368px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .yochi-mg-res-count-pill {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(12, 74, 110, 0.92), rgba(49, 46, 129, 0.92));
+      border: 2px solid #7dd3fc;
+      color: #e0f2fe;
+      font-size: clamp(0.84rem, 3.8vw, 1.0rem);
+      font-weight: 900;
+      white-space: nowrap;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45), 0 4px 12px rgba(0, 0, 0, 0.52);
+    }
+    .yochi-mg-res-count-pill strong {
+      color: #fde047;
+      font-variant-numeric: tabular-nums;
+      margin: 0 2px;
+    }
+    .yochi-mg-res-bottom {
+      position: relative;
+      z-index: 5;
+      width: min(368px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .yochi-mg-res-speech {
+      position: relative;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1e1b4b;
+      border: 2.5px solid #38bdf8;
+      border-radius: 16px;
+      padding: 6px 14px;
+      font-size: clamp(0.80rem, 3.6vw, 0.96rem);
+      font-weight: 900;
+      line-height: 1.28;
+      max-width: calc(100% - 12px);
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+    }
+    .yochi-mg-res-speech::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -10px;
+      transform: translateX(-50%);
+      border-width: 0 8px 10px 8px;
+      border-style: solid;
+      border-color: transparent transparent #38bdf8 transparent;
+    }
+    .yochi-mg-res-card {
+      pointer-events: auto;
+      background: linear-gradient(175deg, rgba(12, 74, 110, 0.94), rgba(30, 27, 75, 0.95)) !important;
+      border-color: #fde047 !important;
+    }
+    .yochi-mg-res-card .kuro-mg-res-cell {
+      background: rgba(15, 23, 42, 0.52);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+    .yochi-mg-res-card .kuro-mg-res-btn-row button {
+      position: relative;
+      z-index: 6;
     }
     .kuro-mg-modal {
       position: fixed;
@@ -4537,7 +4770,7 @@
     .kuro-mg-intro-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(20, 4, 34, 0.24) 0%, rgba(20, 4, 34, 0.10) 44%, rgba(20, 4, 34, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(20, 4, 34, 0.24) 0%, rgba(20, 4, 34, 0.10) 44%, rgba(20, 4, 34, 0.50) 100%);
       z-index: 1;
     }
     .kuro-mg-res-scrim {
@@ -4557,7 +4790,7 @@
       align-items: center;
       gap: 7px;
     }
-    .kuro-mg-intro-overlay.is-impact-shake {
+    .kuro-mg-intro-stack.is-impact-shake {
       animation: kuroIntroImpactShake 0.42s ease;
     }
     @keyframes kuroIntroImpactShake {
@@ -4568,35 +4801,14 @@
       62% { transform: translate(6px, 5px); }
       80% { transform: translate(-3px, 2px); }
     }
-    .kuro-mg-intro-flashes,
-    .kuro-mg-res-flashes {
+    .kuro-mg-flash-canvas {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 3;
       pointer-events: none;
-      overflow: hidden;
-    }
-    .kuro-mg-bottom-flash {
-      position: absolute;
-      top: 103%;
-      left: 50%;
-      width: var(--beam-w, 140px);
-      height: var(--beam-h, 76%);
-      margin-left: calc(var(--beam-w, 140px) * -0.5);
-      margin-top: calc(var(--beam-h, 76%) * -1);
-      transform-origin: 50% 100%;
-      background:
-        radial-gradient(ellipse 64% 18% at 50% 98%, rgba(255, 255, 255, 0.98), rgba(254, 240, 138, 0.72) 48%, rgba(255, 255, 255, 0) 100%),
-        linear-gradient(0deg, rgba(255, 255, 255, 0.78) 0%, rgba(254, 249, 195, 0.36) 36%, rgba(255, 255, 255, 0) 92%);
-      clip-path: polygon(44% 100%, 56% 100%, 100% 0%, 0% 0%);
-      opacity: 0;
-      animation: kuroBottomFlashBeam 0.66s ease-out forwards;
-    }
-    @keyframes kuroBottomFlashBeam {
-      0%   { opacity: 0; transform: rotate(var(--rot, 0deg)) scaleY(0.18) scaleX(0.6); }
-      16%  { opacity: var(--peak-op, 0.94); transform: rotate(var(--rot, 0deg)) scaleY(1.06) scaleX(1.12); }
-      42%  { opacity: calc(var(--peak-op, 0.94) * 0.64); transform: rotate(var(--rot, 0deg)) scaleY(1.0) scaleX(1.0); }
-      100% { opacity: 0; transform: rotate(var(--rot, 0deg)) scaleY(1.12) scaleX(1.24); }
+      display: block;
     }
     .kuro-mg-intro-exit-btn {
       position: absolute;
@@ -4651,6 +4863,92 @@
     .kuro-mg-intro-skip.ready {
       opacity: 1;
       animation: kuroTapPulse 1.0s ease-in-out infinite alternate;
+    }
+    .kuro-mg-intro-mode-row {
+      display: none;
+      position: relative;
+      z-index: 4;
+      width: min(368px, calc(100% - 16px));
+      margin-bottom: 14px;
+      gap: 8px;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .kuro-mg-intro-mode-row.ready { display: flex; }
+    .kuro-mg-mode-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 10px 8px;
+      border-radius: 999px;
+      border: 2.5px solid #fff7d6;
+      font-size: clamp(0.82rem, 3.6vw, 0.98rem);
+      font-weight: 900;
+      line-height: 1.1;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.55);
+      transition: transform 0.1s ease;
+    }
+    .kuro-mg-mode-btn:active { transform: scale(0.94); }
+    .kuro-mg-mode-btn.normal {
+      background: linear-gradient(180deg, #ffe675 0%, #f59e0b 62%, #db2777 100%);
+      color: #3a1400;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .kuro-mg-mode-btn.easy {
+      background: linear-gradient(180deg, #67e8f9 0%, #0ea5e9 58%, #2563eb 100%);
+      border-color: #fde047;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(15, 23, 42, 0.72);
+    }
+    .kuro-mg-easy-badge {
+      display: none;
+      position: absolute;
+      top: calc(max(8px, env(safe-area-inset-top)) + 48px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      padding: 2px 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.92), rgba(37, 99, 235, 0.92));
+      border: 1.5px solid #fde047;
+      color: #fff6a1;
+      font-size: 0.68rem;
+      font-weight: 900;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.48);
+    }
+    .kuro-mg-easy-badge.show { display: block; }
+    .kuro-mg-res-cheer-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .kuro-mg-res-cheer {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(0.76);
+      padding: 5px 13px;
+      border-radius: 999px;
+      max-width: calc(100% - 16px);
+      box-sizing: border-box;
+      background: rgba(255, 250, 235, 0.97);
+      border: 2.5px solid #f43f5e;
+      color: #9f1239;
+      font-size: 0.86rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.56);
+      animation: kuroResCheerPop 0.88s ease-out forwards;
+    }
+    @keyframes kuroResCheerPop {
+      0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.68); }
+      18%  { opacity: 1; transform: translate(-50%, -58%) scale(1.04); }
+      72%  { opacity: 1; transform: translate(-50%, -76%) scale(1.0); }
+      100% { opacity: 0; transform: translate(-50%, -104%) scale(0.95); }
     }
     @keyframes kuroTapPulse {
       from { transform: scale(0.96); }
@@ -5874,7 +6172,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.29-r9.07</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.29-r9.08</div>
     </div>
   </div>
 
@@ -5944,13 +6242,19 @@
         </span>
         <span class="title-mg-label">くろみっちゃん</span>
       </button>
+      <button type="button" class="title-mg-icon-btn is-yochi" id="openYochiMiniGameBtn" aria-label="ミニゲーム：よちもりの、翼をさずけて！！捕まえろ！！">
+        <span class="title-mg-thumb-wrap">
+          <img src="./assets/minigame/yochimori/icon_face.webp" alt="よちもり" />
+        </span>
+        <span class="title-mg-label">よちもり</span>
+      </button>
     </div>
     <canvas class="title-snow-canvas" id="titleSnowCanvas" aria-hidden="true"></canvas>
     <div class="title-bottom-area">
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.07</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.08</div>
       </div>
     </div>
   </section>
@@ -6364,6 +6668,7 @@
         <img class="kuro-mg-char-img" id="kuroMgCharImg" src="./assets/minigame/kuromitsu/pose_idle_7.webp?v=3" alt="アイドルくろみっちゃん" />
       </div>
       <div class="kuro-mg-top-score" id="kuroMgScorePill">SCORE 0</div>
+      <div class="kuro-mg-easy-badge" id="kuroMgEasyBadge">🌟 超イージーモード</div>
       <div class="kuro-mg-foot-hud left"><span class="kuro-mg-foot-hearts" id="kuroMgLivesPill">❤️❤️❤️</span></div>
       <div class="kuro-mg-foot-hud right"><span class="kuro-mg-foot-combo" id="kuroMgComboPill">0 COMBO</span></div>
       <button type="button" class="kuro-mg-back-bottom-btn kuro-mg-stage-back" id="closeKuroMgBtn">✕ もどる</button>
@@ -6382,7 +6687,7 @@
         <img class="kuro-mg-full-bg" id="kuroMgIntroBg" src="./assets/minigame/kuromitsu/closeup_06.webp?v=3" alt="くろみっちゃんアップ" />
         <div class="kuro-mg-intro-scrim"></div>
         <button type="button" class="kuro-mg-intro-exit-btn" id="kuroMgIntroExitBtn">✕ スロットへ</button>
-        <div class="kuro-mg-intro-flashes" id="kuroMgIntroFlashes" aria-hidden="true"></div>
+        <canvas class="kuro-mg-flash-canvas" id="kuroMgIntroFlashes" aria-hidden="true"></canvas>
         <div class="kuro-mg-intro-stack">
           <div class="kuro-mg-beat b1" id="kuroMgBeat1">くろみっちゃんのー！</div>
           <div class="kuro-mg-beat b2" id="kuroMgBeat2">かわいい！！</div>
@@ -6390,12 +6695,16 @@
           <div class="kuro-mg-beat b4" id="kuroMgBeat4">かわいいかよ！！！！</div>
         </div>
         <div class="kuro-mg-intro-skip" id="kuroMgIntroSkip">⋯⋯</div>
+        <div class="kuro-mg-intro-mode-row" id="kuroMgIntroModeRow">
+          <button type="button" class="kuro-mg-mode-btn normal" id="kuroMgModeNormalBtn">▶ スタート！</button>
+          <button type="button" class="kuro-mg-mode-btn easy" id="kuroMgModeEasyBtn">🌟 超イージーモード！！</button>
+        </div>
       </div>
       <div class="kuro-mg-overlay" id="kuroMgStartOverlay">
         <div class="kuro-mg-howto-panel">
           <button type="button" class="kuro-mg-intro-exit-btn" id="kuroMgHowtoExitBtn">✕ スロットへ</button>
           <div class="kuro-mg-howto-top-group">
-            <p class="kuro-mg-howto-text">📸一眼レフカメラをタップ！！<br>📱はスライド！！</p>
+            <p class="kuro-mg-howto-text" id="kuroMgHowtoText">📸一眼レフカメラをタップ！！<br>📱はスライド！！</p>
             <img class="kuro-mg-howto-shot" src="./assets/minigame/kuromitsu/howto_screen.webp?v=3" alt="あそびかた画面" />
           </div>
           <div class="kuro-mg-howto-bottom-group">
@@ -6407,7 +6716,8 @@
       <div class="kuro-mg-res-overlay" id="kuroMgResultOverlay">
         <img class="kuro-mg-full-bg" id="kuroMgResBg" src="./assets/minigame/kuromitsu/closeup_07.webp?v=3" alt="くろみっちゃんリザルト" />
         <div class="kuro-mg-res-scrim"></div>
-        <div class="kuro-mg-res-flashes" id="kuroMgResFlashes" aria-hidden="true"></div>
+        <canvas class="kuro-mg-flash-canvas" id="kuroMgResFlashes" aria-hidden="true"></canvas>
+        <div class="kuro-mg-res-cheer-layer" id="kuroMgResCheerLayer" aria-hidden="true"></div>
         <div class="kuro-mg-res-flash" id="kuroMgResFlash" aria-hidden="true"></div>
         <div class="kuro-mg-res-top">
           <div class="kuro-mg-res-highscore">
@@ -6428,6 +6738,78 @@
             <div class="kuro-mg-res-btn-row">
               <button type="button" class="kuro-mg-btn" id="kuroMgRetryBtn">🔁 もう一回！</button>
               <button type="button" class="kuro-mg-btn sub" id="kuroMgBackTitleBtn">🏠 タイトルへ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ミニゲーム2: よちもりの、翼をさずけて！！捕まえろ！！ -->
+  <div class="yochi-mg-modal" id="yochiMiniGameModal" role="dialog" aria-modal="true" aria-label="よちもりの、翼をさずけて！！捕まえろ！！">
+    <div class="yochi-mg-stage" id="yochiMgStage">
+      <canvas class="yochi-mg-game-canvas" id="yochiMgGameCanvas"></canvas>
+      <div class="kuro-mg-top-score" id="yochiMgScorePill">SCORE 0</div>
+      <div class="kuro-mg-foot-hud left"><span class="kuro-mg-foot-hearts" id="yochiMgLivesPill">❤️❤️❤️</span></div>
+      <div class="kuro-mg-foot-hud right"><span class="kuro-mg-foot-combo" id="yochiMgComboPill">0 COMBO</span></div>
+      <button type="button" class="kuro-mg-back-bottom-btn kuro-mg-stage-back" id="closeYochiMgBtn">✕ もどる</button>
+      <div class="kuro-mg-countdown" id="yochiMgCountdown"><div class="kuro-mg-countdown-txt" id="yochiMgCountdownTxt">よーい</div></div>
+
+      <!-- 1. 4拍カットインタイトル画面 -->
+      <div class="yochi-mg-intro-overlay" id="yochiMgIntroOverlay">
+        <img class="kuro-mg-full-bg" id="yochiMgIntroBg" src="./assets/hall/yochimori_normal_6.webp" alt="よちもり" />
+        <div class="yochi-mg-intro-scrim"></div>
+        <canvas class="yochi-mg-fx-canvas" id="yochiMgTitleFxCanvas" aria-hidden="true"></canvas>
+        <button type="button" class="kuro-mg-intro-exit-btn" id="yochiMgIntroExitBtn">✕ スロットへ</button>
+        <div class="yochi-mg-intro-stack" id="yochiMgIntroStack">
+          <div class="yochi-mg-beat b1" id="yochiMgBeat1">よちもりのー！</div>
+          <div class="yochi-mg-beat b2" id="yochiMgBeat2">飲んだらー！！</div>
+          <div class="yochi-mg-beat b3" id="yochiMgBeat3">翼をさずけてー！！！</div>
+          <div class="yochi-mg-beat b4" id="yochiMgBeat4">捕まえろ！！！！</div>
+        </div>
+        <div class="yochi-mg-intro-skip" id="yochiMgIntroSkip">⋯⋯</div>
+      </div>
+
+      <!-- 2. 操作説明画面（くろみっちゃん基準） -->
+      <div class="kuro-mg-overlay" id="yochiMgStartOverlay">
+        <div class="kuro-mg-howto-panel yochi-mg-howto-panel">
+          <button type="button" class="kuro-mg-intro-exit-btn" id="yochiMgHowtoExitBtn">✕ スロットへ</button>
+          <div class="kuro-mg-howto-top-group">
+            <p class="kuro-mg-howto-text" style="font-size:clamp(0.98rem,4.4vw,1.24rem);">🪽翼のよちもりをタップで捕獲！！<br>🐦カラス・ハト・ニワトリはNG！！</p>
+            <img class="kuro-mg-howto-shot" src="./assets/minigame/yochimori/howto_screen.webp?v=2" alt="よちもりあそびかた画面" />
+          </div>
+          <div class="kuro-mg-howto-bottom-group">
+            <div class="kuro-mg-howto-tagline">下ギリギリで捕獲すると2倍・3倍🌟</div>
+            <button type="button" class="kuro-mg-btn" id="yochiMgStartBtn">▶ スタート！</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. リザルト画面（くろみっちゃん基準＋カオス捕獲増援！） -->
+      <div class="yochi-mg-res-overlay" id="yochiMgResultOverlay">
+        <img class="kuro-mg-full-bg" id="yochiMgResBg" src="./assets/hall/yochimori_normal_3.webp" alt="よちもりリザルト" />
+        <div class="yochi-mg-res-scrim"></div>
+        <canvas class="yochi-mg-fx-canvas interactive" id="yochiMgResFxCanvas"></canvas>
+        <div class="yochi-mg-res-top">
+          <div class="kuro-mg-res-highscore">
+            <div class="kuro-mg-res-hs-lbl" id="yochiMgResBestLbl">✨ HIGH SCORE ✨</div>
+            <div class="kuro-mg-res-hs-val" id="yochiMgResBestNote">0</div>
+          </div>
+          <div class="yochi-mg-res-count-pill">ただいまのよちもり<strong id="yochiMgLiveCount">6</strong>匹</div>
+        </div>
+        <div class="yochi-mg-res-bottom">
+          <div class="yochi-mg-res-speech" id="yochiMgResSpeech">捕獲終了！！</div>
+          <div class="kuro-mg-res-rank-banner" id="yochiMgResRank">見習いキャッチャー</div>
+          <div class="kuro-mg-res-card yochi-mg-res-card">
+            <div class="kuro-mg-result-grid">
+              <div class="kuro-mg-res-cell">SCORE<strong id="yochiMgResScore">0</strong></div>
+              <div class="kuro-mg-res-cell">MAX COMBO<strong id="yochiMgResCombo">0</strong></div>
+              <div class="kuro-mg-res-cell">つかまえた、よちもり🌟<strong id="yochiMgResCaught">0匹</strong></div>
+              <div class="kuro-mg-res-cell">獲得メダル<strong id="yochiMgResMedal">+0枚</strong></div>
+            </div>
+            <div class="kuro-mg-res-btn-row">
+              <button type="button" class="kuro-mg-btn" id="yochiMgRetryBtn">🔁 もう一回！</button>
+              <button type="button" class="kuro-mg-btn sub" id="yochiMgBackTitleBtn">🏠 タイトルへ</button>
             </div>
           </div>
         </div>
@@ -6577,7 +6959,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.29-r9.07";
+const APP_VERSION = "v2026.12.29-r9.08";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -10451,7 +10833,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
       const titleEl = document.getElementById("titleScreen");
       if (titleEl && !titleEl.classList.contains("hidden")) return false;
       if (document.getElementById("viewportFit")?.classList.contains("cinema-full")) return false;
-      if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open")) return false;
+      if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open")) return false;
       return (state.mode !== "BIG" && (state.czRemain || 0) > 0)
         || (state.mode === "BIG" && (state.bigAddBoostActive || normalizeBoostStock(state.bigAddBoostPending) > 0));
     }
@@ -14365,7 +14747,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.07"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.08"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -16311,7 +16693,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
       const isBlockedByOverlay = () => {
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open");
       };
       const stopLaserSounds = () => {
         stopBossBeamNodes();
@@ -19555,7 +19937,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
               const reW = dw;
               const reH = dw * (roboEyeIm.naturalHeight / roboEyeIm.naturalWidth);
               ctx2d.drawImage(roboEyeIm, dx, (dy + dh * 0.5) - reH * 0.5, reW, reH);
-              const vEl = cEl - 2950;
+              const vEl = Math.max(0, cEl - 3650);
               const vGlow = Math.sin(Math.min(1, vEl / 580) * Math.PI);
               const vx = 0, vy = dy + dh * 0.45;
               const streakW = dw * (0.48 + vGlow * 0.85);
@@ -19568,48 +19950,70 @@ const APP_VERSION = "v2026.12.29-r9.07";
             } else if (openIm && openIm.complete && openIm.naturalWidth > 0) {
               const sw = openIm.naturalWidth, sh = openIm.naturalHeight;
               const srcX = 0.25 * sw, srcY = 0.14 * sh, srcW = 0.50 * sw, srcH = 0.42 * sh;
-              ctx2d.drawImage(openIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
-              if (cEl >= 1050 && cEl < 2950) {
-                // 閉まる直前にゆっくり減速＋蒸気プシューッ！
-                const ht = Math.min(1, (cEl - 1050) / 1900);
-                const easedH = ht < 0.72 ? (ht / 0.72) * 0.84 : (0.84 + 0.16 * (1 - Math.pow(1 - (ht - 0.72) / 0.28, 3)));
-                const shiftY = -(1 - easedH) * (0.38 * dh);
-                const hHd = bossRigImgs && bossRigImgs.hatchHd && bossRigImgs.hatchHd.complete && bossRigImgs.hatchHd.naturalWidth > 0 ? bossRigImgs.hatchHd : null;
-                const bMh = bossRigImgs && bossRigImgs.bayMaskHd && bossRigImgs.bayMaskHd.complete && bossRigImgs.bayMaskHd.naturalWidth > 0 ? bossRigImgs.bayMaskHd : null;
-                if (hHd && bMh) {
-                  const scW = Math.max(1, Math.ceil(dw)), scH = Math.max(1, Math.ceil(dh));
-                  if (cockpitScratchCanvas.width !== scW || cockpitScratchCanvas.height !== scH) {
-                    cockpitScratchCanvas.width = scW; cockpitScratchCanvas.height = scH;
-                  }
-                  cockpitScratchCtx.clearRect(0, 0, scW, scH);
-                  cockpitScratchCtx.globalCompositeOperation = "source-over";
-                  cockpitScratchCtx.drawImage(hHd, srcX, srcY, srcW, srcH, 0, shiftY, scW, scH);
-                  cockpitScratchCtx.globalCompositeOperation = "destination-in";
-                  cockpitScratchCtx.drawImage(bMh, srcX, srcY, srcW, srcH, 0, 0, scW, scH);
-                  cockpitScratchCtx.globalCompositeOperation = "source-over";
-                  ctx2d.drawImage(cockpitScratchCanvas, dx, dy, dw, dh);
-                } else if (closedIm) {
-                  ctx2d.save(); ctx2d.globalAlpha = easedH;
+              const hHd = bossRigImgs && bossRigImgs.hatchHd && bossRigImgs.hatchHd.complete && bossRigImgs.hatchHd.naturalWidth > 0 ? bossRigImgs.hatchHd : null;
+              const bMh = bossRigImgs && bossRigImgs.bayMaskHd && bossRigImgs.bayMaskHd.complete && bossRigImgs.bayMaskHd.naturalWidth > 0 ? bossRigImgs.bayMaskHd : null;
+              if (cEl >= 2950) {
+                // ハッチ閉鎖完了後〜ロボアイ表示まで（2950..3650ms）：閉じたハッチをしっかり描画！
+                if (closedIm && closedIm.complete && closedIm.naturalWidth > 0) {
                   ctx2d.drawImage(closedIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
-                  ctx2d.restore();
-                }
-                // 閉鎖直前の微弱予兆蒸気
-                if (ht >= 0.60) {
-                  const steamP = (ht - 0.60) / 0.40;
-                  ctx2d.save();
-                  for (let st = 0; st < 10; st++) {
-                    const side = st % 2 === 0 ? -1 : 1;
-                    const prog = (steamP * 1.3 + (st % 5) * 0.16) % 1;
-                    const sxSt = side * (dw * 0.22 + prog * dw * 0.28);
-                    const sySt = dy + dh * 0.56 - prog * 16 + Math.sin(st * 2.1) * 12;
-                    const sr = 14 + prog * 28;
-                    const eg = ctx2d.createRadialGradient(sxSt, sySt, 1, sxSt, sySt, sr);
-                    eg.addColorStop(0, `rgba(248, 250, 252, ${((1 - prog) * 0.60).toFixed(2)})`);
-                    eg.addColorStop(1, "rgba(226, 232, 240, 0)");
-                    ctx2d.fillStyle = eg;
-                    ctx2d.beginPath(); ctx2d.arc(sxSt, sySt, sr, 0, Math.PI * 2); ctx2d.fill();
+                } else {
+                  ctx2d.drawImage(openIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+                  if (hHd && bMh) {
+                    const scW = Math.max(1, Math.ceil(dw)), scH = Math.max(1, Math.ceil(dh));
+                    if (cockpitScratchCanvas.width !== scW || cockpitScratchCanvas.height !== scH) {
+                      cockpitScratchCanvas.width = scW; cockpitScratchCanvas.height = scH;
+                    }
+                    cockpitScratchCtx.clearRect(0, 0, scW, scH);
+                    cockpitScratchCtx.globalCompositeOperation = "source-over";
+                    cockpitScratchCtx.drawImage(hHd, srcX, srcY, srcW, srcH, 0, 0, scW, scH);
+                    cockpitScratchCtx.globalCompositeOperation = "destination-in";
+                    cockpitScratchCtx.drawImage(bMh, srcX, srcY, srcW, srcH, 0, 0, scW, scH);
+                    cockpitScratchCtx.globalCompositeOperation = "source-over";
+                    ctx2d.drawImage(cockpitScratchCanvas, dx, dy, dw, dh);
                   }
-                  ctx2d.restore();
+                }
+              } else {
+                ctx2d.drawImage(openIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+                if (cEl >= 1050) {
+                  // 閉まる直前にゆっくり減速＋蒸気プシューッ！
+                  const ht = Math.min(1, (cEl - 1050) / 1900);
+                  const easedH = ht < 0.72 ? (ht / 0.72) * 0.84 : (0.84 + 0.16 * (1 - Math.pow(1 - (ht - 0.72) / 0.28, 3)));
+                  const shiftY = -(1 - easedH) * (0.38 * dh);
+                  if (hHd && bMh) {
+                    const scW = Math.max(1, Math.ceil(dw)), scH = Math.max(1, Math.ceil(dh));
+                    if (cockpitScratchCanvas.width !== scW || cockpitScratchCanvas.height !== scH) {
+                      cockpitScratchCanvas.width = scW; cockpitScratchCanvas.height = scH;
+                    }
+                    cockpitScratchCtx.clearRect(0, 0, scW, scH);
+                    cockpitScratchCtx.globalCompositeOperation = "source-over";
+                    cockpitScratchCtx.drawImage(hHd, srcX, srcY, srcW, srcH, 0, shiftY, scW, scH);
+                    cockpitScratchCtx.globalCompositeOperation = "destination-in";
+                    cockpitScratchCtx.drawImage(bMh, srcX, srcY, srcW, srcH, 0, 0, scW, scH);
+                    cockpitScratchCtx.globalCompositeOperation = "source-over";
+                    ctx2d.drawImage(cockpitScratchCanvas, dx, dy, dw, dh);
+                  } else if (closedIm) {
+                    ctx2d.save(); ctx2d.globalAlpha = easedH;
+                    ctx2d.drawImage(closedIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+                    ctx2d.restore();
+                  }
+                  // 閉鎖直前の微弱予兆蒸気
+                  if (ht >= 0.60) {
+                    const steamP = (ht - 0.60) / 0.40;
+                    ctx2d.save();
+                    for (let st = 0; st < 10; st++) {
+                      const side = st % 2 === 0 ? -1 : 1;
+                      const prog = (steamP * 1.3 + (st % 5) * 0.16) % 1;
+                      const sxSt = side * (dw * 0.22 + prog * dw * 0.28);
+                      const sySt = dy + dh * 0.56 - prog * 16 + Math.sin(st * 2.1) * 12;
+                      const sr = 14 + prog * 28;
+                      const eg = ctx2d.createRadialGradient(sxSt, sySt, 1, sxSt, sySt, sr);
+                      eg.addColorStop(0, `rgba(248, 250, 252, ${((1 - prog) * 0.60).toFixed(2)})`);
+                      eg.addColorStop(1, "rgba(226, 232, 240, 0)");
+                      ctx2d.fillStyle = eg;
+                      ctx2d.beginPath(); ctx2d.arc(sxSt, sySt, sr, 0, Math.PI * 2); ctx2d.fill();
+                    }
+                    ctx2d.restore();
+                  }
                 }
               }
             }
@@ -20414,7 +20818,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
         if (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || state.goldRedBlueActive || state.meoshiActive) return true;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open");
       };
       const loadYochiSprites = () => {
         const s1 = (state.images && state.images.runnerYochiFly1) || EMBEDDED_IMAGES.runnerYochiFly1 || "";
@@ -21109,7 +21513,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
         if (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || state.goldRedBlueActive || state.meoshiActive) return true;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open");
       };
       const stopChargeAudio = () => {
         try { if (chargeOsc) { chargeOsc.stop(); chargeOsc.disconnect(); } } catch (_) {}
@@ -22157,7 +22561,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
       };
       const triggerShakeCrumble = () => {
         if (isAnySecretDestructionActive() || titleSandActive) return;
-        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open")) return;
+        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open")) return;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) {
           triggerTitleSandCrumble();
@@ -24776,6 +25180,13 @@ const APP_VERSION = "v2026.12.29-r9.07";
       const introOv = document.getElementById("kuroMgIntroOverlay");
       const introBg = document.getElementById("kuroMgIntroBg");
       const introSkip = document.getElementById("kuroMgIntroSkip");
+      const introModeRow = document.getElementById("kuroMgIntroModeRow");
+      const modeNormalBtn = document.getElementById("kuroMgModeNormalBtn");
+      const modeEasyBtn = document.getElementById("kuroMgModeEasyBtn");
+      const howtoTextEl = document.getElementById("kuroMgHowtoText");
+      const easyBadge = document.getElementById("kuroMgEasyBadge");
+      const resCheerLayer = document.getElementById("kuroMgResCheerLayer");
+      const introStack = introOv ? introOv.querySelector(".kuro-mg-intro-stack") : null;
       const introFlashes = document.getElementById("kuroMgIntroFlashes");
       const introExitBtn = document.getElementById("kuroMgIntroExitBtn");
       const howtoExitBtn = document.getElementById("kuroMgHowtoExitBtn");
@@ -24898,6 +25309,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
       let introTimers = [], countdownTimers = [], resFlashTimers = [], lastFanCommentTs = 0;
       let introAmbientTimer = null, resAmbientTimer = null;
       let resFlashTapCount = 0;
+      let mgEasyMode = false;
       let mgScore = 0, mgCombo = 0, mgMaxCombo = 0, mgLives = 3, mgRound = 0;
       let activeItems = new Map(); // slotIdx -> { isPhone, cleared }
       let roundStartTs = 0, roundDurMs = 2300, awaitingInput = false, introReady = false;
@@ -25088,47 +25500,154 @@ const APP_VERSION = "v2026.12.29-r9.07";
         mgCheerTimer = setTimeout(() => cheerEl.classList.remove("show"), 680);
       };
       const STROBE_DIRS = ["bottom", "diag-bl", "diag-br", "side-l", "side-r"];
-      const spawnStrobeBeam = (container, dir = "bottom", opts = {}) => {
-        if (!container) return;
-        const beam = document.createElement("div");
-        beam.className = "kuro-mg-bottom-flash";
-        const wPx = opts.wPx || (116 + Math.floor(Math.random() * 68));
-        const peakOp = opts.peakOp !== undefined ? opts.peakOp : 0.94;
-        let leftPct = 50, topPct = 103, rotDeg = 0, hPct = 82;
-        if (dir === "bottom") {
-          leftPct = 14 + Math.random() * 72;
-          topPct = 103;
-          rotDeg = -10 + Math.random() * 20;
-          hPct = 82;
-        } else if (dir === "diag-bl") {
-          leftPct = -2 + Math.random() * 16;
-          topPct = 94 + Math.random() * 9;
-          rotDeg = 26 + Math.random() * 22;
-          hPct = 92;
-        } else if (dir === "diag-br") {
-          leftPct = 86 + Math.random() * 16;
-          topPct = 94 + Math.random() * 9;
-          rotDeg = -48 + Math.random() * 22;
-          hPct = 92;
-        } else if (dir === "side-l") {
-          leftPct = -3;
-          topPct = 34 + Math.random() * 46;
-          rotDeg = 66 + Math.random() * 30;
-          hPct = 88;
-        } else if (dir === "side-r") {
-          leftPct = 103;
-          topPct = 34 + Math.random() * 46;
-          rotDeg = -96 + Math.random() * 30;
-          hPct = 88;
+      const strobeStates = new Map();
+      const getStrobeState = (canvas) => {
+        let st = strobeStates.get(canvas);
+        if (!st) {
+          st = { beams: [], raf: null };
+          strobeStates.set(canvas, st);
         }
-        beam.style.left = `${leftPct.toFixed(1)}%`;
-        beam.style.top = `${topPct.toFixed(1)}%`;
-        beam.style.setProperty("--beam-w", `${wPx}px`);
-        beam.style.setProperty("--beam-h", `${hPct}%`);
-        beam.style.setProperty("--rot", `${rotDeg.toFixed(1)}deg`);
-        beam.style.setProperty("--peak-op", String(peakOp));
-        container.appendChild(beam);
-        setTimeout(() => beam.remove(), 700);
+        return st;
+      };
+      const clearStrobeCanvas = (canvas) => {
+        if (!canvas || typeof canvas.getContext !== "function") return;
+        const st = strobeStates.get(canvas);
+        if (st) {
+          if (st.raf !== null) { cancelAnimationFrame(st.raf); st.raf = null; }
+          st.beams.length = 0;
+        }
+        const ctx = canvas.getContext("2d");
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      };
+      const renderStrobeCanvas = (canvas, now) => {
+        if (!canvas || typeof canvas.getContext !== "function") return;
+        const st = strobeStates.get(canvas);
+        if (!st) return;
+        const cw = canvas.clientWidth || window.innerWidth || 390;
+        const ch = canvas.clientHeight || window.innerHeight || 844;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const bw = Math.max(1, Math.round(cw * dpr));
+        const bh = Math.max(1, Math.round(ch * dpr));
+        if (canvas.width !== bw || canvas.height !== bh) {
+          canvas.width = bw;
+          canvas.height = bh;
+        }
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cw, ch);
+        const durMs = 660;
+        for (let i = st.beams.length - 1; i >= 0; i--) {
+          const b = st.beams[i];
+          const p = (now - b.bornTs) / durMs;
+          if (p >= 1) {
+            st.beams.splice(i, 1);
+            continue;
+          }
+          if (p < 0) continue;
+          let op = 0, sY = 0.18, sX = 0.6;
+          if (p < 0.16) {
+            const t = p / 0.16;
+            op = b.peakOp * t;
+            sY = 0.18 + (1.06 - 0.18) * t;
+            sX = 0.6 + (1.12 - 0.6) * t;
+          } else if (p < 0.42) {
+            const t = (p - 0.16) / (0.42 - 0.16);
+            op = b.peakOp * (1 - 0.36 * t);
+            sY = 1.06 - 0.06 * t;
+            sX = 1.12 - 0.12 * t;
+          } else {
+            const t = (p - 0.42) / (1 - 0.42);
+            op = b.peakOp * 0.64 * (1 - t);
+            sY = 1.0 + 0.12 * t;
+            sX = 1.0 + 0.24 * t;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, op);
+          ctx.translate(b.ox, b.oy);
+          ctx.rotate(b.rotRad);
+          ctx.scale(sX, sY);
+          const halfBase = b.beamW * 0.06;
+          const halfTop = b.beamW * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(-halfBase, 0);
+          ctx.lineTo(halfBase, 0);
+          ctx.lineTo(halfTop, -b.beamH);
+          ctx.lineTo(-halfTop, -b.beamH);
+          ctx.closePath();
+          ctx.clip();
+          const lg = ctx.createLinearGradient(0, 0, 0, -b.beamH);
+          lg.addColorStop(0.0, "rgba(255, 255, 255, 0.78)");
+          lg.addColorStop(0.36, "rgba(254, 249, 195, 0.36)");
+          lg.addColorStop(0.92, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = lg;
+          ctx.fillRect(-halfTop, -b.beamH, b.beamW, b.beamH);
+          const bulbRx = b.beamW * 0.32;
+          const bulbRy = b.beamH * 0.18;
+          ctx.save();
+          ctx.translate(0, -b.beamH * 0.02);
+          ctx.scale(1, bulbRy / Math.max(1, bulbRx));
+          const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, bulbRx);
+          rg.addColorStop(0.0, "rgba(255, 255, 255, 0.98)");
+          rg.addColorStop(0.48, "rgba(254, 240, 138, 0.72)");
+          rg.addColorStop(1.0, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(0, 0, bulbRx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          ctx.restore();
+        }
+        if (st.beams.length > 0) {
+          st.raf = requestAnimationFrame((ts) => renderStrobeCanvas(canvas, ts));
+        } else {
+          st.raf = null;
+          ctx.clearRect(0, 0, cw, ch);
+        }
+      };
+      const spawnStrobeBeam = (canvas, dir = "bottom", opts = {}) => {
+        if (!canvas || typeof canvas.getContext !== "function") return;
+        const cw = canvas.clientWidth || window.innerWidth || 390;
+        const ch = canvas.clientHeight || window.innerHeight || 844;
+        const beamW = opts.wPx || (116 + Math.floor(Math.random() * 68));
+        const peakOp = opts.peakOp !== undefined ? opts.peakOp : 0.94;
+        let ox = cw * 0.5, oy = ch + 14, rotDeg = 0, beamH = ch * 0.84;
+        if (dir === "bottom") {
+          ox = cw * (0.14 + Math.random() * 0.72);
+          oy = ch + 14;
+          rotDeg = -10 + Math.random() * 20;
+          beamH = ch * 0.84;
+        } else if (dir === "diag-bl") {
+          ox = cw * (-0.02 + Math.random() * 0.14);
+          oy = ch * (0.94 + Math.random() * 0.08);
+          rotDeg = 28 + Math.random() * 20;
+          beamH = Math.hypot(cw, ch) * 0.82;
+        } else if (dir === "diag-br") {
+          ox = cw * (0.88 + Math.random() * 0.14);
+          oy = ch * (0.94 + Math.random() * 0.08);
+          rotDeg = -48 + Math.random() * 20;
+          beamH = Math.hypot(cw, ch) * 0.82;
+        } else if (dir === "side-l") {
+          ox = -12;
+          oy = ch * (0.28 + Math.random() * 0.44);
+          rotDeg = 68 + Math.random() * 28;
+          beamH = cw * 1.18;
+        } else if (dir === "side-r") {
+          ox = cw + 12;
+          oy = ch * (0.28 + Math.random() * 0.44);
+          rotDeg = -96 + Math.random() * 28;
+          beamH = cw * 1.18;
+        }
+        const st = getStrobeState(canvas);
+        st.beams.push({
+          ox, oy,
+          rotRad: (rotDeg * Math.PI) / 180,
+          beamW, beamH, peakOp,
+          bornTs: performance.now()
+        });
+        if (st.raf === null) {
+          st.raf = requestAnimationFrame((ts) => renderStrobeCanvas(canvas, ts));
+        }
       };
       const pickDistinctDirs = (count) => {
         const pool = STROBE_DIRS.slice();
@@ -25142,20 +25661,39 @@ const APP_VERSION = "v2026.12.29-r9.07";
         resFlashTimers.forEach((id) => clearTimeout(id));
         resFlashTimers = [];
         if (resAmbientTimer) { clearTimeout(resAmbientTimer); resAmbientTimer = null; }
-        if (resFlashes) resFlashes.innerHTML = "";
+        clearStrobeCanvas(resFlashes);
+        if (resCheerLayer) resCheerLayer.innerHTML = "";
       };
-      const triggerResFlash = (withShutter = true, withWhiteBlink = false, coneCount = 2) => {
+      const triggerResFlash = (withShutter = true, coneCount = 2) => {
         if (withShutter) playShutterSfx();
         const dirs = pickDistinctDirs(coneCount);
         dirs.forEach((d, idx) => {
           resFlashTimers.push(setTimeout(() => {
-            spawnStrobeBeam(resFlashes, d, { peakOp: 0.82 });
+            spawnStrobeBeam(resFlashes, d, { peakOp: 0.84 });
           }, idx * 90));
         });
-        if (withWhiteBlink && resFlashEl) {
-          resFlashEl.classList.add("show");
-          requestAnimationFrame(() => requestAnimationFrame(() => resFlashEl.classList.remove("show")));
-        }
+        // 全画面が白く光る点滅は廃止し、コーン型ストロボ光線だけを出す！
+      };
+      const spawnResTapCheer = (clientX, clientY) => {
+        if (!resCheerLayer || !resOv) return;
+        const rRect = resOv.getBoundingClientRect();
+        if (rRect.width <= 0 || rRect.height <= 0) return;
+        const pill = document.createElement("div");
+        pill.className = "kuro-mg-res-cheer";
+        pill.textContent = GOOD_CHEERS[Math.floor(Math.random() * GOOD_CHEERS.length)];
+        pill.style.left = "50%";
+        pill.style.top = "50%";
+        resCheerLayer.appendChild(pill);
+        const halfW = Math.ceil((pill.offsetWidth || 150) * 0.5) + 10;
+        const minX = Math.min(rRect.width * 0.5, halfW);
+        const maxX = Math.max(rRect.width * 0.5, rRect.width - halfW);
+        const rawX = clientX - rRect.left;
+        const rawY = clientY - rRect.top - 26;
+        const cx = Math.max(minX, Math.min(maxX, rawX));
+        const cy = Math.max(58, Math.min(rRect.height - 64, rawY));
+        pill.style.left = `${cx.toFixed(0)}px`;
+        pill.style.top = `${cy.toFixed(0)}px`;
+        setTimeout(() => pill.remove(), 920);
       };
       const scheduleResAmbientFlash = () => {
         if (resAmbientTimer) clearTimeout(resAmbientTimer);
@@ -25181,7 +25719,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
       };
       const spawnIntroBottomFlashes = () => {
         if (!introFlashes) return;
-        introFlashes.innerHTML = "";
+        clearStrobeCanvas(introFlashes);
         const seq = ["bottom", "diag-bl", "diag-br", "side-l", "side-r", "bottom", "diag-br", "side-l", "diag-bl", "side-r"];
         seq.forEach((dir, i) => {
           introTimers.push(setTimeout(() => {
@@ -25231,7 +25769,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
         introTimers.forEach((id) => clearTimeout(id));
         introTimers = [];
         if (introAmbientTimer) { clearTimeout(introAmbientTimer); introAmbientTimer = null; }
-        if (introFlashes) introFlashes.innerHTML = "";
+        clearStrobeCanvas(introFlashes);
       };
       const clearCountdownTimers = () => {
         countdownTimers.forEach((id) => clearTimeout(id));
@@ -25256,7 +25794,14 @@ const APP_VERSION = "v2026.12.29-r9.07";
         clearIntroTimers();
         clearResFlashTimers();
         introReady = false;
-        introOv?.classList.remove("show", "is-impact-shake");
+        introStack?.classList.remove("is-impact-shake");
+        introModeRow?.classList.remove("ready");
+        if (howtoTextEl) {
+          howtoTextEl.innerHTML = mgEasyMode
+            ? "🌟 超イージーモード！！<br>📸一眼レフカメラをタップするだけ！！"
+            : "📸一眼レフカメラをタップ！！<br>📱はスライド！！";
+        }
+        introOv?.classList.remove("show");
         resOv?.classList.remove("show");
         startOv?.classList.add("show");
       };
@@ -25270,11 +25815,12 @@ const APP_VERSION = "v2026.12.29-r9.07";
         introReady = false;
         startOv?.classList.remove("show");
         resOv?.classList.remove("show");
-        if (introFlashes) introFlashes.innerHTML = "";
+        clearStrobeCanvas(introFlashes);
         if (introBg) introBg.src = pickRandomCloseup();
         beats.forEach((el) => { if (el) { el.classList.remove("in"); el.style.fontSize = ""; } });
-        if (introSkip) { introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
-        introOv?.classList.remove("is-impact-shake");
+        if (introSkip) { introSkip.style.display = ""; introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
+        introModeRow?.classList.remove("ready");
+        introStack?.classList.remove("is-impact-shake");
         introOv?.classList.add("show");
         // 1つずつ読めるゆっくり4段階カットイン！4個目でババン！！＋揺れ＋下からフラッシュ！
         const times = [350, 1450, 2600, 3850];
@@ -25291,17 +25837,15 @@ const APP_VERSION = "v2026.12.29-r9.07";
                 vibrate(25);
               } else {
                 playIntroBanSfx(true);
-                introOv?.classList.remove("is-impact-shake");
-                void introOv?.offsetWidth;
-                introOv?.classList.add("is-impact-shake");
+                introStack?.classList.remove("is-impact-shake");
+                void introStack?.offsetWidth;
+                introStack?.classList.add("is-impact-shake");
                 spawnIntroBottomFlashes();
                 forceVibrate([80, 30, 120]);
                 introReady = true;
                 scheduleIntroAmbientFlash();
-                if (introSkip) {
-                  introSkip.textContent = "タップでスタート画面へ ▶";
-                  introSkip.classList.add("ready");
-                }
+                if (introSkip) introSkip.style.display = "none";
+                introModeRow?.classList.add("ready");
               }
             }, 220));
           }, ms));
@@ -25371,8 +25915,8 @@ const APP_VERSION = "v2026.12.29-r9.07";
         resFlashTapCount = 0;
         updateHud();
         resOv?.classList.add("show");
-        // リザルト表示時は1回だけ柔らかいストロボ演出＋たまに控えめなフラッシュ光線
-        resFlashTimers.push(setTimeout(() => triggerResFlash(true, false, 3), 180));
+        // リザルト表示時は1回だけストロボ光線演出（白点滅なし）＋たまに控えめなフラッシュ光線
+        resFlashTimers.push(setTimeout(() => triggerResFlash(true, 3), 180));
         scheduleResAmbientFlash();
       };
       const handleMiss = (reason, anchorEl = null) => {
@@ -25441,7 +25985,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
         }
         const chosen = slotPool.slice(0, waveCount);
         chosen.forEach((slotIdx, idx) => {
-          const isPhone = (mgRound > 1) && (Math.random() < (waveCount >= 2 ? 0.42 : 0.34));
+          const isPhone = !mgEasyMode && (mgRound > 1) && (Math.random() < (waveCount >= 2 ? 0.42 : 0.34));
           // 2個以上の時は最低1個カメラかスマホ両方混ざるよう軽く調整
           activeItems.set(slotIdx, { isPhone, cleared: false });
           const b = slotBtns.find((el) => Number(el.dataset.slot) === slotIdx);
@@ -25578,6 +26122,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
         introOv?.classList.remove("show");
         startOv?.classList.remove("show");
         resOv?.classList.remove("show");
+        if (easyBadge) easyBadge.classList.toggle("show", mgEasyMode);
         updateHud();
         prepareRound(false);
         if (cdWrap && cdTxt) {
@@ -25614,6 +26159,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
         stopTimers();
         hideAllSlots();
         activeItems.clear();
+        if (easyBadge) easyBadge.classList.remove("show");
         if (fanLayer) fanLayer.innerHTML = "";
         modal.classList.remove("open");
         document.body.classList.remove("kuro-mg-open");
@@ -25629,14 +26175,23 @@ const APP_VERSION = "v2026.12.29-r9.07";
         modal.classList.add("open");
         playIntroCutin();
       });
-      introOv?.addEventListener("click", (ev) => {
-        if (ev.target && ev.target.closest("#kuroMgIntroExitBtn")) return;
-        if (introReady) showHowtoOverlay();
+      modeNormalBtn?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!introReady) return;
+        mgEasyMode = false;
+        showHowtoOverlay();
+      });
+      modeEasyBtn?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!introReady) return;
+        mgEasyMode = true;
+        showHowtoOverlay();
       });
       resOv?.addEventListener("click", (ev) => {
         if (ev.target && ev.target.closest(".kuro-mg-res-btn-row")) return;
         resFlashTapCount++;
-        triggerResFlash(true, true, 2);
+        triggerResFlash(true, 2);
+        spawnResTapCheer(ev.clientX, ev.clientY);
         if (resFlashTapCount % 3 === 0 && resBg) {
           const curSrc = resBg.getAttribute("src") || "";
           const candidates = CLOSEUPS.filter((s) => s !== curSrc);
@@ -25651,6 +26206,1102 @@ const APP_VERSION = "v2026.12.29-r9.07";
       startBtn?.addEventListener("click", startGame);
       retryBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); startGame(); });
     }
+    // =========================================================
+    // ミニゲーム2: よちもりの、翼をさずけて！！捕まえろ！！
+    // =========================================================
+    function initYochimoriMiniGame() {
+      const openBtn = document.getElementById("openYochiMiniGameBtn");
+      const modal = document.getElementById("yochiMiniGameModal");
+      const stage = document.getElementById("yochiMgStage");
+      const canvas = document.getElementById("yochiMgGameCanvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      const titleFxCanvas = document.getElementById("yochiMgTitleFxCanvas");
+      const titleFxCtx = titleFxCanvas ? titleFxCanvas.getContext("2d") : null;
+      const resFxCanvas = document.getElementById("yochiMgResFxCanvas");
+      const resFxCtx = resFxCanvas ? resFxCanvas.getContext("2d") : null;
+      const closeBtn = document.getElementById("closeYochiMgBtn");
+      const startBtn = document.getElementById("yochiMgStartBtn");
+      const retryBtn = document.getElementById("yochiMgRetryBtn");
+      const backBtn = document.getElementById("yochiMgBackTitleBtn");
+      const introOv = document.getElementById("yochiMgIntroOverlay");
+      const introBg = document.getElementById("yochiMgIntroBg");
+      const introStack = document.getElementById("yochiMgIntroStack");
+      const introSkip = document.getElementById("yochiMgIntroSkip");
+      const introExitBtn = document.getElementById("yochiMgIntroExitBtn");
+      const howtoExitBtn = document.getElementById("yochiMgHowtoExitBtn");
+      const resExitBtn = document.getElementById("yochiMgResExitBtn");
+      const startOv = document.getElementById("yochiMgStartOverlay");
+      const resOv = document.getElementById("yochiMgResultOverlay");
+      const resBg = document.getElementById("yochiMgResBg");
+      const cdWrap = document.getElementById("yochiMgCountdown");
+      const cdTxt = document.getElementById("yochiMgCountdownTxt");
+      const scorePill = document.getElementById("yochiMgScorePill");
+      const comboPill = document.getElementById("yochiMgComboPill");
+      const livesPill = document.getElementById("yochiMgLivesPill");
+      const beats = [1, 2, 3, 4].map((n) => document.getElementById(`yochiMgBeat${n}`));
+      if (!openBtn || !modal || !stage || !canvas || !ctx || !titleFxCanvas || !titleFxCtx || !resFxCanvas || !resFxCtx) return;
+
+      const BEST_KEY = "yochimori_catch_best_v1";
+      const YOCHI_PORTRAITS = [
+        "./assets/hall/yochimori_normal_1.webp",
+        "./assets/hall/yochimori_normal_2.webp",
+        "./assets/hall/yochimori_normal_3.webp",
+        "./assets/hall/yochimori_normal_4.webp",
+        "./assets/hall/yochimori_normal_5.webp",
+        "./assets/hall/yochimori_normal_6.webp",
+        "./assets/hall/yochimori_normal_7.webp"
+      ];
+      const HOVER_QUOTES = [
+        "⋯⋯うぷ！", "目が回る〜", "ぐるぐるするぅ〜", "うお、どこだここ？", "もり〜〜"
+      ];
+      const RESULT_QUOTES = [
+        "⋯⋯めがまわる〜、⋯⋯うぷっ！！",
+        "ぐるぐるするぅ〜〜〜",
+        "うう、このあとお仕事行かなきゃもり⋯⋯",
+        "ぱるるん〜〜〜",
+        "ゆのみん〜〜〜",
+        "くろみっちゃん〜〜〜",
+        "きじとらーちゃん〜〜",
+        "⋯⋯もうちょい、飲めるぅぅぅ⋯⋯",
+        "⋯⋯(急に黙った)",
+        "⋯⋯まだ、やれるもり〜〜",
+        "だ〜い〜ご〜ろ〜う〜〜",
+        "⋯⋯夜勤明けの酒は、効くぅ⋯⋯⋯⋯",
+        "あはははは♡",
+        "好きじゃ〜〜"
+      ];
+      const YOCHI_RANKS = [
+        { min: 45000, title: "🌌 酔いどれシマエナガ創世神！" },
+        { min: 34000, title: "🛸 銀河最速ウィングハンター！" },
+        { min: 26000, title: "🌈 大空の絶対捕獲神！" },
+        { min: 20000, title: "💎 伝説のよちもりマスター！" },
+        { min: 15500, title: "🏆 殿堂入りバードキャッチャー！" },
+        { min: 12000, title: "💖 よちもり公認お持ち帰り勢！" },
+        { min: 9500,  title: "🔥 爆速網振りマスター！" },
+        { min: 8000,  title: "👑 神キャッチャー！" },
+        { min: 6200,  title: "⚡ トリプル狙いの鬼！" },
+        { min: 4500,  title: "🪶 翼ハンター！" },
+        { min: 3200,  title: "🌲 森のエースキャッチャー！" },
+        { min: 2000,  title: "🍀 森の守護者！" },
+        { min: 1200,  title: "🍺 夜勤明けサポート隊！" },
+        { min: 600,   title: "🐣 ひよっこ網使い！" },
+        { min: 0,     title: "🥚 見習いキャッチャー" }
+      ];
+
+      let bestScore = 0;
+      try { bestScore = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0); } catch (_) {}
+
+      let gameState = "CLOSED"; // CLOSED | TITLE | INSTRUCTION | COUNTDOWN | PLAYING | FINISHING | RESULT
+      let modalOpen = false;
+      let rafId = null;
+      let lastTs = 0;
+      let cw = 390, ch = 760;
+      let score = 0, combo = 0, maxCombo = 0, caughtCount = 0, lives = 3, lastHpTier = 0;
+      let elapsed = 0, spawnTimer = 0, skyOffset = 0;
+      let entities = [], particles = [], popups = [], clouds = [], bushShakes = [], pendingDoubleSpawns = [];
+      let titleYochimori = [], titleRespawnTimers = [], titleParticles = [];
+      let resultYochimori = [], resultParticles = [], resultPopups = [], resultCaughtCount = 0;
+      let cutinTimers = [], countdownTimers = [], finishTimer = null;
+      let introReady = false;
+      let lastTitleTapTs = 0;
+      let preloaded = false;
+
+      const flySprites = [];
+      let skyImg = null;
+      const preloadAssets = () => {
+        if (preloaded) return;
+        preloaded = true;
+        ["./assets/runnerYochiFly1.webp?v=3", "./assets/runnerYochiFly2.webp?v=3"].forEach((src) => {
+          const im = new Image(); im.src = src;
+          flySprites.push(im);
+        });
+        const si = new Image(); si.src = "./assets/stageNoonTop.jpg";
+        skyImg = si;
+        YOCHI_PORTRAITS.forEach((src) => { const im = new Image(); im.src = src; });
+      };
+      const pickPortrait = () => YOCHI_PORTRAITS[Math.floor(Math.random() * YOCHI_PORTRAITS.length)];
+      const isSpriteReady = (im) => !!(im && im.complete && im.naturalWidth > 0);
+
+      // Web Audio SFX (共有 getAudioCtx)
+      const playCutIn = (step) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const osc = ac.createOscillator(), gain = ac.createGain();
+          osc.type = "sawtooth";
+          const base = 180 + step * 75;
+          osc.frequency.setValueAtTime(base * 1.8, now);
+          osc.frequency.exponentialRampToValueAtTime(base * 0.6, now + 0.16);
+          gain.gain.setValueAtTime(step === 4 ? 0.18 : 0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (step === 4 ? 0.28 : 0.18));
+          osc.connect(gain); gain.connect(ac.destination);
+          osc.start(now); osc.stop(now + (step === 4 ? 0.30 : 0.19));
+        } catch (_) {}
+      };
+      const playWhistleBurst = (offsetSec, dur, vol = 0.20) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const t = ac.currentTime + offsetSec;
+          const o1 = ac.createOscillator(), o2 = ac.createOscillator(), trill = ac.createOscillator(), trillG = ac.createGain();
+          o1.type = "sine"; o2.type = "triangle"; trill.type = "sine";
+          o1.frequency.setValueAtTime(2620, t); o2.frequency.setValueAtTime(2740, t); trill.frequency.setValueAtTime(36, t);
+          trillG.gain.setValueAtTime(95, t);
+          trill.connect(trillG); trillG.connect(o1.frequency); trillG.connect(o2.frequency);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(vol, t + 0.018);
+          g.gain.setValueAtTime(vol * 0.9, Math.max(t + 0.02, t + dur - 0.04));
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o1.connect(g); o2.connect(g); g.connect(ac.destination);
+          o1.start(t); o2.start(t); trill.start(t);
+          o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02); trill.stop(t + dur + 0.02);
+        } catch (_) {}
+      };
+      const playBushRustle = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const len = Math.floor(ac.sampleRate * 0.12);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+          const src = ac.createBufferSource(); src.buffer = buf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 950;
+          const gain = ac.createGain();
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          src.connect(bp); bp.connect(gain); gain.connect(ac.destination);
+          src.start(now);
+        } catch (_) {}
+      };
+      const playCatchSound = (c) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const osc = ac.createOscillator(), gain = ac.createGain();
+          osc.type = "triangle";
+          const pitch = Math.min(980, 420 + c * 32);
+          osc.frequency.setValueAtTime(pitch * 0.75, now);
+          osc.frequency.exponentialRampToValueAtTime(pitch * 1.45, now + 0.09);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain); gain.connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.19);
+        } catch (_) {}
+      };
+      const playMissSound = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const osc = ac.createOscillator(), gain = ac.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain); gain.connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.26);
+        } catch (_) {}
+      };
+
+      const resizeCanvases = () => {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = Math.max(200, rect.width || window.innerWidth || 390);
+        ch = Math.max(300, rect.height || window.innerHeight || 844);
+        canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        titleFxCanvas.width = Math.round(cw * dpr); titleFxCanvas.height = Math.round(ch * dpr);
+        titleFxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        resFxCanvas.width = Math.round(cw * dpr); resFxCanvas.height = Math.round(ch * dpr);
+        resFxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      const initClouds = () => {
+        clouds = [];
+        for (let i = 0; i < 6; i++) {
+          clouds.push({
+            x: Math.random() * cw,
+            y: 35 + Math.random() * (ch * 0.48),
+            r: 28 + Math.random() * 34,
+            speed: 8 + Math.random() * 14,
+            alpha: 0.72 + Math.random() * 0.22
+          });
+        }
+      };
+      const updateHud = () => {
+        if (scorePill) scorePill.textContent = `SCORE ${score.toLocaleString()}`;
+        if (comboPill) comboPill.textContent = `${combo} COMBO`;
+        if (livesPill) {
+          livesPill.textContent = lives > 4
+            ? `❤️×${lives}`
+            : ("❤️".repeat(Math.max(0, lives)) + "🤍".repeat(Math.max(0, 3 - lives)));
+        }
+      };
+      const fitSingleLineBeat = (el) => {
+        if (!el || !introOv) return;
+        el.style.fontSize = "";
+        const maxW = Math.max(180, (introOv.clientWidth || window.innerWidth || 360) - 18);
+        let guard = 0;
+        while (el.scrollWidth > maxW && guard < 14) {
+          const cur = parseFloat(window.getComputedStyle(el).fontSize) || 22;
+          if (cur <= 12) break;
+          el.style.fontSize = `${(cur - 1.2).toFixed(1)}px`;
+          guard++;
+        }
+      };
+      const clearAllTimers = () => {
+        cutinTimers.forEach(clearTimeout); cutinTimers = [];
+        titleRespawnTimers.forEach(clearTimeout); titleRespawnTimers = [];
+        countdownTimers.forEach(clearTimeout); countdownTimers = [];
+        if (finishTimer) { clearTimeout(finishTimer); finishTimer = null; }
+        cdWrap?.classList.remove("show");
+      };
+      const triggerShakeUI = () => {
+        stage.classList.remove("shake-now");
+        void stage.offsetWidth;
+        stage.classList.add("shake-now");
+      };
+      const spawnPopup = (x, y, text, color) => {
+        popups.push({ x, y, text, color, life: 0.75, maxLife: 0.75 });
+      };
+      const createTitleYochiItem = (idx, fromEdge = false) => {
+        const isDrunk = Math.random() < 0.55;
+        let x = -12 + Math.random() * Math.max(100, cw + 24);
+        let y = -8 + Math.random() * Math.max(140, ch + 16);
+        if (fromEdge) {
+          const edge = Math.floor(Math.random() * 4);
+          if (edge === 0) { x = -48; y = 60 + Math.random() * Math.max(120, ch - 140); }
+          else if (edge === 1) { x = cw + 48; y = 60 + Math.random() * Math.max(120, ch - 140); }
+          else if (edge === 2) { x = 40 + Math.random() * Math.max(80, cw - 80); y = -48; }
+          else { x = 40 + Math.random() * Math.max(80, cw - 80); y = ch + 48; }
+        }
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 42 + Math.random() * 48;
+        return {
+          flightPattern: isDrunk ? "drunk" : "normal",
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          phase: Math.random() * Math.PI * 2,
+          fleeing: false,
+          returning: fromEdge,
+          spriteIdx: idx % 2
+        };
+      };
+      const initTitleYochimori = () => {
+        titleRespawnTimers.forEach(clearTimeout);
+        titleRespawnTimers = [];
+        titleYochimori = [];
+        titleParticles = [];
+        for (let i = 0; i < 6; i++) titleYochimori.push(createTitleYochiItem(i, false));
+      };
+      const spawnResultYochiFromEdge = (count = 1) => {
+        for (let i = 0; i < count; i++) {
+          const isDrunk = Math.random() < 0.55;
+          const edge = Math.floor(Math.random() * 4);
+          let x = -18 + Math.random() * Math.max(100, cw + 36);
+          let y = -18 + Math.random() * Math.max(140, ch + 36);
+          let angle = Math.random() * Math.PI * 2;
+          if (edge === 0) { x = -54; angle = (Math.random() - 0.5) * 1.3; }
+          else if (edge === 1) { x = cw + 54; angle = Math.PI + (Math.random() - 0.5) * 1.3; }
+          else if (edge === 2) { y = -54; angle = Math.PI * 0.5 + (Math.random() - 0.5) * 1.3; }
+          else { y = ch + 54; angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.3; }
+          const speed = 68 + Math.random() * 88;
+          resultYochimori.push({
+            flightPattern: isDrunk ? "drunk" : "normal",
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            phase: Math.random() * Math.PI * 2,
+            radius: 38,
+            caught: false, catchTime: 0,
+            willHover: Math.random() < 0.28, hoverUsed: false, isHovering: false,
+            hoverTimer: 0, hoverDuration: 0.75 + Math.random() * 0.65,
+            hoverQuote: HOVER_QUOTES[Math.floor(Math.random() * HOVER_QUOTES.length)],
+            spriteIdx: Math.floor(Math.random() * 2)
+          });
+        }
+      };
+      const initResultYochimori = () => {
+        resultYochimori = [];
+        resultParticles = [];
+        resultPopups = [];
+        resultCaughtCount = 0;
+        for (let i = 0; i < 6; i++) {
+          const isDrunk = i % 2 === 0;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 48 + Math.random() * 52;
+          resultYochimori.push({
+            flightPattern: isDrunk ? "drunk" : "normal",
+            x: -10 + Math.random() * Math.max(100, cw + 20),
+            y: -6 + Math.random() * Math.max(140, ch + 12),
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            phase: Math.random() * Math.PI * 2,
+            radius: 38,
+            caught: false, catchTime: 0,
+            willHover: Math.random() < 0.28, hoverUsed: false, isHovering: false,
+            hoverTimer: 0, hoverDuration: 0.75 + Math.random() * 0.65,
+            hoverQuote: HOVER_QUOTES[Math.floor(Math.random() * HOVER_QUOTES.length)],
+            spriteIdx: i % 2
+          });
+        }
+      };
+      const playIntroCutin = () => {
+        clearAllTimers();
+        gameState = "TITLE";
+        introReady = false;
+        introOv.classList.add("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        introStack?.classList.remove("is-impact-shake");
+        if (introBg) introBg.src = pickPortrait();
+        if (introSkip) { introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
+        beats.forEach((b) => { if (b) { b.classList.remove("in"); b.style.fontSize = ""; } });
+        resizeCanvases();
+        initTitleYochimori();
+        const times = [300, 1250, 2250, 3300];
+        times.forEach((ms, idx) => {
+          cutinTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "TITLE") return;
+            const b = beats[idx];
+            if (b) {
+              b.classList.add("in");
+              requestAnimationFrame(() => fitSingleLineBeat(b));
+            }
+            playCutIn(idx + 1);
+            if (idx === 3) {
+              introStack?.classList.remove("is-impact-shake");
+              void introStack?.offsetWidth;
+              introStack?.classList.add("is-impact-shake");
+              forceVibrate([80, 30, 120]);
+              const fleeTargets = titleYochimori.slice();
+              fleeTargets.forEach((y, i) => {
+                y.fleeing = true;
+                y.returning = false;
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 420 + Math.random() * 240;
+                y.vx = Math.cos(ang) * spd;
+                y.vy = Math.sin(ang) * spd;
+                for (let k = 0; k < 22; k++) {
+                  const pa = Math.random() * Math.PI * 2;
+                  const ps = 70 + Math.random() * 260;
+                  titleParticles.push({
+                    x: y.x, y: y.y,
+                    vx: Math.cos(pa) * ps, vy: Math.sin(pa) * ps - 40,
+                    size: 6 + Math.random() * 4.5,
+                    rot: Math.random() * Math.PI * 2,
+                    vrot: (Math.random() - 0.5) * 9,
+                    life: 1.0 + Math.random() * 0.55, maxLife: 1.55,
+                    color: k % 5 === 0 ? "#fff7d6" : "#ffffff"
+                  });
+                }
+                titleRespawnTimers.push(setTimeout(() => {
+                  if (!modalOpen || gameState !== "TITLE") return;
+                  titleYochimori.push(createTitleYochiItem(i, true));
+                }, 1300 + i * 520));
+              });
+              introReady = true;
+              if (introSkip) {
+                introSkip.textContent = "タップでスタート画面へ ▶";
+                introSkip.classList.add("ready");
+              }
+            }
+          }, ms));
+        });
+      };
+      const showHowto = () => {
+        clearAllTimers();
+        gameState = "INSTRUCTION";
+        introReady = false;
+        introStack?.classList.remove("is-impact-shake");
+        introOv.classList.remove("show");
+        resOv.classList.remove("show");
+        startOv.classList.add("show");
+      };
+      const triggerBushShake = (x) => {
+        bushShakes.push({ x, strength: 1.0, time: 0.45 });
+        playBushRustle();
+        const forestY = ch - ch * 0.14;
+        for (let i = 0; i < 8; i++) {
+          particles.push({
+            x: x + (Math.random() - 0.5) * 44,
+            y: forestY + (Math.random() - 0.5) * 18,
+            vx: (Math.random() - 0.5) * 130,
+            vy: -70 - Math.random() * 120,
+            size: 5 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 8,
+            life: 0.75 + Math.random() * 0.35, maxLife: 1.1,
+            color: i % 2 === 0 ? "#4ade80" : "#16a34a"
+          });
+        }
+      };
+      const spawnEntity = (forceYochimori = false) => {
+        const margin = 10;
+        const x = margin + Math.random() * Math.max(40, cw - margin * 2);
+        const forestTop = ch * 0.88;
+        const distChance = Math.min(0.38, 0.22 + elapsed * 0.002);
+        const isYochimori = forceYochimori ? true : (Math.random() > distChance);
+        let type = "yochimori";
+        if (!isYochimori) {
+          const pool = ["crow", "pigeon", "chicken"];
+          type = pool[Math.floor(Math.random() * pool.length)];
+        }
+        const scoreTier = Math.floor(score / 5000);
+        const speedBoost = 1 + Math.min(2.4, elapsed * 0.015 + score * 0.00008 + scoreTier * 0.14);
+        const baseVy = isYochimori ? 95 + Math.random() * 45 : 105 + Math.random() * 50;
+        const rp = Math.random();
+        const flightPattern = !isYochimori ? "straight" : (rp < 0.50 ? "drunk" : (rp < 0.80 ? "normal" : "straight"));
+        const patternAmp = flightPattern === "drunk" ? (36 + Math.random() * 30) : (flightPattern === "straight" ? 0 : (12 + Math.random() * 24));
+        const patternFreq = flightPattern === "drunk" ? (3.5 + Math.random() * 1.9) : (1.5 + Math.random() * 1.5);
+        const patternVyScale = flightPattern === "drunk" ? (0.86 + Math.random() * 0.24) : (flightPattern === "straight" ? 1.18 : 1.0);
+        entities.push({
+          type, flightPattern, x, y: forestTop + 26, startX: x,
+          vy: baseVy * speedBoost * patternVyScale,
+          swayAmp: patternAmp, swayFreq: patternFreq,
+          phase: Math.random() * Math.PI * 2,
+          radius: 40, caught: false, catchTime: 0, shakeDuration: 0.22,
+          willHover: isYochimori && Math.random() < 0.24,
+          hoverUsed: false, isHovering: false,
+          hoverTriggerY: ch * (0.28 + Math.random() * 0.40),
+          hoverTimer: 0, hoverDuration: 0.75 + Math.random() * 0.65,
+          hoverQuote: HOVER_QUOTES[Math.floor(Math.random() * HOVER_QUOTES.length)],
+          spriteIdx: Math.floor(Math.random() * 2)
+        });
+        triggerBushShake(x);
+      };
+      const checkHpReward = (ax, ay) => {
+        const curTier = Math.floor(score / 5000);
+        if (curTier > lastHpTier) {
+          const gained = curTier - lastHpTier;
+          lives += gained;
+          lastHpTier = curTier;
+          spawnPopup(ax, Math.max(46, ay - 58), `❤️ +${gained} UP!`, "#ff77b7");
+        }
+      };
+      const showResult = () => {
+        gameState = "RESULT";
+        const isNewBest = score > bestScore && score > 0;
+        if (score > bestScore) {
+          bestScore = score;
+          try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch (_) {}
+        }
+        const earned = score > 0 ? Math.min(50, Math.max(1, Math.floor(score / 160))) : 0;
+        if (earned > 0) {
+          syncCreditForTitleShop();
+          state.credit = Math.max(0, (state.credit || 0) + earned);
+          persistHallCredit();
+        }
+        const rank = (YOCHI_RANKS.find((r) => score >= r.min) || YOCHI_RANKS[YOCHI_RANKS.length - 1]).title;
+        document.getElementById("yochiMgResScore").textContent = score.toLocaleString();
+        document.getElementById("yochiMgResCombo").textContent = String(maxCombo);
+        document.getElementById("yochiMgResCaught").textContent = `${caughtCount.toLocaleString()}匹`;
+        document.getElementById("yochiMgResMedal").textContent = `+${earned.toLocaleString()}枚`;
+        document.getElementById("yochiMgResRank").textContent = rank;
+        document.getElementById("yochiMgResSpeech").textContent = RESULT_QUOTES[Math.floor(Math.random() * RESULT_QUOTES.length)];
+        const bestLbl = document.getElementById("yochiMgResBestLbl");
+        if (bestLbl) bestLbl.textContent = isNewBest ? "👑 NEW HIGH SCORE!! 👑" : "✨ HIGH SCORE ✨";
+        document.getElementById("yochiMgResBestNote").textContent = bestScore.toLocaleString();
+        if (resBg) resBg.src = pickPortrait();
+        initResultYochimori();
+        const liveEl = document.getElementById("yochiMgLiveCount");
+        if (liveEl) liveEl.textContent = String(resultYochimori.length);
+        resOv.classList.add("show");
+      };
+      const endGame = () => {
+        if (gameState !== "PLAYING") return;
+        gameState = "FINISHING";
+        playWhistleBurst(0, 0.11, 0.22);
+        playWhistleBurst(0.185, 0.44, 0.24);
+        finishTimer = setTimeout(() => {
+          finishTimer = null;
+          if (!modalOpen) return;
+          showResult();
+        }, 950);
+      };
+      const startGame = () => {
+        preloadAssets();
+        clearAllTimers();
+        score = 0; combo = 0; maxCombo = 0; caughtCount = 0; lives = 3; lastHpTier = 0;
+        elapsed = 0; spawnTimer = 0.4;
+        entities = []; particles = []; popups = []; bushShakes = []; pendingDoubleSpawns = [];
+        introOv.classList.remove("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        resizeCanvases();
+        updateHud();
+        gameState = "COUNTDOWN";
+        if (cdWrap && cdTxt) {
+          cdTxt.textContent = "よーい";
+          cdWrap.classList.add("show");
+          playTone(659, 0.10, "triangle", 0.10);
+          countdownTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "COUNTDOWN") return;
+            cdTxt.textContent = "すたーと！！！";
+            cdWrap.classList.remove("show");
+            void cdWrap.offsetWidth;
+            cdWrap.classList.add("show");
+            playWhistleBurst(0, 0.36, 0.22);
+            forceVibrate(45);
+          }, 720));
+          countdownTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "COUNTDOWN") return;
+            cdWrap.classList.remove("show");
+            gameState = "PLAYING";
+          }, 1220));
+        } else {
+          gameState = "PLAYING";
+        }
+      };
+
+      // 描画ヘルパー
+      const drawRealisticCloud = (c) => {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        const r = c.r;
+        const bodyGrad = ctx.createLinearGradient(0, -r * 0.9, 0, r * 0.85);
+        bodyGrad.addColorStop(0, `rgba(255,255,255,${Math.min(0.98, c.alpha + 0.12)})`);
+        bodyGrad.addColorStop(0.55, `rgba(238,246,255,${c.alpha})`);
+        bodyGrad.addColorStop(1, `rgba(176,206,232,${c.alpha * 0.92})`);
+        ctx.fillStyle = bodyGrad;
+        ctx.shadowColor = "rgba(22,68,118,0.16)";
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 5;
+        ctx.beginPath();
+        ctx.arc(-r * 0.72, r * 0.18, r * 0.56, 0, Math.PI * 2);
+        ctx.arc(-r * 0.25, -r * 0.24, r * 0.72, 0, Math.PI * 2);
+        ctx.arc(r * 0.35, -r * 0.12, r * 0.64, 0, Math.PI * 2);
+        ctx.arc(r * 0.82, r * 0.22, r * 0.48, 0, Math.PI * 2);
+        ctx.roundRect(-r * 0.95, r * 0.12, r * 1.95, r * 0.52, r * 0.26);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.restore();
+      };
+      const drawSky = (dt) => {
+        const grad = ctx.createLinearGradient(0, 0, 0, ch);
+        grad.addColorStop(0.0, "#1d6fb8");
+        grad.addColorStop(0.42, "#3da5e8");
+        grad.addColorStop(0.76, "#8ed1fc");
+        grad.addColorStop(1.0, "#dcf2ff");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, cw, ch);
+        // やわらかな太陽の光だまり
+        const sunG = ctx.createRadialGradient(cw * 0.82, ch * 0.14, 10, cw * 0.82, ch * 0.14, cw * 0.58);
+        sunG.addColorStop(0, "rgba(255, 252, 224, 0.52)");
+        sunG.addColorStop(0.45, "rgba(254, 240, 138, 0.18)");
+        sunG.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = sunG;
+        ctx.fillRect(0, 0, cw, ch);
+        for (const c of clouds) {
+          c.x += c.speed * dt;
+          if (c.x - c.r * 2.2 > cw) c.x = -c.r * 2.2;
+          drawRealisticCloud(c);
+        }
+      };
+      const drawForest = (timeSec) => {
+        const count = 10;
+        const step = cw / (count - 1);
+        const baseY = ch * 0.94;
+        // 遠景のやわらかい森シルエット
+        ctx.save();
+        ctx.fillStyle = "#166534";
+        for (let i = 0; i < count; i++) {
+          const bx = i * step + step * 0.5;
+          const r = 52 + (i % 3) * 14;
+          ctx.beginPath(); ctx.arc(bx, baseY - 12, r, 0, Math.PI * 2); ctx.fill();
+        }
+        // 手前の立体グラデーション茂み（揺れ連動）
+        for (let i = 0; i < count; i++) {
+          const bx = i * step;
+          const wind = Math.sin(timeSec * 1.8 + i * 0.9) * 3;
+          let sx = 0, sy = 0;
+          for (const s of bushShakes) {
+            const dist = Math.abs(bx - s.x);
+            if (dist < 85) {
+              const f = (1 - dist / 85) * s.strength;
+              sx += Math.sin(timeSec * 48 + i) * 10 * f;
+              sy += Math.cos(timeSec * 42 + i) * 5 * f;
+            }
+          }
+          const r = 46 + (i % 3) * 11;
+          const cxB = bx + wind + sx;
+          const cyB = baseY + sy;
+          const bg = ctx.createRadialGradient(cxB - r * 0.25, cyB - r * 0.42, r * 0.12, cxB, cyB, r);
+          bg.addColorStop(0.0, i % 2 === 0 ? "#4ade80" : "#22c55e");
+          bg.addColorStop(0.55, i % 2 === 0 ? "#16a34a" : "#15803d");
+          bg.addColorStop(1.0, "#14532d");
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(cxB, cyB, r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      };
+      const drawYochiSprite = (targetCtx, ent, timeSec, size, alpha = 1, speedMul = 1) => {
+        const spr = flySprites[Math.floor(timeSec * 8 * speedMul + ent.spriteIdx) % flySprites.length];
+        targetCtx.save();
+        targetCtx.globalAlpha = alpha;
+        targetCtx.translate(ent.x, ent.y);
+        const tilt = ent.fleeing
+          ? Math.sin(timeSec * 28 + ent.phase) * 0.45
+          : (ent.flightPattern === "drunk" ? Math.sin(timeSec * 7.4 + ent.phase) * 0.52 : 0);
+        targetCtx.rotate(tilt);
+        if (isSpriteReady(spr)) {
+          targetCtx.drawImage(spr, -size / 2, -size / 2, size, size);
+        } else {
+          targetCtx.fillStyle = "#f8fafc";
+          targetCtx.strokeStyle = "#334155";
+          targetCtx.lineWidth = 2;
+          targetCtx.beginPath(); targetCtx.arc(0, 0, size * 0.3, 0, Math.PI * 2); targetCtx.fill(); targetCtx.stroke();
+        }
+        targetCtx.restore();
+      };
+      const drawDistractionBird = (ent, timeSec) => {
+        const flap = Math.sin(timeSec * 16 + ent.phase) * 0.4;
+        ctx.save();
+        ctx.translate(ent.x, ent.y);
+        const cfg = {
+          crow: { body: "#1e293b", wing: "#0f172a", beak: "#f59e0b", label: "カラス" },
+          pigeon: { body: "#94a3b8", wing: "#64748b", beak: "#fb923c", label: "ハト" },
+          chicken: { body: "#fef3c7", wing: "#fde68a", beak: "#f97316", label: "ニワトリ" }
+        }[ent.type];
+        ctx.save(); ctx.rotate(-0.2 + flap); ctx.fillStyle = cfg.wing;
+        ctx.beginPath(); ctx.ellipse(-26, -2, 18, 9, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.rotate(0.2 - flap); ctx.fillStyle = cfg.wing;
+        ctx.beginPath(); ctx.ellipse(26, -2, 18, 9, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.fillStyle = cfg.body; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 0, 22, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (ent.type === "chicken") {
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath(); ctx.arc(-5, -24, 6, 0, Math.PI * 2); ctx.arc(3, -25, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(-7, -6, 4.5, 0, Math.PI * 2); ctx.arc(7, -6, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#000";
+        ctx.beginPath(); ctx.arc(-7, -6, 2, 0, Math.PI * 2); ctx.arc(7, -6, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = cfg.beak;
+        ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(6, 0); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(0,0,0,0.68)";
+        ctx.fillRect(-26, 26, 52, 15);
+        ctx.fillStyle = "#fecaca"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(cfg.label, 0, 37);
+        ctx.restore();
+      };
+      const drawNet = (x, y) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = "rgba(255,255,255,0.95)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        for (let i = -30; i <= 30; i += 15) {
+          ctx.beginPath(); ctx.moveTo(i, -34); ctx.lineTo(i, 34); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-34, i); ctx.lineTo(34, i); ctx.stroke();
+        }
+        ctx.strokeStyle = "rgba(255,255,255,0.75)";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, 42); ctx.lineTo(0, ch - y); ctx.stroke();
+        ctx.restore();
+      };
+      const drawSpeechBubble = (targetCtx, x, y, text) => {
+        targetCtx.save();
+        targetCtx.font = "800 13px system-ui, sans-serif";
+        const bw = targetCtx.measureText(text).width + 24;
+        const bh = 28;
+        const bx = Math.max(8, Math.min(cw - bw - 8, x - bw / 2));
+        const by = Math.max(12, y - 56 - bh);
+        targetCtx.shadowColor = "rgba(0,0,0,0.28)"; targetCtx.shadowBlur = 8; targetCtx.shadowOffsetY = 3;
+        targetCtx.fillStyle = "rgba(255,255,255,0.96)";
+        targetCtx.strokeStyle = "#ff3b8d";
+        targetCtx.lineWidth = 2.5;
+        targetCtx.beginPath(); targetCtx.roundRect(bx, by, bw, bh, 12); targetCtx.fill(); targetCtx.stroke();
+        targetCtx.shadowColor = "transparent";
+        const tx = Math.max(bx + 12, Math.min(bx + bw - 12, x));
+        targetCtx.beginPath(); targetCtx.moveTo(tx - 6, by + bh - 1); targetCtx.lineTo(tx, by + bh + 8); targetCtx.lineTo(tx + 6, by + bh - 1); targetCtx.closePath(); targetCtx.fill(); targetCtx.stroke();
+        targetCtx.strokeStyle = "rgba(255,255,255,0.96)"; targetCtx.lineWidth = 3;
+        targetCtx.beginPath(); targetCtx.moveTo(tx - 4.5, by + bh - 1); targetCtx.lineTo(tx + 4.5, by + bh - 1); targetCtx.stroke();
+        targetCtx.fillStyle = "#250b36"; targetCtx.textAlign = "center"; targetCtx.textBaseline = "middle";
+        targetCtx.fillText(text, bx + bw / 2, by + bh / 2 + 0.5);
+        targetCtx.restore();
+      };
+      const drawScoreZoneLine = (timeSec, lineY, labelText, accentColor, fillAlpha, isTriple) => {
+        const pulse = 0.78 + Math.sin(timeSec * 6) * 0.22;
+        const bottomY = isTriple ? ch : ch * 0.84;
+        ctx.save();
+        const zoneGrad = ctx.createLinearGradient(0, lineY, 0, bottomY);
+        zoneGrad.addColorStop(0, isTriple ? `rgba(255,59,141,${fillAlpha})` : `rgba(255,217,82,${fillAlpha})`);
+        zoneGrad.addColorStop(1, "rgba(255,217,82,0.02)");
+        ctx.fillStyle = zoneGrad;
+        ctx.fillRect(0, lineY, cw, Math.max(0, bottomY - lineY));
+        ctx.shadowColor = accentColor; ctx.shadowBlur = 14 * pulse;
+        const lineGrad = ctx.createLinearGradient(0, lineY, cw, lineY);
+        lineGrad.addColorStop(0, "rgba(255,240,150,0.25)");
+        lineGrad.addColorStop(0.5, isTriple ? "#ff9ec7" : "#fff3a1");
+        lineGrad.addColorStop(1, "rgba(255,240,150,0.25)");
+        ctx.strokeStyle = lineGrad; ctx.lineWidth = isTriple ? 4 : 3.5;
+        ctx.setLineDash([12, 6]); ctx.lineDashOffset = -timeSec * (isTriple ? 52 : 36);
+        ctx.beginPath(); ctx.moveTo(0, lineY); ctx.lineTo(cw, lineY); ctx.stroke();
+        ctx.setLineDash([]); ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, lineY); ctx.lineTo(cw, lineY); ctx.stroke();
+        ctx.font = "900 15px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+        const pillW = ctx.measureText(labelText).width + 22, pillH = 26;
+        const pillX = cw * 0.5 - pillW * 0.5, pillY = lineY - pillH - 6;
+        ctx.fillStyle = "rgba(37,11,54,0.85)"; ctx.strokeStyle = accentColor; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(pillX, pillY, pillW, pillH, 999); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isTriple ? "#ff9ec7" : "#ffe675";
+        ctx.fillText(labelText, cw * 0.5, pillY + pillH - 4);
+        ctx.restore();
+      };
+      const drawBackgroundScore = () => {
+        ctx.save();
+        ctx.font = "900 66px system-ui, sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.shadowColor = "rgba(255,59,141,0.45)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+        ctx.lineJoin = "round"; ctx.lineWidth = 10;
+        ctx.strokeStyle = "rgba(37,11,54,0.72)";
+        ctx.strokeText(score.toLocaleString(), cw * 0.5, ch * 0.62);
+        ctx.fillStyle = "rgba(255,244,179,0.76)";
+        ctx.fillText(score.toLocaleString(), cw * 0.5, ch * 0.62);
+        ctx.restore();
+      };
+
+      const tick = (ts) => {
+        if (!modalOpen) { rafId = null; return; }
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+        lastTs = ts;
+        const timeSec = ts / 1000;
+
+        drawSky(dt);
+        titleFxCtx.clearRect(0, 0, cw, ch);
+        resFxCtx.clearRect(0, 0, cw, ch);
+
+        if (gameState === "TITLE") {
+          for (let i = titleYochimori.length - 1; i >= 0; i--) {
+            const y = titleYochimori[i];
+            if (y.fleeing) {
+              y.x += y.vx * dt; y.y += y.vy * dt;
+              if (y.y < -95 || y.y > ch + 95 || y.x < -95 || y.x > cw + 95) { titleYochimori.splice(i, 1); continue; }
+            } else {
+              const wobble = y.flightPattern === "drunk" ? Math.sin(timeSec * 8.2 + y.phase) * 135 : 0;
+              const vWobble = y.flightPattern === "drunk" ? Math.cos(timeSec * 5.4 + y.phase) * 78 : Math.cos(timeSec * 2.3 + y.phase) * 24;
+              y.x += (y.vx + wobble) * dt; y.y += (y.vy + vWobble) * dt;
+              if (y.returning) {
+                if (y.x > -8 && y.x < cw + 8 && y.y > -8 && y.y < ch + 8) y.returning = false;
+              } else {
+                if (y.x < -18) { y.x = -18; y.vx = Math.abs(y.vx); }
+                if (y.x > cw + 18) { y.x = cw + 18; y.vx = -Math.abs(y.vx); }
+                if (y.y < -14) { y.y = -14; y.vy = Math.abs(y.vy); }
+                if (y.y > ch + 10) { y.y = ch + 10; y.vy = -Math.abs(y.vy); }
+              }
+            }
+            drawYochiSprite(titleFxCtx, y, timeSec, 84, 1, y.fleeing ? 2.2 : 1);
+          }
+          for (let i = titleParticles.length - 1; i >= 0; i--) {
+            const p = titleParticles[i];
+            p.life -= dt; if (p.life <= 0) { titleParticles.splice(i, 1); continue; }
+            p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; p.rot += p.vrot * dt;
+            titleFxCtx.save();
+            titleFxCtx.translate(p.x, p.y); titleFxCtx.rotate(p.rot);
+            titleFxCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            titleFxCtx.fillStyle = p.color;
+            titleFxCtx.beginPath(); titleFxCtx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, Math.PI * 2); titleFxCtx.fill();
+            titleFxCtx.restore();
+          }
+        } else if (gameState === "RESULT") {
+          const liveEl = document.getElementById("yochiMgLiveCount");
+          if (liveEl) liveEl.textContent = resultYochimori.length.toLocaleString();
+          for (let i = resultYochimori.length - 1; i >= 0; i--) {
+            const y = resultYochimori[i];
+            if (y.caught) {
+              y.catchTime += dt;
+              if (y.catchTime < 0.16) y.x += Math.sin(timeSec * 70 + y.phase) * 6;
+              else y.y += 540 * dt;
+              if (y.y > ch + 70) { resultYochimori.splice(i, 1); continue; }
+            } else {
+              if (y.willHover && !y.hoverUsed && !y.isHovering && Math.random() < dt * 0.35) {
+                y.isHovering = true; y.hoverUsed = true; y.hoverTimer = y.hoverDuration;
+              }
+              if (y.isHovering) {
+                y.hoverTimer -= dt;
+                y.x += Math.sin(timeSec * 22 + y.phase) * 0.8;
+                if (y.hoverTimer <= 0) y.isHovering = false;
+              } else {
+                const wobble = y.flightPattern === "drunk" ? Math.sin(timeSec * 8.5 + y.phase) * 148 : 0;
+                const vWobble = y.flightPattern === "drunk" ? Math.cos(timeSec * 5.6 + y.phase) * 85 : Math.cos(timeSec * 2.5 + y.phase) * 26;
+                y.x += (y.vx + wobble) * dt; y.y += (y.vy + vWobble) * dt;
+                if (y.x < -20) { y.x = -20; y.vx = Math.abs(y.vx); }
+                if (y.x > cw + 20) { y.x = cw + 20; y.vx = -Math.abs(y.vx); }
+                if (y.y < -16) { y.y = -16; y.vy = Math.abs(y.vy); }
+                if (y.y > ch + 12) { y.y = ch + 12; y.vy = -Math.abs(y.vy); }
+              }
+            }
+            drawYochiSprite(resFxCtx, y, timeSec, 78, 0.96, 1);
+            if (y.isHovering && !y.caught) drawSpeechBubble(resFxCtx, y.x, y.y, y.hoverQuote);
+          }
+          for (let i = resultParticles.length - 1; i >= 0; i--) {
+            const p = resultParticles[i];
+            p.life -= dt; if (p.life <= 0) { resultParticles.splice(i, 1); continue; }
+            p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 220 * dt; p.rot += p.vrot * dt;
+            resFxCtx.save(); resFxCtx.translate(p.x, p.y); resFxCtx.rotate(p.rot);
+            resFxCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            resFxCtx.fillStyle = p.color;
+            resFxCtx.beginPath(); resFxCtx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, Math.PI * 2); resFxCtx.fill();
+            resFxCtx.restore();
+          }
+          for (let i = resultPopups.length - 1; i >= 0; i--) {
+            const pp = resultPopups[i];
+            pp.life -= dt; if (pp.life <= 0) { resultPopups.splice(i, 1); continue; }
+            pp.y -= 44 * dt;
+            resFxCtx.save(); resFxCtx.globalAlpha = Math.max(0, pp.life / pp.maxLife);
+            resFxCtx.font = "900 18px system-ui, sans-serif"; resFxCtx.textAlign = "center";
+            resFxCtx.strokeStyle = "#1e0b2e"; resFxCtx.lineWidth = 4;
+            resFxCtx.strokeText(pp.text, pp.x, pp.y);
+            resFxCtx.fillStyle = pp.color; resFxCtx.fillText(pp.text, pp.x, pp.y);
+            resFxCtx.restore();
+          }
+        }
+
+        if (gameState === "PLAYING" || gameState === "FINISHING") {
+          if (gameState === "PLAYING") {
+            elapsed += dt;
+            spawnTimer -= dt;
+            const tierIntervalBonus = Math.min(0.24, Math.floor(score / 5000) * 0.05);
+            const interval = Math.max(0.34, 1.35 - elapsed * 0.014 - tierIntervalBonus);
+            if (spawnTimer <= 0) {
+              spawnEntity();
+              const extraY = Math.min(4, Math.floor(score / 5000));
+              for (let ex = 0; ex < extraY; ex++) pendingDoubleSpawns.push({ delay: 0.18 * (ex + 1), forceYochimori: true });
+              if (elapsed > 15 && Math.random() < Math.min(0.45, (elapsed - 15) * 0.015)) {
+                pendingDoubleSpawns.push({ delay: 0.22 + extraY * 0.14, forceYochimori: false });
+              }
+              spawnTimer = interval;
+            }
+            for (let d = pendingDoubleSpawns.length - 1; d >= 0; d--) {
+              pendingDoubleSpawns[d].delay -= dt;
+              if (pendingDoubleSpawns[d].delay <= 0) {
+                const job = pendingDoubleSpawns[d];
+                pendingDoubleSpawns.splice(d, 1);
+                spawnEntity(!!job.forceYochimori);
+              }
+            }
+            for (let i = entities.length - 1; i >= 0; i--) {
+              const ent = entities[i];
+              if (ent.caught) {
+                ent.catchTime += dt;
+                const sd = ent.shakeDuration || 0.22;
+                if (ent.catchTime < sd) ent.x += Math.sin(timeSec * 75 + ent.phase) * (1 - ent.catchTime / sd) * 7;
+                else ent.y += 520 * (1 + Math.floor(score / 5000) * 0.12) * dt;
+                if (ent.y > ch + 50) entities.splice(i, 1);
+              } else {
+                if (ent.willHover && !ent.hoverUsed && !ent.isHovering && ent.y <= ent.hoverTriggerY) {
+                  ent.isHovering = true; ent.hoverUsed = true; ent.hoverTimer = ent.hoverDuration;
+                }
+                if (ent.isHovering) {
+                  ent.hoverTimer -= dt;
+                  ent.x = Math.max(-14, Math.min(cw + 14, ent.x + Math.sin(timeSec * 22 + ent.phase) * 0.8));
+                  if (ent.hoverTimer <= 0) ent.isHovering = false;
+                } else {
+                  ent.y -= ent.vy * dt;
+                  const wobble = ent.flightPattern === "drunk" ? Math.sin(timeSec * 9.8 + ent.phase) * 24 : 0;
+                  ent.x = ent.startX + Math.sin(timeSec * ent.swayFreq + ent.phase) * (ent.swayAmp * (ent.flightPattern === "drunk" ? 1.55 : 1)) + wobble;
+                  ent.x = Math.max(-14, Math.min(cw + 14, ent.x));
+                }
+                if (ent.y < -48) {
+                  if (ent.type === "yochimori") {
+                    lives--; combo = 0; playMissSound(); triggerShakeUI();
+                    spawnPopup(Math.max(48, Math.min(cw - 48, ent.x)), 68, "逃げられた！", "#fb7185");
+                    updateHud();
+                    if (lives <= 0) endGame();
+                  }
+                  entities.splice(i, 1);
+                }
+              }
+            }
+          }
+          drawBackgroundScore();
+          drawScoreZoneLine(timeSec, ch * 0.70, "🌟ダブルスコア🌟", "#ffd952", 0.14, false);
+          drawScoreZoneLine(timeSec, ch * 0.84, "🌟トリプルスコア🌟", "#ff3b8d", 0.18, true);
+          for (const ent of entities) {
+            if (ent.type === "yochimori") drawYochiSprite(ctx, ent, timeSec, 96, 1, 1);
+            else drawDistractionBird(ent, timeSec);
+            if (ent.isHovering && !ent.caught && ent.type === "yochimori") drawSpeechBubble(ctx, ent.x, ent.y, ent.hoverQuote);
+            if (ent.caught) drawNet(ent.x, ent.y);
+          }
+        }
+
+        for (let i = bushShakes.length - 1; i >= 0; i--) {
+          bushShakes[i].time -= dt;
+          bushShakes[i].strength = Math.max(0, bushShakes[i].time / 0.45);
+          if (bushShakes[i].time <= 0) bushShakes.splice(i, 1);
+        }
+        drawForest(timeSec);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt; if (p.life <= 0) { particles.splice(i, 1); continue; }
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; p.rot += p.vrot * dt;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const pp = popups[i];
+          pp.life -= dt; if (pp.life <= 0) { popups.splice(i, 1); continue; }
+          pp.y -= 42 * dt;
+          ctx.save(); ctx.globalAlpha = Math.max(0, pp.life / pp.maxLife);
+          ctx.font = "900 20px system-ui, sans-serif"; ctx.textAlign = "center";
+          ctx.strokeStyle = "#1e0b2e"; ctx.lineWidth = 4;
+          ctx.strokeText(pp.text, pp.x, pp.y);
+          ctx.fillStyle = pp.color; ctx.fillText(pp.text, pp.x, pp.y);
+          ctx.restore();
+        }
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const ensureLoop = () => {
+        if (rafId === null && modalOpen) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+      const openModal = () => {
+        preloadAssets();
+        syncCreditForTitleShop();
+        modalOpen = true;
+        document.body.classList.add("yochi-mg-open");
+        modal.classList.add("open");
+        resizeCanvases();
+        initClouds();
+        updateHud();
+        playIntroCutin();
+        ensureLoop();
+      };
+      const closeModal = () => {
+        modalOpen = false;
+        gameState = "CLOSED";
+        clearAllTimers();
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        entities = []; particles = []; popups = [];
+        titleYochimori = []; titleParticles = [];
+        resultYochimori = []; resultParticles = []; resultPopups = [];
+        introOv.classList.remove("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        modal.classList.remove("open");
+        document.body.classList.remove("yochi-mg-open");
+      };
+
+      // ゲームプレイ中のタップ捕獲（重なり同時捕獲＆おじゃま鳥誤爆防止！）
+      canvas.addEventListener("pointerdown", (e) => {
+        if (gameState !== "PLAYING") return;
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const hitYochi = [];
+        let hitDistIdx = -1;
+        for (let i = entities.length - 1; i >= 0; i--) {
+          const ent = entities[i];
+          if (ent.caught) continue;
+          const dx = px - ent.x, dy = py - ent.y;
+          const hitR = ent.radius + 16;
+          if (dx * dx + dy * dy <= hitR * hitR) {
+            if (ent.type === "yochimori") hitYochi.push(ent);
+            else if (hitDistIdx === -1) hitDistIdx = i;
+          }
+        }
+        if (hitYochi.length > 0) {
+          const doubleY = ch * 0.70, tripleY = ch * 0.84;
+          let bestMult = 1, totalPts = 0;
+          for (const ent of hitYochi) {
+            ent.caught = true; ent.catchTime = 0;
+            combo++; caughtCount++;
+            if (combo > maxCombo) maxCombo = combo;
+            const mult = ent.y >= tripleY ? 3 : (ent.y >= doubleY ? 2 : 1);
+            if (mult > bestMult) bestMult = mult;
+            const pts = (100 + Math.min(200, combo * 15)) * mult;
+            score += pts; totalPts += pts;
+            spawnPopup(ent.x, ent.y - 26, mult === 3 ? `+${pts} (3x!!)` : (mult === 2 ? `+${pts} (2x!)` : `+${pts}`), mult === 3 ? "#ff3b8d" : (mult === 2 ? "#ff77b7" : "#fde047"));
+            const fCnt = (mult === 3 ? 18 : (mult === 2 ? 12 : 6)) + (hitYochi.length >= 2 ? 10 : 0);
+            for (let k = 0; k < fCnt; k++) {
+              particles.push({
+                x: ent.x, y: ent.y,
+                vx: (Math.random() - 0.5) * (hitYochi.length >= 2 ? 220 : 140),
+                vy: -40 - Math.random() * (hitYochi.length >= 2 ? 130 : 80),
+                size: hitYochi.length >= 2 ? 7.5 : 6,
+                rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 6,
+                life: hitYochi.length >= 2 ? 0.72 : 0.55, maxLife: hitYochi.length >= 2 ? 0.72 : 0.55,
+                color: "#ffffff"
+              });
+            }
+          }
+          playCatchSound(combo + hitYochi.length - 1);
+          forceVibrate(hitYochi.length >= 2 ? [30, 15, 35, 15, 45] : (bestMult === 3 ? [25, 10, 25, 10, 30] : 22));
+          if (hitYochi.length >= 2) spawnPopup(px, Math.max(48, py - 48), `${hitYochi.length}連捕獲！ +${totalPts}`, "#ffe675");
+          checkHpReward(px, py);
+          updateHud();
+        } else if (hitDistIdx !== -1) {
+          const ent = entities[hitDistIdx];
+          lives--; combo = 0; playMissSound(); forceVibrate([40, 30, 40]); triggerShakeUI();
+          const names = { crow: "カラス！", pigeon: "ハト！", chicken: "ニワトリ！" };
+          spawnPopup(ent.x, ent.y - 20, `ミス！(${names[ent.type]})`, "#fb7185");
+          entities.splice(hitDistIdx, 1);
+          updateHud();
+          if (lives <= 0) endGame();
+        }
+      });
+
+      // リザルト画面の飛んでるよちもりタップでカオス増援！
+      resFxCanvas.addEventListener("pointerdown", (e) => {
+        if (gameState !== "RESULT") return;
+        const rect = resFxCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left, py = e.clientY - rect.top;
+        let caughtAny = 0;
+        for (let i = resultYochimori.length - 1; i >= 0; i--) {
+          const y = resultYochimori[i];
+          if (y.caught) continue;
+          const dx = px - y.x, dy = py - y.y;
+          const hitR = (y.radius || 38) + 18;
+          if (dx * dx + dy * dy <= hitR * hitR) {
+            y.caught = true; y.catchTime = 0;
+            caughtAny++; resultCaughtCount++;
+            resultPopups.push({ x: y.x, y: y.y - 24, text: "ゲット！+2匹", color: "#ffe675", life: 0.75, maxLife: 0.75 });
+            for (let k = 0; k < 12; k++) {
+              const ang = Math.random() * Math.PI * 2, spd = 60 + Math.random() * 190;
+              resultParticles.push({
+                x: y.x, y: y.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 50,
+                size: 6 + Math.random() * 3.5, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 8,
+                life: 0.8 + Math.random() * 0.35, maxLife: 1.15, color: "#ffffff"
+              });
+            }
+          }
+        }
+        if (caughtAny > 0) {
+          playCatchSound(resultCaughtCount);
+          spawnResultYochiFromEdge(caughtAny * 2);
+        }
+      });
+
+      openBtn.addEventListener("click", openModal);
+      introOv.addEventListener("click", (ev) => {
+        if (ev.target && ev.target.closest("#yochiMgIntroExitBtn")) return;
+        const now = performance.now();
+        if (!introReady || now - lastTitleTapTs < 300) return;
+        lastTitleTapTs = now;
+        showHowto();
+      });
+      introExitBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); closeModal(); });
+      howtoExitBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); closeModal(); });
+      resExitBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); closeModal(); });
+      closeBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); closeModal(); });
+      startBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); startGame(); });
+      retryBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); startGame(); });
+      backBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); playIntroCutin(); });
+      window.addEventListener("resize", () => { if (modalOpen) resizeCanvases(); });
+    }
     function bindEvents() {
       document.getElementById("betBtn").addEventListener("click", () => {
         if (laserLongPressConsumed) { laserLongPressConsumed = false; return; }
@@ -25664,6 +27315,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
       initTitleSnowfall();
       bindMeoshiHallEvents();
       initKuromitsuMiniGame();
+      initYochimoriMiniGame();
       bindSecretDebugPerimeterGesture();
       initDebugPinAndDrag();
       bindLeverLongPress();
@@ -26514,7 +28166,7 @@ const APP_VERSION = "v2026.12.29-r9.07";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.07"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.08"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
