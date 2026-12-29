@@ -4568,7 +4568,8 @@
       62% { transform: translate(6px, 5px); }
       80% { transform: translate(-3px, 2px); }
     }
-    .kuro-mg-intro-flashes {
+    .kuro-mg-intro-flashes,
+    .kuro-mg-res-flashes {
       position: absolute;
       inset: 0;
       z-index: 3;
@@ -4577,23 +4578,25 @@
     }
     .kuro-mg-bottom-flash {
       position: absolute;
-      bottom: -24px;
-      width: 140px;
-      height: 86%;
-      margin-left: -70px;
-      transform-origin: bottom center;
+      top: 103%;
+      left: 50%;
+      width: var(--beam-w, 140px);
+      height: var(--beam-h, 76%);
+      margin-left: calc(var(--beam-w, 140px) * -0.5);
+      margin-top: calc(var(--beam-h, 76%) * -1);
+      transform-origin: 50% 100%;
       background:
         radial-gradient(ellipse 64% 18% at 50% 98%, rgba(255, 255, 255, 0.98), rgba(254, 240, 138, 0.72) 48%, rgba(255, 255, 255, 0) 100%),
         linear-gradient(0deg, rgba(255, 255, 255, 0.78) 0%, rgba(254, 249, 195, 0.36) 36%, rgba(255, 255, 255, 0) 92%);
       clip-path: polygon(44% 100%, 56% 100%, 100% 0%, 0% 0%);
       opacity: 0;
-      animation: kuroBottomFlashBeam 0.62s ease-out forwards;
+      animation: kuroBottomFlashBeam 0.66s ease-out forwards;
     }
     @keyframes kuroBottomFlashBeam {
-      0%   { opacity: 0; transform: scaleY(0.18) scaleX(0.6); }
-      16%  { opacity: 0.96; transform: scaleY(1.06) scaleX(1.12); }
-      42%  { opacity: 0.62; transform: scaleY(1.0) scaleX(1.0); }
-      100% { opacity: 0; transform: scaleY(1.12) scaleX(1.24); }
+      0%   { opacity: 0; transform: rotate(var(--rot, 0deg)) scaleY(0.18) scaleX(0.6); }
+      16%  { opacity: var(--peak-op, 0.94); transform: rotate(var(--rot, 0deg)) scaleY(1.06) scaleX(1.12); }
+      42%  { opacity: calc(var(--peak-op, 0.94) * 0.64); transform: rotate(var(--rot, 0deg)) scaleY(1.0) scaleX(1.0); }
+      100% { opacity: 0; transform: rotate(var(--rot, 0deg)) scaleY(1.12) scaleX(1.24); }
     }
     .kuro-mg-intro-exit-btn {
       position: absolute;
@@ -4774,12 +4777,14 @@
       gap: 6px;
     }
     .kuro-mg-res-rank-banner {
+      max-width: calc(100% - 12px);
+      box-sizing: border-box;
       padding: 4px 18px;
       border-radius: 999px;
       background: linear-gradient(135deg, rgba(120, 53, 15, 0.92), rgba(157, 23, 77, 0.92));
       border: 2px solid #fef08a;
       color: #fff6a1;
-      font-size: clamp(1.0rem, 4.6vw, 1.28rem);
+      font-size: clamp(0.86rem, 4.1vw, 1.18rem);
       font-weight: 900;
       white-space: nowrap;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.88);
@@ -4793,9 +4798,9 @@
       background: #ffffff;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease-out;
+      transition: opacity 0.24s ease-out;
     }
-    .kuro-mg-res-flash.show { opacity: 0.92; transition: none; }
+    .kuro-mg-res-flash.show { opacity: 0.22; transition: none; }
     .kuro-mg-res-highscore {
       position: relative;
       z-index: 2;
@@ -5869,7 +5874,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.29-r9.06</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.29-r9.07</div>
     </div>
   </div>
 
@@ -5945,7 +5950,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.06</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.07</div>
       </div>
     </div>
   </section>
@@ -6391,7 +6396,7 @@
           <button type="button" class="kuro-mg-intro-exit-btn" id="kuroMgHowtoExitBtn">✕ スロットへ</button>
           <div class="kuro-mg-howto-top-group">
             <p class="kuro-mg-howto-text">📸一眼レフカメラをタップ！！<br>📱はスライド！！</p>
-            <img class="kuro-mg-howto-shot" src="./assets/minigame/kuromitsu/howto_screen.webp?v=2" alt="あそびかた画面" />
+            <img class="kuro-mg-howto-shot" src="./assets/minigame/kuromitsu/howto_screen.webp?v=3" alt="あそびかた画面" />
           </div>
           <div class="kuro-mg-howto-bottom-group">
             <div class="kuro-mg-howto-tagline">くろみっちゃんは、かわいい🌟</div>
@@ -6402,6 +6407,7 @@
       <div class="kuro-mg-res-overlay" id="kuroMgResultOverlay">
         <img class="kuro-mg-full-bg" id="kuroMgResBg" src="./assets/minigame/kuromitsu/closeup_07.webp?v=3" alt="くろみっちゃんリザルト" />
         <div class="kuro-mg-res-scrim"></div>
+        <div class="kuro-mg-res-flashes" id="kuroMgResFlashes" aria-hidden="true"></div>
         <div class="kuro-mg-res-flash" id="kuroMgResFlash" aria-hidden="true"></div>
         <div class="kuro-mg-res-top">
           <div class="kuro-mg-res-highscore">
@@ -6571,7 +6577,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.29-r9.06";
+const APP_VERSION = "v2026.12.29-r9.07";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -14359,7 +14365,7 @@ const APP_VERSION = "v2026.12.29-r9.06";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.06"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.07"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -17055,6 +17061,14 @@ const APP_VERSION = "v2026.12.29-r9.06";
           // ボス当たり判定＆演出更新（可動パーツ＋限界ギリギリ押し負け＋ボスボス乱入＋覚醒超極太レーザー！）
           ensureBossPixelGrid();
           const shipOriginY = dynShipOriginY;
+          activeShieldRects = [];
+          const isColumnShielded = (cx) => {
+            for (let si = 0; si < activeShieldRects.length; si++) {
+              const sg = activeShieldRects[si];
+              if (sg.y < shipOriginY - 12 && cx >= sg.x0 && cx <= sg.x1) return sg.y;
+            }
+            return -1;
+          };
           const isBossIntro = !!(boss && boss.state === "intro");
           const isCockpitCloseup = !!(boss && boss.state === "cockpit_closeup");
           const isIntrudeBeam = !!(boss && boss.state === "intrude_beam");
@@ -17827,7 +17841,6 @@ const APP_VERSION = "v2026.12.29-r9.06";
               }
 
               // 女の子ボス専用：周囲を回転するバリアシールド判定＆レーザー反射！
-              activeShieldRects = [];
               if (boss.isGirlBoss && boss.state === "active") {
                 boss.shieldAngle = (boss.shieldAngle || 0) + dt * 0.00095 * (boss.isBossBoss ? 1.25 : 1.0);
                 if (!Array.isArray(boss.shieldHitFlash)) boss.shieldHitFlash = [0, 0, 0];
@@ -17869,13 +17882,6 @@ const APP_VERSION = "v2026.12.29-r9.06";
                   }
                 }
               }
-              const isColumnShielded = (cx) => {
-                for (let si = 0; si < activeShieldRects.length; si++) {
-                  const sg = activeShieldRects[si];
-                  if (sg.y < shipOriginY - 12 && cx >= sg.x0 && cx <= sg.x1) return sg.y;
-                }
-                return -1;
-              };
               const lockedInMegaClash = playerLaserClashStopY > 0;
               if (boss.pixelReady && bossHpGrid && bossCoreMask && bossBuf32 && bossColFront) {
                 const bx0Cur = Math.round(boss.x - boss.w * 0.5);
@@ -20224,7 +20230,7 @@ const APP_VERSION = "v2026.12.29-r9.06";
         startChargeSound();
         const tickCharge = (now) => {
           if (laserActivePhase !== "charging") return;
-          const elapsed = now - chargeStartTs;
+          const elapsed = Math.max(0, now - chargeStartTs);
           if (elapsed < GLOW_LEAD_MS) {
             // 段階1: まず画面下の青白い光だけがゆっくり光り出す
             const gt = elapsed / GLOW_LEAD_MS;
@@ -24776,6 +24782,7 @@ const APP_VERSION = "v2026.12.29-r9.06";
       const startOv = document.getElementById("kuroMgStartOverlay");
       const resOv = document.getElementById("kuroMgResultOverlay");
       const resBg = document.getElementById("kuroMgResBg");
+      const resFlashes = document.getElementById("kuroMgResFlashes");
       const resFlashEl = document.getElementById("kuroMgResFlash");
       const cdWrap = document.getElementById("kuroMgCountdown");
       const cdTxt = document.getElementById("kuroMgCountdownTxt");
@@ -24889,6 +24896,7 @@ const APP_VERSION = "v2026.12.29-r9.06";
       try { totalDslrShots = Math.max(0, Math.floor(Number(localStorage.getItem(TOTAL_SHOTS_KEY) || 0) || 0)); } catch (_) {}
       let mgActive = false, mgRaf = null, mgNextTimer = null, mgCheerTimer = null;
       let introTimers = [], countdownTimers = [], resFlashTimers = [], lastFanCommentTs = 0;
+      let introAmbientTimer = null, resAmbientTimer = null;
       let resFlashTapCount = 0;
       let mgScore = 0, mgCombo = 0, mgMaxCombo = 0, mgLives = 3, mgRound = 0;
       let activeItems = new Map(); // slotIdx -> { isPhone, cleared }
@@ -24905,7 +24913,7 @@ const APP_VERSION = "v2026.12.29-r9.06";
       const preloadAll = () => {
         if (preloaded) return;
         preloaded = true;
-        [...Object.values(POSES), ...IDLE_POSES, ...CLOSEUPS, "./assets/minigame/kuromitsu/venue_bg.webp?v=2", "./assets/minigame/kuromitsu/howto_screen.webp?v=2"].forEach((s) => {
+        [...Object.values(POSES), ...IDLE_POSES, ...CLOSEUPS, "./assets/minigame/kuromitsu/venue_bg.webp?v=2", "./assets/minigame/kuromitsu/howto_screen.webp?v=3"].forEach((s) => {
           const im = new Image(); im.src = s;
         });
       };
@@ -25079,15 +25087,85 @@ const APP_VERSION = "v2026.12.29-r9.06";
         cheerEl.classList.add("show");
         mgCheerTimer = setTimeout(() => cheerEl.classList.remove("show"), 680);
       };
+      const STROBE_DIRS = ["bottom", "diag-bl", "diag-br", "side-l", "side-r"];
+      const spawnStrobeBeam = (container, dir = "bottom", opts = {}) => {
+        if (!container) return;
+        const beam = document.createElement("div");
+        beam.className = "kuro-mg-bottom-flash";
+        const wPx = opts.wPx || (116 + Math.floor(Math.random() * 68));
+        const peakOp = opts.peakOp !== undefined ? opts.peakOp : 0.94;
+        let leftPct = 50, topPct = 103, rotDeg = 0, hPct = 82;
+        if (dir === "bottom") {
+          leftPct = 14 + Math.random() * 72;
+          topPct = 103;
+          rotDeg = -10 + Math.random() * 20;
+          hPct = 82;
+        } else if (dir === "diag-bl") {
+          leftPct = -2 + Math.random() * 16;
+          topPct = 94 + Math.random() * 9;
+          rotDeg = 26 + Math.random() * 22;
+          hPct = 92;
+        } else if (dir === "diag-br") {
+          leftPct = 86 + Math.random() * 16;
+          topPct = 94 + Math.random() * 9;
+          rotDeg = -48 + Math.random() * 22;
+          hPct = 92;
+        } else if (dir === "side-l") {
+          leftPct = -3;
+          topPct = 34 + Math.random() * 46;
+          rotDeg = 66 + Math.random() * 30;
+          hPct = 88;
+        } else if (dir === "side-r") {
+          leftPct = 103;
+          topPct = 34 + Math.random() * 46;
+          rotDeg = -96 + Math.random() * 30;
+          hPct = 88;
+        }
+        beam.style.left = `${leftPct.toFixed(1)}%`;
+        beam.style.top = `${topPct.toFixed(1)}%`;
+        beam.style.setProperty("--beam-w", `${wPx}px`);
+        beam.style.setProperty("--beam-h", `${hPct}%`);
+        beam.style.setProperty("--rot", `${rotDeg.toFixed(1)}deg`);
+        beam.style.setProperty("--peak-op", String(peakOp));
+        container.appendChild(beam);
+        setTimeout(() => beam.remove(), 700);
+      };
+      const pickDistinctDirs = (count) => {
+        const pool = STROBE_DIRS.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        return pool.slice(0, Math.min(count, pool.length));
+      };
       const clearResFlashTimers = () => {
         resFlashTimers.forEach((id) => clearTimeout(id));
         resFlashTimers = [];
+        if (resAmbientTimer) { clearTimeout(resAmbientTimer); resAmbientTimer = null; }
+        if (resFlashes) resFlashes.innerHTML = "";
       };
-      const triggerResFlash = (withShutter = true) => {
+      const triggerResFlash = (withShutter = true, withWhiteBlink = false, coneCount = 2) => {
         if (withShutter) playShutterSfx();
-        if (!resFlashEl) return;
-        resFlashEl.classList.add("show");
-        requestAnimationFrame(() => requestAnimationFrame(() => resFlashEl.classList.remove("show")));
+        const dirs = pickDistinctDirs(coneCount);
+        dirs.forEach((d, idx) => {
+          resFlashTimers.push(setTimeout(() => {
+            spawnStrobeBeam(resFlashes, d, { peakOp: 0.82 });
+          }, idx * 90));
+        });
+        if (withWhiteBlink && resFlashEl) {
+          resFlashEl.classList.add("show");
+          requestAnimationFrame(() => requestAnimationFrame(() => resFlashEl.classList.remove("show")));
+        }
+      };
+      const scheduleResAmbientFlash = () => {
+        if (resAmbientTimer) clearTimeout(resAmbientTimer);
+        resAmbientTimer = setTimeout(() => {
+          resAmbientTimer = null;
+          if (!resOv?.classList.contains("show")) return;
+          const dir = STROBE_DIRS[Math.floor(Math.random() * STROBE_DIRS.length)];
+          spawnStrobeBeam(resFlashes, dir, { peakOp: 0.68 });
+          scheduleResAmbientFlash();
+        }, 3200 + Math.random() * 3000);
       };
       const fitSingleLineBeat = (el) => {
         if (!el || !introOv) return;
@@ -25104,18 +25182,28 @@ const APP_VERSION = "v2026.12.29-r9.06";
       const spawnIntroBottomFlashes = () => {
         if (!introFlashes) return;
         introFlashes.innerHTML = "";
-        const positions = [14, 78, 32, 62, 48, 86, 22];
-        positions.forEach((pct, i) => {
+        const seq = ["bottom", "diag-bl", "diag-br", "side-l", "side-r", "bottom", "diag-br", "side-l", "diag-bl", "side-r"];
+        seq.forEach((dir, i) => {
           introTimers.push(setTimeout(() => {
-            const beam = document.createElement("div");
-            beam.className = "kuro-mg-bottom-flash";
-            beam.style.left = `${pct}%`;
-            beam.style.width = `${110 + (i % 3) * 42}px`;
-            beam.style.marginLeft = `-${(110 + (i % 3) * 42) / 2}px`;
-            introFlashes.appendChild(beam);
-            setTimeout(() => beam.remove(), 680);
-          }, i * 110));
+            spawnStrobeBeam(introFlashes, dir, { wPx: 112 + (i % 3) * 40, peakOp: 0.94 });
+          }, i * 95));
         });
+      };
+      const scheduleIntroAmbientFlash = () => {
+        if (introAmbientTimer) clearTimeout(introAmbientTimer);
+        introAmbientTimer = setTimeout(() => {
+          introAmbientTimer = null;
+          if (!introOv?.classList.contains("show") || !introReady) return;
+          const cnt = Math.random() < 0.45 ? 2 : 1;
+          const dirs = pickDistinctDirs(cnt);
+          dirs.forEach((d, idx) => {
+            introTimers.push(setTimeout(() => {
+              if (!introOv?.classList.contains("show") || !introReady) return;
+              spawnStrobeBeam(introFlashes, d, { peakOp: 0.84 });
+            }, idx * 140));
+          });
+          scheduleIntroAmbientFlash();
+        }, 1700 + Math.random() * 2300);
       };
       const maybeSpawnFanComment = () => {
         if (!fanLayer || !mgActive) return;
@@ -25142,6 +25230,8 @@ const APP_VERSION = "v2026.12.29-r9.06";
       const clearIntroTimers = () => {
         introTimers.forEach((id) => clearTimeout(id));
         introTimers = [];
+        if (introAmbientTimer) { clearTimeout(introAmbientTimer); introAmbientTimer = null; }
+        if (introFlashes) introFlashes.innerHTML = "";
       };
       const clearCountdownTimers = () => {
         countdownTimers.forEach((id) => clearTimeout(id));
@@ -25207,6 +25297,7 @@ const APP_VERSION = "v2026.12.29-r9.06";
                 spawnIntroBottomFlashes();
                 forceVibrate([80, 30, 120]);
                 introReady = true;
+                scheduleIntroAmbientFlash();
                 if (introSkip) {
                   introSkip.textContent = "タップでスタート画面へ ▶";
                   introSkip.classList.add("ready");
@@ -25236,7 +25327,36 @@ const APP_VERSION = "v2026.12.29-r9.06";
           state.credit = Math.max(0, (state.credit || 0) + earned);
           persistHallCredit();
         }
-        const rank = mgScore >= 30000 ? "🌌 人類超越カメラ神！" : (mgScore >= 10000 ? "💎 伝説カメラマン！" : (mgScore >= 3600 ? "👑 神カメラマン！" : (mgScore >= 2200 ? "Sランク プロカメラマン！" : (mgScore >= 1300 ? "Aランク ベテラン！" : (mgScore >= 600 ? "Bランク ルーキー！" : "Cランク みならい！")))));
+        const KURO_CAMERAMAN_RANKS = [
+          { min: 90000, title: "♾️ 宇宙創世・究極くろみっちゃん撮影神！！" },
+          { min: 70000, title: "🌌 人類超越カメラ神！" },
+          { min: 56000, title: "🛸 銀河系No.1カメラ神！" },
+          { min: 46000, title: "🌈 虹色ファインダーの覇者！" },
+          { min: 38000, title: "🌠 時空を止めるシャッター！" },
+          { min: 32000, title: "💎 伝説カメラマン！" },
+          { min: 27000, title: "🏆 殿堂入りフォトマスター！" },
+          { min: 23000, title: "✨ 世界一かわいい観測者！" },
+          { min: 19500, title: "💖 くろみっちゃん公式認定！" },
+          { min: 16500, title: "🔥 爆速連写マスター！" },
+          { min: 13800, title: "👑 神カメラマン！" },
+          { min: 11500, title: "🌟 閃光のパパラッチ王！" },
+          { min: 9600,  title: "⚡ 音速シャッター使い！" },
+          { min: 8000,  title: "📸 一眼レフの鬼！" },
+          { min: 6600,  title: "SSSランク 奇跡の一枚職人！" },
+          { min: 5500,  title: "SSランク 雑誌表紙ハンター！" },
+          { min: 4600,  title: "S+ランク 専属カメラマン！" },
+          { min: 3800,  title: "Sランク プロカメラマン！" },
+          { min: 3100,  title: "S-ランク ガチ恋フォトグラファー！" },
+          { min: 2500,  title: "A+ランク 連写の達人！" },
+          { min: 2000,  title: "Aランク ベテラン！" },
+          { min: 1550,  title: "A-ランク 最前待機勢！" },
+          { min: 1150,  title: "B+ランク 推し活カメラマン！" },
+          { min: 800,   title: "Bランク ルーキー！" },
+          { min: 500,   title: "B-ランク レンズ初心者！" },
+          { min: 250,   title: "C+ランク スマホ卒業生！" },
+          { min: 0,     title: "Cランク みならい！" }
+        ];
+        const rank = (KURO_CAMERAMAN_RANKS.find((r) => mgScore >= r.min) || KURO_CAMERAMAN_RANKS[KURO_CAMERAMAN_RANKS.length - 1]).title;
         document.getElementById("kuroMgResScore").textContent = mgScore.toLocaleString();
         document.getElementById("kuroMgResCombo").textContent = String(mgMaxCombo);
         const totShotsEl = document.getElementById("kuroMgResTotalShots");
@@ -25251,10 +25371,9 @@ const APP_VERSION = "v2026.12.29-r9.06";
         resFlashTapCount = 0;
         updateHud();
         resOv?.classList.add("show");
-        // リザルト表示時にカメラフラッシュを3回自動焚き！
-        [120, 460, 820].forEach((delay) => {
-          resFlashTimers.push(setTimeout(() => triggerResFlash(true), delay));
-        });
+        // リザルト表示時は1回だけ柔らかいストロボ演出＋たまに控えめなフラッシュ光線
+        resFlashTimers.push(setTimeout(() => triggerResFlash(true, false, 3), 180));
+        scheduleResAmbientFlash();
       };
       const handleMiss = (reason, anchorEl = null) => {
         awaitingInput = false;
@@ -25517,7 +25636,7 @@ const APP_VERSION = "v2026.12.29-r9.06";
       resOv?.addEventListener("click", (ev) => {
         if (ev.target && ev.target.closest(".kuro-mg-res-btn-row")) return;
         resFlashTapCount++;
-        triggerResFlash(true);
+        triggerResFlash(true, true, 2);
         if (resFlashTapCount % 3 === 0 && resBg) {
           const curSrc = resBg.getAttribute("src") || "";
           const candidates = CLOSEUPS.filter((s) => s !== curSrc);
@@ -26395,7 +26514,7 @@ const APP_VERSION = "v2026.12.29-r9.06";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.06"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.07"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
