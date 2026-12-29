@@ -3162,74 +3162,73 @@
     .action-row { display: grid; grid-template-columns: 1fr 72px; gap: 10px; align-items: center; padding: 0 4px; }
     .bet-col { display: flex; flex-direction: column; gap: 4px; }
     .bet-socket {
-      position: relative; width: 90%; padding: 4.5px; border-radius: 15px;
-      background: conic-gradient(from 210deg, #f8fafc 0deg, #94a3b8 38deg, #334155 78deg, #e2e8f0 132deg, #ffffff 165deg, #64748b 215deg, #1e293b 265deg, #cbd5e1 315deg, #f8fafc 360deg);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.92), inset 0 -2px 3px rgba(15, 23, 42, 0.85);
+      position: relative; width: 96%; padding: 5px;
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 12px), 0 12px);
+      background: conic-gradient(from 210deg, #ffffff 0deg, #cbd5e1 38deg, #475569 78deg, #f1f5f9 132deg, #ffffff 165deg, #64748b 215deg, #334155 265deg, #e2e8f0 315deg, #ffffff 360deg);
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.65));
     }
     .bet-socket::before {
-      content: ""; position: absolute; inset: 3px; border-radius: 12px;
+      content: ""; position: absolute; inset: 3px;
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 10px), 0 10px);
       background: linear-gradient(180deg, #0b0e16, #171c29);
-      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.92);
       pointer-events: none;
     }
     .bet-btn {
-      position: relative; z-index: 1; height: 42px; width: 100%; border-radius: 3px;
+      position: relative; z-index: 1; height: 47px; width: 100%; border-radius: 2px;
       clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 9px), 0 9px);
       border: none;
       overflow: hidden;
       background:
-        linear-gradient(132deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 240, 200, 0.22) 22%, transparent 23%, transparent 74%, rgba(255, 224, 150, 0.42) 75%, rgba(255, 255, 255, 0.62) 100%),
-        linear-gradient(48deg, rgba(154, 52, 18, 0.72) 0%, rgba(251, 146, 60, 0.34) 24%, transparent 25%, transparent 77%, rgba(255, 255, 255, 0.48) 78%, rgba(254, 215, 170, 0.68) 100%),
-        linear-gradient(180deg, rgba(255, 232, 186, 0.88) 0%, rgba(251, 146, 60, 0.62) 26%, rgba(234, 88, 12, 0.44) 50%, rgba(194, 65, 12, 0.76) 76%, rgba(124, 45, 18, 0.92) 100%),
-        radial-gradient(ellipse 90% 100% at 50% 42%, rgba(255, 198, 104, 0.62), rgba(154, 52, 18, 0.86));
-      color: #fffef7; font-weight: 900; font-size: 0.86rem; letter-spacing: 0.08em;
-      text-shadow: 0 1px 3px rgba(67, 20, 7, 0.96), 0 0 10px rgba(255, 224, 150, 0.78);
-      filter: drop-shadow(0 4px 0 rgba(92, 30, 8, 0.95)) drop-shadow(0 6px 12px rgba(249, 115, 22, 0.56));
-      box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.92), inset 0 -2px 5px rgba(92, 30, 8, 0.86), inset 2px 0 3px rgba(255, 237, 213, 0.65), inset -2px 0 3px rgba(124, 45, 18, 0.78);
+        linear-gradient(132deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 244, 210, 0.20) 21%, transparent 22%, transparent 75%, rgba(255, 232, 165, 0.42) 76%, rgba(255, 255, 255, 0.58) 100%),
+        linear-gradient(48deg, rgba(255, 118, 0, 0.52) 0%, rgba(255, 196, 84, 0.30) 23%, transparent 24%, transparent 77%, rgba(255, 255, 255, 0.48) 78%, rgba(255, 238, 185, 0.68) 100%),
+        linear-gradient(180deg, #ffd166 0%, #ffa024 28%, #ff7a00 54%, #ff5e00 80%, #e04800 100%);
+      color: #ffffff; font-weight: 900; font-size: 0.92rem; letter-spacing: 0.08em;
+      text-shadow: 0 1px 3px rgba(154, 42, 0, 0.92), 0 0 10px rgba(255, 230, 150, 0.85);
+      filter: drop-shadow(0 3px 0 rgba(168, 52, 0, 0.94)) drop-shadow(0 0 12px rgba(255, 145, 0, 0.58));
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.94), inset 0 -2px 5px rgba(180, 58, 0, 0.65), inset 2px 0 3px rgba(255, 244, 214, 0.72), inset -2px 0 3px rgba(204, 72, 0, 0.62);
       cursor: pointer; transition: transform 90ms cubic-bezier(0.22, 1.4, 0.36, 1), filter 90ms ease; will-change: transform;
     }
     .bet-btn::before {
-      content: ""; position: absolute; inset: 5px 10px;
+      content: ""; position: absolute; inset: 5px 11px;
       clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 5px), 0 5px);
       background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(255, 255, 255, 0.02) 52%, rgba(255, 255, 255, 0.22) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 240, 200, 0.55), inset 1px 0 0 rgba(255, 255, 255, 0.58), inset -1px 0 0 rgba(255, 255, 255, 0.42);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.10) 46%, rgba(255, 255, 255, 0.02) 52%, rgba(255, 255, 255, 0.24) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 246, 210, 0.62), inset 1px 0 0 rgba(255, 255, 255, 0.62), inset -1px 0 0 rgba(255, 255, 255, 0.48);
       pointer-events: none;
     }
     .bet-btn::after {
       content: ""; position: absolute; top: -40%; bottom: -40%; left: -35%; width: 42%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 246, 196, 0.24) 68%, transparent 100%);
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.10) 32%, rgba(255, 255, 255, 0.78) 50%, rgba(255, 250, 210, 0.28) 68%, transparent 100%);
       transform: skewX(-18deg);
       animation: gemPrismSweep 3.4s ease-in-out infinite;
       pointer-events: none;
     }
     @keyframes gemPrismSweep {
       0%, 56% { left: -45%; opacity: 0; }
-      68% { opacity: 0.95; }
+      68% { opacity: 0.96; }
       100% { left: 125%; opacity: 0; }
     }
     .bet-btn:active, .bet-btn.pressed {
-      transform: translateY(3.5px) scale(0.975);
-      filter: brightness(1.14) drop-shadow(0 1px 0 rgba(92, 30, 8, 0.95)) drop-shadow(0 2px 6px rgba(234, 88, 12, 0.48));
+      transform: translateY(3px) scale(0.975);
+      filter: brightness(1.12) drop-shadow(0 1px 0 rgba(168, 52, 0, 0.95)) drop-shadow(0 0 10px rgba(255, 145, 0, 0.7));
     }
     .bet-btn.is-betted {
       background:
-        linear-gradient(132deg, rgba(255, 255, 255, 0.78) 0%, rgba(209, 250, 229, 0.26) 22%, transparent 23%, transparent 74%, rgba(167, 243, 208, 0.44) 75%, rgba(255, 255, 255, 0.72) 100%),
-        linear-gradient(48deg, rgba(6, 78, 59, 0.68) 0%, rgba(52, 211, 153, 0.36) 24%, transparent 25%, transparent 77%, rgba(255, 255, 255, 0.56) 78%, rgba(167, 243, 208, 0.72) 100%),
-        linear-gradient(180deg, rgba(209, 250, 229, 0.88) 0%, rgba(52, 211, 153, 0.58) 26%, rgba(16, 185, 129, 0.44) 50%, rgba(5, 150, 105, 0.78) 76%, rgba(6, 95, 70, 0.94) 100%),
-        radial-gradient(ellipse 90% 100% at 50% 42%, rgba(110, 231, 183, 0.68), rgba(4, 120, 87, 0.92));
-      color: #f0fdf4;
-      text-shadow: 0 1px 3px rgba(2, 44, 34, 0.96), 0 0 12px rgba(167, 243, 208, 0.92);
-      filter: drop-shadow(0 4px 0 rgba(2, 44, 34, 0.95)) drop-shadow(0 0 14px rgba(52, 211, 153, 0.78));
-      box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.96), inset 0 -2px 5px rgba(2, 44, 34, 0.82), inset 2px 0 3px rgba(209, 250, 229, 0.78), inset -2px 0 3px rgba(6, 95, 70, 0.78);
+        linear-gradient(132deg, rgba(255, 255, 255, 0.72) 0%, rgba(209, 250, 229, 0.24) 21%, transparent 22%, transparent 75%, rgba(167, 243, 208, 0.44) 76%, rgba(255, 255, 255, 0.72) 100%),
+        linear-gradient(48deg, rgba(5, 150, 105, 0.48) 0%, rgba(52, 245, 163, 0.34) 23%, transparent 24%, transparent 77%, rgba(255, 255, 255, 0.56) 78%, rgba(167, 243, 208, 0.78) 100%),
+        linear-gradient(180deg, #99f6cf 0%, #34f5a3 26%, #10d982 54%, #05b56b 80%, #048c55 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 74, 44, 0.92), 0 0 12px rgba(209, 250, 229, 0.96);
+      filter: drop-shadow(0 3px 0 rgba(0, 88, 52, 0.95)) drop-shadow(0 0 16px rgba(16, 217, 130, 0.85));
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.96), inset 0 -2px 5px rgba(0, 96, 56, 0.62), inset 2px 0 3px rgba(220, 255, 240, 0.82), inset -2px 0 3px rgba(4, 120, 87, 0.62);
       animation: betReadyEmerald 1.15s ease-in-out infinite alternate;
     }
     .bet-btn.is-betted:active, .bet-btn.is-betted.pressed {
-      filter: brightness(1.18) drop-shadow(0 1px 0 rgba(2, 44, 34, 0.95)) drop-shadow(0 0 10px rgba(52, 211, 153, 0.7));
+      filter: brightness(1.16) drop-shadow(0 1px 0 rgba(0, 88, 52, 0.95)) drop-shadow(0 0 12px rgba(52, 245, 163, 0.85));
     }
     @keyframes betReadyEmerald {
-      0%   { filter: brightness(0.98) drop-shadow(0 4px 0 rgba(2, 44, 34, 0.95)) drop-shadow(0 0 10px rgba(16, 185, 129, 0.62)); }
-      100% { filter: brightness(1.14) drop-shadow(0 4px 0 rgba(2, 44, 34, 0.95)) drop-shadow(0 0 22px rgba(110, 231, 183, 0.98)); }
+      0%   { filter: brightness(0.98) drop-shadow(0 3px 0 rgba(0, 88, 52, 0.95)) drop-shadow(0 0 12px rgba(16, 217, 130, 0.68)); }
+      100% { filter: brightness(1.12) drop-shadow(0 3px 0 rgba(0, 88, 52, 0.95)) drop-shadow(0 0 24px rgba(52, 245, 163, 1.0)); }
     }
     .viewport-fit.bar-minigame-theme .bell-navi-cover {
       background: linear-gradient(90deg, #1b0b2e, #3b0764, #1b0b2e);
@@ -3643,8 +3642,8 @@
     .shop-title-main { font-weight: 900; font-size: 1.02rem; color: var(--gold); line-height: 1.25; }
     .shop-title-sub { font-weight: 800; font-size: 0.86rem; color: #6ef7c8; font-variant-numeric: tabular-nums; line-height: 1.25; }
     .keeper-box { width: 100%; display: flex; flex-direction: column; gap: 6px; background: #0c101b; border: 1.5px solid rgba(255, 209, 102, 0.45); border-radius: 14px; padding: 8px; }
-    .keeper-avatar { width: 100%; height: 32dvh; border-radius: 14px; object-fit: cover; object-position: center 18%; display: block; background: #161c2e; border: 1px solid rgba(255, 255, 255, 0.18); }
-    .keeper-fallback { width: 100%; height: 32dvh; border-radius: 14px; background: linear-gradient(135deg, #1e293b, #311042); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 3rem; color: #fff6a1; }
+    .keeper-avatar { width: 100%; height: 20dvh; border-radius: 14px; object-fit: cover; object-position: center 18%; display: block; background: #161c2e; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .keeper-fallback { width: 100%; height: 20dvh; border-radius: 14px; background: linear-gradient(135deg, #1e293b, #311042); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 2.4rem; color: #fff6a1; }
     .keeper-fallback span { font-size: 0.85rem; font-weight: 800; color: var(--muted); }
     .keeper-msg { font-size: 0.86rem; font-weight: 800; color: #fff6a1; text-align: center; padding: 4px 6px; line-height: 1.45; white-space: pre-line; }
     .keeper-outfit-switch {
@@ -3695,19 +3694,19 @@
     }
     .shop-cat-strip {
       display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding: 1px 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      overflow-x: visible;
+      padding: 2px 1px;
     }
     .shop-cat-strip::-webkit-scrollbar { display: none; }
     .shop-cat-chip {
       flex: 0 0 auto;
       white-space: nowrap;
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 900;
       border: 1.5px solid rgba(255, 255, 255, 0.18);
       background: #141a2b;
@@ -4091,7 +4090,7 @@
       display: block;
     }
 
-    /* --- r9.04: タイトル左側ミニゲーム縦ドック & くろみっちゃんミニゲーム --- */
+    /* --- r9.05: タイトル左側ミニゲーム縦ドック & くろみっちゃんミニゲーム --- */
     .title-mg-dock {
       position: absolute;
       left: var(--mg-dock-left, 6px);
@@ -4172,38 +4171,41 @@
       -webkit-user-select: none;
     }
     .kuro-mg-modal.open { display: flex; }
-    .kuro-mg-topbar {
+    .kuro-mg-bottom-dock {
       flex: 0 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 6px;
-      padding: calc(max(6px, env(safe-area-inset-top)) + 2px) 10px 6px;
-      background: linear-gradient(90deg, rgba(131, 24, 67, 0.96), rgba(88, 28, 135, 0.96));
-      border-bottom: 2px solid rgba(253, 224, 71, 0.78);
-      z-index: 6;
-    }
-    .kuro-mg-title {
-      font-size: 0.84rem;
-      font-weight: 900;
-      color: #fff6a1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      padding: 7px 8px calc(max(8px, env(safe-area-inset-bottom)) + 4px);
+      background: linear-gradient(180deg, rgba(24, 10, 44, 0.97), rgba(10, 4, 20, 0.99));
+      border-top: 2px solid rgba(244, 114, 182, 0.58);
+      z-index: 14;
     }
     .kuro-mg-stats {
-      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-around;
       gap: 5px;
-      padding: 9px 8px calc(max(8px, env(safe-area-inset-bottom)) + 4px);
-      background: linear-gradient(180deg, rgba(24, 10, 44, 0.96), rgba(10, 4, 20, 0.99));
-      border-top: 2px solid rgba(244, 114, 182, 0.55);
       font-size: 0.86rem;
       font-weight: 900;
-      z-index: 6;
     }
+    .kuro-mg-bottom-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kuro-mg-back-bottom-btn {
+      padding: 5px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      background: rgba(30, 18, 52, 0.88);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .kuro-mg-back-bottom-btn:active { transform: scale(0.95); }
     .kuro-mg-pill {
       padding: 4px 10px;
       border-radius: 999px;
@@ -4221,7 +4223,7 @@
       min-height: 0;
       overflow: hidden;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
     }
     .kuro-mg-bg {
@@ -4240,11 +4242,11 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 68% 54% at 50% 48%, rgba(255, 240, 248, 0.20), rgba(88, 28, 135, 0.10) 58%, rgba(10, 4, 22, 0.44) 100%);
+        radial-gradient(ellipse 68% 54% at 50% 54%, rgba(255, 240, 248, 0.20), rgba(88, 28, 135, 0.10) 58%, rgba(10, 4, 22, 0.44) 100%);
     }
     .kuro-mg-stage.is-fever .kuro-mg-spotlights {
       background:
-        radial-gradient(ellipse 74% 58% at 50% 48%, rgba(254, 240, 138, 0.36), rgba(244, 114, 182, 0.28) 55%, rgba(56, 189, 248, 0.20) 100%);
+        radial-gradient(ellipse 74% 58% at 50% 54%, rgba(254, 240, 138, 0.36), rgba(244, 114, 182, 0.28) 55%, rgba(56, 189, 248, 0.20) 100%);
       animation: kuroFeverPulse 0.45s ease-in-out infinite alternate;
     }
     @keyframes kuroFeverPulse {
@@ -4270,14 +4272,15 @@
       transition: opacity 0.22s ease-out;
     }
     .kuro-mg-flash.show { opacity: 0.78; transition: none; }
+    /* くろみっちゃんを少し下に下げ、頭上カメラが顔に被らない配置 */
     .kuro-mg-char-wrap {
       position: relative;
       z-index: 3;
-      width: min(64vw, 280px);
-      height: min(76vh, 520px);
-      margin-top: 2%;
+      width: min(64vw, 276px);
+      height: min(67vh, 470px);
+      margin-bottom: 4.5%;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
       pointer-events: none;
     }
@@ -4287,6 +4290,7 @@
       width: auto;
       height: 100%;
       object-fit: contain;
+      object-position: bottom center;
       filter:
         drop-shadow(2.5px 0 0 #ffffff)
         drop-shadow(-2.5px 0 0 #ffffff)
@@ -4296,27 +4300,70 @@
       transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
+    /* 点数吹き出し：真ん中の少し下（スカート辺り） */
     .kuro-mg-cheer {
       position: absolute;
-      top: 10px;
+      top: 59%;
       left: 50%;
-      transform: translateX(-50%) scale(0.8);
+      transform: translate(-50%, -50%) scale(0.76);
       z-index: 8;
       padding: 6px 16px;
       border-radius: 999px;
       background: rgba(255, 250, 235, 0.96);
       border: 2.5px solid #f43f5e;
       color: #9f1239;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 900;
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.18, 1.4, 0.35, 1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.52);
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.18, 1.4, 0.35, 1);
     }
-    .kuro-mg-cheer.show { opacity: 1; transform: translateX(-50%) scale(1); }
+    .kuro-mg-cheer.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     .kuro-mg-cheer.bad { background: rgba(127, 29, 29, 0.96); border-color: #fda4af; color: #fff1f2; }
+    .kuro-mg-fan-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .kuro-mg-fan-bubble {
+      position: absolute;
+      max-width: 56%;
+      padding: 5px 11px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #f472b6;
+      color: #831843;
+      font-size: 0.78rem;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      animation: kuroFanFloat 1.95s ease-out forwards;
+    }
+    .kuro-mg-fan-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 16px;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border-right: 2px solid #f472b6;
+      border-bottom: 2px solid #f472b6;
+      transform: rotate(45deg);
+    }
+    .kuro-mg-fan-bubble.side-right::after { left: auto; right: 16px; }
+    @keyframes kuroFanFloat {
+      0%   { opacity: 0; transform: translateY(10px) scale(0.75); }
+      14%  { opacity: 1; transform: translateY(0) scale(1.03); }
+      24%  { opacity: 1; transform: translateY(-2px) scale(1); }
+      78%  { opacity: 0.95; transform: translateY(-16px) scale(1); }
+      100% { opacity: 0; transform: translateY(-28px) scale(0.94); }
+    }
     .kuro-mg-countdown {
       position: absolute;
       inset: 0;
@@ -4362,7 +4409,7 @@
       justify-content: center;
       gap: 1px;
       border: 3px solid rgba(255, 255, 255, 0.45);
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.90);
       color: #fff;
       cursor: pointer;
       pointer-events: none;
@@ -4388,8 +4435,8 @@
     .kuro-mg-slot-btn.is-dslr {
       --slot-w: clamp(96px, 27vw, 118px);
       border-color: #38bdf8;
-      background: linear-gradient(155deg, rgba(12, 74, 110, 0.96), rgba(15, 23, 42, 0.96));
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.72), 0 8px 22px rgba(0, 0, 0, 0.62);
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.72), 0 8px 22px rgba(0, 0, 0, 0.68);
     }
     .kuro-mg-slot-btn.is-dslr:active { transform: scale(0.90); }
     .kuro-mg-slot-btn.is-phone {
@@ -4400,15 +4447,17 @@
     }
     .kuro-mg-slot-btn .slot-icon-svg {
       display: block;
-      width: 82%;
-      height: 68%;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+      width: 90%;
+      height: 74%;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.58));
+      pointer-events: none;
     }
     .kuro-mg-slot-btn .slot-lbl {
       font-size: 0.68rem;
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: 0.01em;
+      pointer-events: none;
     }
     .kuro-mg-slot-btn.is-dslr .slot-lbl { color: #fef08a; }
     .kuro-mg-slot-btn.is-phone .slot-lbl { color: #fecdd3; font-size: 0.62rem; }
@@ -4421,16 +4470,16 @@
       background: linear-gradient(90deg, #fde047, #f43f5e);
       transform-origin: left center;
       transform: scaleX(0);
+      pointer-events: none;
     }
-    /* 貼付白丸の6ヶ所（1右 2左 3左下 4右下 5上 6下） */
-    .kuro-mg-slot-btn[data-slot="1"] { right: 6px; top: 34%; }
-    .kuro-mg-slot-btn[data-slot="2"] { left: 6px; top: 34%; }
-    .kuro-mg-slot-btn[data-slot="3"] { left: 6px; top: 61%; }
-    .kuro-mg-slot-btn[data-slot="4"] { right: 6px; top: 61%; }
-    .kuro-mg-slot-btn[data-slot="5"] { left: 50%; top: 2.5%; margin-left: calc(var(--slot-w) * -0.5); }
-    .kuro-mg-slot-btn[data-slot="6"] { left: 50%; bottom: 3%; margin-left: calc(var(--slot-w) * -0.5); }
+    .kuro-mg-slot-btn[data-slot="1"] { right: 6px; top: 38%; }
+    .kuro-mg-slot-btn[data-slot="2"] { left: 6px; top: 38%; }
+    .kuro-mg-slot-btn[data-slot="3"] { left: 6px; top: 65%; }
+    .kuro-mg-slot-btn[data-slot="4"] { right: 6px; top: 65%; }
+    .kuro-mg-slot-btn[data-slot="5"] { left: 50%; top: calc(max(6px, env(safe-area-inset-top)) + 4px); margin-left: calc(var(--slot-w) * -0.5); }
+    .kuro-mg-slot-btn[data-slot="6"] { left: 50%; bottom: 2.5%; margin-left: calc(var(--slot-w) * -0.5); }
 
-    /* Phase A: 4段階カットイン・オープニング */
+    /* Phase A: ゆっくり4段階カットイン（全部出たらタップまで消えない！） */
     .kuro-mg-intro-overlay {
       position: absolute;
       inset: 0;
@@ -4450,24 +4499,31 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 18%;
+      object-position: center 14%;
       z-index: 0;
     }
     .kuro-mg-intro-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(20, 4, 34, 0.28) 0%, rgba(20, 4, 34, 0.14) 45%, rgba(20, 4, 34, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(20, 4, 34, 0.24) 0%, rgba(20, 4, 34, 0.10) 44%, rgba(20, 4, 34, 0.72) 100%);
       z-index: 1;
+    }
+    .kuro-mg-res-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 4, 30, 0.40) 0%, rgba(16, 4, 30, 0.0) 20%, rgba(16, 4, 30, 0.0) 58%, rgba(16, 4, 30, 0.80) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
     .kuro-mg-intro-stack {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: 12px 10px 28px;
+      padding: 12px 10px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .kuro-mg-beat {
       opacity: 0;
@@ -4479,7 +4535,7 @@
       text-align: center;
       white-space: nowrap;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-      transition: transform 0.22s cubic-bezier(0.16, 1.35, 0.35, 1), opacity 0.18s ease;
+      transition: transform 0.34s cubic-bezier(0.16, 1.32, 0.35, 1), opacity 0.26s ease;
     }
     .kuro-mg-beat.in {
       opacity: 1;
@@ -4492,14 +4548,27 @@
     .kuro-mg-intro-skip {
       position: relative;
       z-index: 2;
-      margin-bottom: 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.85);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      margin-bottom: 14px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(15, 7, 28, 0.72);
+      border: 1.5px solid rgba(253, 224, 71, 0.75);
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #fff6a1;
+      opacity: 0.35;
+      transition: opacity 0.3s ease;
+    }
+    .kuro-mg-intro-skip.ready {
+      opacity: 1;
+      animation: kuroTapPulse 1.0s ease-in-out infinite alternate;
+    }
+    @keyframes kuroTapPulse {
+      from { transform: scale(0.96); }
+      to { transform: scale(1.06); }
     }
 
-    /* Phase B & D: 全画面説明 & 全画面リザルト */
+    /* Phase B & D */
     .kuro-mg-overlay {
       position: absolute;
       inset: 0;
@@ -4507,7 +4576,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 8px;
+      padding: calc(max(8px, env(safe-area-inset-top)) + 2px) 8px 8px;
       background: rgba(12, 5, 24, 0.86);
       backdrop-filter: blur(4px);
     }
@@ -4554,62 +4623,112 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      padding: 12px 10px 14px;
+      justify-content: space-between;
+      padding: calc(max(10px, env(safe-area-inset-top)) + 4px) 10px 8px;
       overflow: hidden;
       background: #14081e;
     }
     .kuro-mg-res-overlay.show { display: flex; }
+    .kuro-mg-res-highscore {
+      position: relative;
+      z-index: 2;
+      width: min(368px, 100%);
+      padding: 6px 14px 8px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(46, 16, 101, 0.78), rgba(157, 23, 77, 0.78));
+      border: 2px solid rgba(253, 224, 71, 0.92);
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.52), 0 6px 20px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      text-align: center;
+      overflow: hidden;
+    }
+    .kuro-mg-res-highscore::after {
+      content: "";
+      position: absolute;
+      top: -30%; bottom: -30%; left: -40%; width: 38%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+      transform: skewX(-20deg);
+      animation: gemPrismSweep 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .kuro-mg-res-hs-lbl {
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.10em;
+      color: #fef08a;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    .kuro-mg-res-hs-val {
+      display: inline-block;
+      font-size: clamp(1.85rem, 8.6vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(90deg, #fde047 0%, #ffffff 22%, #f9a8d4 45%, #7dd3fc 70%, #fde047 100%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 12px rgba(244, 114, 182, 0.8));
+      animation: rareLabelShimmer 1.8s linear infinite;
+    }
     .kuro-mg-res-card {
       position: relative;
       z-index: 2;
-      width: min(360px, 100%);
-      border-radius: 20px;
-      padding: 14px 12px;
-      background: linear-gradient(165deg, rgba(46, 16, 101, 0.82), rgba(131, 24, 67, 0.84));
+      width: min(368px, 100%);
+      border-radius: 18px;
+      padding: 9px 10px 10px;
+      background: linear-gradient(165deg, rgba(46, 16, 101, 0.74), rgba(131, 24, 67, 0.78));
       border: 2px solid #fde047;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.68);
       backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       text-align: center;
     }
-    .kuro-mg-res-card h3 { margin: 0; font-size: 1.08rem; font-weight: 900; color: #fff6a1; line-height: 1.25; }
-    .kuro-mg-res-card p { margin: 0; font-size: 0.82rem; font-weight: 800; color: #fce7f3; }
+    .kuro-mg-res-card h3 { margin: 0; font-size: 0.96rem; font-weight: 900; color: #fff6a1; line-height: 1.15; }
     .kuro-mg-result-grid {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 5px;
     }
     .kuro-mg-res-cell {
-      padding: 6px 6px;
-      border-radius: 12px;
+      padding: 4px 5px;
+      border-radius: 10px;
       background: rgba(0, 0, 0, 0.44);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 0.70rem;
+      font-size: 0.64rem;
       color: #fde68a;
       font-weight: 800;
     }
     .kuro-mg-res-cell strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       color: #ffffff;
       margin-top: 1px;
     }
+    .kuro-mg-res-btn-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
     .kuro-mg-btn {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 10px 10px;
+      border-radius: 13px;
       border: 2px solid #fff6a1;
       background: linear-gradient(180deg, #fde047, #f59e0b);
       color: #451a03;
-      font-size: 1.04rem;
+      font-size: 0.94rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 4px 0 #92400e;
+      white-space: nowrap;
     }
     .kuro-mg-btn.sub {
       background: rgba(15, 23, 42, 0.88);
@@ -4619,6 +4738,29 @@
     }
     .kuro-mg-btn:active { transform: scale(0.96); }
 
+    .secret-medal-toast {
+      position: fixed;
+      top: calc(max(12px, env(safe-area-inset-top)) + 6px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px) scale(0.88);
+      z-index: 235;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.96), rgba(180, 83, 9, 0.96));
+      border: 2px solid #fde047;
+      color: #fff6a1;
+      font-size: 0.90rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.65), 0 8px 22px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.18, 1.4, 0.35, 1);
+    }
+    .secret-medal-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
     /* --- r8.89: 目押しの館（無限倍々チャレンジ） --- */
     body.hall-modal-open #titleScreen,
     body:has(#meoshiHallModal.open) #titleScreen {
@@ -5524,7 +5666,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.27-r9.04</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.29-r9.05</div>
     </div>
   </div>
 
@@ -5591,7 +5733,6 @@
       <button type="button" class="title-mg-icon-btn" id="openKuroMiniGameBtn" aria-label="ミニゲーム：くろみっちゃん、かわいい！かわいい！かわいいよ！！">
         <span class="title-mg-thumb-wrap">
           <img src="./assets/minigame/kuromitsu/icon_face.webp" alt="くろみっちゃん" />
-          <span class="title-mg-badge">📸</span>
         </span>
         <span class="title-mg-label">くろみっちゃん</span>
       </button>
@@ -5601,7 +5742,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.04</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.05</div>
       </div>
     </div>
   </section>
@@ -6004,19 +6145,16 @@
   </div>
 
   <div class="kuro-mg-modal" id="kuroMiniGameModal" role="dialog" aria-modal="true" aria-label="くろみっちゃんミニゲーム">
-    <div class="kuro-mg-topbar">
-      <div class="kuro-mg-title">📸 かわいい！くろみっちゃん</div>
-      <button type="button" class="hall-close-btn" id="closeKuroMgBtn">✕ もどる</button>
-    </div>
     <div class="kuro-mg-stage" id="kuroMgStage">
       <img class="kuro-mg-bg" src="./assets/minigame/kuromitsu/venue_bg.webp?v=2" alt="" aria-hidden="true" />
       <div class="kuro-mg-spotlights"></div>
-      <div class="kuro-mg-cheer" id="kuroMgCheer"></div>
+      <div class="kuro-mg-fan-layer" id="kuroMgFanLayer" aria-hidden="true"></div>
       <div class="kuro-mg-char-wrap" id="kuroMgCharWrap">
-        <img class="kuro-mg-char-img" id="kuroMgCharImg" src="./assets/minigame/kuromitsu/pose_1_right.webp?v=2" alt="アイドルくろみっちゃん" />
+        <img class="kuro-mg-char-img" id="kuroMgCharImg" src="./assets/minigame/kuromitsu/pose_idle_7.webp?v=3" alt="アイドルくろみっちゃん" />
       </div>
+      <div class="kuro-mg-cheer" id="kuroMgCheer"></div>
       <div class="kuro-mg-slots" id="kuroMgSlots">
-        <button type="button" class="kuro-mg-slot-btn" data-slot="1" aria-label="右上"></button>
+        <button type="button" class="kuro-mg-slot-btn" data-slot="1" aria-label="右"></button>
         <button type="button" class="kuro-mg-slot-btn" data-slot="2" aria-label="左"></button>
         <button type="button" class="kuro-mg-slot-btn" data-slot="3" aria-label="左下"></button>
         <button type="button" class="kuro-mg-slot-btn" data-slot="4" aria-label="右下"></button>
@@ -6026,7 +6164,7 @@
       <div class="kuro-mg-countdown" id="kuroMgCountdown"><div class="kuro-mg-countdown-txt" id="kuroMgCountdownTxt">よーい</div></div>
       <div class="kuro-mg-flash" id="kuroMgFlash"></div>
       <div class="kuro-mg-intro-overlay" id="kuroMgIntroOverlay">
-        <img class="kuro-mg-full-bg" id="kuroMgIntroBg" src="./assets/minigame/kuromitsu/closeup_01.webp?v=2" alt="くろみっちゃんアップ" />
+        <img class="kuro-mg-full-bg" id="kuroMgIntroBg" src="./assets/minigame/kuromitsu/closeup_06.webp?v=3" alt="くろみっちゃんアップ" />
         <div class="kuro-mg-intro-scrim"></div>
         <div class="kuro-mg-intro-stack">
           <div class="kuro-mg-beat b1" id="kuroMgBeat1">くろみっちゃんのー！</div>
@@ -6034,7 +6172,7 @@
           <div class="kuro-mg-beat b3" id="kuroMgBeat3">かわいい！！</div>
           <div class="kuro-mg-beat b4" id="kuroMgBeat4">かわいいよ！！！</div>
         </div>
-        <div class="kuro-mg-intro-skip">タップでつぎへ</div>
+        <div class="kuro-mg-intro-skip" id="kuroMgIntroSkip">⋯⋯</div>
       </div>
       <div class="kuro-mg-overlay" id="kuroMgStartOverlay">
         <div class="kuro-mg-howto-panel">
@@ -6044,8 +6182,12 @@
         </div>
       </div>
       <div class="kuro-mg-res-overlay" id="kuroMgResultOverlay">
-        <img class="kuro-mg-full-bg" id="kuroMgResBg" src="./assets/minigame/kuromitsu/closeup_02.webp?v=2" alt="くろみっちゃんリザルト" />
-        <div class="kuro-mg-intro-scrim"></div>
+        <img class="kuro-mg-full-bg" id="kuroMgResBg" src="./assets/minigame/kuromitsu/closeup_07.webp?v=3" alt="くろみっちゃんリザルト" />
+        <div class="kuro-mg-res-scrim"></div>
+        <div class="kuro-mg-res-highscore">
+          <div class="kuro-mg-res-hs-lbl" id="kuroMgResBestLbl">✨ HIGH SCORE ✨</div>
+          <div class="kuro-mg-res-hs-val" id="kuroMgResBestNote">0</div>
+        </div>
         <div class="kuro-mg-res-card">
           <h3 id="kuroMgResTitle">撮影会終了！！</h3>
           <div class="kuro-mg-result-grid">
@@ -6054,20 +6196,27 @@
             <div class="kuro-mg-res-cell">RANK<strong id="kuroMgResRank">B</strong></div>
             <div class="kuro-mg-res-cell">獲得メダル<strong id="kuroMgResMedal">+0枚</strong></div>
           </div>
-          <p id="kuroMgResBestNote">ハイスコア: 0</p>
-          <button type="button" class="kuro-mg-btn" id="kuroMgRetryBtn">🔁 もう一回！</button>
-          <button type="button" class="kuro-mg-btn sub" id="kuroMgBackTitleBtn">🏠 タイトルへ</button>
+          <div class="kuro-mg-res-btn-row">
+            <button type="button" class="kuro-mg-btn" id="kuroMgRetryBtn">🔁 もう一回！</button>
+            <button type="button" class="kuro-mg-btn sub" id="kuroMgBackTitleBtn">🏠 タイトルへ</button>
+          </div>
         </div>
       </div>
     </div>
-    <div class="kuro-mg-stats">
-      <span class="kuro-mg-pill score" id="kuroMgScorePill">SCORE 0</span>
-      <span class="kuro-mg-pill combo" id="kuroMgComboPill">0 COMBO</span>
-      <span class="kuro-mg-pill" id="kuroMgLivesPill">❤️❤️❤️</span>
-      <span class="kuro-mg-pill" id="kuroMgBestPill">BEST 0</span>
+    <div class="kuro-mg-bottom-dock">
+      <div class="kuro-mg-stats">
+        <span class="kuro-mg-pill score" id="kuroMgScorePill">SCORE 0</span>
+        <span class="kuro-mg-pill combo" id="kuroMgComboPill">0 COMBO</span>
+        <span class="kuro-mg-pill" id="kuroMgLivesPill">❤️❤️❤️</span>
+        <span class="kuro-mg-pill" id="kuroMgBestPill">BEST 0</span>
+      </div>
+      <div class="kuro-mg-bottom-actions">
+        <button type="button" class="kuro-mg-back-bottom-btn" id="closeKuroMgBtn">✕ もどる</button>
+      </div>
     </div>
   </div>
 
+  <div class="secret-medal-toast" id="secretMedalToast" role="status" aria-live="polite"></div>
   <div class="shop-viewer" id="shopViewer">
     <div class="shop-viewer-stage" id="shopViewerStage">
       <img id="shopViewerImg" alt="購入イラスト" draggable="false" />
@@ -6209,7 +6358,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.27-r9.04";
+const APP_VERSION = "v2026.12.29-r9.05";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -6426,10 +6575,10 @@ const APP_VERSION = "v2026.12.27-r9.04";
       "runnerYochiBlazRunR2": "./assets/chibi_v2/yochi_blaz_runR2.webp?v=2",
       "runnerYochiBlazAct1": "./assets/chibi_v2/yochi_blaz_act1.webp?v=2",
       "runnerYochiBlazAct2": "./assets/chibi_v2/yochi_blaz_act2.webp?v=2",
-      "runnerDuoYunoYochiRun1": "./assets/chibi_v2/duo_yunoyochi_run1.webp?v=2",
-      "runnerDuoYunoYochiRun2": "./assets/chibi_v2/duo_yunoyochi_run2.webp?v=2",
-      "runnerDuoYunoYochiRun3": "./assets/chibi_v2/duo_yunoyochi_run3.webp?v=2",
-      "runnerDuoYunoYochiRun4": "./assets/chibi_v2/duo_yunoyochi_run4.webp?v=2",
+      "runnerDuoYunoYochiRun1": "./assets/chibi_v2/duo_yunoyochi_run1.webp?v=3",
+      "runnerDuoYunoYochiRun2": "./assets/chibi_v2/duo_yunoyochi_run2.webp?v=3",
+      "runnerDuoYunoYochiRun3": "./assets/chibi_v2/duo_yunoyochi_run3.webp?v=3",
+      "runnerDuoYunoYochiRun4": "./assets/chibi_v2/duo_yunoyochi_run4.webp?v=3",
       "runnerDuoYunoYochiAct1": "./assets/chibi_v2/duo_yunoyochi_act1.webp?v=2",
       "runnerDuoYunoYochiAct2": "./assets/chibi_v2/duo_yunoyochi_act2.webp?v=2"
     };
@@ -8352,7 +8501,33 @@ const APP_VERSION = "v2026.12.27-r9.04";
       { id: "boss_shop_18",        name: "スチームパンク翼機甲",                       price: 5000,  src: "./assets/bosses/gallery/boss_18.webp",        isBossTrophy: true, isBossBossCard: false },
       { id: "boss_shop_19",        name: "黄金機械竜カイザー",                         price: 5000,  src: "./assets/bosses/gallery/boss_19.webp",        isBossTrophy: true, isBossBossCard: false },
       { id: "boss_shop_20_open",   name: "最終兵器 きじとらーちゃん（搭乗オープン）",   price: 10000, src: "./assets/bosses/gallery/boss_20_open.webp",   isBossTrophy: true, isBossBossCard: true  },
-      { id: "boss_shop_20_closed", name: "最終兵器 きじとらーちゃん（フルアーマー）",   price: 10000, src: "./assets/bosses/gallery/boss_20_closed.webp", isBossTrophy: true, isBossBossCard: true  }
+      { id: "boss_shop_20_closed", name: "最終兵器 きじとらーちゃん（フルアーマー）",   price: 10000, src: "./assets/bosses/gallery/boss_20_closed.webp", isBossTrophy: true, isBossBossCard: true  },
+      { id: "boss_shop_21", name: "重装陸戦車ベヒーモス",                 price: 5000, src: "./assets/bosses/gallery/boss_21.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_22", name: "超重戦車ジャガーノート",               price: 5000, src: "./assets/bosses/gallery/boss_22.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_23", name: "鋼鉄多砲塔タンク",                     price: 5000, src: "./assets/bosses/gallery/boss_23.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_24", name: "漆黒超弩級戦艦ノワール",               price: 5000, src: "./assets/bosses/gallery/boss_24.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_25", name: "きじとらー（電脳ビット機甲）",         price: 5000, src: "./assets/bosses/gallery/boss_25.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_26", name: "くろみっちゃん（紅翼バニー機甲）",     price: 5000, src: "./assets/bosses/gallery/boss_26.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_27", name: "ぱるるん（蒼翼バニー機甲）",           price: 5000, src: "./assets/bosses/gallery/boss_27.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_28", name: "よちもりちゃん（白銀ビット機甲）",     price: 5000, src: "./assets/bosses/gallery/boss_28.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_29", name: "よちもりちゃん（聖翼バニー機甲）",     price: 5000, src: "./assets/bosses/gallery/boss_29.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_30", name: "ゆのみん（結晶翼エルフ機甲）",         price: 5000, src: "./assets/bosses/gallery/boss_30.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_31", name: "ゆのみん（翠装装甲エルフ機甲）",       price: 5000, src: "./assets/bosses/gallery/boss_31.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_32", name: "ゆのみん（月光スーツエルフ機甲）",     price: 5000, src: "./assets/bosses/gallery/boss_32.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_33", name: "ゆのみん＆よちもり（双翼天使①）",      price: 5000, src: "./assets/bosses/gallery/boss_33.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_34", name: "ゆのみん＆よちもり（双翼天使②）",      price: 5000, src: "./assets/bosses/gallery/boss_34.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_35", name: "きじとらーちゃん（黄金ヴァルキリー①）", price: 5000, src: "./assets/bosses/gallery/boss_35.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_36", name: "きじとらーちゃん（黄金ヴァルキリー②）", price: 5000, src: "./assets/bosses/gallery/boss_36.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_37", name: "きじとらーちゃん（黄金ヴァルキリー③）", price: 5000, src: "./assets/bosses/gallery/boss_37.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_38", name: "きじとらーちゃん（黄金ヴァルキリー④）", price: 5000, src: "./assets/bosses/gallery/boss_38.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_39", name: "くろみっちゃん（紅蓮アイドル機甲①）",  price: 5000, src: "./assets/bosses/gallery/boss_39.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_40", name: "くろみっちゃん（紅蓮砲装機甲②）",      price: 5000, src: "./assets/bosses/gallery/boss_40.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_41", name: "くろみっちゃん（紅蓮砲装機甲③）",      price: 5000, src: "./assets/bosses/gallery/boss_41.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_42", name: "くろみっちゃん（紅蓮アイドル機甲④）",  price: 5000, src: "./assets/bosses/gallery/boss_42.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_43", name: "ぱるるん（蒼闇バニー機甲①）",          price: 5000, src: "./assets/bosses/gallery/boss_43.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_44", name: "ぱるるん（サファイア翼機甲②）",        price: 5000, src: "./assets/bosses/gallery/boss_44.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_45", name: "ぱるるん（コバルト結晶翼③）",          price: 5000, src: "./assets/bosses/gallery/boss_45.webp", isBossTrophy: true, isBossBossCard: false },
+      { id: "boss_shop_46", name: "ぱるるん（星光ウイング機甲④）",        price: 5000, src: "./assets/bosses/gallery/boss_46.webp", isBossTrophy: true, isBossBossCard: false }
     ];
     function unlockDefeatedBossShop(bossIdx) {
       if (!Array.isArray(state.unlockedBossShopIds)) state.unlockedBossShopIds = [];
@@ -8378,7 +8553,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
       }
       return unlockedAny;
     }
-    const BIG_PANEL_CUSTOM_SRCS = Array.from({ length: 46 }, (_, i) => `./assets/big_panels/bp_${String(i + 1).padStart(2, "0")}.webp`);
+    const BIG_PANEL_CUSTOM_SRCS = Array.from({ length: 186 }, (_, i) => `./assets/big_panels/bp_${String(i + 1).padStart(2, "0")}.webp`);
     function getBigPanelShopItems() {
       return BIG_PANEL_CUSTOM_SRCS.map((src, i) => ({
         id: `big_panel_art_${String(i + 1).padStart(3, "0")}`,
@@ -8930,25 +9105,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
         lbl.className = "shop-sort-label";
         lbl.textContent = isAlbum ? `表示中: ${catCounts[activeCat] || 0}枚` : `表示中: ${catCounts[activeCat] || 0}件`;
         sortRow.appendChild(lbl);
-        if (!isAlbum) {
-          const curSort = state.shopSort || "default";
-          [
-            { id: "default", label: "おすすめ順" },
-            { id: "priceAsc", label: "安い順" },
-            { id: "priceDesc", label: "高い順" }
-          ].forEach((s) => {
-            const sBtn = document.createElement("button");
-            sBtn.type = "button";
-            sBtn.className = `shop-sort-chip${curSort === s.id ? " active" : ""}`;
-            sBtn.textContent = s.label;
-            sBtn.addEventListener("click", () => {
-              state.shopSort = s.id;
-              renderShopModal();
-              playTone(820, 0.03, "triangle", 0.04);
-            });
-            sortRow.appendChild(sBtn);
-          });
-        }
+        state.shopSort = "default";
       }
       const sortFn = (arr) => {
         if (state.shopSort === "priceAsc") return arr.slice().sort((a, b) => (a.price || 0) - (b.price || 0));
@@ -9449,12 +9606,13 @@ const APP_VERSION = "v2026.12.27-r9.04";
       const resultPool = (typeof getResultGalleryList === "function")
         ? getResultGalleryList().map((x) => (typeof x === "string" ? x : (x && x.src))).filter(Boolean)
         : [];
-      const useResult = resultPool.length > 0 && Math.random() < 0.30;
-      const pool = useResult ? resultPool : BIG_PANEL_CUSTOM_SRCS;
+      const resultSet = new Set(resultPool);
+      const allPool = [...BIG_PANEL_CUSTOM_SRCS, ...resultPool];
       const recentSet = new Set(bigDeckPanelState.recentSrcs || []);
-      const filtered = pool.filter((s) => !recentSet.has(s));
-      const pickFrom = filtered.length > 0 ? filtered : pool;
+      const filtered = allPool.filter((s) => !recentSet.has(s));
+      const pickFrom = filtered.length > 0 ? filtered : allPool;
       const src = pickFrom[Math.floor(Math.random() * pickFrom.length)] || BIG_PANEL_CUSTOM_SRCS[0];
+      const useResult = resultSet.has(src);
       bigDeckPanelState.recentSrcs = [...(bigDeckPanelState.recentSrcs || []), src].slice(-8);
       const frame = rollBigDeckFraming(useResult);
       const im = new Image();
@@ -13675,6 +13833,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
         floodCanvas.classList.add("active");
         playWaterfallRush(isFull);
         forceVibrate(isFull ? [55, 25, 75, 25, 100] : [35, 30, 55]);
+        if (count >= 30) awardSecretMiniGameMedals(isFull ? 80 : 30, "BIG滝落とし");
         const t0 = performance.now();
         let lastTs = t0;
         const stepFall = (now) => {
@@ -13976,7 +14135,38 @@ const APP_VERSION = "v2026.12.27-r9.04";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.04"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.05"])[0];
+    const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
+    let secretMedalToastTimer = null;
+    function getTotalBossDefeatCount() {
+      let stored = 0;
+      try { stored = Math.max(0, Number(localStorage.getItem(BOSS_DEFEAT_COUNT_KEY) || 0) || 0); } catch (_) {}
+      return Math.max(stored, Math.max(0, Number(state.bossDefeatCount || 0) || 0));
+    }
+    function incrementBossDefeatCount() {
+      const next = getTotalBossDefeatCount() + 1;
+      state.bossDefeatCount = next;
+      try { localStorage.setItem(BOSS_DEFEAT_COUNT_KEY, String(next)); } catch (_) {}
+      return next;
+    }
+    function awardSecretMiniGameMedals(amount, label = "ミニゲーム報酬") {
+      const gain = Math.max(0, Math.floor(Number(amount) || 0));
+      if (gain <= 0) return 0;
+      state.credit = Math.max(0, (Number(state.credit) || 0) + gain);
+      try { updateHUD(); } catch (_) {}
+      try { persistHallCredit(); } catch (_) {}
+      try {
+        const toast = document.getElementById("secretMedalToast");
+        if (toast) {
+          if (secretMedalToastTimer) clearTimeout(secretMedalToastTimer);
+          toast.textContent = `🪙 ${label} +${gain.toLocaleString()}枚ゲット！！`;
+          toast.classList.add("show");
+          secretMedalToastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+      } catch (_) {}
+      try { playPinPonSound(); } catch (_) {}
+      return gain;
+    }
     const APP_NEXT_VER = APP_SHORT_VER.replace(/(\d+)$/, (m) => String(Number(m) + 1));
     const VERSION_GAG_LINES = [
       "バージョンいがいの何物でもないよ⋯⋯",
@@ -14173,8 +14363,40 @@ const APP_VERSION = "v2026.12.27-r9.04";
         "./assets/bosses/boss_16.webp",
         "./assets/bosses/boss_17.webp",
         "./assets/bosses/boss_18.webp",
-        "./assets/bosses/boss_19.webp"
+        "./assets/bosses/boss_19.webp",
+        "./assets/bosses/boss_20_open.webp",
+        "./assets/bosses/boss_21.webp",
+        "./assets/bosses/boss_22.webp",
+        "./assets/bosses/boss_23.webp",
+        "./assets/bosses/boss_24.webp",
+        "./assets/bosses/boss_25.webp",
+        "./assets/bosses/boss_26.webp",
+        "./assets/bosses/boss_27.webp",
+        "./assets/bosses/boss_28.webp",
+        "./assets/bosses/boss_29.webp",
+        "./assets/bosses/boss_30.webp",
+        "./assets/bosses/boss_31.webp",
+        "./assets/bosses/boss_32.webp",
+        "./assets/bosses/boss_33.webp",
+        "./assets/bosses/boss_34.webp",
+        "./assets/bosses/boss_35.webp",
+        "./assets/bosses/boss_36.webp",
+        "./assets/bosses/boss_37.webp",
+        "./assets/bosses/boss_38.webp",
+        "./assets/bosses/boss_39.webp",
+        "./assets/bosses/boss_40.webp",
+        "./assets/bosses/boss_41.webp",
+        "./assets/bosses/boss_42.webp",
+        "./assets/bosses/boss_43.webp",
+        "./assets/bosses/boss_44.webp",
+        "./assets/bosses/boss_45.webp",
+        "./assets/bosses/boss_46.webp"
       ];
+      const NORMAL_BOSS_INDICES = [...Array(19).keys(), ...Array.from({ length: 26 }, (_, i) => 20 + i)];
+      const pickRandomNormalBossIdx = (excludeIdx = -1) => {
+        const pool = NORMAL_BOSS_INDICES.filter((i) => i !== excludeIdx);
+        return pool[Math.floor(Math.random() * pool.length)] || 0;
+      };
       const KIJITORA_BOSS_IDX = 19;
       const KIJITORA_BOSS_OPEN_SRC = "./assets/bosses/boss_20_open.webp";
       const KIJITORA_BOSS_CLOSED_SRC = "./assets/bosses/boss_20_closed.webp";
@@ -14251,7 +14473,34 @@ const APP_VERSION = "v2026.12.27-r9.04";
         ["純白セラフィムバニー", "白銀天使ホワイトラビット", "聖兎機甲セラフィア", "極白翼機ルミナス", "純白聖兎アルビオン"],
         ["漆黒執事機甲シニカル", "燕尾殲滅バトラー", "黒鉄執事ジェントルギア", "礼装重機マスターフレーム", "暗黒執事ロード"],
         ["スチームパンク翼機甲", "蒸気天使クロノフレーム", "歯車魔装ペストドクター", "真鍮翼機スチームギア", "煤煙重機アルケミスト"],
-        ["黄金機械竜カイザー", "金龍帝機バハムート", "輝竜神機エルドラド", "黄金翼竜ファヴニール", "覇王金竜ソラリス"]
+        ["黄金機械竜カイザー", "金龍帝機バハムート", "輝竜神機エルドラド", "黄金翼竜ファヴニール", "覇王金竜ソラリス"],
+        ["最終兵器きじとらーちゃん"],
+        ["重装陸戦車ベヒーモス", "超重戦車タイタン"],
+        ["超重戦車ジャガーノート", "鉄壁砲戦車"],
+        ["鋼鉄多砲塔タンク", "要塞戦車コロッサス"],
+        ["漆黒超弩級戦艦ノワール", "深淵戦艦エクリプス"],
+        ["電脳ビット機甲きじとらーちゃん", "きじとらーちゃんサイバー機甲"],
+        ["紅翼バニー機甲くろみっちゃん", "くろみっちゃんスカーレット兎機"],
+        ["蒼翼バニー機甲ぱるるん", "ぱるるんアズール兎機"],
+        ["白銀ビット機甲よちもりちゃん", "よちもりちゃんシルバー兎機"],
+        ["聖翼バニー機甲よちもりちゃん", "よちもりちゃんセラフィム兎機"],
+        ["結晶翼エルフ機甲ゆのみん", "ゆのみんクリスタル機甲"],
+        ["翠装装甲エルフ機甲ゆのみん", "ゆのみんエメラルド機甲"],
+        ["月光スーツエルフ機甲ゆのみん", "ゆのみんルナフレーム"],
+        ["双翼天使ゆのみん＆よちもりちゃん", "聖装ペア機甲ゆのよち①"],
+        ["双翼天使ゆのみん＆よちもりちゃんEX", "聖装ペア機甲ゆのよち②"],
+        ["黄金ヴァルキリーきじとらーちゃん①", "金翼きじとらーちゃん"],
+        ["黄金ヴァルキリーきじとらーちゃん②", "輝翼きじとらーちゃん"],
+        ["黄金ヴァルキリーきじとらーちゃん③", "耀翼きじとらーちゃん"],
+        ["黄金ヴァルキリーきじとらーちゃん④", "聖金きじとらーちゃん"],
+        ["紅蓮アイドル機甲くろみっちゃん①", "紅星くろみっちゃん"],
+        ["紅蓮砲装機甲くろみっちゃん②", "爆音くろみっちゃん"],
+        ["紅蓮砲装機甲くろみっちゃん③", "緋翼くろみっちゃん"],
+        ["紅蓮アイドル機甲くろみっちゃん④", "朱姫くろみっちゃん"],
+        ["蒼闇バニー機甲ぱるるん①", "蒼月ぱるるん"],
+        ["サファイア翼機甲ぱるるん②", "蒼閃ぱるるん"],
+        ["コバルト結晶翼ぱるるん③", "碧翼ぱるるん"],
+        ["星光ウイング機甲ぱるるん④", "流星ぱるるん"]
       ];
       const LASER_BOSS_NAME_SUFFIXES = [
         "改", "Ω", "Mk-IX", "・ゼロ", "・インフェルノ", "・極",
@@ -14949,7 +15198,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
         bossCoreCarved = 0;
         const coreCx = bw * 0.5;
         const coreCy = bh * 0.48;
-        const coreR = Math.round(Math.min(bw, bh) * 0.165);
+        const coreR = Math.round(Math.min(bw, bh) * (boss.isBossBoss ? 0.125 : 0.115));
         const coreR2 = coreR * coreR;
         boss.coreRelX = coreCx;
         boss.coreRelY = coreCy;
@@ -14961,14 +15210,17 @@ const APP_VERSION = "v2026.12.27-r9.04";
           for (let lx = 0; lx < bw; lx++) {
             const idx = rb + lx;
             const alpha = (bossBuf32[idx] >>> 24) & 0xff;
-            if (alpha >= 28) {
-              const dx = lx - coreCx;
-              const isCore = (dx * dx + dy2) <= coreR2;
-              bossHpGrid[idx] = isCore ? BOSS_CORE_PX_HP : BOSS_PX_HP;
-              if (isCore) {
-                bossCoreMask[idx] = 1;
-                bossCoreTotal++;
-              }
+            const dx = lx - coreCx;
+            const isCore = (dx * dx + dy2) <= coreR2;
+            if (isCore) {
+              // 真ん中の破壊不能な黒丸コア（ダメージのみ入る！）
+              bossHpGrid[idx] = 255;
+              bossCoreMask[idx] = 1;
+              bossCoreTotal++;
+              bossColFront[lx] = ly;
+              bossSolidTotal++;
+            } else if (alpha >= 28) {
+              bossHpGrid[idx] = BOSS_PX_HP;
               bossColFront[lx] = ly;
               bossSolidTotal++;
             } else {
@@ -15015,7 +15267,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
       const loadBossPartImages = (bossIdx) => {
         const rig = BOSS_PART_RIGS[bossIdx];
         if (!rig) { bossRigImgs = null; return; }
-        const loaded = { body: null, hatch: null, galleryOpen: null, galleryClosed: null, hatchHd: null, bayMaskHd: null, altCutin: null, roboEye: null, faceCutin: null, parts: {} };
+        const loaded = { body: null, hatch: null, galleryOpen: null, galleryClosed: null, hatchHd: null, bayMaskHd: null, altCutin: null, roboEye: null, faceCutin: null, cutinPool: [], parts: {} };
         if (rig.body) {
           const bim = new Image(); bim.decoding = "async"; bim.src = rig.body;
           loaded.body = bim;
@@ -15039,6 +15291,11 @@ const APP_VERSION = "v2026.12.27-r9.04";
           loaded.altCutin = altC;
           loaded.roboEye = rEye;
           loaded.faceCutin = fCut;
+          loaded.cutinPool = Array.from({ length: 8 }, (_, idx) => {
+            const ci = new Image(); ci.decoding = "async";
+            ci.src = `./assets/bosses/parts/boss_20_cutin_${String(idx + 1).padStart(2, "0")}.webp?v=1`;
+            return ci;
+          });
         }
         rig.parts.forEach((pt) => {
           const pim = new Image(); pim.decoding = "async"; pim.src = pt.src;
@@ -15241,7 +15498,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
           ? KIJITORA_BOSS_IDX
           : ((typeof forcedIdx === "number")
               ? (forcedIdx % LASER_BOSS_SRCS.length)
-              : (usePreloaded ? preloadedBossIdx : Math.floor(Math.random() * LASER_BOSS_SRCS.length)));
+              : (usePreloaded ? preloadedBossIdx : pickRandomNormalBossIdx()));
         const src = isKiji ? KIJITORA_BOSS_OPEN_SRC : LASER_BOSS_SRCS[bossIdx];
         const im = usePreloaded ? preloadedBossImg : new Image();
         preloadedBossIdx = null;
@@ -15269,11 +15526,16 @@ const APP_VERSION = "v2026.12.27-r9.04";
         bossSolidTotal = 1; bossCarvedPx = 0; bossCoreTotal = 1; bossCoreCarved = 0;
         bossLiveBattleMs = 0;
         if (asBossBoss) bossBossActiveMs = 0;
-        // 通常ボス＝2倍サイズ／ボスボス＝さらに1.5倍（画面からはみ出してOK！）
-        const maxSize = asBossBoss ? Math.round(Math.min(680, w * 1.46)) : Math.round(Math.min(440, w * 0.94));
+        // キャラ系通常ボス22体（boss_25..46 = idx 24..45）は一回り大きく表示！
+        const isCharNormalBoss = !asBossBoss && !isKiji && bossIdx >= 24 && bossIdx <= 45;
+        const maxSize = asBossBoss
+          ? Math.round(Math.min(680, w * 1.46))
+          : (isCharNormalBoss ? Math.round(Math.min(540, w * 1.15)) : Math.round(Math.min(440, w * 0.94)));
         const maxHeight = isKiji
           ? Math.round(Math.min(680, h * 0.78))
-          : (asBossBoss ? Math.round(Math.min(620, h * 0.72)) : Math.round(Math.min(440, h * 0.54)));
+          : (asBossBoss
+              ? Math.round(Math.min(620, h * 0.72))
+              : (isCharNormalBoss ? Math.round(Math.min(560, h * 0.66)) : Math.round(Math.min(440, h * 0.54))));
         const initY = asBossBoss
           ? Math.round(h * 0.27)
           : Math.round(Math.max(maxHeight * 0.5 + 56, h * 0.31));
@@ -15301,7 +15563,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
           cutinUseAlt: Math.random() < 0.5,
           recoilX: 0, recoilY: 0,
           intrudeBlastTs: 0,
-          kijiSpecial: null, kijiSpecialCooldown: 3400, kijiSpecialDeck: [],
+          kijiSpecial: null, kijiSpecialCooldown: 2000, kijiSpecialDeck: [], kijiForcedAlloutDone: false,
           kijiAfterimages: [], kijiDustClouds: [], isTeleportHidden: false,
           speechText: "", speechUntil: 0, nextSpeechAt: 0, speechDeck: [],
           clashCount: 0, scoreBoard: null, justUnlockedShop: false,
@@ -15334,8 +15596,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
         if (Math.random() < 0.50) {
           pickIdx = KIJITORA_BOSS_IDX;
         } else {
-          pickIdx = Math.floor(Math.random() * LASER_BOSS_SRCS.length);
-          if (pickIdx === prevIdx) pickIdx = (pickIdx + 1) % LASER_BOSS_SRCS.length;
+          pickIdx = pickRandomNormalBossIdx(prevIdx);
         }
         spawnLaserBoss(w, h, pickIdx, true);
         playBossWarningSiren();
@@ -16095,6 +16356,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
             erodeCtx.putImageData(erodeImgData, 0, 0);
             playLaserRevealChime();
             forceVibrate([80, 35, 140]);
+            awardSecretMiniGameMedals(50, "レーザー全消去");
           }
 
           // ボス当たり判定＆演出更新（可動パーツ＋限界ギリギリ押し負け＋ボスボス乱入＋覚醒超極太レーザー！）
@@ -16637,9 +16899,11 @@ const APP_VERSION = "v2026.12.27-r9.04";
                         }
                         boss.kijiSpecialDeck = dk;
                       }
-                      const kind = boss.kijiSpecialDeck.pop();
+                      const kind = !boss.kijiForcedAlloutDone ? "face_cutin_allout" : boss.kijiSpecialDeck.pop();
+                      if (kind === "face_cutin_allout") boss.kijiForcedAlloutDone = true;
+                      const cutinPickIdx = Math.floor(Math.random() * 8);
                       boss.kijiSpecial = {
-                        kind, startTs: now, phase: 0, acc: 0, shots: 0,
+                        kind, cutinPickIdx, startTs: now, phase: 0, acc: 0, shots: 0, fullBeamDone: false,
                         origX: boss.x, origY: boss.y,
                         targetX: w * 0.5, targetY: boss.baseY,
                         slashes: [
@@ -16758,26 +17022,45 @@ const APP_VERSION = "v2026.12.27-r9.04";
                         boss.kijiSpecial = null; boss.kijiSpecialCooldown = 4800 + Math.random() * 1400;
                       }
                     } else if (ks.kind === "face_cutin_allout") {
-                      if (sEl < 1650) {
+                      // 1) 0..1850ms: 新規8枚上下カットイン！
+                      if (sEl < 1850) {
                         if (ks.phase === 0) {
                           ks.phase = 1;
                           playBossWarningSiren();
                           forceVibrate([100, 30, 160]);
                         }
+                      // 2) 1850..4650ms: 画面横幅いっぱいの超極太レーザー発射！！
+                      } else if (sEl < 4650) {
+                        if (!ks.fullBeamDone) {
+                          ks.fullBeamDone = true;
+                          playBossMegaBoom();
+                          triggerFlash("rgba(255, 240, 250, 0.92)");
+                          triggerBigShake();
+                          forceVibrate([200, 40, 280]);
+                        }
+                        if (Math.random() < 0.35) {
+                          coreHitShakeUntil = now + 90;
+                          vibrate(24);
+                        }
+                        if (now - lastClashSoundTs > 85) {
+                          lastClashSoundTs = now;
+                          playBeamClashCrack();
+                        }
+                      // 3) 4650..7400ms: レーザー終了直後の全武装解放・全攻撃！！
                       } else {
                         if (!ks.firedAllout) {
                           ks.firedAllout = true;
                           fireKijiShoulderArmBeams();
-                          fireKijiShoulderMissiles(18);
-                          for (let k = 0; k < 32; k++) {
-                            const a = (Math.PI * 2 * k) / 32;
-                            const spd = 2.6 + (k % 2) * 0.9;
-                            bossBullets.push({ x: boss.x, y: boss.y + 10, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 7.4, shape: k % 2 === 0 ? "diamond" : "orb", color: k % 3 === 0 ? "#fde047" : (k % 3 === 1 ? "#ec4899" : "#38bdf8") });
+                          fireKijiShoulderMissiles(22);
+                          for (let k = 0; k < 36; k++) {
+                            const a = (Math.PI * 2 * k) / 36;
+                            const spd = 2.6 + (k % 2) * 1.05;
+                            bossBullets.push({ x: boss.x, y: boss.y + 10, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 7.6, shape: k % 2 === 0 ? "diamond" : "orb", color: k % 3 === 0 ? "#fde047" : (k % 3 === 1 ? "#ec4899" : "#38bdf8") });
                           }
-                          triggerFlash("rgba(255, 250, 210, 0.85)");
+                          triggerFlash("rgba(255, 250, 210, 0.92)");
                           triggerBigShake();
                         }
-                        if (sEl >= 3250) {
+                        if (sEl >= 7400) {
                           boss.kijiSpecial = null; boss.kijiSpecialCooldown = 5800 + Math.random() * 1400;
                         }
                       }
@@ -16891,11 +17174,15 @@ const APP_VERSION = "v2026.12.27-r9.04";
                           const rIdx = ry * bwR + rx;
                           const curBHp = bossHpGrid[rIdx];
                           if (curBHp <= 0) continue;
-                          const nextBHp = Math.max(0, curBHp - 1);
-                          bossHpGrid[rIdx] = nextBHp;
                           const isCorePx = isIn || bossCoreMask[rIdx] === 1;
                           pxHitsThisFrame++;
-                          if (isCorePx) { coreHitsThisFrame++; bossCoreHitNow = true; }
+                          if (isCorePx) {
+                            coreHitsThisFrame++;
+                            bossCoreHitNow = true;
+                            continue;
+                          }
+                          const nextBHp = Math.max(0, curBHp - 1);
+                          bossHpGrid[rIdx] = nextBHp;
                           const maskBuf = isIn ? ringInnerMaskBuf32 : ringOuterMaskBuf32;
                           const scBuf = isIn ? ringInnerScorchBuf32 : ringOuterScorchBuf32;
                           if (isIn) {
@@ -17017,11 +17304,15 @@ const APP_VERSION = "v2026.12.27-r9.04";
                         const bIdx = lyUse * boss.w + lx;
                         const curBHp = bossHpGrid[bIdx];
                         if (curBHp <= 0) continue;
-                        const nextBHp = Math.max(0, curBHp - 1);
-                        bossHpGrid[bIdx] = nextBHp;
                         const isCorePx = bossCoreMask[bIdx] === 1;
                         pxHitsThisFrame++;
-                        if (isCorePx) { coreHitsThisFrame++; bossCoreHitNow = true; }
+                        if (isCorePx) {
+                          coreHitsThisFrame++;
+                          bossCoreHitNow = true;
+                          continue;
+                        }
+                        const nextBHp = Math.max(0, curBHp - 1);
+                        bossHpGrid[bIdx] = nextBHp;
                         if (lx < bdMinX) bdMinX = lx;
                         if (lx > bdMaxX) bdMaxX = lx;
                         if (lyUse < bdMinY) bdMinY = lyUse;
@@ -17191,11 +17482,11 @@ const APP_VERSION = "v2026.12.27-r9.04";
 
                 if (boss.state === "active" && (pxHitsThisFrame > 0 || lockedInMegaClash)) {
                   const hitRatio = lockedInMegaClash ? 0.35 : Math.min(1, pxHitsThisFrame / Math.max(40, halfW * 3.5));
-                  const coreBonus = coreHitsThisFrame > 0 ? 1.15 : 1.0;
+                  const coreBonus = coreHitsThisFrame > 0 ? 1.48 : 1.0;
                   const awakenDmgMul = boss.isBossBoss ? (1 + bossBossAwakenT * 3.8) : 1.0;
                   const dmg = (1.5 + finalCharge * 1.25) * (0.45 + hitRatio * 0.75) * coreBonus * awakenDmgMul * dtScale;
                   boss.hp -= dmg;
-                  if (bossCarvedPx / bossSolidTotal >= 0.90) boss.hp = 0;
+                  if (bossCarvedPx / Math.max(1, bossSolidTotal - bossCoreTotal) >= 0.92) boss.hp = 0;
                   if (pxHitsThisFrame > 0) {
                     if (now - lastBossHitSoundTs > 72) {
                       lastBossHitSoundTs = now;
@@ -17355,6 +17646,9 @@ const APP_VERSION = "v2026.12.27-r9.04";
                 boss.state = "dead";
                 boss.boomBannerTs = now;
                 boss.justUnlockedShop = unlockDefeatedBossShop(boss.idx);
+                const totalBossKillsNow = incrementBossDefeatCount();
+                const bossMedalReward = boss.isKijitoraWeapon ? 500 : (boss.isBossBoss ? 300 : 100);
+                awardSecretMiniGameMedals(bossMedalReward, boss.isKijitoraWeapon ? "最終兵器撃破" : "ボス撃破");
                 {
                   const baseBonus = boss.isKijitoraWeapon ? 5000000 : (boss.isBossBoss ? 2500000 : 500000);
                   const armorPts = Math.round(bossCarvedPx * 10);
@@ -17368,11 +17662,12 @@ const APP_VERSION = "v2026.12.27-r9.04";
                   const rows = [
                     { label: "BOSS DESTROY", sub: "", val: baseBonus },
                     { label: "ARMOR SHRED",  sub: "", val: armorPts },
-                    { label: "CORE BREAK",   sub: "", val: corePts },
+                    { label: "CORE DAMAGE",  sub: "", val: corePts },
                     { label: "CLASH BONUS",  sub: (boss.clashCount ? `x${boss.clashCount}` : ""), val: clashPts },
                     { label: "TOTAL SPINS",  sub: `${spinsVal}G`, val: spinPts },
                     { label: "BIG BONUS",    sub: `${bigVal}回`, val: bigPts },
-                    { label: "MEDAL CREDIT", sub: "", val: medalPts }
+                    { label: "BOSS KILLS",   sub: "累計撃破", val: totalBossKillsNow, suffix: "体" },
+                    { label: "MEDAL GET",    sub: "", val: bossMedalReward, suffix: "枚" }
                   ];
                   const total = rows.reduce((a, r) => a + r.val, 0);
                   const rankChar = SCORE_RANK_CHARS[Math.floor(Math.random() * SCORE_RANK_CHARS.length)];
@@ -17492,28 +17787,35 @@ const APP_VERSION = "v2026.12.27-r9.04";
 
               drawArticulatedBoss(now, beamX, shipOriginY, ctx2d, bx0, by0, false, null, 0, 0);
 
-              // 真ん中の超硬コア発光オーラ
-              const coreRemainRatio = Math.max(0, 1 - bossCoreCarved / bossCoreTotal);
-              if (coreRemainRatio > 0.08) {
+              // 破壊不能な真ん中の黒丸コア（ダメージのみ通る！）
+              {
                 const cWorldX = bx0 + boss.coreRelX;
                 const cWorldY = by0 + boss.coreRelY;
-                const pulse = 0.86 + Math.sin(now * 0.012) * 0.14;
-                const cr = boss.coreR * pulse * (bossCoreHitNow ? 1.24 : 1.0);
+                const cr = boss.coreR * (bossCoreHitNow ? 1.06 : 1.0);
                 ctx2d.save();
-                const cg = ctx2d.createRadialGradient(cWorldX, cWorldY, 2, cWorldX, cWorldY, cr * 1.45);
+                // 外側のエネルギーリング光
+                const cg = ctx2d.createRadialGradient(cWorldX, cWorldY, cr * 0.72, cWorldX, cWorldY, cr * 1.48);
                 if (bossCoreHitNow) {
-                  cg.addColorStop(0, "rgba(255, 255, 255, 0.92)");
-                  cg.addColorStop(0.32, "rgba(244, 114, 182, 0.78)");
-                  cg.addColorStop(0.68, "rgba(56, 189, 248, 0.52)");
-                  cg.addColorStop(1, "rgba(192, 132, 252, 0)");
-                } else {
-                  cg.addColorStop(0, `rgba(255, 240, 255, ${(0.55 * coreRemainRatio).toFixed(2)})`);
-                  cg.addColorStop(0.42, `rgba(236, 72, 153, ${(0.42 * coreRemainRatio).toFixed(2)})`);
-                  cg.addColorStop(0.76, `rgba(168, 85, 247, ${(0.24 * coreRemainRatio).toFixed(2)})`);
+                  cg.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+                  cg.addColorStop(0.45, "rgba(244, 114, 182, 0.85)");
                   cg.addColorStop(1, "rgba(56, 189, 248, 0)");
+                } else {
+                  cg.addColorStop(0, "rgba(253, 224, 71, 0.55)");
+                  cg.addColorStop(0.5, "rgba(220, 38, 38, 0.35)");
+                  cg.addColorStop(1, "rgba(0, 0, 0, 0)");
                 }
                 ctx2d.fillStyle = cg;
-                ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, cr * 1.45, 0, Math.PI * 2); ctx2d.fill();
+                ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, cr * 1.48, 0, Math.PI * 2); ctx2d.fill();
+                // 漆黒の球体コア本体
+                const sph = ctx2d.createRadialGradient(cWorldX - cr * 0.30, cWorldY - cr * 0.32, cr * 0.08, cWorldX, cWorldY, cr);
+                sph.addColorStop(0, bossCoreHitNow ? "#52525b" : "#27272a");
+                sph.addColorStop(0.38, "#09090b");
+                sph.addColorStop(1, "#000000");
+                ctx2d.fillStyle = sph;
+                ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, cr, 0, Math.PI * 2); ctx2d.fill();
+                // 光沢ハイライト
+                ctx2d.fillStyle = "rgba(255, 255, 255, 0.32)";
+                ctx2d.beginPath(); ctx2d.ellipse(cWorldX - cr * 0.30, cWorldY - cr * 0.32, cr * 0.24, cr * 0.13, -0.65, 0, Math.PI * 2); ctx2d.fill();
                 ctx2d.strokeStyle = bossCoreHitNow ? "#ffffff" : (boss.isBossBoss ? "rgba(253, 224, 71, 0.85)" : "rgba(244, 114, 182, 0.75)");
                 ctx2d.lineWidth = bossCoreHitNow ? 3.2 : 1.8;
                 ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, boss.coreR * (0.78 + Math.sin(now * 0.018) * 0.08), 0, Math.PI * 2); ctx2d.stroke();
@@ -18193,31 +18495,34 @@ const APP_VERSION = "v2026.12.27-r9.04";
               ctx2d.strokeStyle = "#fde047"; ctx2d.lineWidth = 2;
               ctx2d.beginPath(); ctx2d.arc(ks.targetX, ks.targetY, 64 - (sEl / 780) * 34, 0, Math.PI * 2); ctx2d.stroke();
               ctx2d.restore();
-            } else if (ks.kind === "face_cutin_allout" && sEl < 1650) {
-              const fImg = bossRigImgs && bossRigImgs.faceCutin && bossRigImgs.faceCutin.complete && bossRigImgs.faceCutin.naturalWidth > 0 ? bossRigImgs.faceCutin : null;
-              const pIn = Math.min(1, sEl / 180);
-              const pOut = sEl > 1420 ? Math.min(1, (sEl - 1420) / 230) : 0;
-              const bH = Math.round(Math.min(200, h * 0.25));
+            } else if (ks.kind === "face_cutin_allout" && sEl < 1850) {
+              const pool = (bossRigImgs && Array.isArray(bossRigImgs.cutinPool)) ? bossRigImgs.cutinPool : [];
+              const picked = pool[ks.cutinPickIdx % Math.max(1, pool.length)];
+              const fImg = (picked && picked.complete && picked.naturalWidth > 0)
+                ? picked
+                : (bossRigImgs && bossRigImgs.faceCutin && bossRigImgs.faceCutin.complete && bossRigImgs.faceCutin.naturalWidth > 0 ? bossRigImgs.faceCutin : null);
+              const pIn = Math.min(1, sEl / 200);
+              const pOut = sEl > 1600 ? Math.min(1, (sEl - 1600) / 250) : 0;
+              const bH = Math.round(Math.min(220, h * 0.27));
               const bY = Math.round(h * 0.48 - bH * 0.5);
               ctx2d.save();
               ctx2d.globalAlpha = pIn * (1 - pOut);
-              // 高速スライド集中線背景！
               const sBg = ctx2d.createLinearGradient(0, bY, w, bY + bH);
               sBg.addColorStop(0, "#3b0764"); sBg.addColorStop(0.5, "#be185d"); sBg.addColorStop(1, "#7c2d12");
               ctx2d.fillStyle = sBg; ctx2d.fillRect(0, bY, w, bH);
               ctx2d.save();
               ctx2d.beginPath(); ctx2d.rect(0, bY, w, bH); ctx2d.clip();
-              ctx2d.fillStyle = "rgba(255, 255, 255, 0.28)";
-              const speedOff = (now * 2.2) % 90;
-              for (let sl = -2; sl < Math.ceil(bH / 16) + 2; sl++) {
-                const ly = bY + sl * 16;
-                const lx = -90 + speedOff + (sl * 47) % 140;
-                ctx2d.fillRect(lx, ly, 160 + (sl % 3) * 80, 4 + (sl % 2) * 3);
-                ctx2d.fillRect(lx + 240, ly, 110, 3);
-              }
               if (fImg) {
-                const drawW = Math.min(w, bH * (fImg.naturalWidth / fImg.naturalHeight));
-                ctx2d.drawImage(fImg, (w - drawW) * 0.5, bY, drawW, bH);
+                const imgRatio = fImg.naturalWidth / Math.max(1, fImg.naturalHeight);
+                const drawW = Math.max(w, bH * imgRatio);
+                const drawH = drawW / imgRatio;
+                ctx2d.drawImage(fImg, (w - drawW) * 0.5, bY + (bH - drawH) * 0.5, drawW, drawH);
+              }
+              ctx2d.fillStyle = "rgba(255, 255, 255, 0.20)";
+              const speedOff = (now * 2.5) % 100;
+              for (let sl = 0; sl < Math.ceil(bH / 22); sl++) {
+                const ly = bY + sl * 22;
+                ctx2d.fillRect(-100 + speedOff + (sl * 39) % 120, ly, 140, 3);
               }
               ctx2d.restore();
               ctx2d.fillStyle = "#fde047";
@@ -18226,9 +18531,37 @@ const APP_VERSION = "v2026.12.27-r9.04";
               ctx2d.font = "900 22px system-ui, sans-serif";
               ctx2d.textAlign = "center"; ctx2d.textBaseline = "middle";
               ctx2d.lineWidth = 6; ctx2d.strokeStyle = "#1e0524";
-              ctx2d.strokeText("全武装・一斉解放ォォォ！！", w * 0.5, bY + bH + 22, w - 20);
+              ctx2d.strokeText("全武装解放・超極太レーザー！！", w * 0.5, bY + bH + 24, w - 20);
               ctx2d.fillStyle = "#fff6a1";
-              ctx2d.fillText("全武装・一斉解放ォォォ！！", w * 0.5, bY + bH + 22, w - 20);
+              ctx2d.fillText("全武装解放・超極太レーザー！！", w * 0.5, bY + bH + 24, w - 20);
+              ctx2d.restore();
+            } else if (ks.kind === "face_cutin_allout" && sEl >= 1850 && sEl < 4650) {
+              // 画面横幅いっぱいの超極太レーザー！！
+              const bp = (sEl - 1850) / 2800;
+              const fadeW = bp < 0.08 ? bp / 0.08 : (bp > 0.90 ? (1 - bp) / 0.10 : 1);
+              const bwFull = w * Math.min(1, 0.96 + Math.sin(now * 0.08) * 0.06) * fadeW;
+              const bxL = w * 0.5 - bwFull * 0.5;
+              const byTop = Math.max(0, boss.y + boss.h * 0.04);
+              ctx2d.save();
+              ctx2d.globalAlpha = Math.max(0, fadeW);
+              const fwG = ctx2d.createLinearGradient(bxL, 0, bxL + bwFull, 0);
+              fwG.addColorStop(0, "rgba(147, 51, 234, 0.25)");
+              fwG.addColorStop(0.14, "#ec4899");
+              fwG.addColorStop(0.32, "#fde047");
+              fwG.addColorStop(0.50, "#ffffff");
+              fwG.addColorStop(0.68, "#fde047");
+              fwG.addColorStop(0.86, "#9333ea");
+              fwG.addColorStop(1, "rgba(147, 51, 234, 0.25)");
+              ctx2d.fillStyle = fwG;
+              ctx2d.fillRect(bxL, byTop, bwFull, h - byTop);
+              ctx2d.fillStyle = "rgba(255, 255, 255, 0.72)";
+              ctx2d.fillRect(w * 0.5 - bwFull * 0.24, byTop, bwFull * 0.48, h - byTop);
+              ctx2d.strokeStyle = "#ffffff";
+              ctx2d.lineWidth = 4;
+              for (let fl = 0; fl < 4; fl++) {
+                const lx = bxL + Math.random() * bwFull;
+                ctx2d.beginPath(); ctx2d.moveTo(lx, byTop); ctx2d.lineTo(lx + (Math.random() - 0.5) * 44, h); ctx2d.stroke();
+              }
               ctx2d.restore();
             }
           }
@@ -18671,7 +19004,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
             const sb = boss.scoreBoard;
             if (sb) {
               const cardW = Math.min(350, w - 20);
-              const cardH = boss.justUnlockedShop ? 316 : 284;
+              const cardH = boss.justUnlockedShop ? 352 : 322;
               const cx = (w - cardW) * 0.5;
               const cy = Math.round(Math.min(h - cardH - 18, Math.max(h * 0.34, 210)));
               ctx2d.save();
@@ -18704,7 +19037,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
                 ctx2d.font = "900 14px ui-monospace, SFMono-Regular, Menlo, monospace";
                 ctx2d.textAlign = "right";
                 ctx2d.fillStyle = "#ffffff";
-                ctx2d.fillText(dispVal.toLocaleString(), cx + cardW - 14, ry);
+                ctx2d.fillText(dispVal.toLocaleString() + (row.suffix || ""), cx + cardW - 14, ry);
                 ry += 25;
               });
 
@@ -18825,7 +19158,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
             laserSurpriseDarkBuf32 = darkBuf32;
             laserSurpriseBrightCanvas = brightCanvas;
           });
-          preloadedBossIdx = Math.floor(Math.random() * LASER_BOSS_SRCS.length);
+          preloadedBossIdx = pickRandomNormalBossIdx();
           const pImg = new Image();
           pImg.decoding = "async";
           pImg.src = LASER_BOSS_SRCS[preloadedBossIdx];
@@ -19184,6 +19517,10 @@ const APP_VERSION = "v2026.12.27-r9.04";
       const cleanupCutter = (withStagger = false) => {
         const lastX = cutterX;
         const lastY = cutterY;
+        const cutPctDone = Math.round((carvedPx / Math.max(1, totalPx)) * 100);
+        if (withStagger && cutPctDone >= 8) {
+          awardSecretMiniGameMedals(Math.min(150, 20 + Math.floor(cutPctDone * 1.1)), "よちもりカッター");
+        }
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
         if (chargeRaf) { cancelAnimationFrame(chargeRaf); chargeRaf = null; }
         if (cutRaf) { cancelAnimationFrame(cutRaf); cutRaf = null; }
@@ -20204,6 +20541,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
               triggerBigShake();
               if (lv >= 3) triggerCertainStopShakeAndVibe(1);
               forceVibrate(lv >= 5 ? [240, 45, 340, 45, 280] : [140, 35, 210]);
+              awardSecretMiniGameMedals(20 + lv * 20, `大砲Lv.${lv}`);
               if (lv >= 5) {
                 showSurpriseRevealDom(surpriseSrc, false);
                 document.getElementById("viewportFit")?.classList.add("cannon-blasted");
@@ -20356,6 +20694,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
         if (!phoneCrumbleActive) return;
         phoneCrumbleActive = false;
         hideSurpriseRevealDom();
+        awardSecretMiniGameMedals(50, "シェイク崩し");
         if (restoreTimer) { clearTimeout(restoreTimer); restoreTimer = null; }
         if (revealBrightTimer) { clearTimeout(revealBrightTimer); revealBrightTimer = null; }
         window.removeEventListener("pointerdown", onRestoreTap, true);
@@ -23261,7 +23600,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
     }
 
     // =========================================================
-    // ミニゲーム: くろみっちゃん、かわいい！かわいい！かわいいよ！！ (r9.04)
+    // ミニゲーム: くろみっちゃん、かわいい！かわいい！かわいいよ！！ (r9.05)
     // =========================================================
     function initKuromitsuMiniGame() {
       const openBtn = document.getElementById("openKuroMiniGameBtn");
@@ -23272,12 +23611,14 @@ const APP_VERSION = "v2026.12.27-r9.04";
       const backBtn = document.getElementById("kuroMgBackTitleBtn");
       const introOv = document.getElementById("kuroMgIntroOverlay");
       const introBg = document.getElementById("kuroMgIntroBg");
+      const introSkip = document.getElementById("kuroMgIntroSkip");
       const startOv = document.getElementById("kuroMgStartOverlay");
       const resOv = document.getElementById("kuroMgResultOverlay");
       const resBg = document.getElementById("kuroMgResBg");
       const cdWrap = document.getElementById("kuroMgCountdown");
       const cdTxt = document.getElementById("kuroMgCountdownTxt");
       const stage = document.getElementById("kuroMgStage");
+      const fanLayer = document.getElementById("kuroMgFanLayer");
       const charImg = document.getElementById("kuroMgCharImg");
       const cheerEl = document.getElementById("kuroMgCheer");
       const flashEl = document.getElementById("kuroMgFlash");
@@ -23290,8 +23631,9 @@ const APP_VERSION = "v2026.12.27-r9.04";
       if (!openBtn || !modal || !charImg || !slotBtns.length) return;
 
       const BEST_KEY = "kijitora_kuro_mg_best_v1";
-      const CLOSEUPS = [1, 2, 3, 4, 5].map((n) => `./assets/minigame/kuromitsu/closeup_0${n}.webp?v=2`);
-      // 貼付番号 1右・2左・3左下・4右下・5上・6下 に対応した専用ポーズ
+      // 既存5枚＋新規6枚＝全11枚のタイトル＆リザルト用アップ画像
+      const CLOSEUPS = Array.from({ length: 11 }, (_, i) => `./assets/minigame/kuromitsu/closeup_${String(i + 1).padStart(2, "0")}.webp?v=3`);
+      // 貼付番号 1右・2左・3左下・4右下・5上・6下
       const POSES = {
         1: "./assets/minigame/kuromitsu/pose_1_right.webp?v=2",
         2: "./assets/minigame/kuromitsu/pose_2_left.webp?v=2",
@@ -23300,16 +23642,61 @@ const APP_VERSION = "v2026.12.27-r9.04";
         5: "./assets/minigame/kuromitsu/pose_5_top.webp?v=2",
         6: "./assets/minigame/kuromitsu/pose_6_bot.webp?v=2"
       };
-      const DSLR_SVG = `<svg class="slot-icon-svg" viewBox="0 0 100 78" aria-hidden="true">
-        <path d="M32 10 L39 2 H61 L68 10 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
-        <rect x="4" y="10" width="92" height="62" rx="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="4.5"/>
-        <rect x="13" y="4" width="12" height="7" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
-        <rect x="74" y="18" width="12" height="7" rx="2" fill="#f43f5e"/>
-        <circle cx="50" cy="42" r="24" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
-        <circle cx="50" cy="42" r="18" fill="#0284c7" stroke="#bae6fd" stroke-width="3"/>
-        <circle cx="50" cy="42" r="10" fill="#0f172a"/>
-        <circle cx="44" cy="36" r="4.5" fill="#ffffff" opacity="0.9"/>
-        <circle cx="56" cy="48" r="2.2" fill="#7dd3fc" opacity="0.8"/>
+      // 通常立ち姿（7・8・9）
+      const IDLE_POSES = [
+        "./assets/minigame/kuromitsu/pose_idle_7.webp?v=3",
+        "./assets/minigame/kuromitsu/pose_idle_8.webp?v=3",
+        "./assets/minigame/kuromitsu/pose_idle_9.webp?v=3"
+      ];
+      const DSLR_SVG = `<svg class="slot-icon-svg" viewBox="0 0 116 86" aria-hidden="true">
+        <defs>
+          <linearGradient id="proBodyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3f4756"/><stop offset="28%" stop-color="#1e2430"/>
+            <stop offset="72%" stop-color="#0f131a"/><stop offset="100%" stop-color="#06080c"/>
+          </linearGradient>
+          <linearGradient id="proMetalG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f8fafc"/><stop offset="35%" stop-color="#94a3b8"/>
+            <stop offset="68%" stop-color="#334155"/><stop offset="100%" stop-color="#e2e8f0"/>
+          </linearGradient>
+          <linearGradient id="proGripG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0b0e14"/><stop offset="45%" stop-color="#272e3a"/><stop offset="100%" stop-color="#11161f"/>
+          </linearGradient>
+          <radialGradient id="proLensGlass" cx="42%" cy="38%" r="60%">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.95"/><stop offset="24%" stop-color="#1d4ed8" stop-opacity="0.92"/>
+            <stop offset="48%" stop-color="#0f172a"/><stop offset="70%" stop-color="#312e81"/>
+            <stop offset="88%" stop-color="#065f46"/><stop offset="100%" stop-color="#020617"/>
+          </radialGradient>
+          <linearGradient id="proGoldRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#d97706"/><stop offset="100%" stop-color="#fde047"/>
+          </linearGradient>
+        </defs>
+        <rect x="47" y="2" width="22" height="5" rx="1.5" fill="url(#proMetalG)" stroke="#090c12" stroke-width="1.2"/>
+        <path d="M35 16 L43 6 H73 L81 16 Z" fill="url(#proBodyG)" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+        <rect x="83" y="8" width="15" height="7" rx="2" fill="url(#proMetalG)" stroke="#0f172a" stroke-width="1.2"/>
+        <line x1="86" y1="8" x2="86" y2="15" stroke="#1e293b" stroke-width="1"/>
+        <line x1="90" y1="8" x2="90" y2="15" stroke="#1e293b" stroke-width="1"/>
+        <line x1="94" y1="8" x2="94" y2="15" stroke="#1e293b" stroke-width="1"/>
+        <rect x="14" y="9" width="14" height="6" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+        <ellipse cx="21" cy="9" rx="5.5" ry="2.2" fill="url(#proMetalG)"/>
+        <rect x="4" y="14" width="108" height="67" rx="11" fill="url(#proBodyG)" stroke="#64748b" stroke-width="1.8"/>
+        <path d="M12 16 H104" stroke="#94a3b8" stroke-width="1.2" opacity="0.65"/>
+        <rect x="6" y="18" width="23" height="60" rx="7" fill="url(#proGripG)" stroke="#334155" stroke-width="1"/>
+        <path d="M26 24 C29 29, 29 36, 26 41" fill="none" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="33" cy="24" r="3" fill="#fef08a" stroke="#475569" stroke-width="1"/>
+        <rect x="88" y="21" width="17" height="6" rx="2" fill="#0f172a" stroke="url(#proGoldRing)" stroke-width="1"/>
+        <line x1="91" y1="24" x2="102" y2="24" stroke="#fde047" stroke-width="1.6"/>
+        <circle cx="62" cy="49" r="31" fill="#090c12" stroke="#64748b" stroke-width="2.2"/>
+        <circle cx="62" cy="49" r="28.5" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-dasharray="3 2"/>
+        <circle cx="62" cy="49" r="26.2" fill="#111827" stroke="#dc2626" stroke-width="2.6"/>
+        <circle cx="62" cy="49" r="23.4" fill="#0b101b" stroke="url(#proGoldRing)" stroke-width="1.4"/>
+        <circle cx="62" cy="49" r="20.6" fill="url(#proLensGlass)" stroke="#334155" stroke-width="1.5"/>
+        <polygon points="62,37 72,43 72,55 62,61 52,55 52,43" fill="#020617" opacity="0.72" stroke="#38bdf8" stroke-width="0.8"/>
+        <circle cx="62" cy="49" r="8" fill="#020617"/>
+        <path d="M46 42 A18 18 0 0 1 68 32" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
+        <ellipse cx="53" cy="40" rx="5.5" ry="3.2" transform="rotate(-32 53 40)" fill="#ffffff" opacity="0.86"/>
+        <circle cx="71" cy="57" r="3.2" fill="#34d399" opacity="0.68"/>
+        <circle cx="68" cy="59" r="1.4" fill="#f472b6" opacity="0.85"/>
+        <circle cx="96" cy="60" r="3.4" fill="url(#proMetalG)" stroke="#0f172a" stroke-width="1"/>
       </svg>`;
       const PHONE_SVG = `<svg class="slot-icon-svg" viewBox="0 0 70 90" aria-hidden="true">
         <rect x="11" y="3" width="48" height="84" rx="11" fill="#1e293b" stroke="#fff1f2" stroke-width="4"/>
@@ -23320,51 +23707,77 @@ const APP_VERSION = "v2026.12.27-r9.04";
       </svg>`;
       const GOOD_CHEERS = ["かわいい！！💖", "かわいいよ！！✨", "神ショット！！📸", "天使すぎる！！🌟", "最高の一枚っ💕", "大優勝くろみっちゃん！！👑"];
       const SLIDE_CHEERS = ["スマホ撃退✨", "ナイススライド！！💨", "ばっちりガード🌟", "プロカメラマン！！💖"];
+      const FAN_COMMENTS = [
+        "かわいいよー！！💖", "こっちむいてー！！📸", "くろみっちゃーん！！🌟", "目線くださーい！！✨",
+        "天使すぎるぅぅ！！💕", "ウィンク最高！！😍", "推しが尊い⋯⋯！！✨", "もう一枚お願いっ！！📷",
+        "笑顔がまぶしいよー！！☀️", "大優勝すぎる！！👑", "こっちにもレスちょうだい！！💓", "赤リボン似合いすぎ！！🎀",
+        "シャッター止まらん！！🔥", "神対応ありがとー！！🙌", "世界一かわいいよ！！💖", "ポーズ天才かよ！！✨",
+        "尊死する⋯⋯！！💘", "ピントばっちり！！📸", "今日も輝いてるよー！！🌟", "くろみっちゃん優勝！！🏆",
+        "その笑顔プライスレス！！💎", "連写が止まらないっ！！⚡"
+      ];
       let bestScore = 0;
       try { bestScore = Math.max(0, Number(localStorage.getItem(BEST_KEY) || 0) || 0); } catch (_) {}
       let mgActive = false, mgRaf = null, mgNextTimer = null, mgCheerTimer = null;
-      let introTimers = [], countdownTimers = [];
+      let introTimers = [], countdownTimers = [], lastFanCommentTs = 0;
       let mgScore = 0, mgCombo = 0, mgMaxCombo = 0, mgLives = 3, mgRound = 0;
-      let targetSlot = 1, targetIsPhone = false, phoneStreak = 0;
-      let roundStartTs = 0, roundDurMs = 2300, awaitingInput = false;
-      let preloaded = false;
-      let dragState = null;
+      let activeItems = new Map(); // slotIdx -> { isPhone, cleared }
+      let roundStartTs = 0, roundDurMs = 2300, awaitingInput = false, introReady = false;
+      let preloaded = false, dragState = null, lastIdleIdx = -1;
 
       const pickRandomCloseup = () => CLOSEUPS[Math.floor(Math.random() * CLOSEUPS.length)];
+      const pickRandomIdlePose = () => {
+        let idx = Math.floor(Math.random() * IDLE_POSES.length);
+        if (idx === lastIdleIdx) idx = (idx + 1) % IDLE_POSES.length;
+        lastIdleIdx = idx;
+        return IDLE_POSES[idx];
+      };
       const preloadAll = () => {
         if (preloaded) return;
         preloaded = true;
-        [...Object.values(POSES), ...CLOSEUPS, "./assets/minigame/kuromitsu/venue_bg.webp?v=2", "./assets/minigame/kuromitsu/howto_screen.webp?v=2"].forEach((s) => {
+        [...Object.values(POSES), ...IDLE_POSES, ...CLOSEUPS, "./assets/minigame/kuromitsu/venue_bg.webp?v=2", "./assets/minigame/kuromitsu/howto_screen.webp?v=2"].forEach((s) => {
           const im = new Image(); im.src = s;
         });
       };
+      // カシャッ！本物の機械式一眼レフシャッター音のみ（ピコッ音ゼロ！）
       const playShutterSfx = () => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const t = ac.currentTime;
-          const nLen = Math.floor(ac.sampleRate * 0.055);
-          const buf = ac.createBuffer(1, nLen, ac.sampleRate);
-          const ch = buf.getChannelData(0);
-          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.24));
-          const ns = ac.createBufferSource(); ns.buffer = buf;
-          const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.setValueAtTime(1400, t);
-          const g = ac.createGain(); g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-          ns.connect(hp); hp.connect(g); g.connect(ac.destination); ns.start(t); ns.stop(t + 0.065);
-          const o = ac.createOscillator(), og = ac.createGain();
-          o.type = "triangle"; o.frequency.setValueAtTime(980 + Math.min(480, mgCombo * 28), t + 0.02);
-          o.frequency.exponentialRampToValueAtTime(1540 + Math.min(480, mgCombo * 28), t + 0.12);
-          og.gain.setValueAtTime(0.11, t + 0.02); og.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
-          o.connect(og); og.connect(ac.destination); o.start(t + 0.02); o.stop(t + 0.15);
+          // 1幕目クリック（先幕）
+          const mkNoiseBurst = (startOffset, dur, freq, q, gainPeak) => {
+            const st = t + startOffset;
+            const nLen = Math.max(16, Math.floor(ac.sampleRate * dur));
+            const buf = ac.createBuffer(1, nLen, ac.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (nLen * 0.22));
+            const ns = ac.createBufferSource(); ns.buffer = buf;
+            const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(freq, st); bp.Q.value = q;
+            const g = ac.createGain(); g.gain.setValueAtTime(gainPeak, st); g.gain.exponentialRampToValueAtTime(0.001, st + dur);
+            ns.connect(bp); bp.connect(g); g.connect(ac.destination); ns.start(st); ns.stop(st + dur + 0.005);
+          };
+          mkNoiseBurst(0.000, 0.022, 3200, 1.4, 0.34);
+          mkNoiseBurst(0.018, 0.038, 1350, 0.9, 0.28);
+          mkNoiseBurst(0.056, 0.028, 2600, 1.6, 0.24);
         } catch (_) {}
       };
+      // ピューッ！スライド時の風切り音
       const playSwooshSfx = () => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const t = ac.currentTime;
-          const o = ac.createOscillator(), g = ac.createGain();
-          o.type = "sine"; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(1480, t + 0.14);
-          g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-          o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.17);
+          const nLen = Math.floor(ac.sampleRate * 0.22);
+          const buf = ac.createBuffer(1, nLen, ac.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) ch[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * (i / nLen));
+          const ns = ac.createBufferSource(); ns.buffer = buf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2400, t); bp.frequency.exponentialRampToValueAtTime(620, t + 0.21); bp.Q.value = 3.2;
+          const g = ac.createGain(); g.gain.setValueAtTime(0.32, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          ns.connect(bp); bp.connect(g); g.connect(ac.destination); ns.start(t); ns.stop(t + 0.23);
+          const o = ac.createOscillator(), og = ac.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(1650, t); o.frequency.exponentialRampToValueAtTime(420, t + 0.20);
+          og.gain.setValueAtTime(0.10, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+          o.connect(og); og.connect(ac.destination); o.start(t); o.stop(t + 0.22);
         } catch (_) {}
       };
       const playBuzzSfx = () => {
@@ -23392,6 +23805,23 @@ const APP_VERSION = "v2026.12.27-r9.04";
         cheerEl.classList.toggle("bad", !!isBad);
         cheerEl.classList.add("show");
         mgCheerTimer = setTimeout(() => cheerEl.classList.remove("show"), 650);
+      };
+      const maybeSpawnFanComment = () => {
+        if (!fanLayer || !mgActive) return;
+        const now = performance.now();
+        if (now - lastFanCommentTs < 2400 || Math.random() > 0.34) return;
+        if (fanLayer.childElementCount >= 2) return;
+        lastFanCommentTs = now;
+        const el = document.createElement("div");
+        const firstSlot = Array.from(activeItems.keys())[0] || 1;
+        const onRight = (firstSlot === 2 || firstSlot === 3) ? true : ((firstSlot === 1 || firstSlot === 4) ? false : Math.random() < 0.5);
+        el.className = `kuro-mg-fan-bubble${onRight ? " side-right" : ""}`;
+        el.textContent = FAN_COMMENTS[Math.floor(Math.random() * FAN_COMMENTS.length)];
+        el.style.top = `${(22 + Math.random() * 52).toFixed(1)}%`;
+        if (onRight) el.style.right = `${(3 + Math.random() * 6).toFixed(1)}%`;
+        else el.style.left = `${(3 + Math.random() * 6).toFixed(1)}%`;
+        fanLayer.appendChild(el);
+        setTimeout(() => el.remove(), 2000);
       };
       const triggerCameraFlash = () => {
         if (!flashEl) return;
@@ -23423,52 +23853,67 @@ const APP_VERSION = "v2026.12.27-r9.04";
       };
       const showHowtoOverlay = () => {
         clearIntroTimers();
+        introReady = false;
         introOv?.classList.remove("show");
         resOv?.classList.remove("show");
         startOv?.classList.add("show");
       };
       const playIntroCutin = () => {
         clearIntroTimers();
+        introReady = false;
         startOv?.classList.remove("show");
         resOv?.classList.remove("show");
         if (introBg) introBg.src = pickRandomCloseup();
         beats.forEach((el) => el?.classList.remove("in"));
+        if (introSkip) { introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
         introOv?.classList.add("show");
-        const times = [60, 420, 780, 1180];
+        // ゆっくり4段階カットイン！全部出たらタップするまで消えない！
+        const times = [180, 960, 1780, 2680];
         const pitches = [523, 659, 784, 1046];
         times.forEach((ms, idx) => {
           introTimers.push(setTimeout(() => {
             beats[idx]?.classList.add("in");
             playTone(pitches[idx], 0.08, idx === 3 ? "sawtooth" : "triangle", idx === 3 ? 0.11 : 0.08);
-            if (idx === 3) vibrate(40);
+            if (idx === 3) {
+              vibrate(45);
+              introReady = true;
+              if (introSkip) {
+                introSkip.textContent = "タップでスタート画面へ ▶";
+                introSkip.classList.add("ready");
+              }
+            }
           }, ms));
         });
-        introTimers.push(setTimeout(showHowtoOverlay, 2550));
       };
       const finishGame = () => {
         mgActive = false;
         awaitingInput = false;
         stopTimers();
         hideAllSlots();
-        charImg.src = POSES[6];
+        activeItems.clear();
+        charImg.src = pickRandomIdlePose();
         charImg.style.transform = "scale(1)";
+        const isNewBest = mgScore > bestScore && mgScore > 0;
         if (mgScore > bestScore) {
           bestScore = mgScore;
           try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch (_) {}
         }
-        const earned = Math.min(2000, Math.max(0, Math.floor(mgScore / 12)));
+        const earned = Math.min(3000, Math.max(0, Math.floor(mgScore / 12)));
         if (earned > 0) {
           syncCreditForTitleShop();
           state.credit = Math.max(0, (state.credit || 0) + earned);
           persistHallCredit();
         }
-        const rank = mgScore >= 3600 ? "👑 神カメラマン" : (mgScore >= 2200 ? "S" : (mgScore >= 1300 ? "A" : (mgScore >= 600 ? "B" : "C")));
+        const rank = mgScore >= 30000 ? "🌌 人類超越カメラ神" : (mgScore >= 10000 ? "💎 伝説カメラマン" : (mgScore >= 3600 ? "👑 神カメラマン" : (mgScore >= 2200 ? "S" : (mgScore >= 1300 ? "A" : (mgScore >= 600 ? "B" : "C")))));
         document.getElementById("kuroMgResScore").textContent = mgScore.toLocaleString();
         document.getElementById("kuroMgResCombo").textContent = String(mgMaxCombo);
         document.getElementById("kuroMgResRank").textContent = rank;
         document.getElementById("kuroMgResMedal").textContent = `+${earned.toLocaleString()}枚`;
-        document.getElementById("kuroMgResBestNote").textContent = `ハイスコア: ${bestScore.toLocaleString()}`;
+        const bestLbl = document.getElementById("kuroMgResBestLbl");
+        if (bestLbl) bestLbl.textContent = isNewBest ? "👑 NEW HIGH SCORE!! 👑" : "✨ HIGH SCORE ✨";
+        document.getElementById("kuroMgResBestNote").textContent = bestScore.toLocaleString();
         if (resBg) resBg.src = pickRandomCloseup();
+        if (fanLayer) fanLayer.innerHTML = "";
         updateHud();
         resOv?.classList.add("show");
       };
@@ -23485,56 +23930,70 @@ const APP_VERSION = "v2026.12.27-r9.04";
         showCheer(reason, true);
         updateHud();
         hideAllSlots();
+        activeItems.clear();
+        charImg.src = pickRandomIdlePose();
         if (mgLives <= 0) {
           mgNextTimer = setTimeout(finishGame, 580);
         } else {
           mgNextTimer = setTimeout(() => prepareRound(true), 620);
         }
       };
+      const updateCharFacingForWave = () => {
+        const remaining = Array.from(activeItems.entries()).filter(([, v]) => !v.cleared).map(([k]) => k);
+        if (remaining.length === 1) {
+          charImg.src = POSES[remaining[0]];
+        } else {
+          charImg.src = pickRandomIdlePose();
+        }
+        charImg.style.transform = "scale(1)";
+      };
       const tickRound = (now) => {
         if (!mgActive || !awaitingInput) return;
         const p = Math.min(1, (now - roundStartTs) / roundDurMs);
         const remain = Math.max(0, 1 - p);
-        const activeBtn = slotBtns.find((b) => Number(b.dataset.slot) === targetSlot);
-        const bar = activeBtn?.querySelector(".slot-timer-bar");
-        if (bar) bar.style.transform = `scaleX(${remain.toFixed(3)})`;
+        slotBtns.forEach((b) => {
+          const sIdx = Number(b.dataset.slot);
+          const item = activeItems.get(sIdx);
+          const bar = b.querySelector(".slot-timer-bar");
+          if (bar) bar.style.transform = (item && !item.cleared) ? `scaleX(${remain.toFixed(3)})` : "scaleX(0)";
+        });
         if (p >= 1) {
           handleMiss("遅すぎたっ⋯⋯！💔");
           return;
         }
         mgRaf = requestAnimationFrame(tickRound);
       };
-      const renderSingleSlot = (slotIdx, isPhone) => {
-        slotBtns.forEach((b) => {
-          b.classList.remove("is-visible", "is-dslr", "is-phone", "is-dragging", "is-swiped-out");
-          b.style.transform = "";
-          const idx = Number(b.dataset.slot);
-          if (idx !== slotIdx) return;
+      const prepareRound = (startImmediately) => {
+        if (!mgActive) return;
+        stopTimers();
+        hideAllSlots();
+        activeItems.clear();
+        mgRound++;
+        // スコア連動マルチ出現（1万超=2個, 2万超=3個, 3万超=4個, 4万超=5個, 5万超=6個）
+        const waveCount = Math.min(6, 1 + Math.floor(mgScore / 10000));
+        const baseDur = Math.max(880, 2320 - mgRound * 42 - Math.min(440, mgCombo * 14));
+        roundDurMs = baseDur + (waveCount - 1) * 950;
+        const slotPool = [1, 2, 3, 4, 5, 6];
+        for (let i = slotPool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = slotPool[i]; slotPool[i] = slotPool[j]; slotPool[j] = tmp;
+        }
+        const chosen = slotPool.slice(0, waveCount);
+        chosen.forEach((slotIdx, idx) => {
+          const isPhone = (mgRound > 1) && (Math.random() < (waveCount >= 2 ? 0.42 : 0.34));
+          // 2個以上の時は最低1個カメラかスマホ両方混ざるよう軽く調整
+          activeItems.set(slotIdx, { isPhone, cleared: false });
+          const b = slotBtns.find((el) => Number(el.dataset.slot) === slotIdx);
+          if (!b) return;
           b.dataset.isPhone = isPhone ? "1" : "0";
           b.innerHTML = `${isPhone ? PHONE_SVG : DSLR_SVG}<span class="slot-lbl">${isPhone ? "スライド！" : "タップ！"}</span><span class="slot-timer-bar"></span>`;
           const bar = b.querySelector(".slot-timer-bar");
           if (bar) bar.style.transform = "scaleX(1)";
           b.classList.add("is-visible", isPhone ? "is-phone" : "is-dslr");
         });
-      };
-      const prepareRound = (startImmediately) => {
-        if (!mgActive) return;
-        stopTimers();
-        mgRound++;
-        const baseDur = Math.max(860, 2320 - mgRound * 58 - Math.min(440, mgCombo * 18));
-        targetIsPhone = (mgRound > 1) && (phoneStreak < 2) && (Math.random() < 0.34);
-        phoneStreak = targetIsPhone ? (phoneStreak + 1) : 0;
-        roundDurMs = targetIsPhone ? Math.max(920, Math.round(baseDur * 1.06)) : baseDur;
-        let nextSlot = 1 + Math.floor(Math.random() * 6);
-        if (mgRound > 1 && nextSlot === targetSlot) {
-          nextSlot = (nextSlot % 6) + 1;
-        }
-        targetSlot = nextSlot;
-        charImg.src = POSES[targetSlot];
-        charImg.style.transform = "scale(1)";
-        // 常に1個だけ、くろみっちゃんが向いている方向に表示！
-        renderSingleSlot(targetSlot, targetIsPhone);
+        updateCharFacingForWave();
         if (startImmediately) {
+          maybeSpawnFanComment();
           awaitingInput = true;
           roundStartTs = performance.now();
           mgRaf = requestAnimationFrame(tickRound);
@@ -23542,45 +24001,25 @@ const APP_VERSION = "v2026.12.27-r9.04";
           awaitingInput = false;
         }
       };
-      const succeedDslr = () => {
-        awaitingInput = false;
-        stopTimers();
-        triggerCameraFlash();
-        playShutterSfx();
-        vibrate(28);
-        const speedBonus = Math.round(Math.max(0, 1 - (performance.now() - roundStartTs) / roundDurMs) * 85);
-        const gain = 100 + Math.min(220, mgCombo * 16) + speedBonus;
+      const markItemCleared = (slotIdx, gain, cheerTxt) => {
+        const item = activeItems.get(slotIdx);
+        if (item) item.cleared = true;
         mgScore += gain;
         mgCombo++;
         if (mgCombo > mgMaxCombo) mgMaxCombo = mgCombo;
-        showCheer(`${GOOD_CHEERS[Math.floor(Math.random() * GOOD_CHEERS.length)]} +${gain}`, false);
-        charImg.style.transform = "scale(1.06)";
+        showCheer(`${cheerTxt} +${gain}`, false);
         updateHud();
-        hideAllSlots();
-        mgNextTimer = setTimeout(() => prepareRound(true), Math.max(150, 300 - mgRound * 6));
-      };
-      const succeedPhoneSwipe = (btn, dx, dy) => {
-        awaitingInput = false;
-        dragState = null;
-        stopTimers();
-        playSwooshSfx();
-        vibrate(24);
-        const dist = Math.hypot(dx, dy) || 1;
-        const ux = dx / dist, uy = dy / dist;
-        btn.classList.remove("is-dragging");
-        btn.classList.add("is-swiped-out");
-        btn.style.transform = `translate3d(${(ux * 360).toFixed(0)}px, ${(uy * 360).toFixed(0)}px, 0) rotate(${(ux * 42).toFixed(0)}deg)`;
-        const speedBonus = Math.round(Math.max(0, 1 - (performance.now() - roundStartTs) / roundDurMs) * 75);
-        const gain = 110 + Math.min(220, mgCombo * 16) + speedBonus;
-        mgScore += gain;
-        mgCombo++;
-        if (mgCombo > mgMaxCombo) mgMaxCombo = mgCombo;
-        showCheer(`${SLIDE_CHEERS[Math.floor(Math.random() * SLIDE_CHEERS.length)]} +${gain}`, false);
-        updateHud();
-        mgNextTimer = setTimeout(() => {
-          hideAllSlots();
-          prepareRound(true);
-        }, Math.max(200, 320 - mgRound * 5));
+        const allCleared = Array.from(activeItems.values()).every((it) => it.cleared);
+        if (allCleared) {
+          awaitingInput = false;
+          stopTimers();
+          mgNextTimer = setTimeout(() => {
+            hideAllSlots();
+            prepareRound(true);
+          }, Math.max(150, 290 - Math.min(120, mgRound * 4)));
+        } else {
+          updateCharFacingForWave();
+        }
       };
 
       slotBtns.forEach((btn) => {
@@ -23588,44 +24027,81 @@ const APP_VERSION = "v2026.12.27-r9.04";
           ev.preventDefault();
           if (!mgActive || !awaitingInput) return;
           const slotIdx = Number(btn.dataset.slot);
-          if (slotIdx !== targetSlot) return;
-          const isPhone = btn.dataset.isPhone === "1";
-          if (!isPhone) {
-            succeedDslr();
-            return;
-          }
-          // スマホはスライドで画面外へ吹き飛ばす！
-          dragState = { btn, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, dx: 0, dy: 0, done: false };
+          const item = activeItems.get(slotIdx);
+          if (!item || item.cleared) return;
+          dragState = { btn, slotIdx, isPhone: item.isPhone, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, dx: 0, dy: 0, resolved: false };
           btn.classList.add("is-dragging");
           try { btn.setPointerCapture(ev.pointerId); } catch (_) {}
         });
         btn.addEventListener("pointermove", (ev) => {
-          if (!dragState || dragState.done || dragState.btn !== btn || ev.pointerId !== dragState.pid) return;
+          if (!dragState || dragState.resolved || dragState.btn !== btn || ev.pointerId !== dragState.pid) return;
           if (!mgActive || !awaitingInput) return;
           ev.preventDefault();
           dragState.dx = ev.clientX - dragState.sx;
           dragState.dy = ev.clientY - dragState.sy;
-          btn.style.transform = `translate3d(${dragState.dx.toFixed(0)}px, ${dragState.dy.toFixed(0)}px, 0) rotate(${(dragState.dx * 0.14).toFixed(1)}deg)`;
-          if (Math.hypot(dragState.dx, dragState.dy) >= 26) {
-            dragState.done = true;
-            succeedPhoneSwipe(btn, dragState.dx, dragState.dy);
+          if (dragState.isPhone) {
+            btn.style.transform = `translate3d(${dragState.dx.toFixed(0)}px, ${dragState.dy.toFixed(0)}px, 0) rotate(${(dragState.dx * 0.14).toFixed(1)}deg)`;
+          }
+          if (Math.hypot(dragState.dx, dragState.dy) >= 22) {
+            const { slotIdx, isPhone, dx, dy } = dragState;
+            dragState.resolved = true;
+            dragState = null;
+            btn.classList.remove("is-dragging");
+            // スライドはピューッ音！一眼レフのスライドはミス！！
+            playSwooshSfx();
+            if (!isPhone) {
+              btn.style.transform = "";
+              handleMiss("一眼レフはタップしてね！！📸");
+              return;
+            }
+            vibrate(24);
+            const dist = Math.hypot(dx, dy) || 1;
+            const ux = dx / dist, uy = dy / dist;
+            btn.classList.add("is-swiped-out");
+            btn.style.transform = `translate3d(${(ux * 360).toFixed(0)}px, ${(uy * 360).toFixed(0)}px, 0) rotate(${(ux * 42).toFixed(0)}deg)`;
+            const speedBonus = Math.round(Math.max(0, 1 - (performance.now() - roundStartTs) / roundDurMs) * 75);
+            const gain = 110 + Math.min(220, mgCombo * 16) + speedBonus;
+            markItemCleared(slotIdx, gain, SLIDE_CHEERS[Math.floor(Math.random() * SLIDE_CHEERS.length)]);
           }
         });
-        const onPhoneRelease = (ev) => {
-          if (!dragState || dragState.done || dragState.btn !== btn || ev.pointerId !== dragState.pid) return;
-          const { dx, dy } = dragState;
+        const onPointerEnd = (ev) => {
+          if (!dragState || dragState.resolved || dragState.btn !== btn || ev.pointerId !== dragState.pid) return;
+          const { slotIdx, isPhone, dx, dy } = dragState;
+          dragState.resolved = true;
           dragState = null;
           btn.classList.remove("is-dragging");
           if (!mgActive || !awaitingInput) return;
-          if (Math.hypot(dx, dy) >= 26) {
-            succeedPhoneSwipe(btn, dx, dy);
+          if (Math.hypot(dx, dy) >= 22) {
+            playSwooshSfx();
+            if (!isPhone) {
+              btn.style.transform = "";
+              handleMiss("一眼レフはタップしてね！！📸");
+              return;
+            }
+            const dist = Math.hypot(dx, dy) || 1;
+            btn.classList.add("is-swiped-out");
+            btn.style.transform = `translate3d(${((dx / dist) * 360).toFixed(0)}px, ${((dy / dist) * 360).toFixed(0)}px, 0) rotate(${((dx / dist) * 42).toFixed(0)}deg)`;
+            const speedBonus = Math.round(Math.max(0, 1 - (performance.now() - roundStartTs) / roundDurMs) * 75);
+            markItemCleared(slotIdx, 110 + Math.min(220, mgCombo * 16) + speedBonus, SLIDE_CHEERS[Math.floor(Math.random() * SLIDE_CHEERS.length)]);
           } else {
+            // タップはカシャッのシャッター音のみ！スマホをタップしたらミス！
+            playShutterSfx();
+            if (isPhone) {
+              btn.style.transform = "";
+              handleMiss("スマホはスライドしてね！！📱");
+              return;
+            }
+            triggerCameraFlash();
+            vibrate(28);
+            btn.classList.remove("is-visible", "is-dslr");
             btn.style.transform = "";
-            handleMiss("スマホはスライドしてね！！📱");
+            charImg.style.transform = "scale(1.06)";
+            const speedBonus = Math.round(Math.max(0, 1 - (performance.now() - roundStartTs) / roundDurMs) * 85);
+            markItemCleared(slotIdx, 100 + Math.min(220, mgCombo * 16) + speedBonus, GOOD_CHEERS[Math.floor(Math.random() * GOOD_CHEERS.length)]);
           }
         };
-        btn.addEventListener("pointerup", onPhoneRelease);
-        btn.addEventListener("pointercancel", onPhoneRelease);
+        btn.addEventListener("pointerup", onPointerEnd);
+        btn.addEventListener("pointercancel", onPointerEnd);
       });
 
       const startGame = () => {
@@ -23633,13 +24109,13 @@ const APP_VERSION = "v2026.12.27-r9.04";
         clearIntroTimers();
         stopTimers();
         hideAllSlots();
+        activeItems.clear();
         mgActive = true;
-        mgScore = 0; mgCombo = 0; mgMaxCombo = 0; mgLives = 3; mgRound = 0; phoneStreak = 0;
+        mgScore = 0; mgCombo = 0; mgMaxCombo = 0; mgLives = 3; mgRound = 0;
         introOv?.classList.remove("show");
         startOv?.classList.remove("show");
         resOv?.classList.remove("show");
         updateHud();
-        // 最初の1個目は「よーい」「すたーと！！！」より先に表示してあげる！
         prepareRound(false);
         if (cdWrap && cdTxt) {
           cdTxt.textContent = "よーい";
@@ -23673,6 +24149,8 @@ const APP_VERSION = "v2026.12.27-r9.04";
         clearIntroTimers();
         stopTimers();
         hideAllSlots();
+        activeItems.clear();
+        if (fanLayer) fanLayer.innerHTML = "";
         modal.classList.remove("open");
         document.body.classList.remove("kuro-mg-open");
       };
@@ -23681,13 +24159,15 @@ const APP_VERSION = "v2026.12.27-r9.04";
         syncCreditForTitleShop();
         updateHud();
         hideAllSlots();
-        charImg.src = POSES[1];
+        charImg.src = pickRandomIdlePose();
         charImg.style.transform = "scale(1)";
         document.body.classList.add("kuro-mg-open");
         modal.classList.add("open");
         playIntroCutin();
       });
-      introOv?.addEventListener("click", showHowtoOverlay);
+      introOv?.addEventListener("click", () => {
+        if (introReady) showHowtoOverlay();
+      });
       closeBtn?.addEventListener("click", closeModal);
       backBtn?.addEventListener("click", closeModal);
       startBtn?.addEventListener("click", startGame);
@@ -24556,7 +25036,7 @@ const APP_VERSION = "v2026.12.27-r9.04";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.04"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.05"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
