@@ -5770,6 +5770,28 @@
       gap: 8px;
       margin-top: 0;
     }
+    .title-sfx-credit {
+      font-size: 0.66rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 2px 10px;
+      max-width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: auto;
+    }
+    .title-sfx-credit a {
+      color: #fde68a;
+      text-decoration: underline;
+    }
     .menu-tune-toggle {
       position: fixed; right: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 44px); z-index: 130;
       padding: 6px 10px; border-radius: 999px; border: 1.5px solid #92400e;
@@ -6172,7 +6194,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.29-r9.08</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.09</div>
     </div>
   </div>
 
@@ -6254,8 +6276,9 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.08</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.09</div>
       </div>
+      <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
     </div>
   </section>
   <canvas class="title-sand-canvas" id="titleSandCanvas" aria-hidden="true"></canvas>
@@ -6757,7 +6780,7 @@
 
       <!-- 1. 4拍カットインタイトル画面 -->
       <div class="yochi-mg-intro-overlay" id="yochiMgIntroOverlay">
-        <img class="kuro-mg-full-bg" id="yochiMgIntroBg" src="./assets/hall/yochimori_normal_6.webp" alt="よちもり" />
+        <img class="kuro-mg-full-bg" id="yochiMgIntroBg" src="./assets/minigame/yochimori/title_01.webp" alt="よちもり" />
         <div class="yochi-mg-intro-scrim"></div>
         <canvas class="yochi-mg-fx-canvas" id="yochiMgTitleFxCanvas" aria-hidden="true"></canvas>
         <button type="button" class="kuro-mg-intro-exit-btn" id="yochiMgIntroExitBtn">✕ スロットへ</button>
@@ -6776,7 +6799,7 @@
           <button type="button" class="kuro-mg-intro-exit-btn" id="yochiMgHowtoExitBtn">✕ スロットへ</button>
           <div class="kuro-mg-howto-top-group">
             <p class="kuro-mg-howto-text" style="font-size:clamp(0.98rem,4.4vw,1.24rem);">🪽翼のよちもりをタップで捕獲！！<br>🐦カラス・ハト・ニワトリはNG！！</p>
-            <img class="kuro-mg-howto-shot" src="./assets/minigame/yochimori/howto_screen.webp?v=2" alt="よちもりあそびかた画面" />
+            <img class="kuro-mg-howto-shot" src="./assets/minigame/yochimori/howto_screen.webp?v=3" alt="よちもりあそびかた画面" />
           </div>
           <div class="kuro-mg-howto-bottom-group">
             <div class="kuro-mg-howto-tagline">下ギリギリで捕獲すると2倍・3倍🌟</div>
@@ -6787,7 +6810,7 @@
 
       <!-- 3. リザルト画面（くろみっちゃん基準＋カオス捕獲増援！） -->
       <div class="yochi-mg-res-overlay" id="yochiMgResultOverlay">
-        <img class="kuro-mg-full-bg" id="yochiMgResBg" src="./assets/hall/yochimori_normal_3.webp" alt="よちもりリザルト" />
+        <img class="kuro-mg-full-bg" id="yochiMgResBg" src="./assets/minigame/yochimori/res_01.webp" alt="よちもりリザルト" />
         <div class="yochi-mg-res-scrim"></div>
         <canvas class="yochi-mg-fx-canvas interactive" id="yochiMgResFxCanvas"></canvas>
         <div class="yochi-mg-res-top">
@@ -6959,7 +6982,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.29-r9.08";
+const APP_VERSION = "v2026.12.30-r9.09";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -14747,7 +14770,7 @@ const APP_VERSION = "v2026.12.29-r9.08";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.08"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.09"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -15639,7 +15662,7 @@ const APP_VERSION = "v2026.12.29-r9.08";
       const BOSS_INTRO_MS = 3800; // 素早くカットイン→じっくり読める長めホールド！
       const BOSS_BOSS_INTRO_MS = 4600;
       const BOSS_KIJITORA_INTRO_MS = 7000;
-      const BOSS_KIJITORA_COCKPIT_MS = 4350;
+      const BOSS_KIJITORA_COCKPIT_MS = 6200;
       const MAX_LASER_SESSION_MEDALS = 50;
       const DEFEAT_BANNER_MS = 10800;
       const BOSS_ANIM_PAD = 112;
@@ -15656,6 +15679,10 @@ const APP_VERSION = "v2026.12.29-r9.08";
       const bossCarvedMaskCtx = bossCarvedMaskCanvas.getContext("2d");
       const bossScorchCanvas = document.createElement("canvas");
       const bossScorchCtx = bossScorchCanvas.getContext("2d");
+      const bossSilhouetteCanvas = document.createElement("canvas");
+      const bossSilhouetteCtx = bossSilhouetteCanvas.getContext("2d");
+      const bossIronCoreCanvas = document.createElement("canvas");
+      const bossIronCoreCtx = bossIronCoreCanvas.getContext("2d");
       const ringOuterMaskCanvas = document.createElement("canvas");
       const ringOuterMaskCtx = ringOuterMaskCanvas.getContext("2d");
       const ringOuterScorchCanvas = document.createElement("canvas");
@@ -15686,6 +15713,42 @@ const APP_VERSION = "v2026.12.29-r9.08";
       let deflectedBeams = [];
       let activeShieldRects = [];
       let activeBossBeamNodes = [];
+      const SHOOTING_SFX_URLS = {
+        playerShot: "./assets/sfx/player_shot.wav",
+        bossAlert: "./assets/sfx/boss_alert.wav",
+        bossLaser: "./assets/sfx/boss_laser.wav"
+      };
+      const shootingSfxRaw = {};
+      const shootingSfxBufs = {};
+      const shootingSfxDecoding = {};
+      let activeAlertSrc = null;
+      let lastBossAlertTs = 0;
+      let beamShotSrc = null;
+      Object.entries(SHOOTING_SFX_URLS).forEach(([key, url]) => {
+        try {
+          fetch(url)
+            .then((r) => (r.ok ? r.arrayBuffer() : null))
+            .then((ab) => { if (ab) shootingSfxRaw[key] = ab; })
+            .catch(() => {});
+        } catch (_) {}
+      });
+      const ensureShootingSfxDecoded = (ac) => {
+        if (!ac || typeof ac.decodeAudioData !== "function") return;
+        Object.keys(SHOOTING_SFX_URLS).forEach((key) => {
+          const raw = shootingSfxRaw[key];
+          if (!raw || shootingSfxBufs[key] || shootingSfxDecoding[key]) return;
+          shootingSfxDecoding[key] = true;
+          try {
+            const p = ac.decodeAudioData(raw.slice(0));
+            if (p && typeof p.then === "function") {
+              p.then((buf) => { shootingSfxBufs[key] = buf; })
+                .catch(() => { shootingSfxDecoding[key] = false; });
+            }
+          } catch (_) {
+            shootingSfxDecoding[key] = false;
+          }
+        });
+      };
       let laserStars = [];
       let laserSessionMedalAwarded = 0;
       let shipHitCount = 0;
@@ -15790,8 +15853,19 @@ const APP_VERSION = "v2026.12.29-r9.08";
       };
       const playPortalLaserSfx = () => {
         const ac = getAudioCtx(); if (!ac) return;
+        ensureShootingSfxDecoded(ac);
         try {
           const now = ac.currentTime;
+          if (shootingSfxBufs.bossLaser) {
+            const src = ac.createBufferSource();
+            src.buffer = shootingSfxBufs.bossLaser;
+            src.playbackRate.setValueAtTime(1.16, now);
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.36, now);
+            src.connect(g); g.connect(ac.destination);
+            src.start(now);
+            return;
+          }
           const o = ac.createOscillator(), g = ac.createGain();
           const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1100, now);
           o.type = "sawtooth"; o.frequency.setValueAtTime(340 + Math.random() * 50, now);
@@ -15968,8 +16042,24 @@ const APP_VERSION = "v2026.12.29-r9.08";
       // 警告アラート音（プォッ廃止→鋭い電子緊急アラート3連！）
       const playBossWarningSiren = () => {
         const ac = getAudioCtx(); if (!ac) return;
+        ensureShootingSfxDecoded(ac);
+        const nowMs = performance.now();
+        if (nowMs - lastBossAlertTs < 350) return;
+        lastBossAlertTs = nowMs;
         try {
           const now = ac.currentTime;
+          if (shootingSfxBufs.bossAlert) {
+            try { if (activeAlertSrc) { activeAlertSrc.stop(); activeAlertSrc.disconnect(); } } catch (_) {}
+            const src = ac.createBufferSource();
+            src.buffer = shootingSfxBufs.bossAlert;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.52, now);
+            src.connect(g); g.connect(ac.destination);
+            activeAlertSrc = src;
+            src.onended = () => { if (activeAlertSrc === src) activeAlertSrc = null; };
+            src.start(now);
+            return;
+          }
           for (let i = 0; i < 3; i++) {
             const t = now + i * 0.36;
             const o1 = ac.createOscillator(), o2 = ac.createOscillator();
@@ -15989,37 +16079,64 @@ const APP_VERSION = "v2026.12.29-r9.08";
           }
         } catch (_) {}
       };
-      // コックピット閉鎖時のリアル排気音「ブシューーーーッ！！」
+      // コックピット閉鎖時のリアル排気音「ブシューーーーーッ！！」
       const playCockpitExhaustSfx = () => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
-          const dur = 1.12;
+          const dur = 2.65;
           const nLen = Math.floor(ac.sampleRate * dur);
           const buf = ac.createBuffer(1, nLen, ac.sampleRate);
           const ch = buf.getChannelData(0);
           for (let i = 0; i < nLen; i++) {
             const p = i / nLen;
-            const env = p < 0.08 ? (p / 0.08) : Math.pow(1 - (p - 0.08) / 0.92, 1.35);
+            let env;
+            if (p < 0.04) env = p / 0.04;
+            else if (p < 0.46) env = 1.0 - ((p - 0.04) / 0.42) * 0.12;
+            else env = 0.88 * Math.pow(Math.max(0, 1 - (p - 0.46) / 0.54), 1.5);
             ch[i] = (Math.random() * 2 - 1) * env;
           }
+          // 1) 重厚なロック音（空気圧バルブ作動）
+          const th = ac.createOscillator(), tg = ac.createGain();
+          th.type = "sine"; th.frequency.setValueAtTime(135, now); th.frequency.exponentialRampToValueAtTime(36, now + 0.26);
+          tg.gain.setValueAtTime(0.28, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          th.connect(tg); tg.connect(ac.destination); th.start(now); th.stop(now + 0.30);
+
+          // 2) メインの持続蒸気ジェット（ブシューーーーー）
           const ns = ac.createBufferSource(); ns.buffer = buf;
           const bp = ac.createBiquadFilter(); bp.type = "bandpass";
-          bp.frequency.setValueAtTime(2800, now);
-          bp.frequency.exponentialRampToValueAtTime(620, now + dur);
-          bp.Q.value = 0.72;
-          const g = ac.createGain(); g.gain.setValueAtTime(0.42, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          ns.connect(bp); bp.connect(g); g.connect(ac.destination); ns.start(now); ns.stop(now + dur + 0.03);
+          bp.frequency.setValueAtTime(3100, now);
+          bp.frequency.exponentialRampToValueAtTime(1650, now + 1.1);
+          bp.frequency.exponentialRampToValueAtTime(520, now + dur);
+          bp.Q.value = 0.65;
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.48, now);
+          g.gain.linearRampToValueAtTime(0.34, now + 1.1);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          ns.connect(bp); bp.connect(g); g.connect(ac.destination); ns.start(now); ns.stop(now + dur + 0.04);
+
+          // 3) 高圧シズるヒス層（キレッキレの圧縮空気）
           const ns2 = ac.createBufferSource(); ns2.buffer = buf;
           const hp = ac.createBiquadFilter(); hp.type = "highpass";
-          hp.frequency.setValueAtTime(4200, now);
-          hp.frequency.exponentialRampToValueAtTime(1400, now + dur);
-          const g2 = ac.createGain(); g2.gain.setValueAtTime(0.24, now); g2.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          ns2.connect(hp); hp.connect(g2); g2.connect(ac.destination); ns2.start(now); ns2.stop(now + dur + 0.03);
-          const th = ac.createOscillator(), tg = ac.createGain();
-          th.type = "sine"; th.frequency.setValueAtTime(130, now); th.frequency.exponentialRampToValueAtTime(42, now + 0.22);
-          tg.gain.setValueAtTime(0.26, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-          th.connect(tg); tg.connect(ac.destination); th.start(now); th.stop(now + 0.26);
+          hp.frequency.setValueAtTime(4600, now);
+          hp.frequency.exponentialRampToValueAtTime(2100, now + 1.2);
+          hp.frequency.exponentialRampToValueAtTime(1100, now + dur);
+          const g2 = ac.createGain();
+          g2.gain.setValueAtTime(0.28, now);
+          g2.gain.linearRampToValueAtTime(0.18, now + 1.2);
+          g2.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          ns2.connect(hp); hp.connect(g2); g2.connect(ac.destination); ns2.start(now); ns2.stop(now + dur + 0.04);
+
+          // 4) 低中域バルブ轟き層（太いメカ排気の迫力）
+          const ns3 = ac.createBufferSource(); ns3.buffer = buf;
+          const vbp = ac.createBiquadFilter(); vbp.type = "bandpass";
+          vbp.frequency.setValueAtTime(420, now);
+          vbp.frequency.exponentialRampToValueAtTime(200, now + dur);
+          vbp.Q.value = 0.9;
+          const g3 = ac.createGain();
+          g3.gain.setValueAtTime(0.22, now);
+          g3.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          ns3.connect(vbp); vbp.connect(g3); g3.connect(ac.destination); ns3.start(now); ns3.stop(now + dur + 0.04);
         } catch (_) {}
       };
       // ボス登場完了「シャキーン！」
@@ -16052,8 +16169,25 @@ const APP_VERSION = "v2026.12.29-r9.08";
       // ボス通常ビーム発射音「ズバァァッ！」
       const playBossBeamFireSfx = (isWide = false) => {
         const ac = getAudioCtx(); if (!ac) return;
+        ensureShootingSfxDecoded(ac);
         try {
           const now = ac.currentTime;
+          if (shootingSfxBufs.bossLaser) {
+            const playOne = (offset, rate, vol) => {
+              const t = now + offset;
+              const src = ac.createBufferSource();
+              src.buffer = shootingSfxBufs.bossLaser;
+              src.playbackRate.setValueAtTime(rate, t);
+              const g = ac.createGain();
+              g.gain.setValueAtTime(vol, t);
+              src.connect(g); g.connect(ac.destination);
+              activeBossBeamNodes.push(src, g);
+              src.start(t);
+            };
+            playOne(0, isWide ? 0.76 : (0.95 + Math.random() * 0.10), isWide ? 0.62 : 0.44);
+            if (isWide) playOne(0.045, 0.58, 0.44);
+            return;
+          }
           const dur = isWide ? 0.95 : 0.56;
           const o = ac.createOscillator(), g = ac.createGain();
           const lp = ac.createBiquadFilter(); lp.type = "lowpass";
@@ -16085,8 +16219,22 @@ const APP_VERSION = "v2026.12.29-r9.08";
       // ボス極太レーザー咆哮音「ゴォォォォォォッ！！」
       const playBossMegaLaserSfx = (durSec = 2.6) => {
         const ac = getAudioCtx(); if (!ac) return;
+        ensureShootingSfxDecoded(ac);
         try {
           const now = ac.currentTime;
+          if (shootingSfxBufs.bossLaser) {
+            [[0, 0.68, 0.60], [0.09, 0.54, 0.46]].forEach(([offset, rate, vol]) => {
+              const t = now + offset;
+              const src = ac.createBufferSource();
+              src.buffer = shootingSfxBufs.bossLaser;
+              src.playbackRate.setValueAtTime(rate, t);
+              const g = ac.createGain();
+              g.gain.setValueAtTime(vol, t);
+              src.connect(g); g.connect(ac.destination);
+              activeBossBeamNodes.push(src, g);
+              src.start(t);
+            });
+          }
           const dur = Math.max(0.9, Math.min(7.5, durSec));
           const master = ac.createGain();
           master.gain.setValueAtTime(0.001, now);
@@ -16251,12 +16399,14 @@ const APP_VERSION = "v2026.12.29-r9.08";
         bossCoreTotal = 0;
         bossCoreCarved = 0;
         const coreCx = bw * 0.5;
-        const coreCy = bh * 0.48;
-        const coreR = Math.round(Math.min(bw, bh) * (boss.isBossBoss ? 0.125 : 0.115));
+        const coreCy = bh * 0.54;
+        const coreR = Math.round(Math.min(bw, bh) * (boss.isBossBoss ? 0.19 : 0.175));
         const coreR2 = coreR * coreR;
         boss.coreRelX = coreCx;
         boss.coreRelY = coreCy;
         boss.coreR = coreR;
+        boss.coreExpose = 0;
+        boss.coreExposeTarget = 0;
         const coreBottomCol = new Int16Array(bw);
         coreBottomCol.fill(-1);
         const pxBase = boss.isBossBoss ? 54 : BOSS_PX_HP;
@@ -16287,6 +16437,77 @@ const APP_VERSION = "v2026.12.29-r9.08";
         boss.coreBottomCol = coreBottomCol;
         bossSolidTotal = Math.max(1, bossSolidTotal);
         bossCoreTotal = Math.max(1, bossCoreTotal);
+
+        // ボスシルエットマスク＋シルエット内に収まる重厚な黒鉄内部フレーム＆コア球体を事前描画！
+        bossSilhouetteCanvas.width = bw; bossSilhouetteCanvas.height = bh;
+        bossSilhouetteCtx.clearRect(0, 0, bw, bh);
+        bossSilhouetteCtx.drawImage(bossImg, 0, 0, bw, bh);
+        bossIronCoreCanvas.width = bw; bossIronCoreCanvas.height = bh;
+        bossIronCoreCtx.clearRect(0, 0, bw, bh);
+        bossIronCoreCtx.globalCompositeOperation = "source-over";
+        // 1) 下半身〜内部を覆う黒鉄の鋳造フレーム
+        const chassisTop = bh * 0.25;
+        const chG = bossIronCoreCtx.createRadialGradient(coreCx, coreCy + coreR * 0.12, coreR * 0.2, coreCx, bh * 0.62, Math.max(bw, bh) * 0.68);
+        chG.addColorStop(0.00, "#323946");
+        chG.addColorStop(0.32, "#181c24");
+        chG.addColorStop(0.72, "#090b0f");
+        chG.addColorStop(1.00, "#040507");
+        bossIronCoreCtx.fillStyle = chG;
+        bossIronCoreCtx.fillRect(0, chassisTop, bw, bh - chassisTop);
+        // 薄い鍛造パネルシーム＆金属リブ
+        bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.58)";
+        bossIronCoreCtx.lineWidth = 2;
+        for (let pyS = Math.round(bh * 0.42); pyS < bh; pyS += Math.max(22, Math.round(bh * 0.11))) {
+          bossIronCoreCtx.beginPath();
+          bossIronCoreCtx.moveTo(0, pyS);
+          bossIronCoreCtx.quadraticCurveTo(coreCx, pyS + 8, bw, pyS);
+          bossIronCoreCtx.stroke();
+          bossIronCoreCtx.strokeStyle = "rgba(148, 163, 184, 0.10)";
+          bossIronCoreCtx.lineWidth = 1;
+          bossIronCoreCtx.beginPath();
+          bossIronCoreCtx.moveTo(0, pyS + 2);
+          bossIronCoreCtx.quadraticCurveTo(coreCx, pyS + 10, bw, pyS + 2);
+          bossIronCoreCtx.stroke();
+          bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.58)";
+          bossIronCoreCtx.lineWidth = 2;
+        }
+        // 2) 中央の巨大な黒鉄の鋳造コア球体
+        bossIronCoreCtx.save();
+        bossIronCoreCtx.fillStyle = "rgba(0, 0, 0, 0.62)";
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx + 2, coreCy + 4, coreR * 1.05, 0, Math.PI * 2); bossIronCoreCtx.fill();
+        const sph = bossIronCoreCtx.createRadialGradient(coreCx - coreR * 0.34, coreCy - coreR * 0.36, coreR * 0.05, coreCx, coreCy, coreR * 1.02);
+        sph.addColorStop(0.00, "#5c6675");
+        sph.addColorStop(0.22, "#242933");
+        sph.addColorStop(0.58, "#0d1015");
+        sph.addColorStop(0.88, "#050608");
+        sph.addColorStop(1.00, "#020304");
+        bossIronCoreCtx.fillStyle = sph;
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.fill();
+        bossIronCoreCtx.save();
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.clip();
+        bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.60)"; bossIronCoreCtx.lineWidth = 2.2;
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx, coreCy, coreR * 1.02, coreR * 0.28, -0.22, 0, Math.PI * 2); bossIronCoreCtx.stroke();
+        bossIronCoreCtx.strokeStyle = "rgba(255, 255, 255, 0.10)"; bossIronCoreCtx.lineWidth = 1.0;
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx, coreCy - 1.5, coreR * 1.0, coreR * 0.28, -0.22, 0, Math.PI * 2); bossIronCoreCtx.stroke();
+        const rim = bossIronCoreCtx.createRadialGradient(coreCx + coreR * 0.45, coreCy + coreR * 0.48, coreR * 0.1, coreCx + coreR * 0.25, coreCy + coreR * 0.28, coreR * 0.9);
+        rim.addColorStop(0, "rgba(148, 163, 184, 0.36)");
+        rim.addColorStop(0.6, "rgba(71, 85, 105, 0.10)");
+        rim.addColorStop(1, "rgba(0, 0, 0, 0)");
+        bossIronCoreCtx.fillStyle = rim;
+        bossIronCoreCtx.fillRect(coreCx - coreR, coreCy - coreR, coreR * 2, coreR * 2);
+        bossIronCoreCtx.fillStyle = "rgba(241, 245, 249, 0.38)";
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx - coreR * 0.34, coreCy - coreR * 0.35, coreR * 0.20, coreR * 0.10, -0.68, 0, Math.PI * 2); bossIronCoreCtx.fill();
+        bossIronCoreCtx.fillStyle = "rgba(255, 255, 255, 0.68)";
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx - coreR * 0.38, coreCy - coreR * 0.39, coreR * 0.065, 0, Math.PI * 2); bossIronCoreCtx.fill();
+        bossIronCoreCtx.restore();
+        bossIronCoreCtx.strokeStyle = "rgba(100, 116, 139, 0.58)";
+        bossIronCoreCtx.lineWidth = 1.8;
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.stroke();
+        bossIronCoreCtx.restore();
+        // 3) ボスの実シルエットで型抜き（はみ出しゼロ！）
+        bossIronCoreCtx.globalCompositeOperation = "destination-in";
+        bossIronCoreCtx.drawImage(bossSilhouetteCanvas, 0, 0, bw, bh);
+        bossIronCoreCtx.globalCompositeOperation = "source-over";
         bossCarvedMaskCanvas.width = bw; bossCarvedMaskCanvas.height = bh;
         bossCarvedMaskImgData = bossCarvedMaskCtx.createImageData(bw, bh);
         bossCarvedMaskBuf32 = new Uint32Array(bossCarvedMaskImgData.data.buffer);
@@ -16523,6 +16744,58 @@ const APP_VERSION = "v2026.12.29-r9.08";
           bossAnimCtx.restore();
         }
 
+        // 全ボス共通：コア被弾＆HP減少に応じて境界を滑らかにフェザーぼかしして黒鉄コア＋下半身を露出！
+        if (boss.fullyRevealed && (boss.coreExpose || 0) > 0.005) {
+          const ex = Math.max(0, Math.min(1, boss.coreExpose));
+          bossAnimCtx.save();
+          bossAnimCtx.globalCompositeOperation = "destination-out";
+          // Phase 1: コア上から徐々に半分〜全体へ吹き飛ぶ滑らかな円形フェザー剥離
+          const cP = Math.min(1, ex / 0.55);
+          const kCx = BOSS_ANIM_PAD + boss.coreRelX;
+          const kCy = BOSS_ANIM_PAD + boss.coreRelY + boss.coreR * (0.48 - 0.36 * cP);
+          const kOuterR = Math.max(12, boss.coreR * (0.45 + cP * 0.80 + Math.max(0, ex - 0.55) * 1.22));
+          const kg = bossAnimCtx.createRadialGradient(kCx, kCy, 0, kCx, kCy, kOuterR);
+          kg.addColorStop(0.00, "rgba(0, 0, 0, 1)");
+          kg.addColorStop(0.42, "rgba(0, 0, 0, 0.96)");
+          kg.addColorStop(0.72, "rgba(0, 0, 0, 0.45)");
+          kg.addColorStop(1.00, "rgba(0, 0, 0, 0)");
+          bossAnimCtx.fillStyle = kg;
+          bossAnimCtx.beginPath();
+          bossAnimCtx.arc(kCx, kCy, kOuterR, 0, Math.PI * 2);
+          bossAnimCtx.fill();
+
+          // Phase 2: イラストの下半分まで境界線を滑らかに消しながら黒いコアフレームを露出！
+          const lowerP = Math.max(0, Math.min(1, (ex - 0.25) / 0.75));
+          if (lowerP > 0.005) {
+            const peelMidY = BOSS_ANIM_PAD + bh * (0.98 - lowerP * 0.46);
+            const featherH = bh * 0.26;
+            const gTop = peelMidY - featherH * 0.55;
+            const gBot = peelMidY + featherH * 0.55;
+            const lg = bossAnimCtx.createLinearGradient(0, gTop, 0, gBot);
+            lg.addColorStop(0.00, "rgba(0, 0, 0, 0)");
+            lg.addColorStop(0.35, "rgba(0, 0, 0, 0.32)");
+            lg.addColorStop(0.68, "rgba(0, 0, 0, 0.82)");
+            lg.addColorStop(1.00, "rgba(0, 0, 0, 1)");
+            bossAnimCtx.fillStyle = lg;
+            bossAnimCtx.fillRect(BOSS_ANIM_PAD - 10, gTop, bw + 20, gBot - gTop + 2);
+            if (gBot < BOSS_ANIM_PAD + bh + 40) {
+              bossAnimCtx.fillStyle = "rgba(0, 0, 0, 1)";
+              bossAnimCtx.fillRect(BOSS_ANIM_PAD - 10, gBot, bw + 20, (BOSS_ANIM_PAD + bh + 50) - gBot);
+            }
+            const archY = BOSS_ANIM_PAD + bh * (0.86 - lowerP * 0.16);
+            const archR = Math.max(bw, bh) * (0.32 + lowerP * 0.24);
+            const ag = bossAnimCtx.createRadialGradient(kCx, archY, archR * 0.35, kCx, archY, archR);
+            ag.addColorStop(0.00, "rgba(0, 0, 0, 0.92)");
+            ag.addColorStop(0.60, "rgba(0, 0, 0, 0.46)");
+            ag.addColorStop(1.00, "rgba(0, 0, 0, 0)");
+            bossAnimCtx.fillStyle = ag;
+            bossAnimCtx.beginPath();
+            bossAnimCtx.arc(kCx, archY, archR, 0, Math.PI * 2);
+            bossAnimCtx.fill();
+          }
+          bossAnimCtx.restore();
+        }
+
         if (withMask && erodeRef) {
           const mwPx = bossAnimCanvas.width, mhPx = bossAnimCanvas.height;
           if (bossMaskCanvas.width !== mwPx || bossMaskCanvas.height !== mhPx) {
@@ -16668,7 +16941,6 @@ const APP_VERSION = "v2026.12.29-r9.08";
         }
         spawnLaserBoss(w, h, pickIdx, true);
         playBossWarningSiren();
-        setTimeout(playBossWarningSiren, 320);
         triggerBigShake();
         forceVibrate([220, 45, 300, 45, 260]);
       };
@@ -16697,16 +16969,19 @@ const APP_VERSION = "v2026.12.29-r9.08";
       };
       const stopLaserSounds = () => {
         stopBossBeamNodes();
+        try { if (activeAlertSrc) { activeAlertSrc.stop(); activeAlertSrc.disconnect(); } } catch (_) {}
+        try { if (beamShotSrc) { beamShotSrc.stop(); beamShotSrc.disconnect(); } } catch (_) {}
         try { if (chargeOsc) { chargeOsc.stop(); chargeOsc.disconnect(); } } catch (_) {}
         try { if (chargeGain) chargeGain.disconnect(); } catch (_) {}
         try { if (beamOsc) { beamOsc.stop(); beamOsc.disconnect(); } } catch (_) {}
         try { if (beamNoise) { beamNoise.stop(); beamNoise.disconnect(); } } catch (_) {}
         try { if (beamGain) beamGain.disconnect(); } catch (_) {}
-        chargeOsc = chargeGain = beamOsc = beamNoise = beamGain = null;
+        activeAlertSrc = beamShotSrc = chargeOsc = chargeGain = beamOsc = beamNoise = beamGain = null;
       };
       const startChargeSound = () => {
         const ac = getAudioCtx(); if (!ac) return;
         stopLaserSounds();
+        ensureShootingSfxDecoded(ac);
         try {
           const now = ac.currentTime;
           const totalSec = (GLOW_LEAD_MS + METER_START_DELAY_MS + FULL_CHARGE_MS) / 1000;
@@ -16724,9 +16999,33 @@ const APP_VERSION = "v2026.12.29-r9.08";
       const startFireSound = (durSec) => {
         const ac = getAudioCtx(); if (!ac) return;
         stopLaserSounds();
+        ensureShootingSfxDecoded(ac);
         try {
           const now = ac.currentTime;
           const safeDur = Math.max(durSec, 155);
+          if (shootingSfxBufs.playerShot) {
+            beamGain = ac.createGain();
+            beamGain.gain.setValueAtTime(0.001, now);
+            beamGain.gain.linearRampToValueAtTime(0.28, now + 0.04);
+            beamGain.gain.setValueAtTime(0.26, now + safeDur - 0.35);
+            beamGain.gain.exponentialRampToValueAtTime(0.001, now + safeDur);
+            beamGain.connect(ac.destination);
+            beamShotSrc = ac.createBufferSource();
+            beamShotSrc.buffer = shootingSfxBufs.playerShot;
+            beamShotSrc.loop = true;
+            beamShotSrc.playbackRate.setValueAtTime(1.04, now);
+            beamShotSrc.connect(beamGain);
+            beamShotSrc.start(now);
+            beamOsc = ac.createOscillator();
+            beamOsc.type = "sine";
+            beamOsc.frequency.setValueAtTime(96, now);
+            beamOsc.frequency.exponentialRampToValueAtTime(62, now + 0.75);
+            const subGain = ac.createGain();
+            subGain.gain.setValueAtTime(0.032, now);
+            beamOsc.connect(subGain); subGain.connect(beamGain);
+            beamOsc.start(now);
+            return;
+          }
           beamGain = ac.createGain();
           beamGain.gain.setValueAtTime(0.001, now);
           beamGain.gain.linearRampToValueAtTime(0.095, now + 0.08);
@@ -17445,11 +17744,15 @@ const APP_VERSION = "v2026.12.29-r9.08";
           const shipOriginY = dynShipOriginY;
           activeShieldRects = [];
           const isColumnShielded = (cx) => {
+            let maxY = -1;
             for (let si = 0; si < activeShieldRects.length; si++) {
               const sg = activeShieldRects[si];
-              if (sg.y < shipOriginY - 12 && cx >= sg.x0 && cx <= sg.x1) return sg.y;
+              if (sg.y < shipOriginY - 12 && cx >= sg.x0 && cx <= sg.x1) {
+                const blockY = sg.y + (sg.halfH || 10) * 0.45;
+                if (blockY > maxY) maxY = blockY;
+              }
             }
-            return -1;
+            return maxY;
           };
           const isBossIntro = !!(boss && boss.state === "intro");
           const isCockpitCloseup = !!(boss && boss.state === "cockpit_closeup");
@@ -17872,7 +18175,9 @@ const APP_VERSION = "v2026.12.29-r9.08";
                   boss.state = "cockpit_closeup";
                   boss.cockpitStartTs = now;
                   boss.cockpitLocked = false;
+                  boss.cockpitSteamSfx = false;
                   boss.cockpitVisorSfx = false;
+                  boss.cockpitExhaustParticles = [];
                 } else {
                   boss.state = "active";
                   boss.hatchStartTs = now;
@@ -17888,40 +18193,70 @@ const APP_VERSION = "v2026.12.29-r9.08";
             } else if (boss.state === "cockpit_closeup") {
               fireRemainMs = Math.max(fireRemainMs, 36000);
               const cEl = now - (boss.cockpitStartTs || now);
-              if (cEl >= 2180 && !boss.cockpitSteamSfx) {
+              if (cEl >= 2950 && !boss.cockpitSteamSfx) {
                 boss.cockpitSteamSfx = true;
                 playSteamHissSfx();
                 vibrate(40);
               }
-              if (cEl >= 2950 && !boss.cockpitLocked) {
+              if (cEl >= 3650 && !boss.cockpitLocked) {
                 boss.cockpitLocked = true;
                 playHardArmorClang();
                 playCockpitExhaustSfx();
                 triggerBigShake();
                 forceVibrate([150, 30, 210]);
                 boss.cockpitExhaustParticles = [];
-                for (let ep = 0; ep < 48; ep++) {
+                for (let ep = 0; ep < 85; ep++) {
+                  const isBot = ep % 5 === 0;
                   const side = ep % 2 === 0 ? -1 : 1;
-                  const ang = (Math.random() - 0.5) * 0.65;
-                  const spd = 4.2 + Math.random() * 11.5;
+                  const isJet = ep % 3 === 0;
+                  const ang = isBot ? (Math.PI * 0.5 + (Math.random() - 0.5) * 1.15) : ((Math.random() - 0.5) * 0.72);
+                  const spd = isJet ? (7.5 + Math.random() * 7.0) : (3.5 + Math.random() * 7.5);
                   boss.cockpitExhaustParticles.push({
-                    x: side * (36 + Math.random() * 26),
-                    y: (Math.random() - 0.5) * 44 + 28,
-                    vx: side * Math.cos(ang) * spd,
-                    vy: Math.sin(ang) * spd - 0.6,
-                    r: 14 + Math.random() * 22,
-                    tint: ep % 3 === 0 ? "rgba(224,242,254," : (ep % 3 === 1 ? "rgba(248,250,252," : "rgba(203,213,225,"),
-                    alpha: 0.78 + Math.random() * 0.18,
-                    life: 0.9 + Math.random() * 0.55,
+                    kind: isJet ? "jet" : "cloud",
+                    x: isBot ? (Math.random() - 0.5) * 90 : side * (34 + Math.random() * 28),
+                    y: isBot ? (74 + Math.random() * 18) : ((Math.random() - 0.5) * 52 + 24),
+                    vx: isBot ? Math.cos(ang) * spd * 0.55 : side * Math.cos(ang) * spd,
+                    vy: isBot ? Math.sin(ang) * spd * 0.55 : (Math.sin(ang) * spd - 0.7),
+                    r: 14 + Math.random() * 18,
+                    grow: isJet ? (1.1 + Math.random() * 0.6) : (0.75 + Math.random() * 0.65),
+                    seed: Math.random() * Math.PI * 2,
+                    tint: ep % 4 === 0 ? "rgba(224,242,254," : (ep % 4 === 1 ? "rgba(255,255,255," : (ep % 4 === 2 ? "rgba(241,245,249," : "rgba(203,213,225,")),
+                    alpha: isJet ? (0.82 + Math.random() * 0.16) : (0.70 + Math.random() * 0.22),
+                    life: 1.0 + Math.random() * 0.85,
                     bornTs: now
                   });
                 }
               }
-              if (cEl >= 3650 && !boss.cockpitVisorSfx) {
+              if (cEl >= 3650 && cEl < 5150 && Array.isArray(boss.cockpitExhaustParticles)) {
+                const press = Math.max(0.15, 1 - (cEl - 3650) / 1500);
+                const emitCnt = Math.min(7, Math.max(2, Math.round(7 * press)));
+                for (let k = 0; k < emitCnt && boss.cockpitExhaustParticles.length < 260; k++) {
+                  const isBot = (k === emitCnt - 1 && Math.random() < 0.45);
+                  const side = Math.random() < 0.5 ? -1 : 1;
+                  const isJet = Math.random() < 0.36;
+                  const ang = isBot ? (Math.PI * 0.5 + (Math.random() - 0.5) * 1.1) : ((Math.random() - 0.5) * 0.68);
+                  const spd = (isJet ? (7.0 + Math.random() * 6.5) : (3.0 + Math.random() * 6.2)) * (0.55 + press * 0.55);
+                  boss.cockpitExhaustParticles.push({
+                    kind: isJet ? "jet" : "cloud",
+                    x: isBot ? (Math.random() - 0.5) * 96 : side * (32 + Math.random() * 32),
+                    y: isBot ? (68 + Math.random() * 20) : ((Math.random() - 0.5) * 58 + 20),
+                    vx: isBot ? Math.cos(ang) * spd * 0.55 : side * Math.cos(ang) * spd,
+                    vy: isBot ? Math.sin(ang) * spd * 0.52 : (Math.sin(ang) * spd - 0.8),
+                    r: 12 + Math.random() * 18,
+                    grow: isJet ? (1.0 + Math.random() * 0.65) : (0.75 + Math.random() * 0.70),
+                    seed: Math.random() * Math.PI * 2,
+                    tint: k % 3 === 0 ? "rgba(255,255,255," : (k % 3 === 1 ? "rgba(224,242,254," : "rgba(203,213,225,"),
+                    alpha: (0.64 + Math.random() * 0.24) * (0.45 + press * 0.55),
+                    life: 0.95 + Math.random() * 0.80,
+                    bornTs: now
+                  });
+                }
+              }
+              if (cEl >= 5350 && !boss.cockpitVisorSfx) {
                 boss.cockpitVisorSfx = true;
                 playCoreHitResonance();
               }
-              if (cEl >= 4350) {
+              if (cEl >= BOSS_KIJITORA_COCKPIT_MS) {
                 boss.state = "active";
                 boss.hatchStartTs = now - 9999;
                 boss.hatchLocked = true;
@@ -18222,45 +18557,64 @@ const APP_VERSION = "v2026.12.29-r9.08";
                 }
               }
 
-              // 女の子ボス専用：周囲を回転するバリアシールド判定＆レーザー反射！
+              // 女の子ボス専用：周囲を回転する縦長バリアシールド判定＆単一板レーザー反射！
               if (boss.isGirlBoss && boss.state === "active") {
                 boss.shieldAngle = (boss.shieldAngle || 0) + dt * 0.00095 * (boss.isBossBoss ? 1.25 : 1.0);
                 if (!Array.isArray(boss.shieldHitFlash)) boss.shieldHitFlash = [0, 0, 0];
                 const rxS = boss.w * 0.50;
                 const ryS = boss.h * 0.44;
-                const halfSegW = 28;
+                const halfSegW = 14;
+                const halfSegH = 30;
                 for (let si = 0; si < 3; si++) {
                   const angS = boss.shieldAngle + (Math.PI * 2 * si) / 3;
                   const sxS = boss.x + Math.cos(angS) * rxS;
                   const syS = boss.y + Math.sin(angS) * ryS;
-                  const seg = { idx: si, x: sxS, y: syS, ang: angS, x0: sxS - halfSegW, x1: sxS + halfSegW, halfW: halfSegW };
-                  activeShieldRects.push(seg);
-                  if (syS < shipOriginY - 12 && (beamX + halfW * 0.85) >= seg.x0 && (beamX - halfW * 0.85) <= seg.x1) {
-                    boss.shieldHitFlash[si] = now + 140;
-                    // 垂直上向きレーザーをシールドの向きに応じて左右斜め方向（±35〜75度）へ反射！
-                    const sideSign = sxS >= boss.x ? 1 : -1;
-                    const horizBias = Math.abs(Math.cos(angS));
-                    const reflAngleDeg = sideSign * (35 + horizBias * 40);
-                    const reflRad = (reflAngleDeg * Math.PI) / 180;
-                    const hitX = Math.max(seg.x0 + 4, Math.min(seg.x1 - 4, beamX));
-                    deflectedBeams.push({
-                      ox: hitX, oy: syS,
-                      dx: Math.sin(reflRad), dy: Math.cos(reflRad) * 0.45 - 0.35,
-                      halfW: Math.max(7, halfW * 0.46),
-                      bornTs: now, lifeMs: 110
-                    });
-                    if (particles.length < 760 && Math.random() < 0.72) {
-                      for (let sp = 0; sp < 3; sp++) {
-                        const pa = reflRad + (Math.random() - 0.5) * 0.9;
-                        const pspd = 4 + Math.random() * 8;
-                        particles.push({ x: hitX, y: syS, vx: Math.sin(pa) * pspd, vy: Math.cos(pa) * pspd - 2, size: 2.0 + Math.random() * 2.2, color: sp === 0 ? "#ffffff" : "#67e8f9", alpha: 1, life: 0.32 });
-                      }
+                  activeShieldRects.push({
+                    idx: si, x: sxS, y: syS, ang: angS,
+                    x0: sxS - halfSegW, x1: sxS + halfSegW,
+                    y0: syS - halfSegH, y1: syS + halfSegH,
+                    halfW: halfSegW, halfH: halfSegH
+                  });
+                }
+                let hitSeg = null;
+                for (let si = 0; si < activeShieldRects.length; si++) {
+                  const seg = activeShieldRects[si];
+                  if (seg.y < shipOriginY - 12 && (beamX + halfW * 0.65) >= seg.x0 && (beamX - halfW * 0.65) <= seg.x1) {
+                    if (!hitSeg || seg.y > hitSeg.y + 0.5 || (Math.abs(seg.y - hitSeg.y) <= 0.5 && Math.abs(seg.x - beamX) < Math.abs(hitSeg.x - beamX))) {
+                      hitSeg = seg;
                     }
-                    if (now - lastShieldMetalTs > 130) {
-                      lastShieldMetalTs = now;
-                      playShieldDeflectMetalSfx();
-                      vibrate(14);
+                  }
+                }
+                if (hitSeg) {
+                  boss.shieldHitFlash[hitSeg.idx] = now + 140;
+                  // 別の防御板に残っている反射ビームを除去し、最前面の1枚だけから反射！
+                  for (let di = deflectedBeams.length - 1; di >= 0; di--) {
+                    if (deflectedBeams[di].shieldIdx !== hitSeg.idx) deflectedBeams.splice(di, 1);
+                  }
+                  const sideSign = hitSeg.x >= boss.x ? 1 : -1;
+                  const horizBias = Math.abs(Math.cos(hitSeg.ang));
+                  const reflAngleDeg = sideSign * (35 + horizBias * 40);
+                  const reflRad = (reflAngleDeg * Math.PI) / 180;
+                  const hitX = Math.max(hitSeg.x0 + 2, Math.min(hitSeg.x1 - 2, beamX));
+                  const hitY = hitSeg.y + hitSeg.halfH * 0.35;
+                  deflectedBeams.push({
+                    shieldIdx: hitSeg.idx,
+                    ox: hitX, oy: hitY,
+                    dx: Math.sin(reflRad), dy: Math.cos(reflRad) * 0.45 - 0.35,
+                    halfW: Math.max(7, halfW * 0.46),
+                    bornTs: now, lifeMs: 110
+                  });
+                  if (particles.length < 760 && Math.random() < 0.72) {
+                    for (let sp = 0; sp < 3; sp++) {
+                      const pa = reflRad + (Math.random() - 0.5) * 0.9;
+                      const pspd = 4 + Math.random() * 8;
+                      particles.push({ x: hitX, y: hitY, vx: Math.sin(pa) * pspd, vy: Math.cos(pa) * pspd - 2, size: 2.0 + Math.random() * 2.2, color: sp === 0 ? "#ffffff" : "#67e8f9", alpha: 1, life: 0.32 });
                     }
+                  }
+                  if (now - lastShieldMetalTs > 130) {
+                    lastShieldMetalTs = now;
+                    playShieldDeflectMetalSfx();
+                    vibrate(14);
                   }
                 }
               }
@@ -18462,7 +18816,8 @@ const APP_VERSION = "v2026.12.29-r9.08";
                     }
 
                     const surfIdx = bFrontLy * boss.w + lx;
-                    const surfIsCore = coreExposedHit || (bossCoreMask[surfIdx] === 1 && bossHpGrid[surfIdx] === 0);
+                    const inCoreSpan = Math.abs(gx - (bx0Cur + boss.coreRelX)) <= boss.coreR * 1.18;
+                    const surfIsCore = coreExposedHit || (bossCoreMask[surfIdx] === 1 && bossHpGrid[surfIdx] === 0) || (boss.state === "active" && inCoreSpan);
                     bossHitNow = true;
                     bossHitSumX += gx;
                     bossHitSumY += bossSurfaceY;
@@ -18725,6 +19080,33 @@ const APP_VERSION = "v2026.12.29-r9.08";
                     bossBullets = [];
                     bossMissiles = [];
                     forceVibrate([120, 35, 160]);
+                  }
+                }
+                if (boss.state === "active" || boss.state === "dying") {
+                  if (coreHitsThisFrame > 0) {
+                    const step = Math.min(0.032, coreHitsThisFrame * 0.00055 * dtScale);
+                    boss.coreExposeTarget = Math.min(1, (boss.coreExposeTarget || 0) + step);
+                  }
+                  const hpLost = 1 - Math.max(0, boss.hp) / Math.max(1, boss.maxHp);
+                  const hpFloor = Math.min(1, Math.max(0, (hpLost - 0.08) / 0.80));
+                  boss.coreExposeTarget = Math.min(1, Math.max(boss.coreExposeTarget || 0, hpFloor));
+                  boss.coreExpose = boss.coreExpose || 0;
+                  boss.coreExpose += (boss.coreExposeTarget - boss.coreExpose) * Math.min(1, dt * 0.009);
+                  if (boss.coreExposeTarget - boss.coreExpose > 0.015 && particles.length < 720) {
+                    const cwx = bx0Cur + boss.coreRelX;
+                    const cwy = by0Cur + boss.coreRelY;
+                    for (let fk = 0; fk < 4; fk++) {
+                      const fa = Math.random() * Math.PI * 2;
+                      const fs = 3.0 + Math.random() * 7.5;
+                      particles.push({
+                        x: cwx + (Math.random() - 0.5) * boss.coreR * 1.4,
+                        y: cwy + (Math.random() - 0.5) * boss.coreR * 1.1,
+                        vx: Math.cos(fa) * fs, vy: Math.sin(fa) * fs - 1.5,
+                        size: 2.4 + Math.random() * 3.4,
+                        color: fk === 0 ? "#ffffff" : (fk === 1 ? "#fde047" : (fk === 2 ? "#f97316" : "#475569")),
+                        alpha: 1, life: 0.45 + Math.random() * 0.35
+                      });
+                    }
                   }
                 }
               }
@@ -19000,49 +19382,14 @@ const APP_VERSION = "v2026.12.29-r9.08";
               ctx2d.fillStyle = aura;
               ctx2d.beginPath(); ctx2d.arc(drawX, drawY, Math.max(bw, bh) * 0.60, 0, Math.PI * 2); ctx2d.fill();
 
-              // 破壊不能な「黒鉄の玉」コア（ボスの下に配置！ボス装甲が崩れると下から現れる！）
-              {
+              // 破壊不能な「黒鉄コア＋内部フレーム」（ボスの実シルエットで型抜き済み！滑らかなフェザー剥離の下から露出！）
+              if (((boss.coreExpose || 0) > 0.005 || bossCarvedPx > 0) && bossIronCoreCanvas.width === bw && bossIronCoreCanvas.height === bh) {
                 const cWorldX = bx0 + boss.coreRelX;
                 const cWorldY = by0 + boss.coreRelY;
                 const cr = boss.coreR;
                 ctx2d.save();
-                // 鋳鉄球の下部ドロップシャドウ
-                ctx2d.fillStyle = "rgba(0, 0, 0, 0.55)";
-                ctx2d.beginPath(); ctx2d.arc(cWorldX + 2, cWorldY + 4, cr * 1.03, 0, Math.PI * 2); ctx2d.fill();
-                // 重厚な黒鉄の鋳造メタリック球体
-                const sph = ctx2d.createRadialGradient(cWorldX - cr * 0.34, cWorldY - cr * 0.36, cr * 0.05, cWorldX, cWorldY, cr * 1.02);
-                sph.addColorStop(0.00, bossCoreHitNow ? "#8b95a5" : "#525b66");
-                sph.addColorStop(0.22, bossCoreHitNow ? "#3f4652" : "#23272f");
-                sph.addColorStop(0.58, "#0d1015");
-                sph.addColorStop(0.88, "#050608");
-                sph.addColorStop(1.00, "#020304");
-                ctx2d.fillStyle = sph;
-                ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, cr, 0, Math.PI * 2); ctx2d.fill();
-                // 鍛造の微細な表面シーム＆リベットリング
-                ctx2d.save();
-                ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, cr, 0, Math.PI * 2); ctx2d.clip();
-                ctx2d.strokeStyle = "rgba(0, 0, 0, 0.55)";
-                ctx2d.lineWidth = 2.0;
-                ctx2d.beginPath(); ctx2d.ellipse(cWorldX, cWorldY, cr * 1.02, cr * 0.28, -0.22, 0, Math.PI * 2); ctx2d.stroke();
-                ctx2d.strokeStyle = "rgba(255, 255, 255, 0.08)";
-                ctx2d.lineWidth = 1.0;
-                ctx2d.beginPath(); ctx2d.ellipse(cWorldX, cWorldY - 1.5, cr * 1.0, cr * 0.28, -0.22, 0, Math.PI * 2); ctx2d.stroke();
-                // 右下クールスチール反射リム
-                const rim = ctx2d.createRadialGradient(cWorldX + cr * 0.45, cWorldY + cr * 0.48, cr * 0.1, cWorldX + cr * 0.25, cWorldY + cr * 0.28, cr * 0.9);
-                rim.addColorStop(0, "rgba(148, 163, 184, 0.34)");
-                rim.addColorStop(0.6, "rgba(71, 85, 105, 0.08)");
-                rim.addColorStop(1, "rgba(0, 0, 0, 0)");
-                ctx2d.fillStyle = rim;
-                ctx2d.fillRect(cWorldX - cr, cWorldY - cr, cr * 2, cr * 2);
-                // 金属球の硬質な左上方スペキュラ光沢
-                ctx2d.fillStyle = "rgba(241, 245, 249, 0.36)";
-                ctx2d.beginPath(); ctx2d.ellipse(cWorldX - cr * 0.34, cWorldY - cr * 0.35, cr * 0.19, cr * 0.10, -0.68, 0, Math.PI * 2); ctx2d.fill();
-                ctx2d.fillStyle = "rgba(255, 255, 255, 0.62)";
-                ctx2d.beginPath(); ctx2d.arc(cWorldX - cr * 0.38, cWorldY - cr * 0.39, cr * 0.06, 0, Math.PI * 2); ctx2d.fill();
-                ctx2d.restore();
-                ctx2d.strokeStyle = "rgba(100, 116, 139, 0.55)";
-                ctx2d.lineWidth = 1.6;
-                ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, cr, 0, Math.PI * 2); ctx2d.stroke();
+                ctx2d.globalAlpha = Math.min(1, Math.max((boss.coreExpose || 0) * 2.5, bossCarvedPx > 0 ? 1 : 0));
+                ctx2d.drawImage(bossIronCoreCanvas, bx0, by0, bw, bh);
                 if (bossCoreHitNow) {
                   const ig = ctx2d.createRadialGradient(cWorldX, cWorldY, cr * 0.2, cWorldX, cWorldY, cr * 1.38);
                   ig.addColorStop(0, "rgba(255, 255, 255, 0.55)");
@@ -19149,35 +19496,35 @@ const APP_VERSION = "v2026.12.29-r9.08";
             ctx2d.restore();
           }
 
-          // 描画1.7: 女の子ボス専用・回転バリアシールド（六角形エネルギーパネル）
+          // 描画1.7: 女の子ボス専用・回転バリアシールド（縦長六角形エネルギーパネル）
           if (boss && boss.isGirlBoss && boss.state === "active" && activeShieldRects.length > 0) {
             ctx2d.save();
             activeShieldRects.forEach((sg) => {
               const hitGlow = (boss.shieldHitFlash && now < boss.shieldHitFlash[sg.idx]) ? 1 : 0;
               ctx2d.save();
               ctx2d.translate(sg.x, sg.y);
-              ctx2d.rotate(Math.sin(sg.ang) * 0.20);
-              const sw = sg.halfW * 2, sh = 20;
+              ctx2d.rotate(Math.cos(sg.ang) * 0.14);
+              const sw = sg.halfW * 2, sh = sg.halfH * 2;
               ctx2d.beginPath();
-              ctx2d.moveTo(-sw * 0.44, -sh * 0.5);
-              ctx2d.lineTo(sw * 0.44, -sh * 0.5);
-              ctx2d.lineTo(sw * 0.52, 0);
-              ctx2d.lineTo(sw * 0.44, sh * 0.5);
-              ctx2d.lineTo(-sw * 0.44, sh * 0.5);
-              ctx2d.lineTo(-sw * 0.52, 0);
+              ctx2d.moveTo(0, -sh * 0.52);
+              ctx2d.lineTo(sw * 0.5, -sh * 0.38);
+              ctx2d.lineTo(sw * 0.5, sh * 0.38);
+              ctx2d.lineTo(0, sh * 0.52);
+              ctx2d.lineTo(-sw * 0.5, sh * 0.38);
+              ctx2d.lineTo(-sw * 0.5, -sh * 0.38);
               ctx2d.closePath();
-              ctx2d.fillStyle = hitGlow ? "rgba(255, 255, 255, 0.72)" : "rgba(56, 189, 248, 0.28)";
+              ctx2d.fillStyle = hitGlow ? "rgba(255, 255, 255, 0.76)" : "rgba(56, 189, 248, 0.28)";
               ctx2d.fill();
               ctx2d.shadowColor = hitGlow ? "#ffffff" : "#38bdf8";
               ctx2d.shadowBlur = hitGlow ? 22 : 12;
               ctx2d.strokeStyle = hitGlow ? "#fef08a" : "#7dd3fc";
               ctx2d.lineWidth = hitGlow ? 3.2 : 2.2;
               ctx2d.stroke();
-              // 中央エネルギーライン
+              // 中央エネルギーライン（縦）
               ctx2d.shadowBlur = 0;
               ctx2d.strokeStyle = hitGlow ? "#ffffff" : "rgba(224, 242, 254, 0.72)";
               ctx2d.lineWidth = 1.4;
-              ctx2d.beginPath(); ctx2d.moveTo(-sw * 0.34, 0); ctx2d.lineTo(sw * 0.34, 0); ctx2d.stroke();
+              ctx2d.beginPath(); ctx2d.moveTo(0, -sh * 0.34); ctx2d.lineTo(0, sh * 0.34); ctx2d.stroke();
               ctx2d.restore();
             });
             ctx2d.restore();
@@ -19909,8 +20256,8 @@ const APP_VERSION = "v2026.12.29-r9.08";
             const openIm = (bossRigImgs && bossRigImgs.galleryOpen && bossRigImgs.galleryOpen.complete && bossRigImgs.galleryOpen.naturalWidth > 0) ? bossRigImgs.galleryOpen : bossImg;
             const closedIm = (bossRigImgs && bossRigImgs.galleryClosed && bossRigImgs.galleryClosed.complete && bossRigImgs.galleryClosed.naturalWidth > 0) ? bossRigImgs.galleryClosed : null;
             const roboEyeIm = (bossRigImgs && bossRigImgs.roboEye && bossRigImgs.roboEye.complete && bossRigImgs.roboEye.naturalWidth > 0) ? bossRigImgs.roboEye : null;
-            const lockShake = (cEl >= 2950 && cEl < 3420) ? (1 - (cEl - 2950) / 470) * 14 : 0;
-            const camZoom = 1.0 + 0.08 * Math.min(1, cEl / 2950);
+            const lockShake = (cEl >= 3650 && cEl < 4150) ? (1 - (cEl - 3650) / 500) * 14 : 0;
+            const camZoom = 1.0 + 0.08 * Math.min(1, cEl / 3650);
             ctx2d.save();
             ctx2d.fillStyle = "rgba(4, 2, 12, 0.88)";
             ctx2d.fillRect(0, 0, w, h);
@@ -19932,12 +20279,12 @@ const APP_VERSION = "v2026.12.29-r9.08";
             bgG.addColorStop(0, "rgba(88, 28, 135, 0.65)");
             bgG.addColorStop(1, "rgba(8, 4, 20, 0.98)");
             ctx2d.fillStyle = bgG; ctx2d.fillRect(dx, dy, dw, dh);
-            if (cEl >= 3650 && roboEyeIm) {
+            if (cEl >= 5350 && roboEyeIm) {
               // リアル排気演出の後：光る紫ロボアイを堂々表示（そのまま戦闘背景へ拡大フェードアウト！）
               const reW = dw;
               const reH = dw * (roboEyeIm.naturalHeight / roboEyeIm.naturalWidth);
               ctx2d.drawImage(roboEyeIm, dx, (dy + dh * 0.5) - reH * 0.5, reW, reH);
-              const vEl = Math.max(0, cEl - 3650);
+              const vEl = Math.max(0, cEl - 5350);
               const vGlow = Math.sin(Math.min(1, vEl / 580) * Math.PI);
               const vx = 0, vy = dy + dh * 0.45;
               const streakW = dw * (0.48 + vGlow * 0.85);
@@ -19952,8 +20299,8 @@ const APP_VERSION = "v2026.12.29-r9.08";
               const srcX = 0.25 * sw, srcY = 0.14 * sh, srcW = 0.50 * sw, srcH = 0.42 * sh;
               const hHd = bossRigImgs && bossRigImgs.hatchHd && bossRigImgs.hatchHd.complete && bossRigImgs.hatchHd.naturalWidth > 0 ? bossRigImgs.hatchHd : null;
               const bMh = bossRigImgs && bossRigImgs.bayMaskHd && bossRigImgs.bayMaskHd.complete && bossRigImgs.bayMaskHd.naturalWidth > 0 ? bossRigImgs.bayMaskHd : null;
-              if (cEl >= 2950) {
-                // ハッチ閉鎖完了後〜ロボアイ表示まで（2950..3650ms）：閉じたハッチをしっかり描画！
+              if (cEl >= 3650) {
+                // ハッチ閉鎖完了後〜ロボアイ表示まで（3650..5350ms）：閉じたハッチをしっかり描画！
                 if (closedIm && closedIm.complete && closedIm.naturalWidth > 0) {
                   ctx2d.drawImage(closedIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
                 } else {
@@ -19974,9 +20321,9 @@ const APP_VERSION = "v2026.12.29-r9.08";
                 }
               } else {
                 ctx2d.drawImage(openIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
-                if (cEl >= 1050) {
+                if (cEl >= 1950) {
                   // 閉まる直前にゆっくり減速＋蒸気プシューッ！
-                  const ht = Math.min(1, (cEl - 1050) / 1900);
+                  const ht = Math.min(1, (cEl - 1950) / 1700);
                   const easedH = ht < 0.72 ? (ht / 0.72) * 0.84 : (0.84 + 0.16 * (1 - Math.pow(1 - (ht - 0.72) / 0.28, 3)));
                   const shiftY = -(1 - easedH) * (0.38 * dh);
                   if (hHd && bMh) {
@@ -19996,19 +20343,20 @@ const APP_VERSION = "v2026.12.29-r9.08";
                     ctx2d.drawImage(closedIm, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
                     ctx2d.restore();
                   }
-                  // 閉鎖直前の微弱予兆蒸気
-                  if (ht >= 0.60) {
-                    const steamP = (ht - 0.60) / 0.40;
+                  // 閉鎖直前の濃密な予兆蒸気
+                  if (ht >= 0.52) {
+                    const steamP = (ht - 0.52) / 0.48;
                     ctx2d.save();
-                    for (let st = 0; st < 10; st++) {
+                    for (let st = 0; st < 18; st++) {
                       const side = st % 2 === 0 ? -1 : 1;
-                      const prog = (steamP * 1.3 + (st % 5) * 0.16) % 1;
-                      const sxSt = side * (dw * 0.22 + prog * dw * 0.28);
-                      const sySt = dy + dh * 0.56 - prog * 16 + Math.sin(st * 2.1) * 12;
-                      const sr = 14 + prog * 28;
+                      const prog = (steamP * 1.45 + (st % 6) * 0.16) % 1;
+                      const sxSt = side * (dw * 0.20 + prog * dw * 0.34);
+                      const sySt = dy + dh * 0.56 - prog * 22 + Math.sin(st * 2.1 + now * 0.008) * 14;
+                      const sr = 16 + prog * 34;
                       const eg = ctx2d.createRadialGradient(sxSt, sySt, 1, sxSt, sySt, sr);
-                      eg.addColorStop(0, `rgba(248, 250, 252, ${((1 - prog) * 0.60).toFixed(2)})`);
-                      eg.addColorStop(1, "rgba(226, 232, 240, 0)");
+                      eg.addColorStop(0, `rgba(255, 255, 255, ${((1 - prog) * 0.68).toFixed(2)})`);
+                      eg.addColorStop(0.55, `rgba(226, 232, 240, ${((1 - prog) * 0.34).toFixed(2)})`);
+                      eg.addColorStop(1, "rgba(203, 213, 225, 0)");
                       ctx2d.fillStyle = eg;
                       ctx2d.beginPath(); ctx2d.arc(sxSt, sySt, sr, 0, Math.PI * 2); ctx2d.fill();
                     }
@@ -20017,22 +20365,48 @@ const APP_VERSION = "v2026.12.29-r9.08";
                 }
               }
             }
-            // ブシューーーーッ！！閉鎖完了直後に左右へ勢いよく噴き出すリアル加圧排気プルーム！
-            if (cEl >= 2950 && boss.cockpitExhaustParticles && boss.cockpitExhaustParticles.length > 0) {
+            // 左右排気ベントからの高圧ジェット閃光コーン（3650..4650ms）
+            if (cEl >= 3650 && cEl < 4650) {
+              const jP = Math.max(0, 1 - (cEl - 3650) / 1000);
+              ctx2d.save();
+              [-1, 1].forEach((side) => {
+                const vx0 = side * (dw * 0.16);
+                const vy0 = dy + dh * 0.58;
+                const jLen = dw * (0.48 + 0.18 * Math.sin(now * 0.06 + side));
+                const jg = ctx2d.createLinearGradient(vx0, vy0, vx0 + side * jLen, vy0);
+                jg.addColorStop(0, `rgba(255, 255, 255, ${(0.72 * jP).toFixed(2)})`);
+                jg.addColorStop(0.45, `rgba(224, 242, 254, ${(0.38 * jP).toFixed(2)})`);
+                jg.addColorStop(1, "rgba(203, 213, 225, 0)");
+                ctx2d.fillStyle = jg;
+                ctx2d.beginPath();
+                ctx2d.moveTo(vx0, vy0 - 10);
+                ctx2d.lineTo(vx0 + side * jLen, vy0 - 44 - 16 * (1 - jP));
+                ctx2d.lineTo(vx0 + side * jLen, vy0 + 44 + 16 * (1 - jP));
+                ctx2d.lineTo(vx0, vy0 + 10);
+                ctx2d.closePath();
+                ctx2d.fill();
+              });
+              ctx2d.restore();
+            }
+            // ブシューーーーーッ！！閉鎖完了後に左右＆下から連続噴射されるリアル加圧蒸気プルーム！
+            if (cEl >= 3650 && boss.cockpitExhaustParticles && boss.cockpitExhaustParticles.length > 0) {
               ctx2d.save();
               for (let ei = boss.cockpitExhaustParticles.length - 1; ei >= 0; ei--) {
                 const ep = boss.cockpitExhaustParticles[ei];
                 const eAge = (now - ep.bornTs) / 1000;
                 if (eAge >= ep.life) { boss.cockpitExhaustParticles.splice(ei, 1); continue; }
-                ep.x += ep.vx * (dt / 16.67);
-                ep.y += ep.vy * (dt / 16.67);
-                ep.vx *= Math.pow(0.92, dt / 16.67);
-                ep.vy -= 0.08 * (dt / 16.67);
-                ep.r += 0.95 * (dt / 16.67);
-                const eFade = Math.max(0, 1 - eAge / ep.life) * ep.alpha;
-                const pg = ctx2d.createRadialGradient(ep.x, ep.y, 2, ep.x, ep.y, ep.r);
-                pg.addColorStop(0, `${ep.tint}${(eFade * 0.88).toFixed(2)})`);
-                pg.addColorStop(0.5, `${ep.tint}${(eFade * 0.46).toFixed(2)})`);
+                const sDt = dt / 16.67;
+                ep.x += ep.vx * sDt;
+                ep.y += (ep.vy + Math.sin(now * 0.007 + (ep.seed || 0)) * 0.45) * sDt;
+                ep.vx *= Math.pow(0.935, sDt);
+                ep.vy -= 0.11 * sDt;
+                ep.r += (ep.grow || 0.95) * sDt;
+                const lifeRatio = Math.max(0, 1 - eAge / ep.life);
+                const eFade = lifeRatio * lifeRatio * ep.alpha;
+                const pg = ctx2d.createRadialGradient(ep.x - ep.r * 0.16, ep.y - ep.r * 0.18, 2, ep.x, ep.y, ep.r);
+                pg.addColorStop(0, `rgba(255, 255, 255, ${(eFade * 0.90).toFixed(2)})`);
+                pg.addColorStop(0.42, `${ep.tint}${(eFade * 0.62).toFixed(2)})`);
+                pg.addColorStop(0.75, `rgba(148, 163, 184, ${(eFade * 0.24).toFixed(2)})`);
                 pg.addColorStop(1, `${ep.tint}0)`);
                 ctx2d.fillStyle = pg;
                 ctx2d.beginPath(); ctx2d.arc(ep.x, ep.y, ep.r, 0, Math.PI * 2); ctx2d.fill();
@@ -20040,9 +20414,28 @@ const APP_VERSION = "v2026.12.29-r9.08";
               ctx2d.restore();
             }
             ctx2d.restore();
-            ctx2d.strokeStyle = cEl >= 2950 ? "#fde047" : "#c084fc";
+            // 枠の外まで溢れ出す柔らかい蒸気オーバーフロー層（超リアル感！）
+            if (cEl >= 3650 && boss.cockpitExhaustParticles && boss.cockpitExhaustParticles.length > 0) {
+              ctx2d.save();
+              ctx2d.globalAlpha = 0.52;
+              for (let ei = 0; ei < boss.cockpitExhaustParticles.length; ei += 2) {
+                const ep = boss.cockpitExhaustParticles[ei];
+                const eAge = (now - ep.bornTs) / 1000;
+                const eFade = Math.max(0, 1 - eAge / ep.life) * ep.alpha;
+                if (eFade <= 0.04) continue;
+                const ovR = ep.r * 1.18;
+                const og = ctx2d.createRadialGradient(ep.x, ep.y, 4, ep.x, ep.y, ovR);
+                og.addColorStop(0, `rgba(248, 250, 252, ${(eFade * 0.58).toFixed(2)})`);
+                og.addColorStop(0.55, `rgba(226, 232, 240, ${(eFade * 0.26).toFixed(2)})`);
+                og.addColorStop(1, "rgba(226, 232, 240, 0)");
+                ctx2d.fillStyle = og;
+                ctx2d.beginPath(); ctx2d.arc(ep.x, ep.y, ovR, 0, Math.PI * 2); ctx2d.fill();
+              }
+              ctx2d.restore();
+            }
+            ctx2d.strokeStyle = cEl >= 3650 ? "#fde047" : "#c084fc";
             ctx2d.lineWidth = 4;
-            ctx2d.shadowColor = cEl >= 2950 ? "rgba(253, 224, 71, 0.9)" : "rgba(192, 132, 252, 0.85)";
+            ctx2d.shadowColor = cEl >= 3650 ? "rgba(253, 224, 71, 0.9)" : "rgba(192, 132, 252, 0.85)";
             ctx2d.shadowBlur = 18;
             ctx2d.beginPath(); ctx2d.roundRect(dx, dy, dw, dh, 20); ctx2d.stroke();
             ctx2d.shadowBlur = 0;
@@ -20056,10 +20449,10 @@ const APP_VERSION = "v2026.12.29-r9.08";
               ctx2d.stroke();
             });
             ctx2d.restore();
-            // 枠からハミ出すギザギザ大声吹き出し！（0..1080ms）
-            if (cEl < 1080) {
+            // 枠からハミ出すギザギザ大声吹き出し！（0..2150ms：じっくり読める長め表示！）
+            if (cEl < 2150) {
               const spTxt = "わーたーしーーがーー！きたー！！！";
-              const spA = cEl > 860 ? Math.max(0, (1080 - cEl) / 220) : 1;
+              const spA = cEl > 1850 ? Math.max(0, (2150 - cEl) / 300) : 1;
               const bxS = w * 0.5;
               const byS = Math.round(cyF + frameH * 0.42);
               const rx = Math.min(w * 0.49, frameW * 0.58);
@@ -20247,8 +20640,8 @@ const APP_VERSION = "v2026.12.29-r9.08";
               slideP = Math.max(0, 1 - (iEl - OUT_START) / (introDur - OUT_START));
               shiftX = -(1 - slideP) * w;
             }
-            const bandY = Math.round(h * 0.50);
-            const bandH = boss.isBossBoss ? 188 : 172;
+            const bandY = boss.isGirlBoss ? Math.round(h * 0.74) : Math.round(h * 0.50);
+            const bandH = boss.isGirlBoss ? (boss.isBossBoss ? 156 : 144) : (boss.isBossBoss ? 188 : 172);
             const bandFadeGirl = boss.isGirlBoss
               ? (iEl < introDur * 0.62 ? slideP : Math.max(0, 1 - (iEl - introDur * 0.62) / (introDur * 0.28)))
               : slideP;
@@ -20268,7 +20661,7 @@ const APP_VERSION = "v2026.12.29-r9.08";
                 const startScale = 2.75;
                 const curScale = startScale + (1.0 - startScale) * easeZ;
                 const startX = w * 0.5;
-                const targetStartY = h * 0.44 - faceOffY * startScale;
+                const targetStartY = h * 0.33 - faceOffY * startScale;
                 let startY = targetStartY;
                 if (boss.isBossBoss && iEl < 2350) {
                   const dP = Math.min(1, (iEl - 1350) / 1000);
@@ -20349,23 +20742,26 @@ const APP_VERSION = "v2026.12.29-r9.08";
                   ctx2d.font = "900 15px system-ui, sans-serif";
                   ctx2d.lineWidth = 4; ctx2d.strokeStyle = "#1f0505";
                   const warnTitle = boss.isBossBoss ? "👑 緊急警告 !!【ボスボス】乱入 👑" : "⚠️ WARNING !! BOSS 出現 ⚠️";
-                  ctx2d.strokeText(warnTitle, textCenterX, bandY - 56, textMaxW);
+                  const warnY = boss.isGirlBoss ? bandY - 46 : bandY - 56;
+                  ctx2d.strokeText(warnTitle, textCenterX, warnY, textMaxW);
                   ctx2d.fillStyle = boss.isBossBoss ? "#fff6a1" : "#fde047";
-                  ctx2d.fillText(warnTitle, textCenterX, bandY - 56, textMaxW);
+                  ctx2d.fillText(warnTitle, textCenterX, warnY, textMaxW);
                   const parts = boss.name.split("・");
                   if (parts.length >= 2) {
                     const l1 = parts[0];
                     const l2 = parts.slice(1).join("・");
                     ctx2d.font = "900 22px system-ui, sans-serif";
                     ctx2d.lineWidth = 6; ctx2d.strokeStyle = "#140404";
-                    ctx2d.strokeText(l1, textCenterX, bandY - 14, textMaxW);
+                    const l1Y = boss.isGirlBoss ? bandY - 11 : bandY - 14;
+                    ctx2d.strokeText(l1, textCenterX, l1Y, textMaxW);
                     ctx2d.fillStyle = boss.isBossBoss ? "#f9a8d4" : "#fed7aa";
-                    ctx2d.fillText(l1, textCenterX, bandY - 14, textMaxW);
+                    ctx2d.fillText(l1, textCenterX, l1Y, textMaxW);
                     ctx2d.font = "900 26px system-ui, sans-serif";
                     ctx2d.lineWidth = 7; ctx2d.strokeStyle = "#140404";
-                    ctx2d.strokeText(l2, textCenterX, bandY + 22, textMaxW);
+                    const l2Y = boss.isGirlBoss ? bandY + 20 : bandY + 22;
+                    ctx2d.strokeText(l2, textCenterX, l2Y, textMaxW);
                     ctx2d.fillStyle = "#ffffff";
-                    ctx2d.fillText(l2, textCenterX, bandY + 22, textMaxW);
+                    ctx2d.fillText(l2, textCenterX, l2Y, textMaxW);
                   } else {
                     ctx2d.font = "900 26px system-ui, sans-serif";
                     ctx2d.lineWidth = 7; ctx2d.strokeStyle = "#140404";
@@ -20376,9 +20772,10 @@ const APP_VERSION = "v2026.12.29-r9.08";
                   const subNote = boss.isBossBoss ? `超絶装甲 ${boss.maxHp.toLocaleString()} ⋯⋯ 自機レーザー覚醒！！` : `超硬装甲 ${boss.maxHp.toLocaleString()} ⋯⋯ 撃破せよ！！`;
                   ctx2d.font = "900 13px system-ui, sans-serif";
                   ctx2d.lineWidth = 4; ctx2d.strokeStyle = "#140404";
-                  ctx2d.strokeText(subNote, textCenterX, bandY + 60, textMaxW);
+                  const subY = boss.isGirlBoss ? bandY + 49 : bandY + 60;
+                  ctx2d.strokeText(subNote, textCenterX, subY, textMaxW);
                   ctx2d.fillStyle = "#fef08a";
-                  ctx2d.fillText(subNote, textCenterX, bandY + 60, textMaxW);
+                  ctx2d.fillText(subNote, textCenterX, subY, textMaxW);
                 }
               }
               // ボスボス降臨完了フラッシュ＆シャキーン十字閃光！
@@ -26242,15 +26639,47 @@ const APP_VERSION = "v2026.12.29-r9.08";
       if (!openBtn || !modal || !stage || !canvas || !ctx || !titleFxCanvas || !titleFxCtx || !resFxCanvas || !resFxCtx) return;
 
       const BEST_KEY = "yochimori_catch_best_v1";
-      const YOCHI_PORTRAITS = [
+      const YOCHI_TITLE_PORTRAITS = Array.from({ length: 12 }, (_, i) => `./assets/minigame/yochimori/title_${String(i + 1).padStart(2, "0")}.webp`);
+      const YOCHI_RESULT_DRINK_PORTRAITS = Array.from({ length: 8 }, (_, i) => `./assets/minigame/yochimori/res_${String(i + 1).padStart(2, "0")}.webp`);
+      const YOCHI_EXISTING_CUTE_PORTRAITS = [
+        "./assets/result6.webp",
         "./assets/hall/yochimori_normal_1.webp",
-        "./assets/hall/yochimori_normal_2.webp",
         "./assets/hall/yochimori_normal_3.webp",
         "./assets/hall/yochimori_normal_4.webp",
         "./assets/hall/yochimori_normal_5.webp",
         "./assets/hall/yochimori_normal_6.webp",
-        "./assets/hall/yochimori_normal_7.webp"
+        "./assets/hall/yochimori_normal_7.webp",
+        "./assets/hall/yochimori_rare_bunny.webp",
+        "./assets/hall/yochimori_rare_bunny_2.webp",
+        "./assets/hall/yochimori_rare_bunny_3.webp"
       ];
+      let lastTitleBgSrc = "";
+      let lastResBgSrc = "";
+      const pickWithoutRepeat = (pool, prev) => {
+        if (!pool.length) return "";
+        if (pool.length === 1) return pool[0];
+        let pick = pool[Math.floor(Math.random() * pool.length)];
+        let tries = 0;
+        while (pick === prev && tries < 6) {
+          pick = pool[Math.floor(Math.random() * pool.length)];
+          tries++;
+        }
+        return pick;
+      };
+      const pickTitlePortrait = () => {
+        const src = pickWithoutRepeat(YOCHI_TITLE_PORTRAITS, lastTitleBgSrc);
+        lastTitleBgSrc = src;
+        return src;
+      };
+      const pickResultPortrait = () => {
+        const r = Math.random();
+        const pool = r < 0.38
+          ? YOCHI_RESULT_DRINK_PORTRAITS
+          : (r < 0.70 ? YOCHI_TITLE_PORTRAITS : YOCHI_EXISTING_CUTE_PORTRAITS);
+        const src = pickWithoutRepeat(pool, lastResBgSrc);
+        lastResBgSrc = src;
+        return src;
+      };
       const HOVER_QUOTES = [
         "⋯⋯うぷ！", "目が回る〜", "ぐるぐるするぅ〜", "うお、どこだここ？", "もり〜〜"
       ];
@@ -26308,6 +26737,10 @@ const APP_VERSION = "v2026.12.29-r9.08";
 
       const flySprites = [];
       let skyImg = null;
+      let forestImg = null;
+      const cloudImgs = [];
+      const birdSprites = { crow: [], pigeon: [], chicken: [] };
+      const BIRD_CYCLE = [0, 1, 2, 1];
       const preloadAssets = () => {
         if (preloaded) return;
         preloaded = true;
@@ -26315,11 +26748,24 @@ const APP_VERSION = "v2026.12.29-r9.08";
           const im = new Image(); im.src = src;
           flySprites.push(im);
         });
-        const si = new Image(); si.src = "./assets/stageNoonTop.jpg";
+        const si = new Image(); si.src = "./assets/minigame/yochimori/sky_bg.webp";
         skyImg = si;
-        YOCHI_PORTRAITS.forEach((src) => { const im = new Image(); im.src = src; });
+        const fi = new Image(); fi.src = "./assets/minigame/yochimori/forest_fg.webp";
+        forestImg = fi;
+        ["cloud_1.webp", "cloud_2.webp", "cloud_3.webp"].forEach((name) => {
+          const im = new Image(); im.src = `./assets/minigame/yochimori/${name}`;
+          cloudImgs.push(im);
+        });
+        ["crow", "pigeon", "chicken"].forEach((type) => {
+          for (let f = 0; f < 3; f++) {
+            const im = new Image(); im.src = `./assets/minigame/yochimori/${type}_${f}.webp`;
+            birdSprites[type].push(im);
+          }
+        });
+        ["./assets/minigame/yochimori/title_01.webp", "./assets/minigame/yochimori/res_01.webp"].forEach((src) => {
+          const im = new Image(); im.src = src;
+        });
       };
-      const pickPortrait = () => YOCHI_PORTRAITS[Math.floor(Math.random() * YOCHI_PORTRAITS.length)];
       const isSpriteReady = (im) => !!(im && im.complete && im.naturalWidth > 0);
 
       // Web Audio SFX (共有 getAudioCtx)
@@ -26418,13 +26864,17 @@ const APP_VERSION = "v2026.12.29-r9.08";
       };
       const initClouds = () => {
         clouds = [];
-        for (let i = 0; i < 6; i++) {
+        const count = 6;
+        for (let i = 0; i < count; i++) {
+          const w = 130 + Math.random() * 105;
           clouds.push({
-            x: Math.random() * cw,
-            y: 35 + Math.random() * (ch * 0.48),
-            r: 28 + Math.random() * 34,
-            speed: 8 + Math.random() * 14,
-            alpha: 0.72 + Math.random() * 0.22
+            imgIdx: i % 3,
+            x: (i / count) * (cw + 180) - 90 + (Math.random() - 0.5) * 60,
+            y: 20 + Math.random() * (ch * 0.50),
+            w,
+            r: w * 0.25,
+            speed: 6 + Math.random() * 10,
+            alpha: 0.68 + Math.random() * 0.24
           });
         }
       };
@@ -26555,7 +27005,7 @@ const APP_VERSION = "v2026.12.29-r9.08";
         startOv.classList.remove("show");
         resOv.classList.remove("show");
         introStack?.classList.remove("is-impact-shake");
-        if (introBg) introBg.src = pickPortrait();
+        if (introBg) introBg.src = pickTitlePortrait();
         if (introSkip) { introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
         beats.forEach((b) => { if (b) { b.classList.remove("in"); b.style.fontSize = ""; } });
         resizeCanvases();
@@ -26703,7 +27153,7 @@ const APP_VERSION = "v2026.12.29-r9.08";
         const bestLbl = document.getElementById("yochiMgResBestLbl");
         if (bestLbl) bestLbl.textContent = isNewBest ? "👑 NEW HIGH SCORE!! 👑" : "✨ HIGH SCORE ✨";
         document.getElementById("yochiMgResBestNote").textContent = bestScore.toLocaleString();
-        if (resBg) resBg.src = pickPortrait();
+        if (resBg) resBg.src = pickResultPortrait();
         initResultYochimori();
         const liveEl = document.getElementById("yochiMgLiveCount");
         if (liveEl) liveEl.textContent = String(resultYochimori.length);
@@ -26778,32 +27228,77 @@ const APP_VERSION = "v2026.12.29-r9.08";
         ctx.shadowColor = "transparent";
         ctx.restore();
       };
-      const drawSky = (dt) => {
-        const grad = ctx.createLinearGradient(0, 0, 0, ch);
-        grad.addColorStop(0.0, "#1d6fb8");
-        grad.addColorStop(0.42, "#3da5e8");
-        grad.addColorStop(0.76, "#8ed1fc");
-        grad.addColorStop(1.0, "#dcf2ff");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, cw, ch);
-        // やわらかな太陽の光だまり
-        const sunG = ctx.createRadialGradient(cw * 0.82, ch * 0.14, 10, cw * 0.82, ch * 0.14, cw * 0.58);
-        sunG.addColorStop(0, "rgba(255, 252, 224, 0.52)");
-        sunG.addColorStop(0.45, "rgba(254, 240, 138, 0.18)");
-        sunG.addColorStop(1, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = sunG;
-        ctx.fillRect(0, 0, cw, ch);
+      const drawSky = (dt, timeSec = 0) => {
+        if (isSpriteReady(skyImg)) {
+          const imgRatio = skyImg.naturalWidth / skyImg.naturalHeight;
+          const canRatio = cw / ch;
+          let dw, dh;
+          if (canRatio > imgRatio) {
+            dw = cw * 1.05;
+            dh = dw / imgRatio;
+          } else {
+            dh = ch * 1.05;
+            dw = dh * imgRatio;
+          }
+          const panX = Math.sin(timeSec * 0.14) * cw * 0.022;
+          const dx = (cw - dw) * 0.5 + panX;
+          const dy = (ch - dh) * 0.5;
+          ctx.drawImage(skyImg, dx, dy, dw, dh);
+        } else {
+          const grad = ctx.createLinearGradient(0, 0, 0, ch);
+          grad.addColorStop(0.0, "#1d6fb8");
+          grad.addColorStop(0.42, "#3da5e8");
+          grad.addColorStop(0.76, "#8ed1fc");
+          grad.addColorStop(1.0, "#dcf2ff");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, cw, ch);
+          // やわらかな太陽の光だまり
+          const sunG = ctx.createRadialGradient(cw * 0.82, ch * 0.14, 10, cw * 0.82, ch * 0.14, cw * 0.58);
+          sunG.addColorStop(0, "rgba(255, 252, 224, 0.52)");
+          sunG.addColorStop(0.45, "rgba(254, 240, 138, 0.18)");
+          sunG.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = sunG;
+          ctx.fillRect(0, 0, cw, ch);
+        }
         for (const c of clouds) {
           c.x += c.speed * dt;
-          if (c.x - c.r * 2.2 > cw) c.x = -c.r * 2.2;
-          drawRealisticCloud(c);
+          if (c.x - c.w * 0.6 > cw) {
+            c.x = -c.w * 0.6;
+            c.y = 20 + Math.random() * (ch * 0.50);
+          }
+          const cim = cloudImgs[c.imgIdx];
+          if (isSpriteReady(cim)) {
+            const drawH = c.w * (cim.naturalHeight / cim.naturalWidth);
+            ctx.save();
+            ctx.globalAlpha = c.alpha;
+            ctx.drawImage(cim, c.x - c.w * 0.5, c.y, c.w, drawH);
+            ctx.restore();
+          } else {
+            drawRealisticCloud(c);
+          }
         }
       };
       const drawForest = (timeSec) => {
+        if (isSpriteReady(forestImg)) {
+          const drawW = cw + 28;
+          const natH = drawW * (forestImg.naturalHeight / forestImg.naturalWidth);
+          const drawH = Math.max(ch * 0.22, Math.min(ch * 0.30, natH));
+          const baseY = ch - drawH + 6;
+          const wind = Math.sin(timeSec * 1.7) * 2.6;
+          let sx = 0, sy = 0;
+          for (const s of bushShakes) {
+            sx += Math.sin(timeSec * 46 + s.x * 0.05) * 4.5 * s.strength;
+            sy += Math.cos(timeSec * 42 + s.x * 0.05) * 3.0 * s.strength;
+          }
+          sx = Math.max(-8, Math.min(8, sx));
+          sy = Math.max(-5, Math.min(5, sy));
+          ctx.drawImage(forestImg, -14 + wind + sx, baseY + sy, drawW, drawH);
+          return;
+        }
         const count = 10;
         const step = cw / (count - 1);
         const baseY = ch * 0.94;
-        // 遠景のやわらかい森シルエット
+        // 遠景のやわらかい森シルエット（フォールバック）
         ctx.save();
         ctx.fillStyle = "#166534";
         for (let i = 0; i < count; i++) {
@@ -26856,6 +27351,16 @@ const APP_VERSION = "v2026.12.29-r9.08";
         targetCtx.restore();
       };
       const drawDistractionBird = (ent, timeSec) => {
+        const frames = birdSprites[ent.type];
+        const frameImg = frames ? frames[BIRD_CYCLE[Math.floor(timeSec * 11 + ent.phase * 2) % 4]] : null;
+        if (isSpriteReady(frameImg)) {
+          ctx.save();
+          ctx.translate(ent.x, ent.y);
+          ctx.rotate(Math.sin(timeSec * 6.5 + ent.phase) * 0.08);
+          ctx.drawImage(frameImg, -57, -57, 114, 114);
+          ctx.restore();
+          return;
+        }
         const flap = Math.sin(timeSec * 16 + ent.phase) * 0.4;
         ctx.save();
         ctx.translate(ent.x, ent.y);
@@ -26973,7 +27478,7 @@ const APP_VERSION = "v2026.12.29-r9.08";
         lastTs = ts;
         const timeSec = ts / 1000;
 
-        drawSky(dt);
+        drawSky(dt, timeSec);
         titleFxCtx.clearRect(0, 0, cw, ch);
         resFxCtx.clearRect(0, 0, cw, ch);
 
@@ -28166,7 +28671,7 @@ const APP_VERSION = "v2026.12.29-r9.08";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.08"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.09"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
