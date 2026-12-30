@@ -4541,7 +4541,7 @@
     .yuno-mg-res-count-pill strong {
       color: #fde047;
       font-variant-numeric: tabular-nums;
-      margin: 0 2px;
+      margin: 0 1px 0 4px;
     }
     .yuno-mg-res-speech {
       position: relative;
@@ -6386,7 +6386,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.13</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.14</div>
     </div>
   </div>
 
@@ -6474,7 +6474,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.13</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.14</div>
       </div>
       <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
     </div>
@@ -7079,7 +7079,7 @@
         <div class="kuro-mg-howto-panel yuno-mg-howto-panel">
           <button type="button" class="kuro-mg-intro-exit-btn" id="yunoMgHowtoExitBtn">✕ スロットへ</button>
           <div class="kuro-mg-howto-top-group">
-            <p class="kuro-mg-howto-text" id="yunoMgHowtoText" style="font-size:clamp(0.95rem,4.2vw,1.20rem);">☕ 同色の器・カップを右の棚へスライド！！<br>💣 爆弾は触らず放置（離せば落下）！！</p>
+            <p class="kuro-mg-howto-text" id="yunoMgHowtoText" style="font-size:clamp(0.95rem,4.0vw,1.16rem);">☕ 器は右の棚へ！落ちても拾えるよ！<br>💣 爆弾は放置かスワイプで画面外へ！</p>
             <img class="kuro-mg-howto-shot" id="yunoMgHowtoImg" src="./assets/minigame/yunomin/howto_screen.webp" alt="ゆのみんあそびかた画面" />
           </div>
           <div class="kuro-mg-howto-bottom-group">
@@ -7099,16 +7099,16 @@
             <div class="kuro-mg-res-hs-lbl" id="yunoMgResBestLbl">✨ HIGH SCORE ✨</div>
             <div class="kuro-mg-res-hs-val" id="yunoMgResBestNote">0</div>
           </div>
-          <div class="yuno-mg-res-count-pill">ただいまのカップ <strong id="yunoMgResSortedTop">0</strong> 個</div>
+          <div class="yuno-mg-res-count-pill">運べた数 <strong id="yunoMgResSortedTop">0</strong>個</div>
         </div>
         <div class="yochi-mg-res-bottom">
           <div class="yuno-mg-res-speech" id="yunoMgResSpeech">ティーカップが多すぎます〜！</div>
-          <div class="kuro-mg-res-rank-banner yuno-mg-res-rank-banner" id="yunoMgResRank">🏷️ 見習い 天空の ゆのみん</div>
+          <div class="kuro-mg-res-rank-banner yuno-mg-res-rank-banner" id="yunoMgResRank">称号：見習い 天空の ゆのみん</div>
           <div class="kuro-mg-res-card yuno-mg-res-card">
             <div class="kuro-mg-result-grid">
               <div class="kuro-mg-res-cell">SCORE<strong id="yunoMgResScore">0</strong></div>
               <div class="kuro-mg-res-cell">MAX COMBO<strong id="yunoMgResCombo">0</strong></div>
-              <div class="kuro-mg-res-cell">仕分けたカップ<strong id="yunoMgResSorted">0個</strong></div>
+              <div class="kuro-mg-res-cell">破損累計数<strong id="yunoMgResBroken">0個</strong></div>
               <div class="kuro-mg-res-cell">獲得メダル<strong id="yunoMgResMedal">+0枚</strong></div>
             </div>
             <div class="kuro-mg-res-btn-row">
@@ -7263,7 +7263,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.13";
+const APP_VERSION = "v2026.12.30-r9.14";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -15051,7 +15051,7 @@ const APP_VERSION = "v2026.12.30-r9.13";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.13"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.14"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -28933,8 +28933,16 @@ const APP_VERSION = "v2026.12.30-r9.13";
         return src;
       };
 
+      const BROKEN_TOTAL_KEY = "yunomin_teacup_broken_total_v1";
+      const SWEETS_ICONS = ["🍰", "🧁", "🍩", "🍪", "🍮", "🍓", "🍨", "🍦", "🍫", "🍬", "🍭", "🥞", "🥧", "🍡", "🧇", "🎂"];
       let bestScore = 0;
       try { bestScore = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0); } catch (_) {}
+      let brokenTotal = 0;
+      try { brokenTotal = Math.max(0, parseInt(localStorage.getItem(BROKEN_TOTAL_KEY) || "0", 10) || 0); } catch (_) {}
+      const incrementBrokenTotal = (delta = 1) => {
+        brokenTotal = Math.max(0, brokenTotal + delta);
+        try { localStorage.setItem(BROKEN_TOTAL_KEY, String(brokenTotal)); } catch (_) {}
+      };
 
       let gameState = "CLOSED"; // CLOSED | TITLE | INSTRUCTION | COUNTDOWN | PLAYING | FINISHING | RESULT
       let modalOpen = false;
@@ -28946,8 +28954,8 @@ const APP_VERSION = "v2026.12.30-r9.13";
       let pfX = 0, pfY = 0, pfW = 390, pfH = 693;
       let score = 0, combo = 0, maxCombo = 0, sortedCount = 0, lives = 3;
       let elapsed = 0, spawnTimer = 0.5, conveyorOffset = 0, gearAngle = 0;
-      let items = [], particles = [], floatTexts = [], titleParticles = [], resParticles = [];
-      let draggedItem = null, dragPid = null, dragOffsetX = 0, dragOffsetY = 0, hoverShelfType = null;
+      let items = [], particles = [], smokePuffs = [], shards = [], floatTexts = [], titleParticles = [], resParticles = [], resSweets = [];
+      let draggedItem = null, dragPid = null, dragOffsetX = 0, dragOffsetY = 0, hoverShelfType = null, dragSamples = [];
       let shelfFlash = { red: 0, blue: 0, yellow: 0 };
       let itemSeq = 1;
       let cutinTimers = [], countdownTimers = [], finishTimer = null;
@@ -28984,6 +28992,21 @@ const APP_VERSION = "v2026.12.30-r9.13";
       };
 
       // Audio helpers
+      let yunoNoiseBuf = null;
+      const getYunoNoiseBuf = (ac) => {
+        if (!ac) return null;
+        if (yunoNoiseBuf && yunoNoiseBuf.sampleRate === ac.sampleRate) return yunoNoiseBuf;
+        try {
+          const len = Math.max(1, Math.floor(ac.sampleRate * 0.28));
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          yunoNoiseBuf = buf;
+          return buf;
+        } catch (_) {
+          return null;
+        }
+      };
       const playToneSimple = (f0, f1, dur, type = "triangle", vol = 0.14) => {
         const ac = getAudioCtx(); if (!ac) return;
         try {
@@ -28998,18 +29021,117 @@ const APP_VERSION = "v2026.12.30-r9.13";
           o.start(now); o.stop(now + dur + 0.01);
         } catch (_) {}
       };
-      const playGrabSfx = () => playToneSimple(340, 520, 0.06, "triangle", 0.10);
+      const playGrabSfx = (isRecovery = false) => {
+        if (isRecovery) playToneSimple(420, 660, 0.08, "triangle", 0.12);
+        else playToneSimple(340, 520, 0.06, "triangle", 0.10);
+      };
       const playSortOkSfx = (c) => {
         const base = 523.25 + Math.min(c, 15) * 32;
         playToneSimple(base, base * 1.24, 0.11, "triangle", 0.14);
         setTimeout(() => playToneSimple(base * 1.5, base * 1.78, 0.14, "sine", 0.10), 48);
       };
       const playMissSfx = () => playToneSimple(210, 92, 0.22, "sawtooth", 0.14);
-      const playBombSafeSfx = () => playToneSimple(135, 48, 0.24, "square", 0.08);
+      const playShatterSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const nBuf = getYunoNoiseBuf(ac);
+          // Layer 1: sharp porcelain crash noise burst
+          if (nBuf) {
+            const src = ac.createBufferSource();
+            src.buffer = nBuf;
+            const bp = ac.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.Q.setValueAtTime(1.1, now);
+            bp.frequency.setValueAtTime(2900, now);
+            bp.frequency.exponentialRampToValueAtTime(1300, now + 0.15);
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(0.26, now);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            src.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+            src.start(now); src.stop(now + 0.16);
+          }
+          // Layer 2: 8 staggered high-frequency ceramic/glass clinks
+          const clinkBase = [2450, 3180, 3720, 4150, 4680, 5120, 5650, 6120];
+          for (let i = 0; i < 8; i++) {
+            const delay = Math.random() * 0.17;
+            const t = now + delay;
+            const dur = 0.045 + Math.random() * 0.065;
+            const freq = clinkBase[i] + (Math.random() - 0.5) * 420;
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = i % 2 === 0 ? "sine" : "triangle";
+            o.frequency.setValueAtTime(freq, t);
+            o.frequency.exponentialRampToValueAtTime(Math.max(900, freq * (0.86 + Math.random() * 0.1)), t + dur);
+            const vol = 0.055 + Math.random() * 0.04;
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(vol, t + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            o.connect(g); g.connect(ac.destination);
+            o.start(t); o.stop(t + dur + 0.01);
+          }
+          // Layer 3: brief low ceramic thud
+          const thud = ac.createOscillator(), tg = ac.createGain();
+          thud.type = "triangle";
+          thud.frequency.setValueAtTime(260, now);
+          thud.frequency.exponentialRampToValueAtTime(88, now + 0.08);
+          tg.gain.setValueAtTime(0.11, now);
+          tg.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          thud.connect(tg); tg.connect(ac.destination);
+          thud.start(now); thud.stop(now + 0.09);
+        } catch (_) {}
+      };
+      const playThrowSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const nBuf = getYunoNoiseBuf(ac);
+          if (nBuf) {
+            const src = ac.createBufferSource();
+            src.buffer = nBuf;
+            const bp = ac.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.Q.setValueAtTime(1.4, now);
+            bp.frequency.setValueAtTime(520, now);
+            bp.frequency.exponentialRampToValueAtTime(1750, now + 0.06);
+            bp.frequency.exponentialRampToValueAtTime(680, now + 0.14);
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(0.001, now);
+            ng.gain.linearRampToValueAtTime(0.14, now + 0.025);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            src.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+            src.start(now); src.stop(now + 0.15);
+          }
+          playToneSimple(260, 600, 0.09, "sine", 0.08);
+        } catch (_) {}
+      };
+      const playBoomSynthFallback = (vol = 0.22) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const nBuf = getYunoNoiseBuf(ac);
+          if (nBuf) {
+            const src = ac.createBufferSource();
+            src.buffer = nBuf;
+            const lp = ac.createBiquadFilter();
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(920, now);
+            lp.frequency.exponentialRampToValueAtTime(140, now + 0.28);
+            const ng = ac.createGain();
+            ng.gain.setValueAtTime(vol, now);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            src.connect(lp); lp.connect(ng); ng.connect(ac.destination);
+            src.start(now); src.stop(now + 0.29);
+          }
+          playToneSimple(120, 30, 0.38, "sawtooth", vol);
+        } catch (_) {}
+      };
+      const playBombOffscreenBoomSfx = () => {
+        if (typeof playMiniGameCutinBoomSfx === "function" && playMiniGameCutinBoomSfx(1)) return;
+        playBoomSynthFallback(0.20);
+      };
       const playBombBoomSfx = () => {
-        if (typeof playMiniGameCutinBoomSfx === "function" && playMiniGameCutinBoomSfx(2)) return;
-        playToneSimple(110, 28, 0.40, "sawtooth", 0.20);
-        setTimeout(() => playToneSimple(75, 22, 0.35, "square", 0.12), 40);
+        if (typeof playMiniGameCutinBoomSfx === "function" && playMiniGameCutinBoomSfx(3)) return;
+        playBoomSynthFallback(0.28);
       };
       const playWhistleBurst = (offsetSec, dur, vol = 0.20) => {
         const ac = getAudioCtx(); if (!ac) return;
@@ -29066,6 +29188,22 @@ const APP_VERSION = "v2026.12.30-r9.13";
           ny: (clientY - rect.top - pfY) / Math.max(1, pfH)
         };
       };
+      const getScreenBoundsNorm = () => {
+        const minNx = (0 - pfX) / Math.max(1, pfW);
+        const maxNx = (cw - pfX) / Math.max(1, pfW);
+        const minNy = (0 - pfY) / Math.max(1, pfH);
+        const maxNy = (ch - pfY) / Math.max(1, pfH);
+        return {
+          left: minNx - 0.06,
+          right: maxNx + 0.06,
+          top: minNy - 0.08,
+          bottom: Math.min(maxNy + 0.04, 1.12),
+          edgeLeft: minNx + 0.02,
+          edgeRight: maxNx - 0.02,
+          edgeTop: minNy + 0.03,
+          edgeBottom: Math.min(maxNy - 0.015, 1.07)
+        };
+      };
       const updateHud = () => {
         if (scorePill) scorePill.textContent = `SCORE ${score.toLocaleString()}`;
         if (comboPill) comboPill.textContent = `${combo} COMBO`;
@@ -29093,6 +29231,164 @@ const APP_VERSION = "v2026.12.30-r9.13";
             life: 0.46 + Math.random() * 0.28,
             maxLife: 0.74
           });
+        }
+      };
+      const spawnBombSmokeExplosion = (ex, ey, dirX, dirY) => {
+        smokePuffs.push({
+          kind: "ring",
+          nx: ex,
+          ny: ey,
+          r: 8,
+          grow: 220,
+          life: 0.30,
+          maxLife: 0.30,
+          color: "#fed7aa"
+        });
+        const smokeCols = [
+          { core: "rgba(39,39,42,0.92)", mid: "rgba(63,63,70,0.68)" },
+          { core: "rgba(82,82,91,0.88)", mid: "rgba(113,113,122,0.58)" },
+          { core: "rgba(156,163,175,0.84)", mid: "rgba(212,212,216,0.48)" }
+        ];
+        for (let i = 0; i < 18; i++) {
+          const spread = (Math.random() - 0.5) * 0.24;
+          const perpX = -dirY;
+          const perpY = dirX;
+          const push = 0.14 + Math.random() * 0.34;
+          const c = smokeCols[i % smokeCols.length];
+          const life = 0.95 + Math.random() * 0.70;
+          smokePuffs.push({
+            kind: "puff",
+            isFire: false,
+            nx: ex + perpX * spread * 0.45 + (Math.random() - 0.5) * 0.05,
+            ny: ey + perpY * spread * 0.45 + (Math.random() - 0.5) * 0.04,
+            vx: dirX * push + perpX * spread * 0.85,
+            vy: dirY * push + perpY * spread * 0.45 - (0.04 + Math.random() * 0.10),
+            ay: -0.14,
+            r: 12 + Math.random() * 12,
+            grow: 24 + Math.random() * 22,
+            life,
+            maxLife: life,
+            color: c.core,
+            midColor: c.mid
+          });
+        }
+        for (let i = 0; i < 3; i++) {
+          const life = 0.35 + Math.random() * 0.15;
+          smokePuffs.push({
+            kind: "puff",
+            isFire: true,
+            nx: ex + (Math.random() - 0.5) * 0.06,
+            ny: ey + (Math.random() - 0.5) * 0.04,
+            vx: dirX * (0.10 + Math.random() * 0.14) + (Math.random() - 0.5) * 0.12,
+            vy: dirY * (0.10 + Math.random() * 0.14) - 0.05,
+            ay: -0.08,
+            r: 16 + Math.random() * 10,
+            grow: 32 + Math.random() * 18,
+            life,
+            maxLife: life,
+            color: i % 2 === 0 ? "rgba(251,191,36,0.95)" : "rgba(249,115,22,0.92)",
+            midColor: "rgba(234,88,12,0.55)"
+          });
+        }
+        spawnBurst(ex, ey, "#fb923c", 10, 0.30);
+      };
+      const spawnShatterBurst = (ex, ey, itemType) => {
+        const palettes = {
+          red: [
+            { fill: "#f8fafc", edge: "#e2e8f0" },
+            { fill: "#e11d48", edge: "#fecdd3" },
+            { fill: "#fbbf24", edge: "#fef3c7" }
+          ],
+          blue: [
+            { fill: "#e0f2fe", edge: "#ffffff" },
+            { fill: "#38bdf8", edge: "#bae6fd" },
+            { fill: "#1d4ed8", edge: "#93c5fd" }
+          ],
+          yellow: [
+            { fill: "#fef3c7", edge: "#ffffff" },
+            { fill: "#fbbf24", edge: "#fde68a" },
+            { fill: "#d97706", edge: "#fcd34d" }
+          ]
+        };
+        const pal = palettes[itemType] || palettes.red;
+        for (let i = 0; i < 14; i++) {
+          const s = 4 + Math.random() * 7;
+          const pts = [
+            [-s * 0.9, -s * (0.2 + Math.random() * 0.45)],
+            [s * (0.3 + Math.random() * 0.7), -s * (0.3 + Math.random() * 0.5)],
+            [s * (0.1 + Math.random() * 0.5), s * (0.5 + Math.random() * 0.5)],
+            [-s * (0.3 + Math.random() * 0.4), s * (0.2 + Math.random() * 0.4)]
+          ];
+          const c = pal[i % pal.length];
+          const life = 0.58 + Math.random() * 0.32;
+          shards.push({
+            nx: ex + (Math.random() - 0.5) * 0.05,
+            ny: ey - Math.random() * 0.03,
+            vx: (Math.random() - 0.5) * 0.58,
+            vy: -(0.28 + Math.random() * 0.42),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 16,
+            pts,
+            color: c.fill,
+            edge: c.edge,
+            life,
+            maxLife: life
+          });
+        }
+      };
+      const spawnResultSweets = (x, y) => {
+        const count = 5 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < count; i++) {
+          const t = count > 1 ? (i / (count - 1) - 0.5) * 2 : 0;
+          const vx = t * 130 + (Math.random() - 0.5) * 50;
+          const vy = -(190 + Math.random() * 170);
+          resSweets.push({
+            emoji: SWEETS_ICONS[Math.floor(Math.random() * SWEETS_ICONS.length)],
+            x,
+            y,
+            vx: Math.max(-155, Math.min(155, vx)),
+            vy,
+            size: 25 + Math.random() * 12,
+            rot: (Math.random() - 0.5) * 0.6,
+            vrot: (Math.random() - 0.5) * 5.2,
+            age: 0,
+            life: 2.8,
+            maxLife: 2.8
+          });
+        }
+      };
+      const drawResultSweets = (tCtx, arr, dt) => {
+        for (let i = arr.length - 1; i >= 0; i--) {
+          const s = arr[i];
+          s.age += dt;
+          s.life -= dt;
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vy += 580 * dt;
+          s.rot += s.vrot * dt;
+          if (s.life <= 0 || s.y > ch + 56) {
+            arr.splice(i, 1);
+            continue;
+          }
+          let scale = 1.0;
+          if (s.age < 0.14) {
+            const p = s.age / 0.14;
+            scale = p < 0.65 ? (0.35 + (p / 0.65) * 0.79) : (1.14 - ((p - 0.65) / 0.35) * 0.14);
+          }
+          const alpha = s.life < 0.35 ? Math.max(0, s.life / 0.35) : 1;
+          tCtx.save();
+          tCtx.translate(s.x, s.y);
+          tCtx.rotate(s.rot);
+          tCtx.scale(scale, scale);
+          tCtx.globalAlpha = alpha;
+          tCtx.font = `${Math.round(s.size)}px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', system-ui, sans-serif`;
+          tCtx.textAlign = "center";
+          tCtx.textBaseline = "middle";
+          tCtx.shadowColor = "rgba(0,0,0,0.38)";
+          tCtx.shadowBlur = 6;
+          tCtx.shadowOffsetY = 2;
+          tCtx.fillText(s.emoji, 0, 0);
+          tCtx.restore();
         }
       };
       const spawnFloat = (nx, ny, text, color = "#fde047") => {
@@ -29197,7 +29493,7 @@ const APP_VERSION = "v2026.12.30-r9.13";
         });
       };
 
-      const loseLife = (nx, ny, isBomb = false, label = "") => {
+      const loseLife = (nx, ny, isBomb = false, label = "", isShatter = false) => {
         if (gameState !== "PLAYING") return;
         lives = Math.max(0, lives - 1);
         combo = 0;
@@ -29208,6 +29504,11 @@ const APP_VERSION = "v2026.12.30-r9.13";
           spawnBurst(nx, ny, "#f97316", 20, 0.44);
           spawnBurst(nx, ny, "#fef08a", 12, 0.30);
           spawnFloat(Math.max(0.16, Math.min(0.84, nx)), Math.max(0.12, ny - 0.04), "ドカーン！ -1", "#fca5a5");
+        } else if (isShatter) {
+          playShatterSfx();
+          forceVibrate([60, 25, 80]);
+          spawnBurst(nx, ny, "#f8fafc", 8, 0.24);
+          spawnFloat(Math.max(0.18, Math.min(0.82, nx)), Math.max(0.12, Math.min(0.88, ny - 0.04)), label || "ガチャン！ -1", "#fca5a5");
         } else {
           playMissSfx();
           forceVibrate([60, 25, 80]);
@@ -29224,7 +29525,7 @@ const APP_VERSION = "v2026.12.30-r9.13";
         clearAllTimers();
         gameState = "TITLE";
         introReady = false;
-        draggedItem = null; dragPid = null; hoverShelfType = null;
+        draggedItem = null; dragPid = null; hoverShelfType = null; dragSamples = [];
         canvas.classList.remove("is-dragging");
         introOv.classList.add("show");
         startOv.classList.remove("show");
@@ -29271,8 +29572,8 @@ const APP_VERSION = "v2026.12.30-r9.13";
         introModeRow?.classList.remove("ready");
         if (howtoTextEl) {
           howtoTextEl.innerHTML = yunoEasyMode
-            ? "🌟 超イージーモード！！<br>☕ 爆弾なし！ゆっくり同色の棚へスライド！！"
-            : "☕ 同色の器・カップを右の棚へスライド！！<br>💣 爆弾は触らず放置（離せば落下）！！";
+            ? "🌟 超イージーモード！！<br>☕ 爆弾なし！落ちても拾って同色の棚へ！"
+            : "☕ 器は右の棚へ！落ちても拾えるよ！<br>💣 爆弾は放置かスワイプで画面外へ！";
         }
         introOv.classList.remove("show");
         resOv.classList.remove("show");
@@ -29300,16 +29601,18 @@ const APP_VERSION = "v2026.12.30-r9.13";
         const serif = SERIFS[Math.floor(Math.random() * SERIFS.length)];
         document.getElementById("yunoMgResScore").textContent = score.toLocaleString();
         document.getElementById("yunoMgResCombo").textContent = String(maxCombo);
-        document.getElementById("yunoMgResSorted").textContent = `${sortedCount.toLocaleString()}個`;
+        const brokenEl = document.getElementById("yunoMgResBroken");
+        if (brokenEl) brokenEl.textContent = `${brokenTotal.toLocaleString()}個`;
         document.getElementById("yunoMgResSortedTop").textContent = sortedCount.toLocaleString();
         document.getElementById("yunoMgResMedal").textContent = `+${medals.toLocaleString()}枚`;
-        document.getElementById("yunoMgResRank").textContent = `🏷️ ${a} ${b} ${c}`;
+        document.getElementById("yunoMgResRank").textContent = `称号：${a} ${b} ${c}`;
         document.getElementById("yunoMgResSpeech").textContent = serif;
         const bestLbl = document.getElementById("yunoMgResBestLbl");
         if (bestLbl) bestLbl.textContent = isNewBest ? "👑 NEW HIGH SCORE!! 👑" : "✨ HIGH SCORE ✨";
         document.getElementById("yunoMgResBestNote").textContent = bestScore.toLocaleString();
         if (resBg) resBg.src = pickResultPortrait();
         resParticles = [];
+        resSweets = [];
         resTapCount = 0;
         resOv.classList.add("show");
         spawnSparklesOn(resParticles, cw * 0.5, ch * 0.42, 26);
@@ -29318,7 +29621,7 @@ const APP_VERSION = "v2026.12.30-r9.13";
       const endGame = () => {
         if (gameState !== "PLAYING") return;
         gameState = "FINISHING";
-        draggedItem = null; dragPid = null; hoverShelfType = null;
+        draggedItem = null; dragPid = null; hoverShelfType = null; dragSamples = [];
         canvas.classList.remove("is-dragging");
         playWhistleBurst(0, 0.11, 0.22);
         playWhistleBurst(0.185, 0.44, 0.24);
@@ -29335,8 +29638,8 @@ const APP_VERSION = "v2026.12.30-r9.13";
         clearAllTimers();
         score = 0; combo = 0; maxCombo = 0; sortedCount = 0; lives = 3;
         elapsed = 0; spawnTimer = 0.7; conveyorOffset = 0; gearAngle = 0;
-        items = []; particles = []; floatTexts = [];
-        draggedItem = null; dragPid = null; hoverShelfType = null;
+        items = []; particles = []; smokePuffs = []; shards = []; floatTexts = [];
+        draggedItem = null; dragPid = null; hoverShelfType = null; dragSamples = [];
         shelfFlash = { red: 0, blue: 0, yellow: 0 };
         canvas.classList.remove("is-dragging");
         introOv.classList.remove("show");
@@ -29540,7 +29843,27 @@ const APP_VERSION = "v2026.12.30-r9.13";
           ctx.restore();
         });
 
-        // Particles & float texts
+        // Particles, shards, smoke puffs & float texts
+        for (let i = shards.length - 1; i >= 0; i--) {
+          const sh = shards[i];
+          const alpha = Math.max(0, Math.min(1, (sh.life / sh.maxLife) * 1.4));
+          const sx = pfX + sh.nx * pfW;
+          const sy = pfY + sh.ny * pfH;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(sh.rot);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = sh.color;
+          ctx.strokeStyle = sh.edge;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(sh.pts[0][0], sh.pts[0][1]);
+          for (let k = 1; k < sh.pts.length; k++) ctx.lineTo(sh.pts[k][0], sh.pts[k][1]);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           ctx.save();
@@ -29549,6 +29872,33 @@ const APP_VERSION = "v2026.12.30-r9.13";
           ctx.beginPath();
           ctx.arc(pfX + p.nx * pfW, pfY + p.ny * pfH, p.r, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
+        }
+        for (let i = 0; i < smokePuffs.length; i++) {
+          const sm = smokePuffs[i];
+          const frac = Math.max(0, sm.life / sm.maxLife);
+          const sx = pfX + sm.nx * pfW;
+          const sy = pfY + sm.ny * pfH;
+          ctx.save();
+          if (sm.kind === "ring") {
+            ctx.globalAlpha = frac * 0.72;
+            ctx.strokeStyle = sm.color;
+            ctx.lineWidth = Math.max(1.5, 6 * frac);
+            ctx.beginPath();
+            ctx.arc(sx, sy, sm.r, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            const a = sm.isFire ? frac * 0.85 : Math.min(0.84, frac * 1.15);
+            const g = ctx.createRadialGradient(sx, sy, sm.r * 0.12, sx, sy, sm.r);
+            g.addColorStop(0, sm.color);
+            g.addColorStop(0.55, sm.midColor || sm.color);
+            g.addColorStop(1, "rgba(39,39,42,0)");
+            ctx.globalAlpha = a;
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(sx, sy, sm.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.restore();
         }
         for (let i = floatTexts.length - 1; i >= 0; i--) {
@@ -29579,6 +29929,7 @@ const APP_VERSION = "v2026.12.30-r9.13";
           drawSparkles(titleFxCtx, titleParticles, dt);
         } else if (gameState === "RESULT") {
           drawSparkles(resFxCtx, resParticles, dt);
+          drawResultSweets(resFxCtx, resSweets, dt);
         }
 
         if (gameState === "PLAYING") {
@@ -29594,6 +29945,7 @@ const APP_VERSION = "v2026.12.30-r9.13";
           ["red", "blue", "yellow"].forEach((k) => {
             if (shelfFlash[k] > 0) shelfFlash[k] = Math.max(0, shelfFlash[k] - dt * 2.6);
           });
+          const b = getScreenBoundsNorm();
           for (let i = items.length - 1; i >= 0; i--) {
             const it = items[i];
             if (it.state === "conveyor") {
@@ -29601,27 +29953,79 @@ const APP_VERSION = "v2026.12.30-r9.13";
               const dropX = BELT_LANES[it.lane].dropX;
               if (it.nx > dropX) {
                 it.state = "falling";
+                it.thrown = false;
                 it.ny -= 0.04;
                 it.vx = spd * 0.42;
                 it.vy = -0.06;
                 it.vrot = 3.2;
               }
             } else if (it.state === "falling") {
-              it.vy += 1.05 * dt;
+              const grav = it.thrown ? 0.95 : 0.86;
+              it.vy += grav * dt;
               it.nx += it.vx * dt;
               it.ny += it.vy * dt;
               it.rot += it.vrot * dt;
-              if (it.ny > 1.08) {
+              if (it.type === "bomb" && it.thrown && Math.random() < 0.40) {
+                particles.push({
+                  nx: it.nx + (Math.random() - 0.5) * 0.03,
+                  ny: it.ny + (Math.random() - 0.5) * 0.02,
+                  vx: (Math.random() - 0.5) * 0.14,
+                  vy: -0.06 - Math.random() * 0.10,
+                  r: 2.6 + Math.random() * 2.8,
+                  color: Math.random() < 0.5 ? "#fde047" : "#f97316",
+                  life: 0.24 + Math.random() * 0.14,
+                  maxLife: 0.38
+                });
+              }
+              let exitEdge = null;
+              if (it.ny > b.bottom) exitEdge = "bottom";
+              else if (it.nx < b.left) exitEdge = "left";
+              else if (it.nx > b.right) exitEdge = "right";
+              else if (it.thrown && it.ny < b.top) exitEdge = "top";
+              if (exitEdge) {
                 items.splice(i, 1);
+                const clampX = Math.max(b.edgeLeft + 0.04, Math.min(b.edgeRight - 0.04, it.nx));
+                const clampY = Math.max(b.edgeTop + 0.04, Math.min(b.edgeBottom - 0.02, it.ny));
                 if (it.type === "bomb") {
-                  playBombSafeSfx();
-                  spawnBurst(Math.max(0.12, Math.min(0.88, it.nx)), 0.96, "#f97316", 12, 0.30);
-                  spawnFloat(Math.max(0.18, Math.min(0.82, it.nx)), 0.90, "セーフ！", "#7dd3fc");
+                  let ex = clampX, ey = b.edgeBottom, dirX = 0, dirY = -1;
+                  if (exitEdge === "left") { ex = b.edgeLeft; ey = clampY; dirX = 1; dirY = -0.35; }
+                  else if (exitEdge === "right") { ex = b.edgeRight; ey = clampY; dirX = -1; dirY = -0.35; }
+                  else if (exitEdge === "top") { ex = clampX; ey = b.edgeTop; dirX = 0; dirY = 0.85; }
+                  playBombOffscreenBoomSfx();
+                  spawnBombSmokeExplosion(ex, ey, dirX, dirY);
+                  forceVibrate(35);
+                  spawnFloat(
+                    Math.max(0.18, Math.min(0.82, ex + dirX * 0.14)),
+                    Math.max(0.14, Math.min(0.88, ey + dirY * 0.08)),
+                    it.thrown ? "ナイス投げ！" : "セーフ！",
+                    it.thrown ? "#fde047" : "#7dd3fc"
+                  );
                 } else {
-                  loseLife(Math.max(0.15, Math.min(0.85, it.nx)), 0.94, false, "落としちゃった！ -1");
+                  incrementBrokenTotal(1);
+                  const ex = Math.max(b.edgeLeft + 0.05, Math.min(b.edgeRight - 0.05, it.nx));
+                  const ey = Math.max(b.edgeTop + 0.05, Math.min(b.edgeBottom, it.ny));
+                  spawnShatterBurst(ex, ey, it.type);
+                  loseLife(ex, Math.min(0.88, ey), false, "ガチャン！ -1", true);
                 }
               }
             }
+          }
+        }
+        for (let i = shards.length - 1; i >= 0; i--) {
+          const sh = shards[i];
+          sh.life -= dt; if (sh.life <= 0) { shards.splice(i, 1); continue; }
+          sh.nx += sh.vx * dt; sh.ny += sh.vy * dt; sh.vy += 1.25 * dt; sh.rot += sh.vrot * dt;
+        }
+        for (let i = smokePuffs.length - 1; i >= 0; i--) {
+          const sm = smokePuffs[i];
+          sm.life -= dt; if (sm.life <= 0) { smokePuffs.splice(i, 1); continue; }
+          sm.r += sm.grow * dt;
+          if (sm.kind === "puff") {
+            const drag = Math.max(0, 1 - dt * 1.9);
+            sm.vx *= drag;
+            sm.vy = sm.vy * drag + sm.ay * dt;
+            sm.nx += sm.vx * dt;
+            sm.ny += sm.vy * dt;
           }
         }
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -29660,11 +30064,11 @@ const APP_VERSION = "v2026.12.30-r9.13";
         stopMiniGameCutinBoomSfx(0.22);
         modalOpen = false;
         gameState = "CLOSED";
-        draggedItem = null; dragPid = null; hoverShelfType = null;
+        draggedItem = null; dragPid = null; hoverShelfType = null; dragSamples = [];
         canvas.classList.remove("is-dragging");
         clearAllTimers();
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-        items = []; particles = []; floatTexts = []; titleParticles = []; resParticles = [];
+        items = []; particles = []; smokePuffs = []; shards = []; floatTexts = []; titleParticles = []; resParticles = []; resSweets = [];
         if (easyBadge) easyBadge.classList.remove("show");
         introModeRow?.classList.remove("ready");
         introOv.classList.remove("show");
@@ -29674,7 +30078,7 @@ const APP_VERSION = "v2026.12.30-r9.13";
         document.body.classList.remove("yuno-mg-open");
       };
 
-      // Pointer drag-and-drop sorting
+      // Pointer drag-and-drop sorting (mid-air recovery + bomb swipe-to-throw)
       const getItemCenterNorm = (it) => ({ cx: it.nx, cy: it.state === "conveyor" ? (it.ny - 0.042) : it.ny });
       const findShelfAt = (nx, ny) => {
         if (nx < 0.64) return null;
@@ -29688,21 +30092,29 @@ const APP_VERSION = "v2026.12.30-r9.13";
         const { nx, ny } = toNorm(e.clientX, e.clientY);
         for (let i = items.length - 1; i >= 0; i--) {
           const it = items[i];
-          if (it.state === "falling") continue;
+          if (it.state === "dragged") continue;
           const { cx, cy } = getItemCenterNorm(it);
           const dx = nx - cx;
           const dy = (ny - cy) * (16 / 9);
-          if (dx * dx + dy * dy <= 0.145 * 0.145) {
+          const hitR = it.state === "falling" ? 0.168 : 0.145;
+          if (dx * dx + dy * dy <= hitR * hitR) {
+            const wasFalling = it.state === "falling";
             draggedItem = it;
             dragPid = e.pointerId;
             it.state = "dragged";
             it.ny = cy;
+            it.vx = 0; it.vy = 0; it.rot = 0; it.vrot = 0; it.thrown = false;
             dragOffsetX = cx - nx;
             dragOffsetY = cy - ny;
+            dragSamples = [{ nx: cx, ny: cy, t: performance.now() }];
             items.splice(i, 1);
             items.push(it);
             canvas.classList.add("is-dragging");
-            playGrabSfx();
+            playGrabSfx(wasFalling);
+            if (wasFalling && it.type !== "bomb") {
+              spawnBurst(cx, cy, "#fde047", 10, 0.24);
+              spawnFloat(Math.max(0.18, Math.min(0.82, cx)), Math.max(0.10, Math.min(0.88, cy - 0.05)), "キャッチ！", "#fef08a");
+            }
             try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
             break;
           }
@@ -29711,14 +30123,37 @@ const APP_VERSION = "v2026.12.30-r9.13";
       canvas.addEventListener("pointermove", (e) => {
         if (gameState !== "PLAYING" || !draggedItem || e.pointerId !== dragPid) return;
         const { nx, ny } = toNorm(e.clientX, e.clientY);
-        draggedItem.nx = Math.max(0.05, Math.min(0.95, nx + dragOffsetX));
-        draggedItem.ny = Math.max(0.06, Math.min(0.95, ny + dragOffsetY));
+        const rawNx = nx + dragOffsetX;
+        const rawNy = ny + dragOffsetY;
+        const now = performance.now();
+        dragSamples.push({ nx: rawNx, ny: rawNy, t: now });
+        while (dragSamples.length > 2 && now - dragSamples[0].t > 140) {
+          dragSamples.shift();
+        }
+        const b = getScreenBoundsNorm();
+        draggedItem.nx = Math.max(b.edgeLeft, Math.min(b.edgeRight, rawNx));
+        draggedItem.ny = Math.max(b.edgeTop, Math.min(b.edgeBottom, rawNy));
         const sf = findShelfAt(draggedItem.nx, draggedItem.ny);
         hoverShelfType = sf ? sf.type : null;
       });
       const onPointerEnd = (e) => {
         if (!draggedItem || (dragPid !== null && e.pointerId !== dragPid)) return;
         const it = draggedItem;
+        const now = performance.now();
+        let flingVx = 0, flingVy = 0, flingSpeed = 0;
+        if (dragSamples.length >= 2) {
+          const last = dragSamples[dragSamples.length - 1];
+          if (now - last.t < 130) {
+            const first = dragSamples[0];
+            const dtSec = (last.t - first.t) / 1000;
+            if (dtSec > 0.008) {
+              flingVx = (last.nx - first.nx) / dtSec;
+              flingVy = (last.ny - first.ny) / dtSec;
+              flingSpeed = Math.hypot(flingVx, flingVy);
+            }
+          }
+        }
+        dragSamples = [];
         draggedItem = null; dragPid = null; hoverShelfType = null;
         canvas.classList.remove("is-dragging");
         if (gameState !== "PLAYING") return;
@@ -29744,24 +30179,43 @@ const APP_VERSION = "v2026.12.30-r9.13";
           } else {
             loseLife(it.nx, it.ny, false, "棚が違うよ！ -1");
           }
+        } else if (it.type === "bomb") {
+          it.state = "falling";
+          if (flingSpeed >= 0.45) {
+            const targetSpd = Math.min(3.8, Math.max(0.95, flingSpeed * 1.18));
+            const mul = targetSpd / flingSpeed;
+            it.vx = flingVx * mul;
+            it.vy = flingVy * mul;
+            it.vrot = (it.vx >= 0 ? 1 : -1) * Math.min(18, 6 + flingSpeed * 3.5);
+            it.thrown = true;
+            playThrowSfx();
+            spawnBurst(it.nx, it.ny, "#fb923c", 10, 0.26);
+          } else {
+            it.vx = Math.max(-0.35, Math.min(0.35, flingVx * 0.18));
+            it.vy = -0.05;
+            it.vrot = (Math.random() - 0.5) * 5;
+            it.thrown = false;
+          }
         } else {
           it.state = "falling";
-          it.vx = (Math.random() - 0.5) * 0.12;
-          it.vy = -0.05;
-          it.vrot = (Math.random() - 0.5) * 6;
+          it.thrown = false;
+          it.vx = Math.max(-0.42, Math.min(0.42, flingVx * 0.22));
+          it.vy = Math.max(-0.30, Math.min(0.22, flingVy * 0.18 - 0.04));
+          it.vrot = (Math.random() - 0.5) * 4.5;
         }
       };
       canvas.addEventListener("pointerup", onPointerEnd);
       canvas.addEventListener("pointercancel", onPointerEnd);
 
-      // Tap interaction on Result screen (sparkle + new random serif, new portrait every 3 taps!)
+      // Tap interaction on Result screen (sweets pop + sparkle + new random serif, new portrait every 3 taps!)
       resFxCanvas.addEventListener("pointerdown", (e) => {
         if (gameState !== "RESULT") return;
         const rect = resFxCanvas.getBoundingClientRect();
         const px = e.clientX - rect.left, py = e.clientY - rect.top;
         resTapCount++;
         playToneSimple(660 + Math.random() * 260, 990, 0.12, "sine", 0.10);
-        spawnSparklesOn(resParticles, px, py, 18);
+        spawnResultSweets(px, py);
+        spawnSparklesOn(resParticles, px, py, 10);
         const sp = document.getElementById("yunoMgResSpeech");
         if (sp) sp.textContent = SERIFS[Math.floor(Math.random() * SERIFS.length)];
         if (resTapCount % 3 === 0 && resBg) resBg.src = pickResultPortrait();
@@ -29797,12 +30251,17 @@ const APP_VERSION = "v2026.12.30-r9.13";
           combo,
           maxCombo,
           sortedCount,
+          brokenTotal,
           lives,
+          smokePuffsCount: smokePuffs.length,
+          shardsCount: shards.length,
+          resSweetsCount: resSweets.length,
           pf: { x: pfX + rect.left, y: pfY + rect.top, w: pfW, h: pfH },
           items: items.map((it) => {
             const { cx, cy } = getItemCenterNorm(it);
             return {
               id: it.id, type: it.type, lane: it.lane, state: it.state,
+              thrown: !!it.thrown,
               clientX: rect.left + pfX + cx * pfW,
               clientY: rect.top + pfY + cy * pfH
             };
@@ -30680,7 +31139,7 @@ const APP_VERSION = "v2026.12.30-r9.13";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.13"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.14"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
