@@ -6194,7 +6194,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.09</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.10</div>
     </div>
   </div>
 
@@ -6276,7 +6276,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.09</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.10</div>
       </div>
       <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
     </div>
@@ -6982,7 +6982,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.09";
+const APP_VERSION = "v2026.12.30-r9.10";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -14770,7 +14770,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.09"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.10"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -15679,8 +15679,8 @@ const APP_VERSION = "v2026.12.30-r9.09";
       const bossCarvedMaskCtx = bossCarvedMaskCanvas.getContext("2d");
       const bossScorchCanvas = document.createElement("canvas");
       const bossScorchCtx = bossScorchCanvas.getContext("2d");
-      const bossSilhouetteCanvas = document.createElement("canvas");
-      const bossSilhouetteCtx = bossSilhouetteCanvas.getContext("2d");
+      const bossCoreMaskCanvas = document.createElement("canvas");
+      const bossCoreMaskCtx = bossCoreMaskCanvas.getContext("2d");
       const bossIronCoreCanvas = document.createElement("canvas");
       const bossIronCoreCtx = bossIronCoreCanvas.getContext("2d");
       const ringOuterMaskCanvas = document.createElement("canvas");
@@ -15716,14 +15716,109 @@ const APP_VERSION = "v2026.12.30-r9.09";
       const SHOOTING_SFX_URLS = {
         playerShot: "./assets/sfx/player_shot.wav",
         bossAlert: "./assets/sfx/boss_alert.wav",
-        bossLaser: "./assets/sfx/boss_laser.wav"
+        bossLaser: "./assets/sfx/boss_laser.wav",
+        bossBoomLong: "./assets/sfx/boss_explosion_long.mp3",
+        bossBoomShort: "./assets/sfx/boss_explosion_short.mp3",
+        kijitoraOperaBgm: "./assets/sfx/kijitora_opera_bgm.mp3"
       };
+      const KIJITORA_OPERA_LOOP_START = 14.157732;
+      const KIJITORA_OPERA_LOOP_END = 45.462086;
       const shootingSfxRaw = {};
       const shootingSfxBufs = {};
       const shootingSfxDecoding = {};
       let activeAlertSrc = null;
       let lastBossAlertTs = 0;
       let beamShotSrc = null;
+      let kijitoraOperaSrc = null;
+      let kijitoraOperaGain = null;
+      let wantKijitoraOperaBgm = false;
+      let lastBossDyingSfxTs = 0;
+      const playBossExplosionSfx = (isLong = true, vol = 0.65, rate = 1.0) => {
+        const ac = getAudioCtx(); if (!ac) return false;
+        ensureShootingSfxDecoded(ac);
+        const buf = isLong
+          ? (shootingSfxBufs.bossBoomLong || shootingSfxBufs.bossBoomShort)
+          : (shootingSfxBufs.bossBoomShort || shootingSfxBufs.bossBoomLong);
+        if (!buf) return false;
+        try {
+          const now = ac.currentTime;
+          const srcNode = ac.createBufferSource();
+          srcNode.buffer = buf;
+          srcNode.playbackRate.setValueAtTime(rate, now);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(vol, now);
+          srcNode.connect(g); g.connect(ac.destination);
+          const offset = buf === shootingSfxBufs.bossBoomLong ? 0.075 : 0.085;
+          srcNode.start(now, Math.min(offset, Math.max(0, buf.duration - 0.1)));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      };
+      const stopKijitoraOperaBgm = (fadeSec = 0.6) => {
+        wantKijitoraOperaBgm = false;
+        const oldSrc = kijitoraOperaSrc;
+        const oldGain = kijitoraOperaGain;
+        kijitoraOperaSrc = null;
+        kijitoraOperaGain = null;
+        if (!oldSrc) return;
+        const ac = getAudioCtx();
+        if (!ac || !oldGain || fadeSec <= 0.02) {
+          try { oldSrc.stop(); } catch (_) {}
+          try { oldSrc.disconnect(); } catch (_) {}
+          try { if (oldGain) oldGain.disconnect(); } catch (_) {}
+          return;
+        }
+        try {
+          const now = ac.currentTime;
+          oldGain.gain.cancelScheduledValues(now);
+          oldGain.gain.setValueAtTime(Math.max(0.001, oldGain.gain.value), now);
+          oldGain.gain.exponentialRampToValueAtTime(0.0005, now + fadeSec);
+          setTimeout(() => {
+            try { oldSrc.stop(); } catch (_) {}
+            try { oldSrc.disconnect(); } catch (_) {}
+            try { oldGain.disconnect(); } catch (_) {}
+          }, Math.ceil(fadeSec * 1000) + 60);
+        } catch (_) {
+          try { oldSrc.stop(); } catch (_) {}
+        }
+      };
+      const setKijitoraOperaBgmVolume = (vol, rampSec = 0.35) => {
+        const ac = getAudioCtx();
+        if (!ac || !kijitoraOperaGain) return;
+        try {
+          const now = ac.currentTime;
+          kijitoraOperaGain.gain.cancelScheduledValues(now);
+          kijitoraOperaGain.gain.setValueAtTime(Math.max(0.001, kijitoraOperaGain.gain.value), now);
+          kijitoraOperaGain.gain.linearRampToValueAtTime(Math.max(0.001, vol), now + Math.max(0.04, rampSec));
+        } catch (_) {}
+      };
+      const startKijitoraOperaBgm = (targetVol = 0.44) => {
+        wantKijitoraOperaBgm = true;
+        const ac = getAudioCtx(); if (!ac) return;
+        ensureShootingSfxDecoded(ac);
+        const buf = shootingSfxBufs.kijitoraOperaBgm;
+        if (!buf) return;
+        if (kijitoraOperaSrc) {
+          setKijitoraOperaBgmVolume(targetVol, 0.35);
+          return;
+        }
+        try {
+          const now = ac.currentTime;
+          const srcNode = ac.createBufferSource();
+          srcNode.buffer = buf;
+          srcNode.loop = true;
+          srcNode.loopStart = KIJITORA_OPERA_LOOP_START;
+          srcNode.loopEnd = Math.min(buf.duration, KIJITORA_OPERA_LOOP_END);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(targetVol, now + 0.65);
+          srcNode.connect(g); g.connect(ac.destination);
+          srcNode.start(now, 0);
+          kijitoraOperaSrc = srcNode;
+          kijitoraOperaGain = g;
+        } catch (_) {}
+      };
       Object.entries(SHOOTING_SFX_URLS).forEach(([key, url]) => {
         try {
           fetch(url)
@@ -15741,8 +15836,12 @@ const APP_VERSION = "v2026.12.30-r9.09";
           try {
             const p = ac.decodeAudioData(raw.slice(0));
             if (p && typeof p.then === "function") {
-              p.then((buf) => { shootingSfxBufs[key] = buf; })
-                .catch(() => { shootingSfxDecoding[key] = false; });
+              p.then((buf) => {
+                shootingSfxBufs[key] = buf;
+                if (key === "kijitoraOperaBgm" && wantKijitoraOperaBgm && boss && boss.isKijitoraWeapon && boss.isBossBoss && boss.state !== "dying" && boss.state !== "dead") {
+                  startKijitoraOperaBgm(boss.state === "cockpit_closeup" ? 0.30 : 0.44);
+                }
+              }).catch(() => { shootingSfxDecoding[key] = false; });
             }
           } catch (_) {
             shootingSfxDecoding[key] = false;
@@ -16306,6 +16405,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
       };
       // ボス爆発音：重低音「ド・ド・ド・ガァァァァン！！！！」
       const playBossMegaBoom = () => {
+        if (playBossExplosionSfx(true, 0.72, 1.0)) return;
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
@@ -16399,14 +16499,15 @@ const APP_VERSION = "v2026.12.30-r9.09";
         bossCoreTotal = 0;
         bossCoreCarved = 0;
         const coreCx = bw * 0.5;
-        const coreCy = bh * 0.54;
-        const coreR = Math.round(Math.min(bw, bh) * (boss.isBossBoss ? 0.19 : 0.175));
+        const coreCy = bh * 0.52;
+        const coreR = Math.round(Math.min(bw, bh) * (boss.isBossBoss ? 0.16 : 0.15));
         const coreR2 = coreR * coreR;
         boss.coreRelX = coreCx;
         boss.coreRelY = coreCy;
         boss.coreR = coreR;
         boss.coreExpose = 0;
         boss.coreExposeTarget = 0;
+        boss.coreHitAccum = 0;
         const coreBottomCol = new Int16Array(bw);
         coreBottomCol.fill(-1);
         const pxBase = boss.isBossBoss ? 54 : BOSS_PX_HP;
@@ -16438,22 +16539,19 @@ const APP_VERSION = "v2026.12.30-r9.09";
         bossSolidTotal = Math.max(1, bossSolidTotal);
         bossCoreTotal = Math.max(1, bossCoreTotal);
 
-        // ボスシルエットマスク＋シルエット内に収まる重厚な黒鉄内部フレーム＆コア球体を事前描画！
-        bossSilhouetteCanvas.width = bw; bossSilhouetteCanvas.height = bh;
-        bossSilhouetteCtx.clearRect(0, 0, bw, bh);
-        bossSilhouetteCtx.drawImage(bossImg, 0, 0, bw, bh);
+        // 黒鉄内部フレーム＆立体コア球体を全面テクスチャとして事前描画（drawArticulatedBossでライブシルエットへsource-atop合成するためはみ出し・残像ゼロ！）
+        bossCoreMaskCanvas.width = bw; bossCoreMaskCanvas.height = bh;
         bossIronCoreCanvas.width = bw; bossIronCoreCanvas.height = bh;
         bossIronCoreCtx.clearRect(0, 0, bw, bh);
         bossIronCoreCtx.globalCompositeOperation = "source-over";
-        // 1) 下半身〜内部を覆う黒鉄の鋳造フレーム
-        const chassisTop = bh * 0.25;
-        const chG = bossIronCoreCtx.createRadialGradient(coreCx, coreCy + coreR * 0.12, coreR * 0.2, coreCx, bh * 0.62, Math.max(bw, bh) * 0.68);
-        chG.addColorStop(0.00, "#323946");
-        chG.addColorStop(0.32, "#181c24");
-        chG.addColorStop(0.72, "#090b0f");
+        // 1) 内部を覆う黒鉄の鋳造フレーム
+        const chG = bossIronCoreCtx.createRadialGradient(coreCx, coreCy + coreR * 0.15, coreR * 0.2, coreCx, bh * 0.62, Math.max(bw, bh) * 0.68);
+        chG.addColorStop(0.00, "#2f3643");
+        chG.addColorStop(0.32, "#171b23");
+        chG.addColorStop(0.72, "#0a0c11");
         chG.addColorStop(1.00, "#040507");
         bossIronCoreCtx.fillStyle = chG;
-        bossIronCoreCtx.fillRect(0, chassisTop, bw, bh - chassisTop);
+        bossIronCoreCtx.fillRect(0, 0, bw, bh);
         // 薄い鍛造パネルシーム＆金属リブ
         bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.58)";
         bossIronCoreCtx.lineWidth = 2;
@@ -16462,7 +16560,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
           bossIronCoreCtx.moveTo(0, pyS);
           bossIronCoreCtx.quadraticCurveTo(coreCx, pyS + 8, bw, pyS);
           bossIronCoreCtx.stroke();
-          bossIronCoreCtx.strokeStyle = "rgba(148, 163, 184, 0.10)";
+          bossIronCoreCtx.strokeStyle = "rgba(148, 163, 184, 0.12)";
           bossIronCoreCtx.lineWidth = 1;
           bossIronCoreCtx.beginPath();
           bossIronCoreCtx.moveTo(0, pyS + 2);
@@ -16473,40 +16571,37 @@ const APP_VERSION = "v2026.12.30-r9.09";
         }
         // 2) 中央の巨大な黒鉄の鋳造コア球体
         bossIronCoreCtx.save();
-        bossIronCoreCtx.fillStyle = "rgba(0, 0, 0, 0.62)";
-        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx + 2, coreCy + 4, coreR * 1.05, 0, Math.PI * 2); bossIronCoreCtx.fill();
+        bossIronCoreCtx.fillStyle = "rgba(0, 0, 0, 0.65)";
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx + 2, coreCy + 4, coreR * 1.08, 0, Math.PI * 2); bossIronCoreCtx.fill();
         const sph = bossIronCoreCtx.createRadialGradient(coreCx - coreR * 0.34, coreCy - coreR * 0.36, coreR * 0.05, coreCx, coreCy, coreR * 1.02);
-        sph.addColorStop(0.00, "#5c6675");
-        sph.addColorStop(0.22, "#242933");
-        sph.addColorStop(0.58, "#0d1015");
-        sph.addColorStop(0.88, "#050608");
+        sph.addColorStop(0.00, "#7c8899");
+        sph.addColorStop(0.24, "#343c4a");
+        sph.addColorStop(0.58, "#11151d");
+        sph.addColorStop(0.88, "#05070a");
         sph.addColorStop(1.00, "#020304");
         bossIronCoreCtx.fillStyle = sph;
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.fill();
         bossIronCoreCtx.save();
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.clip();
-        bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.60)"; bossIronCoreCtx.lineWidth = 2.2;
+        bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.62)"; bossIronCoreCtx.lineWidth = 2.2;
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx, coreCy, coreR * 1.02, coreR * 0.28, -0.22, 0, Math.PI * 2); bossIronCoreCtx.stroke();
-        bossIronCoreCtx.strokeStyle = "rgba(255, 255, 255, 0.10)"; bossIronCoreCtx.lineWidth = 1.0;
+        bossIronCoreCtx.strokeStyle = "rgba(255, 255, 255, 0.12)"; bossIronCoreCtx.lineWidth = 1.0;
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx, coreCy - 1.5, coreR * 1.0, coreR * 0.28, -0.22, 0, Math.PI * 2); bossIronCoreCtx.stroke();
         const rim = bossIronCoreCtx.createRadialGradient(coreCx + coreR * 0.45, coreCy + coreR * 0.48, coreR * 0.1, coreCx + coreR * 0.25, coreCy + coreR * 0.28, coreR * 0.9);
-        rim.addColorStop(0, "rgba(148, 163, 184, 0.36)");
-        rim.addColorStop(0.6, "rgba(71, 85, 105, 0.10)");
+        rim.addColorStop(0, "rgba(148, 163, 184, 0.40)");
+        rim.addColorStop(0.6, "rgba(71, 85, 105, 0.12)");
         rim.addColorStop(1, "rgba(0, 0, 0, 0)");
         bossIronCoreCtx.fillStyle = rim;
         bossIronCoreCtx.fillRect(coreCx - coreR, coreCy - coreR, coreR * 2, coreR * 2);
-        bossIronCoreCtx.fillStyle = "rgba(241, 245, 249, 0.38)";
+        bossIronCoreCtx.fillStyle = "rgba(241, 245, 249, 0.46)";
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx - coreR * 0.34, coreCy - coreR * 0.35, coreR * 0.20, coreR * 0.10, -0.68, 0, Math.PI * 2); bossIronCoreCtx.fill();
-        bossIronCoreCtx.fillStyle = "rgba(255, 255, 255, 0.68)";
-        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx - coreR * 0.38, coreCy - coreR * 0.39, coreR * 0.065, 0, Math.PI * 2); bossIronCoreCtx.fill();
+        bossIronCoreCtx.fillStyle = "rgba(255, 255, 255, 0.78)";
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx - coreR * 0.38, coreCy - coreR * 0.39, coreR * 0.068, 0, Math.PI * 2); bossIronCoreCtx.fill();
         bossIronCoreCtx.restore();
-        bossIronCoreCtx.strokeStyle = "rgba(100, 116, 139, 0.58)";
+        bossIronCoreCtx.strokeStyle = "rgba(148, 163, 184, 0.62)";
         bossIronCoreCtx.lineWidth = 1.8;
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.stroke();
         bossIronCoreCtx.restore();
-        // 3) ボスの実シルエットで型抜き（はみ出しゼロ！）
-        bossIronCoreCtx.globalCompositeOperation = "destination-in";
-        bossIronCoreCtx.drawImage(bossSilhouetteCanvas, 0, 0, bw, bh);
         bossIronCoreCtx.globalCompositeOperation = "source-over";
         bossCarvedMaskCanvas.width = bw; bossCarvedMaskCanvas.height = bh;
         bossCarvedMaskImgData = bossCarvedMaskCtx.createImageData(bw, bh);
@@ -16744,55 +16839,62 @@ const APP_VERSION = "v2026.12.30-r9.09";
           bossAnimCtx.restore();
         }
 
-        // 全ボス共通：コア被弾＆HP減少に応じて境界を滑らかにフェザーぼかしして黒鉄コア＋下半身を露出！
-        if (boss.fullyRevealed && (boss.coreExpose || 0) > 0.005) {
+        // 全ボス共通：コア被弾＆HP減少に応じて境界を滑らかにフェザーぼかしして黒鉄コア＋下半身を露出（ライブシルエットにsource-atop合成！）
+        if (boss.fullyRevealed && (boss.coreExpose || 0) > 0.005 && bossIronCoreCanvas.width === bw && bossIronCoreCanvas.height === bh && bossCoreMaskCanvas.width === bw && bossCoreMaskCanvas.height === bh) {
           const ex = Math.max(0, Math.min(1, boss.coreExpose));
-          bossAnimCtx.save();
-          bossAnimCtx.globalCompositeOperation = "destination-out";
+          bossCoreMaskCtx.clearRect(0, 0, bw, bh);
+          bossCoreMaskCtx.globalCompositeOperation = "source-over";
           // Phase 1: コア上から徐々に半分〜全体へ吹き飛ぶ滑らかな円形フェザー剥離
-          const cP = Math.min(1, ex / 0.55);
-          const kCx = BOSS_ANIM_PAD + boss.coreRelX;
-          const kCy = BOSS_ANIM_PAD + boss.coreRelY + boss.coreR * (0.48 - 0.36 * cP);
-          const kOuterR = Math.max(12, boss.coreR * (0.45 + cP * 0.80 + Math.max(0, ex - 0.55) * 1.22));
-          const kg = bossAnimCtx.createRadialGradient(kCx, kCy, 0, kCx, kCy, kOuterR);
-          kg.addColorStop(0.00, "rgba(0, 0, 0, 1)");
-          kg.addColorStop(0.42, "rgba(0, 0, 0, 0.96)");
-          kg.addColorStop(0.72, "rgba(0, 0, 0, 0.45)");
+          const cP = Math.min(1, ex / 0.50);
+          const p1Alpha = Math.min(1, ex / 0.14);
+          const kCx = boss.coreRelX;
+          const kCy = boss.coreRelY + boss.coreR * (0.42 - 0.34 * cP);
+          const kOuterR = Math.max(8, boss.coreR * (0.35 + cP * 0.85));
+          const kg = bossCoreMaskCtx.createRadialGradient(kCx, kCy, 0, kCx, kCy, kOuterR);
+          kg.addColorStop(0.00, `rgba(0, 0, 0, ${p1Alpha.toFixed(3)})`);
+          kg.addColorStop(0.42, `rgba(0, 0, 0, ${(p1Alpha * 0.92).toFixed(3)})`);
+          kg.addColorStop(0.72, `rgba(0, 0, 0, ${(p1Alpha * 0.42).toFixed(3)})`);
           kg.addColorStop(1.00, "rgba(0, 0, 0, 0)");
-          bossAnimCtx.fillStyle = kg;
-          bossAnimCtx.beginPath();
-          bossAnimCtx.arc(kCx, kCy, kOuterR, 0, Math.PI * 2);
-          bossAnimCtx.fill();
+          bossCoreMaskCtx.fillStyle = kg;
+          bossCoreMaskCtx.beginPath();
+          bossCoreMaskCtx.arc(kCx, kCy, kOuterR, 0, Math.PI * 2);
+          bossCoreMaskCtx.fill();
 
-          // Phase 2: イラストの下半分まで境界線を滑らかに消しながら黒いコアフレームを露出！
-          const lowerP = Math.max(0, Math.min(1, (ex - 0.25) / 0.75));
+          // Phase 2: イラストの下半分まで境界線を滑らかに消しながら黒いコアフレームを露出（上半身0〜45%は保護！）
+          const lowerP = Math.max(0, Math.min(1, (ex - 0.38) / 0.62));
           if (lowerP > 0.005) {
-            const peelMidY = BOSS_ANIM_PAD + bh * (0.98 - lowerP * 0.46);
-            const featherH = bh * 0.26;
-            const gTop = peelMidY - featherH * 0.55;
+            const peelMidY = bh * (0.94 - lowerP * 0.38);
+            const featherH = bh * 0.22;
+            const gTop = Math.max(bh * 0.45, peelMidY - featherH * 0.50);
             const gBot = peelMidY + featherH * 0.55;
-            const lg = bossAnimCtx.createLinearGradient(0, gTop, 0, gBot);
+            const lg = bossCoreMaskCtx.createLinearGradient(0, gTop, 0, gBot);
             lg.addColorStop(0.00, "rgba(0, 0, 0, 0)");
-            lg.addColorStop(0.35, "rgba(0, 0, 0, 0.32)");
-            lg.addColorStop(0.68, "rgba(0, 0, 0, 0.82)");
-            lg.addColorStop(1.00, "rgba(0, 0, 0, 1)");
-            bossAnimCtx.fillStyle = lg;
-            bossAnimCtx.fillRect(BOSS_ANIM_PAD - 10, gTop, bw + 20, gBot - gTop + 2);
-            if (gBot < BOSS_ANIM_PAD + bh + 40) {
-              bossAnimCtx.fillStyle = "rgba(0, 0, 0, 1)";
-              bossAnimCtx.fillRect(BOSS_ANIM_PAD - 10, gBot, bw + 20, (BOSS_ANIM_PAD + bh + 50) - gBot);
+            lg.addColorStop(0.35, `rgba(0, 0, 0, ${(0.30 * lowerP).toFixed(3)})`);
+            lg.addColorStop(0.70, `rgba(0, 0, 0, ${(0.82 * lowerP).toFixed(3)})`);
+            lg.addColorStop(1.00, `rgba(0, 0, 0, ${(0.98 * lowerP).toFixed(3)})`);
+            bossCoreMaskCtx.fillStyle = lg;
+            bossCoreMaskCtx.fillRect(0, gTop, bw, gBot - gTop + 2);
+            if (gBot < bh) {
+              bossCoreMaskCtx.fillStyle = `rgba(0, 0, 0, ${(0.98 * lowerP).toFixed(3)})`;
+              bossCoreMaskCtx.fillRect(0, gBot, bw, bh - gBot);
             }
-            const archY = BOSS_ANIM_PAD + bh * (0.86 - lowerP * 0.16);
-            const archR = Math.max(bw, bh) * (0.32 + lowerP * 0.24);
-            const ag = bossAnimCtx.createRadialGradient(kCx, archY, archR * 0.35, kCx, archY, archR);
-            ag.addColorStop(0.00, "rgba(0, 0, 0, 0.92)");
-            ag.addColorStop(0.60, "rgba(0, 0, 0, 0.46)");
+            const archY = boss.coreRelY + boss.coreR * 0.35;
+            const archR = Math.max(8, Math.min(archY - bh * 0.42, Math.min(bw, bh) * (0.18 + lowerP * 0.22)));
+            const ag = bossCoreMaskCtx.createRadialGradient(kCx, archY, archR * 0.30, kCx, archY, archR);
+            ag.addColorStop(0.00, `rgba(0, 0, 0, ${(0.85 * lowerP).toFixed(3)})`);
+            ag.addColorStop(0.58, `rgba(0, 0, 0, ${(0.38 * lowerP).toFixed(3)})`);
             ag.addColorStop(1.00, "rgba(0, 0, 0, 0)");
-            bossAnimCtx.fillStyle = ag;
-            bossAnimCtx.beginPath();
-            bossAnimCtx.arc(kCx, archY, archR, 0, Math.PI * 2);
-            bossAnimCtx.fill();
+            bossCoreMaskCtx.fillStyle = ag;
+            bossCoreMaskCtx.beginPath();
+            bossCoreMaskCtx.arc(kCx, archY, archR, 0, Math.PI * 2);
+            bossCoreMaskCtx.fill();
           }
+          bossCoreMaskCtx.globalCompositeOperation = "source-in";
+          bossCoreMaskCtx.drawImage(bossIronCoreCanvas, 0, 0, bw, bh);
+          bossCoreMaskCtx.globalCompositeOperation = "source-over";
+          bossAnimCtx.save();
+          bossAnimCtx.globalCompositeOperation = "source-atop";
+          bossAnimCtx.drawImage(bossCoreMaskCanvas, BOSS_ANIM_PAD, BOSS_ANIM_PAD, bw, bh);
           bossAnimCtx.restore();
         }
 
@@ -16884,12 +16986,13 @@ const APP_VERSION = "v2026.12.30-r9.09";
           shieldHitFlash: [0, 0, 0],
           cockpitExhaustParticles: [],
           retreatVx: 0, retreatVy: 0, retreatRot: 0, retreatVrot: 0,
-          retreatSmokes: [], retreatSparks: [],
+          retreatSmokes: [], retreatSparks: [], retreatExplosions: [], retreatNextBoomTs: 0,
           src,
           name: generateLaserBossName(bossIdx, !!asBossBoss),
           x: w * 0.5, y: initY, baseY: initY,
           maxSize, maxHeight, w: maxSize, h: Math.min(maxSize, maxHeight),
-          coreRelX: maxSize * 0.5, coreRelY: Math.min(maxSize, maxHeight) * 0.48, coreR: asBossBoss ? 68 : 48,
+          coreRelX: maxSize * 0.5, coreRelY: Math.min(maxSize, maxHeight) * 0.52, coreR: asBossBoss ? 68 : 48,
+          coreExpose: 0, coreExposeTarget: 0, coreHitAccum: 0,
           pixelReady: false,
           hp: hpMax, maxHp: hpMax,
           state: asBossBoss ? "intro" : "hidden",
@@ -16930,6 +17033,12 @@ const APP_VERSION = "v2026.12.30-r9.09";
         bossBullets = [];
         bossMissiles = [];
         bossLasers = [];
+        lastBossDyingSfxTs = 0;
+        if (isKiji && asBossBoss) {
+          startKijitoraOperaBgm(0.40);
+        } else {
+          stopKijitoraOperaBgm(0.25);
+        }
         if (im.complete && im.naturalWidth > 0) ensureBossPixelGrid();
       };
       const spawnBossBoss = (w, h, prevIdx) => {
@@ -16968,6 +17077,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
         return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open");
       };
       const stopLaserSounds = () => {
+        stopKijitoraOperaBgm(0);
         stopBossBeamNodes();
         try { if (activeAlertSrc) { activeAlertSrc.stop(); activeAlertSrc.disconnect(); } } catch (_) {}
         try { if (beamShotSrc) { beamShotSrc.stop(); beamShotSrc.disconnect(); } } catch (_) {}
@@ -17006,8 +17116,8 @@ const APP_VERSION = "v2026.12.30-r9.09";
           if (shootingSfxBufs.playerShot) {
             beamGain = ac.createGain();
             beamGain.gain.setValueAtTime(0.001, now);
-            beamGain.gain.linearRampToValueAtTime(0.28, now + 0.04);
-            beamGain.gain.setValueAtTime(0.26, now + safeDur - 0.35);
+            beamGain.gain.linearRampToValueAtTime(0.17, now + 0.04);
+            beamGain.gain.setValueAtTime(0.16, now + safeDur - 0.35);
             beamGain.gain.exponentialRampToValueAtTime(0.001, now + safeDur);
             beamGain.connect(ac.destination);
             beamShotSrc = ac.createBufferSource();
@@ -17021,15 +17131,15 @@ const APP_VERSION = "v2026.12.30-r9.09";
             beamOsc.frequency.setValueAtTime(96, now);
             beamOsc.frequency.exponentialRampToValueAtTime(62, now + 0.75);
             const subGain = ac.createGain();
-            subGain.gain.setValueAtTime(0.032, now);
+            subGain.gain.setValueAtTime(0.024, now);
             beamOsc.connect(subGain); subGain.connect(beamGain);
             beamOsc.start(now);
             return;
           }
           beamGain = ac.createGain();
           beamGain.gain.setValueAtTime(0.001, now);
-          beamGain.gain.linearRampToValueAtTime(0.095, now + 0.08);
-          beamGain.gain.setValueAtTime(0.088, now + safeDur - 0.35);
+          beamGain.gain.linearRampToValueAtTime(0.068, now + 0.08);
+          beamGain.gain.setValueAtTime(0.062, now + safeDur - 0.35);
           beamGain.gain.exponentialRampToValueAtTime(0.001, now + safeDur);
           beamGain.connect(ac.destination);
           beamOsc = ac.createOscillator();
@@ -17119,20 +17229,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
           const ng = ac.createGain(); ng.gain.setValueAtTime(0.34, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.33);
           ns.connect(lp); lp.connect(ng); ng.connect(ac.destination);
           ns.start(now); ns.stop(now + 0.34);
-          // 中域金属クラック（耳に刺さる高音をカット）
-          [680, 1020].forEach((freq, idx) => {
-            const osc = ac.createOscillator(), g = ac.createGain();
-            osc.type = "sawtooth";
-            const flp = ac.createBiquadFilter(); flp.type = "lowpass"; flp.frequency.setValueAtTime(1600, now);
-            const t = now + idx * 0.015;
-            osc.frequency.setValueAtTime(freq, t);
-            osc.frequency.exponentialRampToValueAtTime(freq * 0.45, t + 0.20);
-            g.gain.setValueAtTime(0.14 - idx * 0.035, t);
-            g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-            osc.connect(flp); flp.connect(g); g.connect(ac.destination);
-            osc.start(t); osc.stop(t + 0.24);
-          });
-          // 超重低音ドン！
+          // 超重低音ドン！（耳に刺さる金属クラック音は廃止）
           const boom = ac.createOscillator(), bg = ac.createGain();
           boom.type = "sine";
           boom.frequency.setValueAtTime(135, now);
@@ -17282,6 +17379,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
         bossRigImgs = null;
         bossBossActiveMs = 0;
         bossLiveBattleMs = 0;
+        lastBossDyingSfxTs = 0;
         megaDangerLevel = 0;
         laserStars = [];
         colorZones = [];
@@ -17611,7 +17709,6 @@ const APP_VERSION = "v2026.12.30-r9.09";
                       for (let sx2 = spot.gx0; sx2 <= spot.gx1; sx2++) {
                         while (colFront[sx2] >= 0 && hpGrid[colFront[sx2] * gridCols + sx2] === 0) colFront[sx2]--;
                       }
-                      playHardSpotShatterCrack();
                       forceVibrate([75, 25, 130]);
                       shatterFlashes.push({ x: spot.x, y: spot.y, r: spot.r * 1.45, t: 0, seed: Math.random() * Math.PI });
                       impactRings.push({ x: spot.x, y: spot.y, r: 8, vr: 6.2, alpha: 1.0, fade: 0.042, color: "#ffffff", lw: 4.0 });
@@ -17692,19 +17789,11 @@ const APP_VERSION = "v2026.12.30-r9.09";
           }
           if (hitsDone > 0) {
             if (hardHitNow) {
-              if (now - lastHardSoundTs > 65) {
-                lastHardSoundTs = now;
-                playHardArmorClang();
-              }
               if (now - lastCrunchVibeTs > 85) {
                 lastCrunchVibeTs = now;
                 vibrate(14);
               }
             } else {
-              if (now - lastCrunchSoundTs > 48) {
-                lastCrunchSoundTs = now;
-                playDotCrunchTick();
-              }
               if (now - lastCrunchVibeTs > 95) {
                 lastCrunchVibeTs = now;
                 vibrate(9);
@@ -18072,57 +18161,130 @@ const APP_VERSION = "v2026.12.30-r9.09";
               fireRemainMs = Math.max(fireRemainMs, 35000);
               const iEl = now - boss.intrudeTs;
               if (iEl >= 480 && !boss.intrudeBlasted) {
-                // 爆発なし！火花と煙を出しながら画面斜め下に退場（Option A）
+                // レーザーとは反対側の斜め下へ、爆発を続けながらゆっくり落下退場！
                 boss.intrudeBlasted = true;
                 boss.intrudeBlastTs = now;
                 triggerFlash("rgba(255, 240, 220, 0.55)");
                 triggerBigShake();
-                playHardArmorClang();
+                if (!playBossExplosionSfx(true, 0.64, 0.96)) playBossMegaBoom();
                 playBossBeamFireSfx(true);
                 forceVibrate([120, 30, 180]);
                 const dir = boss.intrudeDir || 1;
-                boss.retreatVx = dir * 3.6;
-                boss.retreatVy = 2.4;
+                const fallDir = -dir;
+                boss.retreatVx = fallDir * 1.15;
+                boss.retreatVy = 0.65;
                 boss.retreatRot = 0;
-                boss.retreatVrot = dir * 0.018;
+                boss.retreatVrot = fallDir * 0.0065;
                 boss.retreatSmokes = [];
                 boss.retreatSparks = [];
-              }
-              if (boss.intrudeBlasted && iEl < 2500) {
-                boss.x += (boss.retreatVx || 3.6) * dtScale;
-                boss.y += (boss.retreatVy || 2.4) * dtScale;
-                boss.retreatVy = (boss.retreatVy || 2.4) + 0.06 * dtScale;
-                boss.retreatRot = (boss.retreatRot || 0) + (boss.retreatVrot || 0.018) * dtScale;
-                // リアルな溶接火花（白・黄・橙の高速ストリーク）
-                for (let sp = 0; sp < 5; sp++) {
-                  if (boss.retreatSparks.length >= 160) break;
+                boss.retreatExplosions = [{
+                  x: boss.x,
+                  y: boss.y,
+                  r: 22,
+                  maxR: 92,
+                  alpha: 1,
+                  bornTs: now,
+                  lifeMs: 620
+                }];
+                boss.retreatNextBoomTs = now + 260;
+                impactRings.push({ x: boss.x, y: boss.y, r: 16, vr: 7.5, alpha: 1, fade: 0.036, color: "#fde047", lw: 4.5 });
+                impactRings.push({ x: boss.x, y: boss.y, r: 8, vr: 5.2, alpha: 0.95, fade: 0.032, color: "#f97316", lw: 3.6 });
+                for (let sp = 0; sp < 24; sp++) {
                   const ang = Math.random() * Math.PI * 2;
-                  const spd = 2.8 + Math.random() * 9.5;
+                  const spd = 3.2 + Math.random() * 10.0;
+                  boss.retreatSparks.push({
+                    x: boss.x + (Math.random() - 0.5) * boss.w * 0.35,
+                    y: boss.y + (Math.random() - 0.5) * boss.h * 0.32,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 1.8,
+                    col: sp % 3 === 0 ? "#ffffff" : (sp % 3 === 1 ? "#fde047" : "#fb923c"),
+                    alpha: 1,
+                    life: 0.55 + Math.random() * 0.45
+                  });
+                }
+              }
+              if (boss.intrudeBlasted && iEl < 4800) {
+                boss.x += (boss.retreatVx || 0) * dtScale;
+                boss.y += (boss.retreatVy || 0.65) * dtScale;
+                boss.retreatVy = Math.min(3.1, (boss.retreatVy || 0.65) + 0.015 * dtScale);
+                boss.retreatRot = (boss.retreatRot || 0) + (boss.retreatVrot || 0) * dtScale;
+                if (now >= (boss.retreatNextBoomTs || 0) && boss.y < h + boss.h * 0.35) {
+                  boss.retreatNextBoomTs = now + 280 + Math.random() * 140;
+                  if (!Array.isArray(boss.retreatExplosions)) boss.retreatExplosions = [];
+                  const burstCnt = Math.random() < 0.45 ? 2 : 1;
+                  for (let bi = 0; bi < burstCnt; bi++) {
+                    const ex = boss.x + (Math.random() - 0.5) * boss.w * 0.62;
+                    const ey = boss.y + (Math.random() - 0.5) * boss.h * 0.58;
+                    boss.retreatExplosions.push({
+                      x: ex,
+                      y: ey,
+                      r: 16 + Math.random() * 18,
+                      maxR: 54 + Math.random() * 44,
+                      alpha: 1,
+                      bornTs: now,
+                      lifeMs: 480 + Math.random() * 240
+                    });
+                    impactRings.push({ x: ex, y: ey, r: 8, vr: 5.8, alpha: 0.96, fade: 0.045, color: bi === 0 ? "#fde047" : "#f97316", lw: 3.6 });
+                    for (let sp = 0; sp < 18; sp++) {
+                      if (boss.retreatSparks.length >= 220) break;
+                      const ang = Math.random() * Math.PI * 2;
+                      const spd = 2.6 + Math.random() * 8.6;
+                      boss.retreatSparks.push({
+                        x: ex, y: ey,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 1.5,
+                        col: sp % 3 === 0 ? "#ffffff" : (sp % 3 === 1 ? "#fde047" : "#fb923c"),
+                        alpha: 1,
+                        life: 0.45 + Math.random() * 0.42
+                      });
+                    }
+                    for (let sm = 0; sm < 4; sm++) {
+                      if (boss.retreatSmokes.length >= 130) break;
+                      boss.retreatSmokes.push({
+                        x: ex + (Math.random() - 0.5) * 26,
+                        y: ey + (Math.random() - 0.5) * 22,
+                        vx: (Math.random() - 0.5) * 1.6,
+                        vy: -1.1 - Math.random() * 1.8,
+                        r: 20 + Math.random() * 24,
+                        dark: sm < 3,
+                        warm: sm === 3,
+                        alpha: 0.80
+                      });
+                    }
+                  }
+                  if (!playBossExplosionSfx(false, 0.38, 0.88 + Math.random() * 0.24)) playHardSpotShatterCrack();
+                  vibrate(24);
+                }
+                // 継続的な溶接火花＆立ち昇る煙
+                for (let sp = 0; sp < 2; sp++) {
+                  if (boss.retreatSparks.length >= 220) break;
+                  const ang = Math.random() * Math.PI * 2;
+                  const spd = 2.2 + Math.random() * 7.8;
                   boss.retreatSparks.push({
                     x: boss.x + (Math.random() - 0.5) * boss.w * 0.45,
                     y: boss.y + (Math.random() - 0.5) * boss.h * 0.40,
-                    vx: Math.cos(ang) * spd - (boss.retreatVx || 0) * 0.3,
-                    vy: Math.sin(ang) * spd - 1.5,
+                    vx: Math.cos(ang) * spd - (boss.retreatVx || 0) * 0.2,
+                    vy: Math.sin(ang) * spd - 1.3,
                     col: sp % 3 === 0 ? "#ffffff" : (sp % 3 === 1 ? "#fde047" : "#fb923c"),
                     alpha: 1,
-                    life: 0.45 + Math.random() * 0.40
+                    life: 0.42 + Math.random() * 0.38
                   });
                 }
-                // リアルな立ち昇る黒煙・灰煙
-                for (let sm = 0; sm < 2; sm++) {
-                  if (boss.retreatSmokes.length >= 90) break;
+                const smCnt = Math.random() < 0.5 ? 2 : 1;
+                for (let sm = 0; sm < smCnt; sm++) {
+                  if (boss.retreatSmokes.length >= 130) break;
                   boss.retreatSmokes.push({
                     x: boss.x + (Math.random() - 0.5) * boss.w * 0.48,
                     y: boss.y + (Math.random() - 0.5) * boss.h * 0.38,
-                    vx: (Math.random() - 0.5) * 1.4 - (boss.retreatVx || 0) * 0.14,
-                    vy: -1.4 - Math.random() * 1.9,
+                    vx: (Math.random() - 0.5) * 1.3 - (boss.retreatVx || 0) * 0.14,
+                    vy: -1.3 - Math.random() * 1.8,
                     r: 18 + Math.random() * 24,
-                    dark: Math.random() < 0.58,
+                    dark: Math.random() < 0.62,
                     alpha: 0.72
                   });
                 }
               }
-              if (iEl >= 2500) {
+              if (iEl >= 4800) {
                 spawnBossBoss(w, h, boss.idx);
               }
             } else if (boss.state === "intro") {
@@ -18178,6 +18340,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
                   boss.cockpitSteamSfx = false;
                   boss.cockpitVisorSfx = false;
                   boss.cockpitExhaustParticles = [];
+                  setKijitoraOperaBgmVolume(0.30, 0.4);
                 } else {
                   boss.state = "active";
                   boss.hatchStartTs = now;
@@ -18269,6 +18432,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
                 boss.laserCooldown = 2600;
                 boss.laserMode = "idle";
                 boss.kijiSpecialCooldown = 3600;
+                setKijitoraOperaBgmVolume(0.46, 0.5);
               }
             } else if (boss.state === "hidden" || boss.state === "active") {
               if (boss.state === "active" && boss.isKijitoraWeapon) {
@@ -18613,7 +18777,6 @@ const APP_VERSION = "v2026.12.30-r9.09";
                   }
                   if (now - lastShieldMetalTs > 130) {
                     lastShieldMetalTs = now;
-                    playShieldDeflectMetalSfx();
                     vibrate(14);
                   }
                 }
@@ -18626,6 +18789,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
                 const bGxMax = Math.min(gxMax, bx0Cur + boss.w - 1);
                 let pxHitsThisFrame = 0;
                 let coreHitsThisFrame = 0;
+                let centerSpanHitsThisFrame = 0;
                 let bdMinX = boss.w, bdMaxX = -1, bdMinY = boss.h, bdMaxY = -1;
                 const carvePowerMul = boss.isBossBoss ? (1 + bossBossAwakenT * 3.8) : 1.0;
 
@@ -18816,8 +18980,9 @@ const APP_VERSION = "v2026.12.30-r9.09";
                     }
 
                     const surfIdx = bFrontLy * boss.w + lx;
-                    const inCoreSpan = Math.abs(gx - (bx0Cur + boss.coreRelX)) <= boss.coreR * 1.18;
-                    const surfIsCore = coreExposedHit || (bossCoreMask[surfIdx] === 1 && bossHpGrid[surfIdx] === 0) || (boss.state === "active" && inCoreSpan);
+                    const inCoreSpan = Math.abs(gx - (bx0Cur + boss.coreRelX)) <= boss.coreR * 1.05;
+                    if (boss.state === "active" && inCoreSpan) centerSpanHitsThisFrame++;
+                    const surfIsCore = coreExposedHit || (bossCoreMask[surfIdx] === 1 && bossHpGrid[surfIdx] === 0) || (boss.state === "active" && inCoreSpan && (boss.coreExpose || 0) >= 0.35);
                     bossHitNow = true;
                     bossHitSumX += gx;
                     bossHitSumY += bossSurfaceY;
@@ -18829,10 +18994,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
                       coreHitPtCnt++;
                       pxHitsThisFrame++;
                       coreHitsThisFrame++;
-                      if (now - lastIronRicochetTs > 210 && Math.random() < 0.26) {
-                        lastIronRicochetTs = now;
-                        playIronCoreRicochetSfx();
-                      }
+                      // 弾命中時の金属リコシェ音は消音
                     }
                     if (bossHitSamples.length < 10 && ((gx - bGxMin) % Math.max(1, Math.floor((bGxMax - bGxMin + 1) / 8)) === 0)) {
                       bossHitSamples.push({ x: gx, y: bossSurfaceY, hard: true, core: surfIsCore });
@@ -19034,10 +19196,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
                       color: Math.random() < 0.5 ? "#f472b6" : "#38bdf8", lw: 3.4
                     });
                   }
-                  if (now - lastCoreHitSoundTs > 68) {
-                    lastCoreHitSoundTs = now;
-                    playCoreHitResonance();
-                  }
+                  // コア命中時の金属・共振音は消音
                 }
 
                 if (boss.state === "active" && (pxHitsThisFrame > 0 || lockedInMegaClash)) {
@@ -19048,10 +19207,6 @@ const APP_VERSION = "v2026.12.30-r9.09";
                   boss.hp -= dmg;
                   if (bossCarvedPx / Math.max(1, bossSolidTotal - bossCoreTotal) >= 0.92) boss.hp = 0;
                   if (pxHitsThisFrame > 0) {
-                    if (now - lastBossHitSoundTs > 72) {
-                      lastBossHitSoundTs = now;
-                      playHardArmorClang();
-                    }
                     if (now - lastCrunchVibeTs > 95) {
                       lastCrunchVibeTs = now;
                       vibrate(bossCoreHitNow ? 18 : 11);
@@ -19067,6 +19222,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
                     if (boss.isKijitoraWeapon) {
                       boss.speechText = KIJITORA_BOSS_DEFEAT_LINES[Math.floor(Math.random() * KIJITORA_BOSS_DEFEAT_LINES.length)];
                       boss.speechUntil = now + 4600;
+                      stopKijitoraOperaBgm(0.85);
                     }
                     boss.laserMode = "idle";
                     bossLasers = [];
@@ -19083,15 +19239,20 @@ const APP_VERSION = "v2026.12.30-r9.09";
                   }
                 }
                 if (boss.state === "active" || boss.state === "dying") {
-                  if (coreHitsThisFrame > 0) {
-                    const step = Math.min(0.032, coreHitsThisFrame * 0.00055 * dtScale);
-                    boss.coreExposeTarget = Math.min(1, (boss.coreExposeTarget || 0) + step);
-                  }
                   const hpLost = 1 - Math.max(0, boss.hp) / Math.max(1, boss.maxHp);
-                  const hpFloor = Math.min(1, Math.max(0, (hpLost - 0.08) / 0.80));
-                  boss.coreExposeTarget = Math.min(1, Math.max(boss.coreExposeTarget || 0, hpFloor));
+                  if (coreHitsThisFrame > 0) {
+                    const step = Math.min(0.0042, coreHitsThisFrame * 0.000085 * dtScale);
+                    boss.coreHitAccum = Math.min(1, (boss.coreHitAccum || 0) + step);
+                  } else if (centerSpanHitsThisFrame > 0) {
+                    const step = Math.min(0.0022, centerSpanHitsThisFrame * 0.000042 * dtScale);
+                    boss.coreHitAccum = Math.min(1, (boss.coreHitAccum || 0) + step);
+                  }
+                  const maxAllowedByHp = Math.min(1, Math.max(0, (hpLost - 0.03) * 1.45));
+                  const hpBaseline = Math.min(1, Math.max(0, (hpLost - 0.14) / 0.78));
+                  const desiredExpose = Math.max(hpBaseline, Math.min(boss.coreHitAccum || 0, maxAllowedByHp));
+                  boss.coreExposeTarget = Math.min(1, Math.max(boss.coreExposeTarget || 0, desiredExpose));
                   boss.coreExpose = boss.coreExpose || 0;
-                  boss.coreExpose += (boss.coreExposeTarget - boss.coreExpose) * Math.min(1, dt * 0.009);
+                  boss.coreExpose += (boss.coreExposeTarget - boss.coreExpose) * Math.min(1, dt * 0.0055);
                   if (boss.coreExposeTarget - boss.coreExpose > 0.015 && particles.length < 720) {
                     const cwx = bx0Cur + boss.coreRelX;
                     const cwy = by0Cur + boss.coreRelY;
@@ -19227,7 +19388,12 @@ const APP_VERSION = "v2026.12.30-r9.09";
                   const spd = 2.8 + Math.random() * 7.5;
                   particles.push({ x: ex, y: ey, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 1.6, size: 2.8 + Math.random() * 3.6, color: k % 2 === 0 ? "#ffffff" : "#f97316", alpha: 1, life: 0.65 });
                 }
-                playHardSpotShatterCrack();
+                if (now - lastBossDyingSfxTs >= 220) {
+                  lastBossDyingSfxTs = now;
+                  if (!playBossExplosionSfx(false, 0.42, 0.90 + Math.random() * 0.22)) {
+                    playHardSpotShatterCrack();
+                  }
+                }
               }
               if (dEl >= (boss.isBossBoss ? 1550 : 1250)) {
                 boss.state = "dead";
@@ -19382,26 +19548,21 @@ const APP_VERSION = "v2026.12.30-r9.09";
               ctx2d.fillStyle = aura;
               ctx2d.beginPath(); ctx2d.arc(drawX, drawY, Math.max(bw, bh) * 0.60, 0, Math.PI * 2); ctx2d.fill();
 
-              // 破壊不能な「黒鉄コア＋内部フレーム」（ボスの実シルエットで型抜き済み！滑らかなフェザー剥離の下から露出！）
-              if (((boss.coreExpose || 0) > 0.005 || bossCarvedPx > 0) && bossIronCoreCanvas.width === bw && bossIronCoreCanvas.height === bh) {
+              drawArticulatedBoss(now, beamX, shipOriginY, ctx2d, bx0, by0, false, null, 0, 0);
+
+              if (boss.state === "active" && bossCoreHitNow && (boss.coreExpose || 0) > 0.08) {
                 const cWorldX = bx0 + boss.coreRelX;
                 const cWorldY = by0 + boss.coreRelY;
                 const cr = boss.coreR;
                 ctx2d.save();
-                ctx2d.globalAlpha = Math.min(1, Math.max((boss.coreExpose || 0) * 2.5, bossCarvedPx > 0 ? 1 : 0));
-                ctx2d.drawImage(bossIronCoreCanvas, bx0, by0, bw, bh);
-                if (bossCoreHitNow) {
-                  const ig = ctx2d.createRadialGradient(cWorldX, cWorldY, cr * 0.2, cWorldX, cWorldY, cr * 1.38);
-                  ig.addColorStop(0, "rgba(255, 255, 255, 0.55)");
-                  ig.addColorStop(0.55, "rgba(253, 224, 71, 0.35)");
-                  ig.addColorStop(1, "rgba(56, 189, 248, 0)");
-                  ctx2d.fillStyle = ig;
-                  ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, cr * 1.38, 0, Math.PI * 2); ctx2d.fill();
-                }
+                const ig = ctx2d.createRadialGradient(cWorldX, cWorldY, cr * 0.2, cWorldX, cWorldY, cr * 1.38);
+                ig.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+                ig.addColorStop(0.55, "rgba(253, 224, 71, 0.35)");
+                ig.addColorStop(1, "rgba(56, 189, 248, 0)");
+                ctx2d.fillStyle = ig;
+                ctx2d.beginPath(); ctx2d.arc(cWorldX, cWorldY, cr * 1.38, 0, Math.PI * 2); ctx2d.fill();
                 ctx2d.restore();
               }
-
-              drawArticulatedBoss(now, beamX, shipOriginY, ctx2d, bx0, by0, false, null, 0, 0);
 
               // 命中周辺パッチだけブルブルと振動！（高解像度CSSサイズ指定）
               if (boss.state === "active" && bossHitNow && bossHitPtCnt > 0) {
@@ -19461,16 +19622,20 @@ const APP_VERSION = "v2026.12.30-r9.09";
             }
           }
 
-          // 描画1.6: 退場中ボスのリアル煙＆溶接火花（Option A）
+          // 描画1.6: 退場中ボスの連続爆発ファイアボール＆リアル煙＆溶接火花
           if (boss && boss.state === "intrude_beam" && boss.intrudeBlasted) {
             ctx2d.save();
             const smList = boss.retreatSmokes || [];
             for (let i = smList.length - 1; i >= 0; i--) {
               const sm = smList[i];
-              sm.x += sm.vx * dtScale; sm.y += sm.vy * dtScale; sm.r += 0.9 * dtScale; sm.alpha -= 0.012 * dtScale;
+              sm.x += sm.vx * dtScale; sm.y += sm.vy * dtScale; sm.r += 0.9 * dtScale; sm.alpha -= 0.011 * dtScale;
               if (sm.alpha <= 0.02) { smList.splice(i, 1); continue; }
               const sg = ctx2d.createRadialGradient(sm.x, sm.y, 2, sm.x, sm.y, sm.r);
-              if (sm.dark) {
+              if (sm.warm) {
+                sg.addColorStop(0, `rgba(251, 146, 60, ${(sm.alpha * 0.78).toFixed(2)})`);
+                sg.addColorStop(0.50, `rgba(220, 38, 38, ${(sm.alpha * 0.45).toFixed(2)})`);
+                sg.addColorStop(1, "rgba(127, 29, 29, 0)");
+              } else if (sm.dark) {
                 sg.addColorStop(0, `rgba(24, 24, 27, ${(sm.alpha * 0.9).toFixed(2)})`);
                 sg.addColorStop(0.55, `rgba(63, 63, 70, ${(sm.alpha * 0.55).toFixed(2)})`);
                 sg.addColorStop(1, "rgba(24, 24, 27, 0)");
@@ -19482,11 +19647,27 @@ const APP_VERSION = "v2026.12.30-r9.09";
               ctx2d.fillStyle = sg;
               ctx2d.beginPath(); ctx2d.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2); ctx2d.fill();
             }
+            const exList = boss.retreatExplosions || [];
+            for (let i = exList.length - 1; i >= 0; i--) {
+              const ex = exList[i];
+              const pEx = (now - ex.bornTs) / ex.lifeMs;
+              if (pEx >= 1) { exList.splice(i, 1); continue; }
+              const curR = ex.r + (ex.maxR - ex.r) * (1 - Math.pow(1 - pEx, 2.2));
+              const fa = Math.max(0, 1 - pEx * pEx);
+              const fg = ctx2d.createRadialGradient(ex.x, ex.y, 2, ex.x, ex.y, curR);
+              fg.addColorStop(0.00, `rgba(255, 255, 255, ${(fa * 0.98).toFixed(2)})`);
+              fg.addColorStop(0.28, `rgba(254, 240, 138, ${(fa * 0.92).toFixed(2)})`);
+              fg.addColorStop(0.58, `rgba(251, 146, 60, ${(fa * 0.76).toFixed(2)})`);
+              fg.addColorStop(0.82, `rgba(220, 38, 38, ${(fa * 0.44).toFixed(2)})`);
+              fg.addColorStop(1.00, "rgba(127, 29, 29, 0)");
+              ctx2d.fillStyle = fg;
+              ctx2d.beginPath(); ctx2d.arc(ex.x, ex.y, curR, 0, Math.PI * 2); ctx2d.fill();
+            }
             const spList = boss.retreatSparks || [];
             for (let i = spList.length - 1; i >= 0; i--) {
               const sp = spList[i];
               sp.x += sp.vx * dtScale; sp.y += sp.vy * dtScale; sp.vy += 0.28 * dtScale;
-              sp.alpha -= (0.025 / Math.max(0.25, sp.life)) * dtScale;
+              sp.alpha -= (0.024 / Math.max(0.25, sp.life)) * dtScale;
               if (sp.alpha <= 0.02) { spList.splice(i, 1); continue; }
               ctx2d.globalAlpha = Math.max(0, sp.alpha);
               ctx2d.strokeStyle = sp.col; ctx2d.lineWidth = 2.4;
@@ -19533,8 +19714,9 @@ const APP_VERSION = "v2026.12.30-r9.09";
           // 描画1.8: 画面外からの「極極極太レーザー」乱入演出！！
           if (isIntrudeBeam) {
             const iEl = now - boss.intrudeTs;
+            const dimAlpha = 0.38 * (iEl > 1850 ? Math.max(0, 1 - (iEl - 1850) / 900) : 1);
             ctx2d.save();
-            ctx2d.fillStyle = "rgba(8, 2, 18, 0.38)";
+            ctx2d.fillStyle = `rgba(8, 2, 18, ${dimAlpha.toFixed(3)})`;
             ctx2d.fillRect(0, 0, w, h);
             const sx = boss.intrudeDir > 0 ? -60 : w + 60;
             const sy = -40;
@@ -19551,7 +19733,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
               gg.addColorStop(1, "rgba(147, 51, 234, 0)");
               ctx2d.fillStyle = gg;
               ctx2d.beginPath(); ctx2d.arc(gx, 40, 120 + p * 120, 0, Math.PI * 2); ctx2d.fill();
-            } else {
+            } else if (iEl < 1850) {
               const bp = (iEl - 380) / 1470;
               const fadeB = bp > 0.72 ? Math.max(0, (1 - bp) / 0.28) : 1;
               const hwMega = (236 + Math.sin(now * 0.09) * 34) * fadeB;
@@ -20025,7 +20207,6 @@ const APP_VERSION = "v2026.12.30-r9.09";
             }
             const beamTopY = playerLaserClashStopY > 0 ? playerLaserClashStopY : 0;
             if (Math.abs(ms.x - beamX) <= halfW + 10 && ms.y >= beamTopY && ms.y <= shipOriginY) {
-              playDotCrunchTick();
               impactRings.push({ x: ms.x, y: ms.y, r: 6, vr: 5.0, alpha: 0.96, fade: 0.06, color: "#fde047", lw: 3.0 });
               for (let sp = 0; sp < 14; sp++) {
                 if (particles.length >= 820) break;
@@ -28671,7 +28852,7 @@ const APP_VERSION = "v2026.12.30-r9.09";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.09"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.10"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
