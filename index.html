@@ -4248,7 +4248,7 @@
       justify-content: flex-end;
       overflow: hidden;
       background: #0c1f3f;
-      cursor: pointer;
+      cursor: default;
     }
     .yochi-mg-intro-overlay.show { display: flex; }
     .yochi-mg-intro-stack {
@@ -4868,7 +4868,7 @@
       display: none;
       position: relative;
       z-index: 4;
-      width: min(368px, calc(100% - 16px));
+      width: min(396px, calc(100% - 16px));
       margin-bottom: 14px;
       gap: 8px;
       justify-content: center;
@@ -4878,10 +4878,10 @@
     .kuro-mg-mode-btn {
       flex: 1 1 0;
       min-width: 0;
-      padding: 10px 8px;
+      padding: 10px 10px;
       border-radius: 999px;
       border: 2.5px solid #fff7d6;
-      font-size: clamp(0.82rem, 3.6vw, 0.98rem);
+      font-size: clamp(0.76rem, 3.3vw, 0.92rem);
       font-weight: 900;
       line-height: 1.1;
       white-space: nowrap;
@@ -4892,11 +4892,13 @@
     }
     .kuro-mg-mode-btn:active { transform: scale(0.94); }
     .kuro-mg-mode-btn.normal {
+      flex: 0.85 1 0;
       background: linear-gradient(180deg, #ffe675 0%, #f59e0b 62%, #db2777 100%);
       color: #3a1400;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
     }
     .kuro-mg-mode-btn.easy {
+      flex: 1.45 1 0;
       background: linear-gradient(180deg, #67e8f9 0%, #0ea5e9 58%, #2563eb 100%);
       border-color: #fde047;
       color: #ffffff;
@@ -6194,7 +6196,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.11</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.12</div>
     </div>
   </div>
 
@@ -6276,7 +6278,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.11</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.12</div>
       </div>
       <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
     </div>
@@ -6715,7 +6717,7 @@
           <div class="kuro-mg-beat b1" id="kuroMgBeat1">くろみっちゃんのー！</div>
           <div class="kuro-mg-beat b2" id="kuroMgBeat2">かわいい！！</div>
           <div class="kuro-mg-beat b3" id="kuroMgBeat3">かわいい！！！</div>
-          <div class="kuro-mg-beat b4" id="kuroMgBeat4">かわいいかよ！！！！</div>
+          <div class="kuro-mg-beat b4" id="kuroMgBeat4">かわいいよ！！！！</div>
         </div>
         <div class="kuro-mg-intro-skip" id="kuroMgIntroSkip">⋯⋯</div>
         <div class="kuro-mg-intro-mode-row" id="kuroMgIntroModeRow">
@@ -6773,6 +6775,7 @@
     <div class="yochi-mg-stage" id="yochiMgStage">
       <canvas class="yochi-mg-game-canvas" id="yochiMgGameCanvas"></canvas>
       <div class="kuro-mg-top-score" id="yochiMgScorePill">SCORE 0</div>
+      <div class="kuro-mg-easy-badge" id="yochiMgEasyBadge">🌟 超イージーモード</div>
       <div class="kuro-mg-foot-hud left"><span class="kuro-mg-foot-hearts" id="yochiMgLivesPill">❤️❤️❤️</span></div>
       <div class="kuro-mg-foot-hud right"><span class="kuro-mg-foot-combo" id="yochiMgComboPill">0 COMBO</span></div>
       <button type="button" class="kuro-mg-back-bottom-btn kuro-mg-stage-back" id="closeYochiMgBtn">✕ もどる</button>
@@ -6791,6 +6794,10 @@
           <div class="yochi-mg-beat b4" id="yochiMgBeat4">捕まえろ！！！！</div>
         </div>
         <div class="yochi-mg-intro-skip" id="yochiMgIntroSkip">⋯⋯</div>
+        <div class="kuro-mg-intro-mode-row" id="yochiMgIntroModeRow">
+          <button type="button" class="kuro-mg-mode-btn normal" id="yochiMgModeNormalBtn">▶ スタート！</button>
+          <button type="button" class="kuro-mg-mode-btn easy" id="yochiMgModeEasyBtn">🌟 超イージーモード！！</button>
+        </div>
       </div>
 
       <!-- 2. 操作説明画面（くろみっちゃん基準） -->
@@ -6798,7 +6805,7 @@
         <div class="kuro-mg-howto-panel yochi-mg-howto-panel">
           <button type="button" class="kuro-mg-intro-exit-btn" id="yochiMgHowtoExitBtn">✕ スロットへ</button>
           <div class="kuro-mg-howto-top-group">
-            <p class="kuro-mg-howto-text" style="font-size:clamp(0.98rem,4.4vw,1.24rem);">🪽翼のよちもりをタップで捕獲！！<br>🐦カラス・ハト・ニワトリはNG！！</p>
+            <p class="kuro-mg-howto-text" id="yochiMgHowtoText" style="font-size:clamp(0.98rem,4.4vw,1.24rem);">🪽翼のよちもりをタップで捕獲！！<br>🐦カラス・ハト・ニワトリはNG！！</p>
             <img class="kuro-mg-howto-shot" src="./assets/minigame/yochimori/howto_screen.webp?v=3" alt="よちもりあそびかた画面" />
           </div>
           <div class="kuro-mg-howto-bottom-group">
@@ -6982,7 +6989,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.11";
+const APP_VERSION = "v2026.12.30-r9.12";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -7907,7 +7914,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
     }
 
     let audioCtx = null;
-    function getAudioCtx() { if (!state.soundOn) return null; try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; } catch (_) { return null; } }
+    function getAudioCtx() { if (!state.soundOn) return null; try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx && (audioCtx.state === "suspended" || audioCtx.state === "interrupted")) { try { audioCtx.resume()?.catch?.(() => {}); } catch (_) {} } return audioCtx; } catch (_) { return null; } }
     function forceVibrate(pattern) { try { navigator.vibrate?.(pattern); } catch (_) {} }
     function vibrate(pattern) { if (!state.vibeOn) return; forceVibrate(pattern); }
 
@@ -14770,7 +14777,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.11"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.12"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -15718,44 +15725,85 @@ const APP_VERSION = "v2026.12.30-r9.11";
         bossAlert: "./assets/sfx/boss_alert.wav",
         bossLaser: "./assets/sfx/boss_laser.wav",
         bossBoomLong: "./assets/sfx/boss_explosion_long.mp3",
-        bossBoomShort: "./assets/sfx/boss_explosion_short.mp3",
-        kijitoraOperaBgm: "./assets/sfx/kijitora_opera_bgm.mp3?v=2"
+        bossBoomShort: "./assets/sfx/boss_explosion_short.mp3"
       };
+      const KIJITORA_OPERA_BGM_URL = "./assets/sfx/kijitora_opera_bgm.mp3?v=3";
       const KIJITORA_OPERA_LOOP_START = 0;
       const shootingSfxRaw = {};
       const shootingSfxBufs = {};
       const shootingSfxDecoding = {};
+      const shootingSfxFetching = {};
       let activeAlertSrc = null;
       let lastBossAlertTs = 0;
       let beamShotSrc = null;
+      const kijitoraBgmAudio = new Audio();
+      kijitoraBgmAudio.preload = "auto";
+      kijitoraBgmAudio.loop = true;
+      kijitoraBgmAudio.playsInline = true;
+      kijitoraBgmAudio.setAttribute("playsinline", "");
+      kijitoraBgmAudio.src = KIJITORA_OPERA_BGM_URL;
+      let kijitoraBgmElUnlocked = false;
+      let kijitoraBgmUnlockInFlight = false;
+      let kijitoraBgmFadeTimer = null;
+      let kijitoraBgmFadeGen = 0;
+      let kijitoraOperaTargetVol = 0.85;
       let kijitoraOperaSrc = null;
       let kijitoraOperaGain = null;
+      let kijitoraOperaWebRaw = null;
+      let kijitoraOperaWebBuf = null;
+      let kijitoraOperaWebLoading = false;
       let wantKijitoraOperaBgm = false;
       let lastBossDyingSfxTs = 0;
-      const playBossExplosionSfx = (isLong = true, vol = 0.65, rate = 1.0) => {
-        const ac = getAudioCtx(); if (!ac) return false;
-        ensureShootingSfxDecoded(ac);
-        const buf = isLong
-          ? (shootingSfxBufs.bossBoomLong || shootingSfxBufs.bossBoomShort)
-          : (shootingSfxBufs.bossBoomShort || shootingSfxBufs.bossBoomLong);
-        if (!buf) return false;
-        try {
-          const now = ac.currentTime;
-          const srcNode = ac.createBufferSource();
-          srcNode.buffer = buf;
-          srcNode.playbackRate.setValueAtTime(rate, now);
-          const g = ac.createGain();
-          g.gain.setValueAtTime(vol, now);
-          srcNode.connect(g); g.connect(ac.destination);
-          const offset = buf === shootingSfxBufs.bossBoomLong ? 0.075 : 0.085;
-          srcNode.start(now, Math.min(offset, Math.max(0, buf.duration - 0.1)));
-          return true;
-        } catch (_) {
-          return false;
+      const isKijitoraBgmActiveBoss = () => !!(boss && boss.isKijitoraWeapon && boss.isBossBoss && boss.state !== "dying" && boss.state !== "dead");
+      const isKijitoraBgmPlaying = () => ((!kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended && !kijitoraBgmAudio.muted) || !!kijitoraOperaSrc);
+      const clearKijitoraBgmFade = () => {
+        kijitoraBgmFadeGen++;
+        if (kijitoraBgmFadeTimer) {
+          clearInterval(kijitoraBgmFadeTimer);
+          kijitoraBgmFadeTimer = null;
         }
       };
-      const stopKijitoraOperaBgm = (fadeSec = 0.6) => {
-        wantKijitoraOperaBgm = false;
+      const rampHtmlAudioVolume = (el, targetVol, rampSec, onDone) => {
+        clearKijitoraBgmFade();
+        const gen = kijitoraBgmFadeGen;
+        const to = Math.max(0, Math.min(1, targetVol));
+        if (rampSec <= 0.02) {
+          try { el.volume = to; } catch (_) {}
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+        const from = (typeof el.volume === "number" && Number.isFinite(el.volume)) ? el.volume : to;
+        const steps = Math.max(1, Math.round((rampSec * 1000) / 30));
+        let step = 0;
+        kijitoraBgmFadeTimer = setInterval(() => {
+          if (gen !== kijitoraBgmFadeGen) {
+            clearInterval(kijitoraBgmFadeTimer);
+            kijitoraBgmFadeTimer = null;
+            return;
+          }
+          step++;
+          const t = Math.min(1, step / steps);
+          try { el.volume = Math.max(0, Math.min(1, from + (to - from) * t)); } catch (_) {}
+          if (step >= steps) {
+            clearInterval(kijitoraBgmFadeTimer);
+            kijitoraBgmFadeTimer = null;
+            try { el.volume = to; } catch (_) {}
+            if (typeof onDone === "function") onDone();
+          }
+        }, 30);
+      };
+      const decodeAudioDataCompat = (ac, ab, onOk, onErr) => {
+        let settled = false;
+        const ok = (buf) => { if (!settled) { settled = true; onOk(buf); } };
+        const fail = (err) => { if (!settled) { settled = true; onErr(err); } };
+        try {
+          const p = ac.decodeAudioData(ab.slice(0), ok, fail);
+          if (p && typeof p.then === "function") p.then(ok, fail);
+        } catch (err) {
+          fail(err);
+        }
+      };
+      const stopKijitoraOperaWebAudio = (fadeSec = 0) => {
         const oldSrc = kijitoraOperaSrc;
         const oldGain = kijitoraOperaGain;
         kijitoraOperaSrc = null;
@@ -15780,71 +15828,264 @@ const APP_VERSION = "v2026.12.30-r9.11";
           }, Math.ceil(fadeSec * 1000) + 60);
         } catch (_) {
           try { oldSrc.stop(); } catch (_) {}
+          try { oldSrc.disconnect(); } catch (_) {}
+          try { if (oldGain) oldGain.disconnect(); } catch (_) {}
         }
       };
-      const setKijitoraOperaBgmVolume = (vol, rampSec = 0.35) => {
-        const ac = getAudioCtx();
-        if (!ac || !kijitoraOperaGain) return;
-        try {
-          const now = ac.currentTime;
-          kijitoraOperaGain.gain.cancelScheduledValues(now);
-          kijitoraOperaGain.gain.setValueAtTime(Math.max(0.001, kijitoraOperaGain.gain.value), now);
-          kijitoraOperaGain.gain.linearRampToValueAtTime(Math.max(0.001, vol), now + Math.max(0.04, rampSec));
-        } catch (_) {}
-      };
-      const startKijitoraOperaBgm = (targetVol = 0.78) => {
-        wantKijitoraOperaBgm = true;
-        const ac = getAudioCtx(); if (!ac) return;
+      const playBossExplosionSfx = (isLong = true, vol = 0.65, rate = 1.0) => {
+        const ac = getAudioCtx(); if (!ac) return false;
         ensureShootingSfxDecoded(ac);
-        const buf = shootingSfxBufs.kijitoraOperaBgm;
-        if (!buf) return;
-        if (kijitoraOperaSrc) {
-          setKijitoraOperaBgmVolume(targetVol, 0.35);
-          return;
-        }
+        const buf = isLong
+          ? (shootingSfxBufs.bossBoomLong || shootingSfxBufs.bossBoomShort)
+          : (shootingSfxBufs.bossBoomShort || shootingSfxBufs.bossBoomLong);
+        if (!buf) return false;
         try {
           const now = ac.currentTime;
           const srcNode = ac.createBufferSource();
           srcNode.buffer = buf;
-          srcNode.loop = true;
-          srcNode.loopStart = KIJITORA_OPERA_LOOP_START;
-          srcNode.loopEnd = buf.duration;
+          srcNode.playbackRate.setValueAtTime(rate, now);
           const g = ac.createGain();
-          g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(targetVol, now + 0.65);
+          g.gain.setValueAtTime(vol, now);
           srcNode.connect(g); g.connect(ac.destination);
-          srcNode.start(now, 0);
-          kijitoraOperaSrc = srcNode;
-          kijitoraOperaGain = g;
-        } catch (_) {}
+          const offset = buf === shootingSfxBufs.bossBoomLong ? 0.075 : 0.085;
+          srcNode.start(now, Math.min(offset, Math.max(0, buf.duration - 0.1)));
+          return true;
+        } catch (_) {
+          return false;
+        }
       };
-      Object.entries(SHOOTING_SFX_URLS).forEach(([key, url]) => {
+      const stopKijitoraOperaBgm = (fadeSec = 0.6) => {
+        wantKijitoraOperaBgm = false;
+        clearKijitoraBgmFade();
+        stopKijitoraOperaWebAudio(fadeSec);
+        if (fadeSec <= 0.02 || kijitoraBgmAudio.paused) {
+          try { kijitoraBgmAudio.pause(); } catch (_) {}
+          try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+          kijitoraBgmAudio.muted = false;
+          return;
+        }
+        rampHtmlAudioVolume(kijitoraBgmAudio, 0, fadeSec, () => {
+          if (!wantKijitoraOperaBgm) {
+            try { kijitoraBgmAudio.pause(); } catch (_) {}
+            try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+            kijitoraBgmAudio.muted = false;
+          }
+        });
+      };
+      const startKijitoraOperaWebFallback = (targetVol) => {
+        if (!wantKijitoraOperaBgm || !state.soundOn || !isKijitoraBgmActiveBoss()) return;
+        const ac = getAudioCtx(); if (!ac) return;
+        kijitoraOperaTargetVol = Math.max(0.05, Math.min(1, targetVol));
+        const playBuf = (buf) => {
+          if (!buf || !wantKijitoraOperaBgm || !state.soundOn || !isKijitoraBgmActiveBoss() || isKijitoraBgmPlaying()) return;
+          try {
+            const now = ac.currentTime;
+            const srcNode = ac.createBufferSource();
+            srcNode.buffer = buf;
+            srcNode.loop = true;
+            srcNode.loopStart = KIJITORA_OPERA_LOOP_START;
+            srcNode.loopEnd = buf.duration;
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(kijitoraOperaTargetVol, now + 0.55);
+            srcNode.connect(g); g.connect(ac.destination);
+            srcNode.start(now, 0);
+            kijitoraOperaSrc = srcNode;
+            kijitoraOperaGain = g;
+          } catch (_) {}
+        };
+        if (kijitoraOperaWebBuf) {
+          playBuf(kijitoraOperaWebBuf);
+          return;
+        }
+        if (kijitoraOperaWebLoading) return;
+        kijitoraOperaWebLoading = true;
+        const decodeRaw = (raw) => {
+          decodeAudioDataCompat(
+            ac,
+            raw,
+            (buf) => {
+              kijitoraOperaWebBuf = buf;
+              kijitoraOperaWebLoading = false;
+              playBuf(buf);
+            },
+            () => { kijitoraOperaWebLoading = false; }
+          );
+        };
+        if (kijitoraOperaWebRaw) {
+          decodeRaw(kijitoraOperaWebRaw);
+          return;
+        }
+        try {
+          fetch(KIJITORA_OPERA_BGM_URL)
+            .then((r) => (r.ok ? r.arrayBuffer() : null))
+            .then((ab) => {
+              if (!ab) { kijitoraOperaWebLoading = false; return; }
+              kijitoraOperaWebRaw = ab;
+              decodeRaw(ab);
+            })
+            .catch(() => { kijitoraOperaWebLoading = false; });
+        } catch (_) {
+          kijitoraOperaWebLoading = false;
+        }
+      };
+      const setKijitoraOperaBgmVolume = (vol, rampSec = 0.35) => {
+        kijitoraOperaTargetVol = Math.max(0.05, Math.min(1, vol));
+        if (!state.soundOn) return;
+        if (wantKijitoraOperaBgm && !isKijitoraBgmPlaying() && isKijitoraBgmActiveBoss()) {
+          startKijitoraOperaBgm(kijitoraOperaTargetVol);
+          return;
+        }
+        if (kijitoraOperaGain) {
+          const ac = getAudioCtx();
+          if (ac) {
+            try {
+              const now = ac.currentTime;
+              kijitoraOperaGain.gain.cancelScheduledValues(now);
+              kijitoraOperaGain.gain.setValueAtTime(Math.max(0.001, kijitoraOperaGain.gain.value), now);
+              kijitoraOperaGain.gain.linearRampToValueAtTime(kijitoraOperaTargetVol, now + Math.max(0.04, rampSec));
+            } catch (_) {}
+          }
+        }
+        if (!kijitoraBgmAudio.paused) {
+          rampHtmlAudioVolume(kijitoraBgmAudio, kijitoraOperaTargetVol, rampSec);
+        }
+      };
+      const startKijitoraOperaBgm = (targetVol = 0.90) => {
+        wantKijitoraOperaBgm = true;
+        kijitoraOperaTargetVol = Math.max(0.05, Math.min(1, targetVol));
+        if (!state.soundOn) return;
+        clearKijitoraBgmFade();
+        if (!kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended) {
+          kijitoraBgmAudio.muted = false;
+          rampHtmlAudioVolume(kijitoraBgmAudio, kijitoraOperaTargetVol, 0.35);
+          stopKijitoraOperaWebAudio(0.15);
+          return;
+        }
+        if (kijitoraOperaSrc) {
+          setKijitoraOperaBgmVolume(kijitoraOperaTargetVol, 0.35);
+          return;
+        }
+        kijitoraBgmAudio.loop = true;
+        kijitoraBgmAudio.muted = false;
+        if (kijitoraBgmAudio.readyState >= 1) {
+          try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+        }
+        try { kijitoraBgmAudio.volume = Math.max(0.05, Math.min(1, kijitoraOperaTargetVol)); } catch (_) {}
+        try {
+          const p = kijitoraBgmAudio.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              kijitoraBgmElUnlocked = true;
+              if (!wantKijitoraOperaBgm || !state.soundOn || !isKijitoraBgmActiveBoss()) {
+                try { kijitoraBgmAudio.pause(); } catch (_) {}
+                try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+                return;
+              }
+              stopKijitoraOperaWebAudio(0.15);
+              try { kijitoraBgmAudio.volume = Math.max(0.05, Math.min(1, kijitoraOperaTargetVol)); } catch (_) {}
+            }).catch(() => {
+              if (wantKijitoraOperaBgm && state.soundOn) startKijitoraOperaWebFallback(kijitoraOperaTargetVol);
+            });
+          } else {
+            kijitoraBgmElUnlocked = true;
+            stopKijitoraOperaWebAudio(0.15);
+          }
+        } catch (_) {
+          if (wantKijitoraOperaBgm && state.soundOn) startKijitoraOperaWebFallback(kijitoraOperaTargetVol);
+        }
+      };
+      kijitoraBgmAudio.addEventListener("error", () => {
+        if (wantKijitoraOperaBgm && state.soundOn && !kijitoraOperaSrc) {
+          startKijitoraOperaWebFallback(kijitoraOperaTargetVol);
+        }
+      });
+      const unlockKijitoraBgmAudio = () => {
+        getAudioCtx();
+        if (!state.soundOn) return;
+        if (wantKijitoraOperaBgm && !isKijitoraBgmPlaying() && isKijitoraBgmActiveBoss()) {
+          startKijitoraOperaBgm(kijitoraOperaTargetVol);
+          return;
+        }
+        if (kijitoraBgmElUnlocked || kijitoraBgmUnlockInFlight) return;
+        kijitoraBgmUnlockInFlight = true;
+        kijitoraBgmAudio.muted = true;
+        try {
+          const p = kijitoraBgmAudio.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              kijitoraBgmElUnlocked = true;
+              kijitoraBgmUnlockInFlight = false;
+              if (wantKijitoraOperaBgm && state.soundOn && isKijitoraBgmActiveBoss()) {
+                kijitoraBgmAudio.muted = false;
+                stopKijitoraOperaWebAudio(0.15);
+                try { kijitoraBgmAudio.volume = Math.max(0.05, Math.min(1, kijitoraOperaTargetVol)); } catch (_) {}
+              } else {
+                try { kijitoraBgmAudio.pause(); } catch (_) {}
+                try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+                kijitoraBgmAudio.muted = false;
+              }
+            }).catch(() => {
+              kijitoraBgmUnlockInFlight = false;
+              kijitoraBgmAudio.muted = false;
+            });
+          } else {
+            kijitoraBgmElUnlocked = true;
+            kijitoraBgmUnlockInFlight = false;
+            if (wantKijitoraOperaBgm && state.soundOn && isKijitoraBgmActiveBoss()) {
+              kijitoraBgmAudio.muted = false;
+              stopKijitoraOperaWebAudio(0.15);
+              try { kijitoraBgmAudio.volume = Math.max(0.05, Math.min(1, kijitoraOperaTargetVol)); } catch (_) {}
+            } else {
+              try { kijitoraBgmAudio.pause(); } catch (_) {}
+              try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+              kijitoraBgmAudio.muted = false;
+            }
+          }
+        } catch (_) {
+          kijitoraBgmUnlockInFlight = false;
+          kijitoraBgmAudio.muted = false;
+        }
+      };
+      const fetchShootingSfxKey = (key, url) => {
+        if (!url || shootingSfxRaw[key] || shootingSfxBufs[key] || shootingSfxFetching[key]) return;
+        shootingSfxFetching[key] = true;
         try {
           fetch(url)
             .then((r) => (r.ok ? r.arrayBuffer() : null))
-            .then((ab) => { if (ab) shootingSfxRaw[key] = ab; })
-            .catch(() => {});
-        } catch (_) {}
+            .then((ab) => {
+              shootingSfxFetching[key] = false;
+              if (ab) {
+                shootingSfxRaw[key] = ab;
+                if (audioCtx && state.soundOn) ensureShootingSfxDecoded(audioCtx);
+              }
+            })
+            .catch(() => { shootingSfxFetching[key] = false; });
+        } catch (_) {
+          shootingSfxFetching[key] = false;
+        }
+      };
+      Object.entries(SHOOTING_SFX_URLS).forEach(([key, url]) => {
+        fetchShootingSfxKey(key, url);
       });
       const ensureShootingSfxDecoded = (ac) => {
         if (!ac || typeof ac.decodeAudioData !== "function") return;
         Object.keys(SHOOTING_SFX_URLS).forEach((key) => {
           const raw = shootingSfxRaw[key];
-          if (!raw || shootingSfxBufs[key] || shootingSfxDecoding[key]) return;
-          shootingSfxDecoding[key] = true;
-          try {
-            const p = ac.decodeAudioData(raw.slice(0));
-            if (p && typeof p.then === "function") {
-              p.then((buf) => {
-                shootingSfxBufs[key] = buf;
-                if (key === "kijitoraOperaBgm" && wantKijitoraOperaBgm && boss && boss.isKijitoraWeapon && boss.isBossBoss && boss.state !== "dying" && boss.state !== "dead") {
-                  startKijitoraOperaBgm(boss.state === "cockpit_closeup" ? 0.50 : 0.78);
-                }
-              }).catch(() => { shootingSfxDecoding[key] = false; });
+          if (!raw) {
+            if (!shootingSfxBufs[key] && !shootingSfxFetching[key]) {
+              fetchShootingSfxKey(key, SHOOTING_SFX_URLS[key]);
             }
-          } catch (_) {
-            shootingSfxDecoding[key] = false;
+            return;
           }
+          if (shootingSfxBufs[key] || shootingSfxDecoding[key]) return;
+          shootingSfxDecoding[key] = true;
+          decodeAudioDataCompat(
+            ac,
+            raw,
+            (buf) => { shootingSfxBufs[key] = buf; },
+            () => { shootingSfxDecoding[key] = false; }
+          );
         });
       };
       let laserStars = [];
@@ -17034,7 +17275,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
         bossLasers = [];
         lastBossDyingSfxTs = 0;
         if (isKiji && asBossBoss) {
-          startKijitoraOperaBgm(0.68);
+          startKijitoraOperaBgm(0.82);
         } else {
           stopKijitoraOperaBgm(0.25);
         }
@@ -18339,7 +18580,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
                   boss.cockpitSteamSfx = false;
                   boss.cockpitVisorSfx = false;
                   boss.cockpitExhaustParticles = [];
-                  setKijitoraOperaBgmVolume(0.50, 0.4);
+                  setKijitoraOperaBgmVolume(0.68, 0.4);
                 } else {
                   boss.state = "active";
                   boss.hatchStartTs = now;
@@ -18431,7 +18672,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
                 boss.laserCooldown = 2600;
                 boss.laserMode = "idle";
                 boss.kijiSpecialCooldown = 3600;
-                setKijitoraOperaBgmVolume(0.80, 0.5);
+                setKijitoraOperaBgmVolume(0.95, 0.5);
               }
             } else if (boss.state === "hidden" || boss.state === "active") {
               if (boss.state === "active" && boss.isKijitoraWeapon) {
@@ -21258,6 +21499,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
       const onPressStart = (ev) => {
         if (isAnySecretDestructionActive() || isBlockedByOverlay()) return;
         if (ev.type === "mousedown" && ev.button !== 0) return;
+        unlockKijitoraBgmAudio();
         laserLongPressConsumed = false;
         if (holdTimer) clearTimeout(holdTimer);
         holdTimer = setTimeout(() => { holdTimer = null; startCharge(); }, HOLD_TRIGGER_MS);
@@ -21271,6 +21513,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
             restoreLaserDestruction();
             return;
           }
+          unlockKijitoraBgmAudio();
           startLaserBeam(Math.max(0.14, chargeRatio));
         }
       };
@@ -21299,6 +21542,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
       canvas.addEventListener("pointerdown", (ev) => {
         if (laserActivePhase !== "firing") return;
         ev.preventDefault();
+        unlockKijitoraBgmAudio();
         firePointerActive = true;
         fireHasDragged = true;
         guideEl.classList.remove("active");
@@ -21320,6 +21564,21 @@ const APP_VERSION = "v2026.12.30-r9.11";
       window._cancelLaserHoldIfPending = () => {
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
       };
+      document.addEventListener("pointerdown", () => { unlockKijitoraBgmAudio(); }, { passive: true });
+      window._unlockKijitoraBgmAudio = unlockKijitoraBgmAudio;
+      window._stopKijitoraOperaBgm = stopKijitoraOperaBgm;
+      window._getKijitoraBgmDebugState = () => ({
+        want: wantKijitoraOperaBgm,
+        elUnlocked: kijitoraBgmElUnlocked,
+        elPaused: kijitoraBgmAudio.paused,
+        elMuted: kijitoraBgmAudio.muted,
+        elVolume: kijitoraBgmAudio.volume,
+        elTime: kijitoraBgmAudio.currentTime,
+        elReadyState: kijitoraBgmAudio.readyState,
+        elSrc: kijitoraBgmAudio.src,
+        webActive: !!kijitoraOperaSrc,
+        targetVol: kijitoraOperaTargetVol
+      });
       window._restoreLaserIfActive = restoreLaserDestruction;
     }
 
@@ -26804,6 +27063,11 @@ const APP_VERSION = "v2026.12.30-r9.11";
       const introBg = document.getElementById("yochiMgIntroBg");
       const introStack = document.getElementById("yochiMgIntroStack");
       const introSkip = document.getElementById("yochiMgIntroSkip");
+      const introModeRow = document.getElementById("yochiMgIntroModeRow");
+      const modeNormalBtn = document.getElementById("yochiMgModeNormalBtn");
+      const modeEasyBtn = document.getElementById("yochiMgModeEasyBtn");
+      const howtoTextEl = document.getElementById("yochiMgHowtoText");
+      const easyBadge = document.getElementById("yochiMgEasyBadge");
       const introExitBtn = document.getElementById("yochiMgIntroExitBtn");
       const howtoExitBtn = document.getElementById("yochiMgHowtoExitBtn");
       const resExitBtn = document.getElementById("yochiMgResExitBtn");
@@ -26912,6 +27176,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
       let resultYochimori = [], resultParticles = [], resultPopups = [], resultCaughtCount = 0;
       let cutinTimers = [], countdownTimers = [], finishTimer = null;
       let introReady = false;
+      let yochiEasyMode = false;
       let lastTitleTapTs = 0;
       let preloaded = false;
 
@@ -27186,7 +27451,9 @@ const APP_VERSION = "v2026.12.30-r9.11";
         resOv.classList.remove("show");
         introStack?.classList.remove("is-impact-shake");
         if (introBg) introBg.src = pickTitlePortrait();
-        if (introSkip) { introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
+        if (introSkip) { introSkip.style.display = ""; introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
+        introModeRow?.classList.remove("ready");
+        if (easyBadge) easyBadge.classList.remove("show");
         beats.forEach((b) => { if (b) { b.classList.remove("in"); b.style.fontSize = ""; } });
         resizeCanvases();
         initTitleYochimori();
@@ -27232,10 +27499,8 @@ const APP_VERSION = "v2026.12.30-r9.11";
                 }, 1300 + i * 520));
               });
               introReady = true;
-              if (introSkip) {
-                introSkip.textContent = "タップでスタート画面へ ▶";
-                introSkip.classList.add("ready");
-              }
+              if (introSkip) introSkip.style.display = "none";
+              introModeRow?.classList.add("ready");
             }
           }, ms));
         });
@@ -27245,6 +27510,12 @@ const APP_VERSION = "v2026.12.30-r9.11";
         gameState = "INSTRUCTION";
         introReady = false;
         introStack?.classList.remove("is-impact-shake");
+        introModeRow?.classList.remove("ready");
+        if (howtoTextEl) {
+          howtoTextEl.innerHTML = yochiEasyMode
+            ? "🌟 超イージーモード！！<br>🪽翼のよちもりをタップするだけ！！"
+            : "🪽翼のよちもりをタップで捕獲！！<br>🐦カラス・ハト・ニワトリはNG！！";
+        }
         introOv.classList.remove("show");
         resOv.classList.remove("show");
         startOv.classList.add("show");
@@ -27272,7 +27543,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
         const x = margin + Math.random() * Math.max(40, cw - margin * 2);
         const forestTop = ch * 0.88;
         const distChance = Math.min(0.38, 0.22 + elapsed * 0.002);
-        const isYochimori = forceYochimori ? true : (Math.random() > distChance);
+        const isYochimori = (forceYochimori || yochiEasyMode) ? true : (Math.random() > distChance);
         let type = "yochimori";
         if (!isYochimori) {
           const pool = ["crow", "pigeon", "chicken"];
@@ -27360,6 +27631,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
         startOv.classList.remove("show");
         resOv.classList.remove("show");
         resizeCanvases();
+        if (easyBadge) easyBadge.classList.toggle("show", yochiEasyMode);
         updateHud();
         gameState = "COUNTDOWN";
         if (cdWrap && cdTxt) {
@@ -27875,6 +28147,8 @@ const APP_VERSION = "v2026.12.30-r9.11";
         entities = []; particles = []; popups = [];
         titleYochimori = []; titleParticles = [];
         resultYochimori = []; resultParticles = []; resultPopups = [];
+        if (easyBadge) easyBadge.classList.remove("show");
+        introModeRow?.classList.remove("ready");
         introOv.classList.remove("show");
         startOv.classList.remove("show");
         resOv.classList.remove("show");
@@ -27973,11 +28247,16 @@ const APP_VERSION = "v2026.12.30-r9.11";
       });
 
       openBtn.addEventListener("click", openModal);
-      introOv.addEventListener("click", (ev) => {
-        if (ev.target && ev.target.closest("#yochiMgIntroExitBtn")) return;
-        const now = performance.now();
-        if (!introReady || now - lastTitleTapTs < 300) return;
-        lastTitleTapTs = now;
+      modeNormalBtn?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!introReady) return;
+        yochiEasyMode = false;
+        showHowto();
+      });
+      modeEasyBtn?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!introReady) return;
+        yochiEasyMode = true;
         showHowto();
       });
       introExitBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); closeModal(); });
@@ -28473,7 +28752,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
         document.getElementById("floatingDebugPanel")?.classList.add("collapsed");
       }));
 
-      document.getElementById("soundBtn").addEventListener("click", (e) => { state.soundOn = !state.soundOn; e.target.textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; persistBundleToStorage(); });
+      document.getElementById("soundBtn").addEventListener("click", (e) => { state.soundOn = !state.soundOn; e.target.textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; if (!state.soundOn) { if (typeof window._stopKijitoraOperaBgm === "function") window._stopKijitoraOperaBgm(0.15); } else { if (typeof window._unlockKijitoraBgmAudio === "function") window._unlockKijitoraBgmAudio(); } persistBundleToStorage(); });
       document.getElementById("vibeBtn").addEventListener("click", (e) => { state.vibeOn = !state.vibeOn; e.target.textContent = state.vibeOn ? "📳 バイブ: ON" : "📴 バイブ: OFF"; persistBundleToStorage(); });
       document.getElementById("panelBgBrightnessRange")?.addEventListener("input", (e) => {
         applyPanelBgBrightness(e.target.value);
@@ -28853,7 +29132,7 @@ const APP_VERSION = "v2026.12.30-r9.11";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.11"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.12"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
