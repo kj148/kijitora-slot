@@ -4168,7 +4168,9 @@
     body.kuro-mg-open #titleScreen,
     body:has(#kuroMiniGameModal.open) #titleScreen,
     body.yochi-mg-open #titleScreen,
-    body:has(#yochiMiniGameModal.open) #titleScreen {
+    body:has(#yochiMiniGameModal.open) #titleScreen,
+    body.yuno-mg-open #titleScreen,
+    body:has(#yunoMiniGameModal.open) #titleScreen {
       visibility: hidden !important;
       pointer-events: none !important;
     }
@@ -4394,6 +4396,194 @@
       border-color: rgba(125, 211, 252, 0.45);
     }
     .yochi-mg-res-card .kuro-mg-res-btn-row button {
+      position: relative;
+      z-index: 6;
+    }
+    .title-mg-icon-btn.is-yuno {
+      background: linear-gradient(160deg, rgba(136, 19, 55, 0.95), rgba(88, 28, 135, 0.95));
+      border-color: #fde047;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), 0 0 12px rgba(244, 114, 182, 0.44);
+    }
+    .title-mg-icon-btn.is-yuno .title-mg-thumb-wrap { background: #fdf2f8; }
+    .yuno-mg-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 162;
+      display: none;
+      flex-direction: column;
+      background: #1c1018;
+      color: #fff;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .yuno-mg-modal.open { display: flex; }
+    .yuno-mg-stage {
+      position: relative;
+      flex: 1 1 auto;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      background: #261816;
+    }
+    .yuno-mg-stage.shake-now { animation: yochiShakeShort 0.28s ease-in-out; }
+    .yuno-mg-game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    .yuno-mg-game-canvas.is-dragging { cursor: grabbing; }
+    .yuno-mg-damage-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(239, 68, 68, 0.44);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 8;
+    }
+    .yuno-mg-damage-flash.show { opacity: 1; }
+    .yuno-mg-intro-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: #241022;
+      cursor: default;
+    }
+    .yuno-mg-intro-overlay.show { display: flex; }
+    .yuno-mg-intro-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(38, 12, 34, 0.20) 0%, rgba(38, 12, 34, 0.06) 46%, rgba(28, 10, 26, 0.72) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .yuno-mg-res-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(34, 12, 32, 0.45) 0%, rgba(34, 12, 32, 0.0) 24%, rgba(34, 12, 32, 0.0) 56%, rgba(24, 10, 28, 0.84) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .yuno-mg-intro-stack {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      padding: 12px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .yuno-mg-intro-stack.is-impact-shake {
+      animation: kuroIntroImpactShake 0.46s ease;
+    }
+    .yuno-mg-beat {
+      opacity: 0;
+      transform: translateX(100%) skewX(-10deg) scale(1.16);
+      max-width: calc(100% - 14px);
+      box-sizing: border-box;
+      padding: 4px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      line-height: 1.12;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: transform 0.36s cubic-bezier(0.16, 1.24, 0.34, 1), opacity 0.28s ease;
+    }
+    .yuno-mg-beat.in {
+      opacity: 1;
+      transform: translateX(0) skewX(-6deg) scale(1);
+    }
+    .yuno-mg-beat.b1 { font-size: clamp(1.0rem, 4.7vw, 1.48rem); color: #fff; background: linear-gradient(90deg, rgba(142, 36, 85, 0.96), rgba(184, 50, 106, 0.96)); border: 2px solid #fde047; }
+    .yuno-mg-beat.b2 { font-size: clamp(1.24rem, 5.9vw, 1.88rem); color: #fff6a1; background: linear-gradient(90deg, rgba(106, 27, 154, 0.96), rgba(171, 71, 188, 0.96)); border: 2px solid #fde047; }
+    .yuno-mg-beat.b3 { font-size: clamp(1.28rem, 6.1vw, 1.98rem); color: #fff; background: linear-gradient(90deg, rgba(216, 27, 96, 0.96), rgba(251, 140, 0, 0.96)); border: 2.5px solid #fff7d6; }
+    .yuno-mg-beat.b4 { font-size: clamp(1.38rem, 6.4vw, 2.16rem); color: #fef08a; background: linear-gradient(90deg, #9d174d, #ea580c, #eab308); border: 3px solid #fff6a1; text-shadow: 0 3px 0 #4a0420; }
+    .yuno-mg-howto-panel {
+      background: linear-gradient(170deg, rgba(88, 28, 105, 0.98), rgba(112, 26, 68, 0.98)) !important;
+      border-color: #fde047 !important;
+    }
+    .yuno-mg-res-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(max(10px, env(safe-area-inset-top)) + 4px) 10px calc(max(10px, env(safe-area-inset-bottom)) + 6px);
+      overflow: hidden;
+      background: #241022;
+    }
+    .yuno-mg-res-overlay.show { display: flex; }
+    .yuno-mg-res-count-pill {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(88, 28, 135, 0.92), rgba(157, 23, 77, 0.92));
+      border: 2px solid #fde047;
+      color: #fff7ed;
+      font-size: clamp(0.84rem, 3.8vw, 1.0rem);
+      font-weight: 900;
+      white-space: nowrap;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.38), 0 4px 12px rgba(0, 0, 0, 0.52);
+    }
+    .yuno-mg-res-count-pill strong {
+      color: #fde047;
+      font-variant-numeric: tabular-nums;
+      margin: 0 2px;
+    }
+    .yuno-mg-res-speech {
+      position: relative;
+      background: rgba(255, 255, 255, 0.96);
+      color: #2e1042;
+      border: 2.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 6px 14px;
+      font-size: clamp(0.78rem, 3.5vw, 0.92rem);
+      font-weight: 900;
+      line-height: 1.28;
+      max-width: calc(100% - 12px);
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+    }
+    .yuno-mg-res-speech::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -10px;
+      transform: translateX(-50%);
+      border-width: 0 8px 10px 8px;
+      border-style: solid;
+      border-color: transparent transparent #f59e0b transparent;
+    }
+    .yuno-mg-res-rank-banner {
+      white-space: normal !important;
+      text-align: center;
+      line-height: 1.2;
+      font-size: clamp(0.78rem, 3.5vw, 0.96rem) !important;
+      max-width: 100%;
+    }
+    .yuno-mg-res-card {
+      pointer-events: auto;
+      background: linear-gradient(175deg, rgba(76, 29, 75, 0.95), rgba(30, 20, 48, 0.96)) !important;
+      border-color: #fde047 !important;
+    }
+    .yuno-mg-res-card .kuro-mg-res-cell {
+      background: rgba(15, 23, 42, 0.56);
+      border-color: rgba(253, 224, 71, 0.42);
+    }
+    .yuno-mg-res-card .kuro-mg-res-btn-row button {
       position: relative;
       z-index: 6;
     }
@@ -6196,7 +6386,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.12</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.13</div>
     </div>
   </div>
 
@@ -6272,13 +6462,19 @@
         </span>
         <span class="title-mg-label">よちもり</span>
       </button>
+      <button type="button" class="title-mg-icon-btn is-yuno" id="openYunoMiniGameBtn" aria-label="ミニゲーム：ゆのみんのー！どうして！！こんなに！！！ティーカップ！！！！">
+        <span class="title-mg-thumb-wrap">
+          <img src="./assets/minigame/yunomin/icon_face.webp" alt="ゆのみん" />
+        </span>
+        <span class="title-mg-label">ゆのみん</span>
+      </button>
     </div>
     <canvas class="title-snow-canvas" id="titleSnowCanvas" aria-hidden="true"></canvas>
     <div class="title-bottom-area">
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.12</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.13</div>
       </div>
       <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
     </div>
@@ -6847,6 +7043,84 @@
     </div>
   </div>
 
+  <!-- ミニゲーム3: ゆのみんのー！どうして！！こんなに！！！ティーカップ！！！！ -->
+  <div class="yuno-mg-modal" id="yunoMiniGameModal" role="dialog" aria-modal="true" aria-label="ゆのみんのー！どうして！！こんなに！！！ティーカップ！！！！">
+    <div class="yuno-mg-stage" id="yunoMgStage">
+      <canvas class="yuno-mg-game-canvas" id="yunoMgGameCanvas"></canvas>
+      <div class="yuno-mg-damage-flash" id="yunoMgDamageFlash" aria-hidden="true"></div>
+      <div class="kuro-mg-top-score" id="yunoMgScorePill">SCORE 0</div>
+      <div class="kuro-mg-easy-badge" id="yunoMgEasyBadge">🌟 超イージーモード</div>
+      <div class="kuro-mg-foot-hud left"><span class="kuro-mg-foot-hearts" id="yunoMgLivesPill">❤️❤️❤️</span></div>
+      <div class="kuro-mg-foot-hud right"><span class="kuro-mg-foot-combo" id="yunoMgComboPill">0 COMBO</span></div>
+      <button type="button" class="kuro-mg-back-bottom-btn kuro-mg-stage-back" id="closeYunoMgBtn">✕ もどる</button>
+      <div class="kuro-mg-countdown" id="yunoMgCountdown"><div class="kuro-mg-countdown-txt" id="yunoMgCountdownTxt">よーい</div></div>
+
+      <!-- 1. 4拍カットインタイトル画面 -->
+      <div class="yuno-mg-intro-overlay" id="yunoMgIntroOverlay">
+        <img class="kuro-mg-full-bg" id="yunoMgIntroBg" src="./assets/minigame/yunomin/title_01.webp" alt="ゆのみん" />
+        <div class="yuno-mg-intro-scrim"></div>
+        <canvas class="yochi-mg-fx-canvas" id="yunoMgTitleFxCanvas" aria-hidden="true"></canvas>
+        <button type="button" class="kuro-mg-intro-exit-btn" id="yunoMgIntroExitBtn">✕ スロットへ</button>
+        <div class="yuno-mg-intro-stack" id="yunoMgIntroStack">
+          <div class="yuno-mg-beat b1" id="yunoMgBeat1">ゆのみんのー！</div>
+          <div class="yuno-mg-beat b2" id="yunoMgBeat2">どうして！！</div>
+          <div class="yuno-mg-beat b3" id="yunoMgBeat3">こんなに！！！</div>
+          <div class="yuno-mg-beat b4" id="yunoMgBeat4">ティーカップ！！！！</div>
+        </div>
+        <div class="yochi-mg-intro-skip" id="yunoMgIntroSkip">⋯⋯</div>
+        <div class="kuro-mg-intro-mode-row" id="yunoMgIntroModeRow">
+          <button type="button" class="kuro-mg-mode-btn normal" id="yunoMgModeNormalBtn">▶ スタート！</button>
+          <button type="button" class="kuro-mg-mode-btn easy" id="yunoMgModeEasyBtn">🌟 超イージーモード！！</button>
+        </div>
+      </div>
+
+      <!-- 2. 操作説明画面（くろみっちゃん・よちもり基準） -->
+      <div class="kuro-mg-overlay" id="yunoMgStartOverlay">
+        <div class="kuro-mg-howto-panel yuno-mg-howto-panel">
+          <button type="button" class="kuro-mg-intro-exit-btn" id="yunoMgHowtoExitBtn">✕ スロットへ</button>
+          <div class="kuro-mg-howto-top-group">
+            <p class="kuro-mg-howto-text" id="yunoMgHowtoText" style="font-size:clamp(0.95rem,4.2vw,1.20rem);">☕ 同色の器・カップを右の棚へスライド！！<br>💣 爆弾は触らず放置（離せば落下）！！</p>
+            <img class="kuro-mg-howto-shot" id="yunoMgHowtoImg" src="./assets/minigame/yunomin/howto_screen.webp" alt="ゆのみんあそびかた画面" />
+          </div>
+          <div class="kuro-mg-howto-bottom-group">
+            <div class="kuro-mg-howto-tagline">ゆのみんは、がんばりやさん🌟</div>
+            <button type="button" class="kuro-mg-btn" id="yunoMgStartBtn">▶ スタート！</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. リザルト画面（くろみっちゃん・よちもり基準） -->
+      <div class="yuno-mg-res-overlay" id="yunoMgResultOverlay">
+        <img class="kuro-mg-full-bg" id="yunoMgResBg" src="./assets/minigame/yunomin/res_01.webp" alt="ゆのみんリザルト" />
+        <div class="yuno-mg-res-scrim"></div>
+        <canvas class="yochi-mg-fx-canvas interactive" id="yunoMgResFxCanvas"></canvas>
+        <div class="yochi-mg-res-top">
+          <div class="kuro-mg-res-highscore">
+            <div class="kuro-mg-res-hs-lbl" id="yunoMgResBestLbl">✨ HIGH SCORE ✨</div>
+            <div class="kuro-mg-res-hs-val" id="yunoMgResBestNote">0</div>
+          </div>
+          <div class="yuno-mg-res-count-pill">ただいまのカップ <strong id="yunoMgResSortedTop">0</strong> 個</div>
+        </div>
+        <div class="yochi-mg-res-bottom">
+          <div class="yuno-mg-res-speech" id="yunoMgResSpeech">ティーカップが多すぎます〜！</div>
+          <div class="kuro-mg-res-rank-banner yuno-mg-res-rank-banner" id="yunoMgResRank">🏷️ 見習い 天空の ゆのみん</div>
+          <div class="kuro-mg-res-card yuno-mg-res-card">
+            <div class="kuro-mg-result-grid">
+              <div class="kuro-mg-res-cell">SCORE<strong id="yunoMgResScore">0</strong></div>
+              <div class="kuro-mg-res-cell">MAX COMBO<strong id="yunoMgResCombo">0</strong></div>
+              <div class="kuro-mg-res-cell">仕分けたカップ<strong id="yunoMgResSorted">0個</strong></div>
+              <div class="kuro-mg-res-cell">獲得メダル<strong id="yunoMgResMedal">+0枚</strong></div>
+            </div>
+            <div class="kuro-mg-res-btn-row">
+              <button type="button" class="kuro-mg-btn" id="yunoMgRetryBtn">🔁 もう一回！</button>
+              <button type="button" class="kuro-mg-btn sub" id="yunoMgBackTitleBtn">🏠 タイトルへ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="secret-medal-toast" id="secretMedalToast" role="status" aria-live="polite"></div>
   <div class="shop-viewer" id="shopViewer">
     <div class="shop-viewer-stage" id="shopViewerStage">
@@ -6989,7 +7263,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.12";
+const APP_VERSION = "v2026.12.30-r9.13";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -10863,7 +11137,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
       const titleEl = document.getElementById("titleScreen");
       if (titleEl && !titleEl.classList.contains("hidden")) return false;
       if (document.getElementById("viewportFit")?.classList.contains("cinema-full")) return false;
-      if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open")) return false;
+      if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open")) return false;
       return (state.mode !== "BIG" && (state.czRemain || 0) > 0)
         || (state.mode === "BIG" && (state.bigAddBoostActive || normalizeBoostStock(state.bigAddBoostPending) > 0));
     }
@@ -14777,7 +15051,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.12"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.13"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -15728,6 +16002,8 @@ const APP_VERSION = "v2026.12.30-r9.12";
         bossBoomShort: "./assets/sfx/boss_explosion_short.mp3"
       };
       const KIJITORA_OPERA_BGM_URL = "./assets/sfx/kijitora_opera_bgm.mp3?v=3";
+      const KIJITORA_OPERA_BGM_DURATION_SEC = 180.17;
+      const KIJITORA_BGM_TARGET_KILL_SEC = 178.5;
       const KIJITORA_OPERA_LOOP_START = 0;
       const shootingSfxRaw = {};
       const shootingSfxBufs = {};
@@ -15748,6 +16024,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
       let kijitoraBgmFadeGen = 0;
       let kijitoraOperaTargetVol = 0.85;
       let kijitoraOperaSrc = null;
+      let kijitoraOperaWebStartAcTime = 0;
       let kijitoraOperaGain = null;
       let kijitoraOperaWebRaw = null;
       let kijitoraOperaWebBuf = null;
@@ -15756,6 +16033,29 @@ const APP_VERSION = "v2026.12.30-r9.12";
       let lastBossDyingSfxTs = 0;
       const isKijitoraBgmActiveBoss = () => !!(boss && boss.isKijitoraWeapon && boss.isBossBoss && boss.state !== "dying" && boss.state !== "dead");
       const isKijitoraBgmPlaying = () => ((!kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended && !kijitoraBgmAudio.muted) || !!kijitoraOperaSrc);
+      const getKijitoraOperaElapsedSec = () => {
+        const fallbackSec = (boss && boss.isKijitoraWeapon && boss.isBossBoss)
+          ? ((boss.kijiActiveStartSec || ((BOSS_KIJITORA_INTRO_MS + BOSS_KIJITORA_COCKPIT_MS) / 1000)) + (bossBossActiveMs || 0) / 1000)
+          : 0;
+        let sec = fallbackSec;
+        if (!kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended && Number.isFinite(kijitoraBgmAudio.currentTime) && kijitoraBgmAudio.currentTime > 0) {
+          sec = kijitoraBgmAudio.currentTime;
+          if (boss && boss.isKijitoraWeapon) {
+            if ((boss.kijiMaxBgmSec || 0) > KIJITORA_OPERA_BGM_DURATION_SEC - 6 && sec < 20) {
+              sec = Math.max(boss.kijiMaxBgmSec, fallbackSec);
+            }
+            boss.kijiMaxBgmSec = Math.max(boss.kijiMaxBgmSec || 0, sec);
+            sec = boss.kijiMaxBgmSec;
+          }
+        } else if (kijitoraOperaSrc && audioCtx) {
+          sec = Math.max(0, audioCtx.currentTime - kijitoraOperaWebStartAcTime);
+          if (boss && boss.isKijitoraWeapon) {
+            boss.kijiMaxBgmSec = Math.max(boss.kijiMaxBgmSec || 0, sec);
+            sec = boss.kijiMaxBgmSec;
+          }
+        }
+        return Math.max(0, sec);
+      };
       const clearKijitoraBgmFade = () => {
         kijitoraBgmFadeGen++;
         if (kijitoraBgmFadeTimer) {
@@ -15808,6 +16108,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         const oldGain = kijitoraOperaGain;
         kijitoraOperaSrc = null;
         kijitoraOperaGain = null;
+        kijitoraOperaWebStartAcTime = 0;
         if (!oldSrc) return;
         const ac = getAudioCtx();
         if (!ac || !oldGain || fadeSec <= 0.02) {
@@ -15890,6 +16191,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
             g.gain.linearRampToValueAtTime(kijitoraOperaTargetVol, now + 0.55);
             srcNode.connect(g); g.connect(ac.destination);
             srcNode.start(now, 0);
+            kijitoraOperaWebStartAcTime = now;
             kijitoraOperaSrc = srcNode;
             kijitoraOperaGain = g;
           } catch (_) {}
@@ -16750,7 +17052,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         boss.coreHitAccum = 0;
         const coreBottomCol = new Int16Array(bw);
         coreBottomCol.fill(-1);
-        const pxBase = boss.isBossBoss ? 54 : BOSS_PX_HP;
+        const pxBase = (boss.isKijitoraWeapon && boss.isBossBoss) ? 185 : (boss.isBossBoss ? 54 : BOSS_PX_HP);
         for (let ly = 0; ly < bh; ly++) {
           const rb = ly * bw;
           const dy = ly - coreCy;
@@ -17216,7 +17518,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         const initY = asBossBoss
           ? Math.round(h * 0.27)
           : Math.round(Math.max(maxHeight * 0.5 + 56, h * 0.31));
-        const hpMax = asBossBoss ? 26000 : 8000;
+        const hpMax = (isKiji && asBossBoss) ? 180000 : (asBossBoss ? 26000 : 8000);
         boss = {
           idx: bossIdx,
           isBossBoss: !!asBossBoss,
@@ -17248,6 +17550,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
           recoilX: 0, recoilY: 0,
           intrudeBlastTs: 0,
           kijiSpecial: null, kijiSpecialCooldown: 2000, kijiSpecialDeck: [], kijiForcedAlloutDone: false,
+          kijiActiveStartSec: (BOSS_KIJITORA_INTRO_MS + BOSS_KIJITORA_COCKPIT_MS) / 1000, kijiMaxBgmSec: 0,
           kijiAfterimages: [], kijiDustClouds: [], isTeleportHidden: false,
           speechText: "", speechUntil: 0, nextSpeechAt: 0, speechDeck: [],
           clashCount: 0, scoreBoard: null, justUnlockedShop: false,
@@ -17314,7 +17617,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
       const isBlockedByOverlay = () => {
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open");
       };
       const stopLaserSounds = () => {
         stopKijitoraOperaBgm(0);
@@ -17352,7 +17655,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         ensureShootingSfxDecoded(ac);
         try {
           const now = ac.currentTime;
-          const safeDur = Math.max(durSec, 155);
+          const safeDur = Math.max(durSec, 480);
           if (shootingSfxBufs.playerShot) {
             beamGain = ac.createGain();
             beamGain.gain.setValueAtTime(0.001, now);
@@ -17855,9 +18158,17 @@ const APP_VERSION = "v2026.12.30-r9.12";
           const growT = Math.min(1, fireTotalElapsedMs / BEAM_GROW_MS);
           let normalBeamW = startWidth + (targetMaxWidth - startWidth) * Math.pow(growT, 1.25);
           let bossBossAwakenT = 0;
+          let kijiBgmFrac = 0;
           if (boss && boss.isBossBoss && boss.state === "active") {
             bossBossActiveMs += dt;
-            bossBossAwakenT = Math.min(1, bossBossActiveMs / 26000);
+            if (boss.isKijitoraWeapon) {
+              const bgmSec = getKijitoraOperaElapsedSec();
+              const startSec = boss.kijiActiveStartSec || ((BOSS_KIJITORA_INTRO_MS + BOSS_KIJITORA_COCKPIT_MS) / 1000);
+              kijiBgmFrac = Math.max(0, Math.min(1.35, (bgmSec - startSec) / Math.max(10, KIJITORA_BGM_TARGET_KILL_SEC - startSec)));
+              bossBossAwakenT = Math.min(1, Math.pow(Math.min(1, kijiBgmFrac), 0.88));
+            } else {
+              bossBossAwakenT = Math.min(1, bossBossActiveMs / 26000);
+            }
             const giantMaxW = Math.round(w * 0.76);
             beamWidth = normalBeamW + (giantMaxW - normalBeamW) * Math.pow(bossBossAwakenT, 0.92);
           } else {
@@ -18661,6 +18972,8 @@ const APP_VERSION = "v2026.12.30-r9.12";
               }
               if (cEl >= BOSS_KIJITORA_COCKPIT_MS) {
                 boss.state = "active";
+                const curBgmSec = getKijitoraOperaElapsedSec();
+                boss.kijiActiveStartSec = (curBgmSec > 2 && curBgmSec < 30) ? curBgmSec : ((BOSS_KIJITORA_INTRO_MS + BOSS_KIJITORA_COCKPIT_MS) / 1000);
                 boss.hatchStartTs = now - 9999;
                 boss.hatchLocked = true;
                 boss.roboEyeFadeStart = now;
@@ -19031,7 +19344,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
                 let coreHitsThisFrame = 0;
                 let centerSpanHitsThisFrame = 0;
                 let bdMinX = boss.w, bdMaxX = -1, bdMinY = boss.h, bdMaxY = -1;
-                const carvePowerMul = boss.isBossBoss ? (1 + bossBossAwakenT * 3.8) : 1.0;
+                const carvePowerMul = (boss.isKijitoraWeapon && boss.isBossBoss) ? (0.42 + bossBossAwakenT * 1.35) : (boss.isBossBoss ? (1 + bossBossAwakenT * 3.8) : 1.0);
 
                 if (boss.isRotatingCircular && rotBossColFront && ringOuterMaskBuf32 && ringOuterScorchBuf32 && ringInnerMaskBuf32 && ringInnerScorchBuf32) {
                   const bwR = boss.w, bhR = boss.h;
@@ -19282,7 +19595,9 @@ const APP_VERSION = "v2026.12.30-r9.12";
                         if (nextBHp > 0) {
                           const scCol = isCorePx
                             ? (nextBHp > (boss.isBossBoss ? 90 : 64) ? COL_CORE_HIGH : (nextBHp > (boss.isBossBoss ? 45 : 32) ? COL_CORE_MID : COL_CORE_LOW))
-                            : (nextBHp > (boss.isBossBoss ? 36 : 24) ? COL_HARD_HIGH : (nextBHp > (boss.isBossBoss ? 18 : 12) ? COL_HARD_MID : COL_HARD_LOW));
+                            : ((boss.isKijitoraWeapon && boss.isBossBoss)
+                              ? (nextBHp > 122 ? COL_HARD_HIGH : (nextBHp > 62 ? COL_HARD_MID : COL_HARD_LOW))
+                              : (nextBHp > (boss.isBossBoss ? 36 : 24) ? COL_HARD_HIGH : (nextBHp > (boss.isBossBoss ? 18 : 12) ? COL_HARD_MID : COL_HARD_LOW)));
                           bossBuf32[bIdx] = scCol;
                           if (bossScorchBuf32) bossScorchBuf32[bIdx] = scCol;
                         } else {
@@ -19443,9 +19758,31 @@ const APP_VERSION = "v2026.12.30-r9.12";
                   const hitRatio = lockedInMegaClash ? 0.35 : Math.min(1, pxHitsThisFrame / Math.max(40, halfW * 3.5));
                   const coreBonus = coreHitsThisFrame > 0 ? 1.48 : 1.0;
                   const awakenDmgMul = boss.isBossBoss ? (1 + bossBossAwakenT * 3.8) : 1.0;
-                  const dmg = (1.5 + finalCharge * 1.25) * (0.45 + hitRatio * 0.75) * coreBonus * awakenDmgMul * dtScale;
+                  let dmg = (1.5 + finalCharge * 1.25) * (0.45 + hitRatio * 0.75) * coreBonus * awakenDmgMul * dtScale;
+                  if (boss.isKijitoraWeapon && boss.isBossBoss) {
+                    const expectedHpRatio = Math.max(0, 1 - Math.pow(Math.min(1, kijiBgmFrac), 1.08));
+                    const hpRatio = Math.max(0, boss.hp / Math.max(1, boss.maxHp));
+                    const delta = expectedHpRatio - hpRatio;
+                    let paceAdj, climaxBoost;
+                    if (delta >= 0) {
+                      paceAdj = Math.max(0.08, Math.exp(-delta * 10.5));
+                      climaxBoost = 1 + Math.max(0, (kijiBgmFrac - 0.96) / 0.04) * 1.4;
+                    } else {
+                      const lag = -delta;
+                      paceAdj = Math.min(7.5, 1 + lag * 7.5 + lag * lag * 18.0);
+                      climaxBoost = 1 + Math.max(0, (kijiBgmFrac - 0.82) / 0.18) * 2.6;
+                    }
+                    dmg = dmg * 2.15 * paceAdj * climaxBoost;
+                    if (kijiBgmFrac < 0.975) {
+                      const floorHp = boss.maxHp * (0.012 + (0.975 - kijiBgmFrac) * 0.045);
+                      if (boss.hp - dmg < floorHp) {
+                        dmg = Math.max(0.2 * dtScale, (boss.hp - floorHp) * 0.08);
+                      }
+                      if (boss.hp - dmg < 1) dmg = Math.max(0, boss.hp - 1);
+                    }
+                  }
                   boss.hp -= dmg;
-                  if (bossCarvedPx / Math.max(1, bossSolidTotal - bossCoreTotal) >= 0.92) boss.hp = 0;
+                  if (!boss.isKijitoraWeapon && bossCarvedPx / Math.max(1, bossSolidTotal - bossCoreTotal) >= 0.92) boss.hp = 0;
                   if (pxHitsThisFrame > 0) {
                     if (now - lastCrunchVibeTs > 95) {
                       lastCrunchVibeTs = now;
@@ -19462,7 +19799,8 @@ const APP_VERSION = "v2026.12.30-r9.12";
                     if (boss.isKijitoraWeapon) {
                       boss.speechText = KIJITORA_BOSS_DEFEAT_LINES[Math.floor(Math.random() * KIJITORA_BOSS_DEFEAT_LINES.length)];
                       boss.speechUntil = now + 4600;
-                      stopKijitoraOperaBgm(0.85);
+                      const bgmEndFade = getKijitoraOperaElapsedSec() >= 174 ? 1.6 : 0.85;
+                      stopKijitoraOperaBgm(bgmEndFade);
                     }
                     boss.laserMode = "idle";
                     bossLasers = [];
@@ -21577,7 +21915,13 @@ const APP_VERSION = "v2026.12.30-r9.12";
         elReadyState: kijitoraBgmAudio.readyState,
         elSrc: kijitoraBgmAudio.src,
         webActive: !!kijitoraOperaSrc,
-        targetVol: kijitoraOperaTargetVol
+        targetVol: kijitoraOperaTargetVol,
+        bgmElapsedSec: getKijitoraOperaElapsedSec(),
+        bossHp: boss ? Math.ceil(boss.hp) : null,
+        bossMaxHp: boss ? boss.maxHp : null,
+        bossState: boss ? boss.state : null,
+        isKijitora: !!(boss && boss.isKijitoraWeapon),
+        bossBossActiveMs: Math.round(bossBossActiveMs || 0)
       });
       window._restoreLaserIfActive = restoreLaserDestruction;
     }
@@ -21654,7 +21998,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         if (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || state.goldRedBlueActive || state.meoshiActive) return true;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open");
       };
       const loadYochiSprites = () => {
         const s1 = (state.images && state.images.runnerYochiFly1) || EMBEDDED_IMAGES.runnerYochiFly1 || "";
@@ -22349,7 +22693,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         if (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || state.goldRedBlueActive || state.meoshiActive) return true;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open");
       };
       const stopChargeAudio = () => {
         try { if (chargeOsc) { chargeOsc.stop(); chargeOsc.disconnect(); } } catch (_) {}
@@ -23397,7 +23741,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
       };
       const triggerShakeCrumble = () => {
         if (isAnySecretDestructionActive() || titleSandActive) return;
-        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open")) return;
+        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open")) return;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) {
           triggerTitleSandCrumble();
@@ -26003,6 +26347,129 @@ const APP_VERSION = "v2026.12.30-r9.12";
       });
     }
 
+    const MINIGAME_CUTIN_SFX_URLS = {
+      short: "./assets/sfx/cutin_boom_short.mp3",
+      long: "./assets/sfx/cutin_boom_long.mp3"
+    };
+    const miniGameCutinRaw = {};
+    const miniGameCutinBufs = {};
+    const miniGameCutinFetching = {};
+    const miniGameCutinDecoding = {};
+    let miniGameCutinActiveNodes = [];
+    const decodeMiniGameAudioCompat = (ac, ab, onOk, onErr) => {
+      let settled = false;
+      const ok = (buf) => { if (!settled) { settled = true; onOk(buf); } };
+      const fail = (err) => { if (!settled) { settled = true; onErr(err); } };
+      try {
+        const p = ac.decodeAudioData(ab.slice(0), ok, fail);
+        if (p && typeof p.then === "function") p.then(ok, fail);
+      } catch (err) {
+        fail(err);
+      }
+    };
+    const fetchMiniGameCutinKey = (key, url) => {
+      if (!url || miniGameCutinRaw[key] || miniGameCutinBufs[key] || miniGameCutinFetching[key]) return;
+      miniGameCutinFetching[key] = true;
+      try {
+        fetch(url)
+          .then((r) => (r.ok ? r.arrayBuffer() : null))
+          .then((ab) => {
+            miniGameCutinFetching[key] = false;
+            if (ab) {
+              miniGameCutinRaw[key] = ab;
+              if (audioCtx && state.soundOn) ensureMiniGameCutinDecoded(audioCtx);
+            }
+          })
+          .catch(() => { miniGameCutinFetching[key] = false; });
+      } catch (_) {
+        miniGameCutinFetching[key] = false;
+      }
+    };
+    const ensureMiniGameCutinDecoded = (ac) => {
+      if (!ac || typeof ac.decodeAudioData !== "function") return;
+      Object.keys(MINIGAME_CUTIN_SFX_URLS).forEach((key) => {
+        const raw = miniGameCutinRaw[key];
+        if (!raw) {
+          if (!miniGameCutinBufs[key] && !miniGameCutinFetching[key]) {
+            fetchMiniGameCutinKey(key, MINIGAME_CUTIN_SFX_URLS[key]);
+          }
+          return;
+        }
+        if (miniGameCutinBufs[key] || miniGameCutinDecoding[key]) return;
+        miniGameCutinDecoding[key] = true;
+        decodeMiniGameAudioCompat(
+          ac,
+          raw,
+          (buf) => { miniGameCutinBufs[key] = buf; },
+          () => { miniGameCutinDecoding[key] = false; }
+        );
+      });
+    };
+    Object.entries(MINIGAME_CUTIN_SFX_URLS).forEach(([k, u]) => fetchMiniGameCutinKey(k, u));
+    const preloadMiniGameCutinBoomSfx = () => {
+      const ac = getAudioCtx();
+      if (ac) ensureMiniGameCutinDecoded(ac);
+    };
+    const stopMiniGameCutinBoomSfx = (fadeSec = 0.22) => {
+      const nodes = miniGameCutinActiveNodes;
+      miniGameCutinActiveNodes = [];
+      if (!nodes.length) return;
+      const ac = getAudioCtx();
+      nodes.forEach(({ src, gain }) => {
+        if (!ac || !gain || fadeSec <= 0.02) {
+          try { src.stop(); } catch (_) {}
+          try { src.disconnect(); } catch (_) {}
+          try { if (gain) gain.disconnect(); } catch (_) {}
+          return;
+        }
+        try {
+          const now = ac.currentTime;
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(Math.max(0.001, gain.gain.value), now);
+          gain.gain.exponentialRampToValueAtTime(0.0005, now + fadeSec);
+          setTimeout(() => {
+            try { src.stop(); } catch (_) {}
+            try { src.disconnect(); } catch (_) {}
+            try { gain.disconnect(); } catch (_) {}
+          }, Math.ceil(fadeSec * 1000) + 50);
+        } catch (_) {
+          try { src.stop(); } catch (_) {}
+        }
+      });
+    };
+    const playMiniGameCutinBoomSfx = (step = 1) => {
+      const ac = getAudioCtx(); if (!ac) return false;
+      ensureMiniGameCutinDecoded(ac);
+      const isFinal = step >= 4;
+      const buf = isFinal
+        ? (miniGameCutinBufs.long || miniGameCutinBufs.short)
+        : (miniGameCutinBufs.short || miniGameCutinBufs.long);
+      if (!buf) return false;
+      try {
+        const now = ac.currentTime;
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        const rate = isFinal ? 0.96 : (step === 1 ? 1.06 : (step === 2 ? 1.00 : 0.94));
+        const vol = isFinal ? 0.88 : (step === 1 ? 0.56 : (step === 2 ? 0.64 : 0.72));
+        src.playbackRate.setValueAtTime(rate, now);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(vol, now);
+        src.connect(g); g.connect(ac.destination);
+        const entry = { src, gain: g };
+        miniGameCutinActiveNodes.push(entry);
+        src.onended = () => {
+          const idx = miniGameCutinActiveNodes.indexOf(entry);
+          if (idx >= 0) miniGameCutinActiveNodes.splice(idx, 1);
+          try { src.disconnect(); } catch (_) {}
+          try { g.disconnect(); } catch (_) {}
+        };
+        src.start(now, 0);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    };
+
     // =========================================================
     // ミニゲーム: くろみっちゃん、かわいい！かわいい！かわいいよ！！ (r9.05)
     // =========================================================
@@ -26195,7 +26662,10 @@ const APP_VERSION = "v2026.12.30-r9.12";
         } catch (_) {}
       };
       // カットイン停止の「バン！」／4個目の「バ・バン！！」
-      const playIntroBanSfx = (isHeavy = false) => {
+      const playIntroBanSfx = (stepOrHeavy = 1) => {
+        const step = typeof stepOrHeavy === "number" ? stepOrHeavy : (stepOrHeavy ? 4 : 1);
+        const isHeavy = step >= 4;
+        if (playMiniGameCutinBoomSfx(step)) return;
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const hit = (offset, gainMul) => {
@@ -26642,6 +27112,8 @@ const APP_VERSION = "v2026.12.30-r9.12";
         startOv?.classList.add("show");
       };
       const playIntroCutin = () => {
+        stopMiniGameCutinBoomSfx(0.12);
+        preloadMiniGameCutinBoomSfx();
         clearIntroTimers();
         clearResFlashTimers();
         stopTimers();
@@ -26669,10 +27141,10 @@ const APP_VERSION = "v2026.12.30-r9.12";
             }
             introTimers.push(setTimeout(() => {
               if (idx < 3) {
-                playIntroBanSfx(false);
+                playIntroBanSfx(idx + 1);
                 vibrate(25);
               } else {
-                playIntroBanSfx(true);
+                playIntroBanSfx(4);
                 introStack?.classList.remove("is-impact-shake");
                 void introStack?.offsetWidth;
                 introStack?.classList.add("is-impact-shake");
@@ -26948,6 +27420,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
       });
 
       const startGame = () => {
+        stopMiniGameCutinBoomSfx(0.22);
         preloadAll();
         clearIntroTimers();
         stopTimers();
@@ -26988,6 +27461,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         }
       };
       const closeModal = () => {
+        stopMiniGameCutinBoomSfx(0.22);
         mgActive = false;
         awaitingInput = false;
         clearIntroTimers();
@@ -27001,6 +27475,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         document.body.classList.remove("kuro-mg-open");
       };
       openBtn.addEventListener("click", () => {
+        preloadMiniGameCutinBoomSfx();
         preloadAll();
         syncCreditForTitleShop();
         updateHud();
@@ -27215,6 +27690,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
 
       // Web Audio SFX (共有 getAudioCtx)
       const playCutIn = (step) => {
+        if (playMiniGameCutinBoomSfx(step)) return;
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const now = ac.currentTime;
@@ -27443,6 +27919,8 @@ const APP_VERSION = "v2026.12.30-r9.12";
         }
       };
       const playIntroCutin = () => {
+        stopMiniGameCutinBoomSfx(0.12);
+        preloadMiniGameCutinBoomSfx();
         clearAllTimers();
         gameState = "TITLE";
         introReady = false;
@@ -27622,6 +28100,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         }, 950);
       };
       const startGame = () => {
+        stopMiniGameCutinBoomSfx(0.22);
         preloadAssets();
         clearAllTimers();
         score = 0; combo = 0; maxCombo = 0; caughtCount = 0; lives = 3; lastHpTier = 0;
@@ -28128,6 +28607,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         }
       };
       const openModal = () => {
+        preloadMiniGameCutinBoomSfx();
         preloadAssets();
         syncCreditForTitleShop();
         modalOpen = true;
@@ -28140,6 +28620,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         ensureLoop();
       };
       const closeModal = () => {
+        stopMiniGameCutinBoomSfx(0.22);
         modalOpen = false;
         gameState = "CLOSED";
         clearAllTimers();
@@ -28268,6 +28749,1072 @@ const APP_VERSION = "v2026.12.30-r9.12";
       backBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); playIntroCutin(); });
       window.addEventListener("resize", () => { if (modalOpen) resizeCanvases(); });
     }
+    // =========================================================
+    // ミニゲーム3: ゆのみんのー！どうして！！こんなに！！！ティーカップ！！！！
+    // =========================================================
+    function initYunominMiniGame() {
+      const openBtn = document.getElementById("openYunoMiniGameBtn");
+      const modal = document.getElementById("yunoMiniGameModal");
+      const stage = document.getElementById("yunoMgStage");
+      const canvas = document.getElementById("yunoMgGameCanvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      const dmgFlash = document.getElementById("yunoMgDamageFlash");
+      const titleFxCanvas = document.getElementById("yunoMgTitleFxCanvas");
+      const titleFxCtx = titleFxCanvas ? titleFxCanvas.getContext("2d") : null;
+      const resFxCanvas = document.getElementById("yunoMgResFxCanvas");
+      const resFxCtx = resFxCanvas ? resFxCanvas.getContext("2d") : null;
+      const closeBtn = document.getElementById("closeYunoMgBtn");
+      const startBtn = document.getElementById("yunoMgStartBtn");
+      const retryBtn = document.getElementById("yunoMgRetryBtn");
+      const backBtn = document.getElementById("yunoMgBackTitleBtn");
+      const introOv = document.getElementById("yunoMgIntroOverlay");
+      const introBg = document.getElementById("yunoMgIntroBg");
+      const introStack = document.getElementById("yunoMgIntroStack");
+      const introSkip = document.getElementById("yunoMgIntroSkip");
+      const introModeRow = document.getElementById("yunoMgIntroModeRow");
+      const modeNormalBtn = document.getElementById("yunoMgModeNormalBtn");
+      const modeEasyBtn = document.getElementById("yunoMgModeEasyBtn");
+      const howtoTextEl = document.getElementById("yunoMgHowtoText");
+      const easyBadge = document.getElementById("yunoMgEasyBadge");
+      const introExitBtn = document.getElementById("yunoMgIntroExitBtn");
+      const howtoExitBtn = document.getElementById("yunoMgHowtoExitBtn");
+      const startOv = document.getElementById("yunoMgStartOverlay");
+      const resOv = document.getElementById("yunoMgResultOverlay");
+      const resBg = document.getElementById("yunoMgResBg");
+      const cdWrap = document.getElementById("yunoMgCountdown");
+      const cdTxt = document.getElementById("yunoMgCountdownTxt");
+      const scorePill = document.getElementById("yunoMgScorePill");
+      const comboPill = document.getElementById("yunoMgComboPill");
+      const livesPill = document.getElementById("yunoMgLivesPill");
+      const beats = [1, 2, 3, 4].map((n) => document.getElementById(`yunoMgBeat${n}`));
+      if (!openBtn || !modal || !stage || !canvas || !ctx || !titleFxCanvas || !titleFxCtx || !resFxCanvas || !resFxCtx) return;
+
+      const BEST_KEY = "yunomin_teacup_highscore_v1";
+      const BASE_DIR = "./assets/minigame/yunomin";
+      const TITLE_PORTRAITS = Array.from({ length: 12 }, (_, i) => `${BASE_DIR}/title_${String(i + 1).padStart(2, "0")}.webp`);
+      const RESULT_PORTRAITS = Array.from({ length: 16 }, (_, i) => `${BASE_DIR}/res_${String(i + 1).padStart(2, "0")}.webp`);
+      const ALL_PORTRAITS = RESULT_PORTRAITS.concat(TITLE_PORTRAITS);
+
+      const TITLE_A = [
+      '見習い','寝起きの','つまみ食い','徹夜明けの','伝説の','限界突破した','うっかり','爆速の','のんびり','怒られすぎた',
+      'サボり癖のある','笑顔がまぶしい','真顔でこなす','やる気120%の','もう帰りたい','謎に自信満々な','紅茶キメた','筋肉質な','省エネ運転の','運命に抗う',
+      '給料日前でピンチな','記憶喪失の','覚醒した','ちょっと眠い','奇跡の','暴走する','涙目の','優雅すぎる','異世界帰りの','誰にも止められない'
+    ];
+      const TITLE_B = [
+      '天空の','深海の','王城の','お菓子の国の','漆黒の','黄金に輝く','光速の','爆弾処理','ティーカップ','食器棚の',
+      'ベルトコンベア','湯気まみれの','銀河系','異次元の','秘密結社の','深夜テンションの','鉄壁の','ふわふわの','物理法則無視の','伝説級',
+      '週末限定','謎の','灼熱の','極寒の','魔法少女系','バイトリーダー','プレミアム','ちょい悪','圧倒的','宇宙最強'
+    ];
+      const TITLE_C = [
+      '家政婦','メイド長','お茶くみ係','仕分け職人','ティーマイスター','皿洗い番長','給仕神','ポット奉行','おやつ泥棒','エルフ',
+      '魔法使い','魔導士','騎士団長','バイト戦士','工場長','掃除機マスター','破壊神','守護者','ソムリエ','プロデューサー',
+      '社長','勇者','ラスボス','妖精さん','看板娘','仕分けマシン','伝説の生き物','ティーカップ使い','ゆのみん','家事代行員'
+    ];
+      const SERIFS = [
+      'ううっ、ティーカップが多すぎます〜！',
+      'これ、誰がこんなに洗うと思ってるんですか…！',
+      'ふぅ…とりあえず、お茶にします？',
+      '割れてない…はず！たぶん！',
+      '今日はもう定時で上がっていいですか…？',
+      'コンベア、もうちょっとゆっくりになりませんかね〜',
+      '赤い棚と黄色い棚、たまに見間違えちゃいます。',
+      'お菓子つまみ食いしてたら、いつの間にか溜まってました…',
+      '私の時給、カップ1個につき1枚ってマジですか？',
+      '眠くなってきました…紅茶のおかわり、自分の分もいいですか？',
+      'エルフは長生きですけど、肩こりは普通にあるんです。',
+      'このコンベア、止めるボタンどこですか？',
+      '紅茶の茶葉、そろそろ在庫が切れそうですね〜',
+      '棚のいちばん上の段、実はちょっと届きにくいんです。',
+      'お茶会って、こんなにカップ使うものでしたっけ？',
+      'あ、今おなか鳴りました？ 聞こえなかったことにしてください！',
+      'もう右腕と左腕が、別々の生き物みたいです…',
+      '休憩時間になったら、クッキー3枚は食べるって決めてます。',
+      '洗い物担当の人、今ごろ泣いてないといいんですけど。',
+      'ねえ、これって明日も続くんですか…？',
+      'なんでキッチンに爆弾が流れてくるんですか！？',
+      '爆弾は放置！触らぬ神に祟りなしです！',
+      'あっ、今のは爆弾じゃなくて焼き菓子だと思いました〜！',
+      'お城のセキュリティ、どうなってるんでしょうね…',
+      'さっきの爆発音、聞こえませんでしたよね？ね？',
+      'ヒヤッとしました…でも無事ならオールオッケーです！',
+      'もう爆弾の扱い、メイドの仕事じゃなくないですか？',
+      '下に落ちた爆弾、あとで誰が片付けるんだろう…',
+      '爆弾を棚に入れようとするの、本能で止めました！',
+      '煙くさいですね…換気の魔法、かけときましょうか。',
+      'あの爆弾、導火線が短すぎません！？',
+      'つかんでポイって離したらセーフ！プロの技です！',
+      'お菓子だと思ってかじらなくて本当によかったです…',
+      '厨房に火薬のにおいがするのは、さすがに初めてです。',
+      '誰ですか！コンベアに物騒なもの乗せたのは！',
+      '爆弾が落ちていくのを見ると、妙な達成感がありますね。',
+      '棚がきれいに並ぶと、なんだか気持ちいいですね♪',
+      'ふふん、エルフの反射神経をなめちゃいけませんよ！',
+      '赤・青・黄！もう目をつぶってても分かります！',
+      'お茶会の準備、バッチリ完璧です♪',
+      'どうです？私、意外と仕事できるでしょう？',
+      'コンベアが速くなるほど、血が騒ぎます〜！',
+      'このペースなら、お城じゅうのカップ制覇できちゃいますね！',
+      '今の仕分け、自分でもうっとりするほど華麗でした！',
+      'ほらほら、次のカップもどんどん来なさい〜！',
+      'メイド服の裾がヒラッと舞うくらい、絶好調です♪',
+      'あとで自分へのご褒美に、極上スイーツを食べましょう！',
+      '指先の感触だけで、色が分かっちゃいそうです。',
+      'お城いちばんの給仕係って呼んでもいいですよ？',
+      'これぞ、百年修行したエルフの気合いですっ！',
+      'もう……この世のカップ、全部仕分けちゃいました〜！',
+      '光速の向こう側、見えちゃいましたね…',
+      'どうしてこんなにティーカップが…でも全部完璧ですっ！',
+      '私、もしかして世界一ティーカップに愛されてません？',
+      '次のコンベア、どこからでもかかってきなさいっ！',
+      '重力が追いつかない速度で仕分けてやりますよ！',
+      '気がついたら、残像で3人くらいになってました…',
+      'もはや私がティーカップなのか、ティーカップが私なのか…',
+      '全宇宙のお茶会、私ひとりにお任せください！',
+      '伝説のゆのみん爆誕です！さあ、おかわりをどうぞ！'
+    ];
+
+      const BELT_LANES = [
+        {
+          deckY0: 0.268, deckY1: 0.295, endXTop: 0.365, endXBot: 0.398, restY: 0.278, dropX: 0.402,
+          gears: [
+            { x: 0.036, y: 0.313, r: 0.025, g: 0, dir: 1 },
+            { x: 0.175, y: 0.305, r: 0.017, g: 1, dir: -1 },
+            { x: 0.290, y: 0.305, r: 0.017, g: 2, dir: 1 },
+            { x: 0.371, y: 0.313, r: 0.025, g: 0, dir: 1 }
+          ]
+        },
+        {
+          deckY0: 0.533, deckY1: 0.562, endXTop: 0.372, endXBot: 0.404, restY: 0.544, dropX: 0.408,
+          gears: [
+            { x: 0.038, y: 0.580, r: 0.025, g: 0, dir: -1 },
+            { x: 0.175, y: 0.571, r: 0.017, g: 1, dir: 1 },
+            { x: 0.289, y: 0.571, r: 0.017, g: 2, dir: -1 },
+            { x: 0.370, y: 0.581, r: 0.025, g: 0, dir: 1 }
+          ]
+        },
+        {
+          deckY0: 0.805, deckY1: 0.836, endXTop: 0.365, endXBot: 0.402, restY: 0.816, dropX: 0.406,
+          gears: [
+            { x: 0.045, y: 0.845, r: 0.018, g: 1, dir: 1 },
+            { x: 0.158, y: 0.845, r: 0.017, g: 2, dir: -1 },
+            { x: 0.268, y: 0.845, r: 0.017, g: 1, dir: 1 },
+            { x: 0.365, y: 0.855, r: 0.025, g: 0, dir: 1 }
+          ]
+        }
+      ];
+      const SHELF_DEFS = [
+        { type: "red",    x: 0.720, w: 0.276, y: 0.008, h: 0.348, label: "赤の棚", glow: "#fb7185", badgeBg: "rgba(153,27,27,0.90)" },
+        { type: "blue",   x: 0.720, w: 0.276, y: 0.364, h: 0.354, label: "青の棚", glow: "#60a5fa", badgeBg: "rgba(30,58,138,0.90)" },
+        { type: "yellow", x: 0.720, w: 0.276, y: 0.726, h: 0.266, label: "黄の棚", glow: "#fde047", badgeBg: "rgba(133,77,14,0.90)" }
+      ];
+
+      let lastTitleBgSrc = "";
+      let lastResBgSrc = "";
+      const pickWithoutRepeat = (pool, prev) => {
+        if (!pool.length) return "";
+        if (pool.length === 1) return pool[0];
+        let pick = pool[Math.floor(Math.random() * pool.length)];
+        let tries = 0;
+        while (pick === prev && tries < 6) {
+          pick = pool[Math.floor(Math.random() * pool.length)];
+          tries++;
+        }
+        return pick;
+      };
+      const pickTitlePortrait = () => {
+        const src = pickWithoutRepeat(TITLE_PORTRAITS, lastTitleBgSrc);
+        lastTitleBgSrc = src;
+        return src;
+      };
+      const pickResultPortrait = () => {
+        const pool = Math.random() < 0.65 ? RESULT_PORTRAITS : ALL_PORTRAITS;
+        const src = pickWithoutRepeat(pool, lastResBgSrc);
+        lastResBgSrc = src;
+        return src;
+      };
+
+      let bestScore = 0;
+      try { bestScore = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0); } catch (_) {}
+
+      let gameState = "CLOSED"; // CLOSED | TITLE | INSTRUCTION | COUNTDOWN | PLAYING | FINISHING | RESULT
+      let modalOpen = false;
+      let yunoEasyMode = false;
+      let introReady = false;
+      let rafId = null;
+      let lastTs = 0;
+      let cw = 390, ch = 844;
+      let pfX = 0, pfY = 0, pfW = 390, pfH = 693;
+      let score = 0, combo = 0, maxCombo = 0, sortedCount = 0, lives = 3;
+      let elapsed = 0, spawnTimer = 0.5, conveyorOffset = 0, gearAngle = 0;
+      let items = [], particles = [], floatTexts = [], titleParticles = [], resParticles = [];
+      let draggedItem = null, dragPid = null, dragOffsetX = 0, dragOffsetY = 0, hoverShelfType = null;
+      let shelfFlash = { red: 0, blue: 0, yellow: 0 };
+      let itemSeq = 1;
+      let cutinTimers = [], countdownTimers = [], finishTimer = null;
+      let resTapCount = 0;
+      let preloaded = false;
+
+      let bgKitchenImg = null;
+      let beltSlatImg = null;
+      const gearImgs = [];
+      const itemImgs = { red: [], blue: [], yellow: [], bomb: [] };
+      const isSpriteReady = (im) => !!(im && im.complete && im.naturalWidth > 0);
+      const preloadAssets = () => {
+        if (preloaded) return;
+        preloaded = true;
+        bgKitchenImg = new Image(); bgKitchenImg.src = `${BASE_DIR}/bg_kitchen.webp`;
+        beltSlatImg = new Image(); beltSlatImg.src = `${BASE_DIR}/belt_slat.webp`;
+        for (let g = 0; g < 3; g++) {
+          const im = new Image(); im.src = `${BASE_DIR}/gear_${g}.webp`;
+          gearImgs.push(im);
+        }
+        ["red", "blue", "yellow"].forEach((col) => {
+          for (let i = 0; i < 10; i++) {
+            const im = new Image(); im.src = `${BASE_DIR}/${col}_${i}.webp`;
+            itemImgs[col].push(im);
+          }
+        });
+        for (let i = 0; i < 3; i++) {
+          const im = new Image(); im.src = `${BASE_DIR}/bomb_${i}.webp`;
+          itemImgs.bomb.push(im);
+        }
+        [`${BASE_DIR}/title_01.webp`, `${BASE_DIR}/res_01.webp`].forEach((src) => {
+          const im = new Image(); im.src = src;
+        });
+      };
+
+      // Audio helpers
+      const playToneSimple = (f0, f1, dur, type = "triangle", vol = 0.14) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(f0, now);
+          if (f1 !== null) o.frequency.exponentialRampToValueAtTime(Math.max(24, f1), now + dur);
+          g.gain.setValueAtTime(vol, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          o.connect(g); g.connect(ac.destination);
+          o.start(now); o.stop(now + dur + 0.01);
+        } catch (_) {}
+      };
+      const playGrabSfx = () => playToneSimple(340, 520, 0.06, "triangle", 0.10);
+      const playSortOkSfx = (c) => {
+        const base = 523.25 + Math.min(c, 15) * 32;
+        playToneSimple(base, base * 1.24, 0.11, "triangle", 0.14);
+        setTimeout(() => playToneSimple(base * 1.5, base * 1.78, 0.14, "sine", 0.10), 48);
+      };
+      const playMissSfx = () => playToneSimple(210, 92, 0.22, "sawtooth", 0.14);
+      const playBombSafeSfx = () => playToneSimple(135, 48, 0.24, "square", 0.08);
+      const playBombBoomSfx = () => {
+        if (typeof playMiniGameCutinBoomSfx === "function" && playMiniGameCutinBoomSfx(2)) return;
+        playToneSimple(110, 28, 0.40, "sawtooth", 0.20);
+        setTimeout(() => playToneSimple(75, 22, 0.35, "square", 0.12), 40);
+      };
+      const playWhistleBurst = (offsetSec, dur, vol = 0.20) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const t = ac.currentTime + offsetSec;
+          const o1 = ac.createOscillator(), o2 = ac.createOscillator(), trill = ac.createOscillator(), trillG = ac.createGain();
+          o1.type = "sine"; o2.type = "triangle"; trill.type = "sine";
+          o1.frequency.setValueAtTime(2620, t); o2.frequency.setValueAtTime(2740, t); trill.frequency.setValueAtTime(36, t);
+          trillG.gain.setValueAtTime(95, t);
+          trill.connect(trillG); trillG.connect(o1.frequency); trillG.connect(o2.frequency);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(vol, t + 0.018);
+          g.gain.setValueAtTime(vol * 0.9, Math.max(t + 0.02, t + dur - 0.04));
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o1.connect(g); o2.connect(g); g.connect(ac.destination);
+          o1.start(t); o2.start(t); trill.start(t);
+          o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02); trill.stop(t + dur + 0.02);
+        } catch (_) {}
+      };
+      const playCutInSfx = (step) => {
+        if (typeof playMiniGameCutinBoomSfx === "function" && playMiniGameCutinBoomSfx(step)) return;
+        const base = 180 + step * 75;
+        playToneSimple(base * 1.8, base * 0.6, step >= 4 ? 0.28 : 0.17, "sawtooth", step >= 4 ? 0.18 : 0.11);
+      };
+
+      const resizeCanvases = () => {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = Math.max(200, rect.width || window.innerWidth || 390);
+        ch = Math.max(300, rect.height || window.innerHeight || 844);
+        canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        titleFxCanvas.width = Math.round(cw * dpr); titleFxCanvas.height = Math.round(ch * dpr);
+        titleFxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        resFxCanvas.width = Math.round(cw * dpr); resFxCanvas.height = Math.round(ch * dpr);
+        resFxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // 9:16 playfield centered inside stage so belts & shelves never crop
+        const targetRatio = 9 / 16;
+        if (cw / ch > targetRatio) {
+          pfH = ch;
+          pfW = pfH * targetRatio;
+        } else {
+          pfW = cw;
+          pfH = pfW / targetRatio;
+        }
+        pfX = (cw - pfW) * 0.5;
+        pfY = (ch - pfH) * 0.5;
+      };
+      const toNorm = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          nx: (clientX - rect.left - pfX) / Math.max(1, pfW),
+          ny: (clientY - rect.top - pfY) / Math.max(1, pfH)
+        };
+      };
+      const updateHud = () => {
+        if (scorePill) scorePill.textContent = `SCORE ${score.toLocaleString()}`;
+        if (comboPill) comboPill.textContent = `${combo} COMBO`;
+        if (livesPill) livesPill.textContent = "❤️".repeat(Math.max(0, lives)) + "🤍".repeat(Math.max(0, 3 - lives));
+      };
+      const triggerDamage = () => {
+        if (dmgFlash) {
+          dmgFlash.classList.add("show");
+          setTimeout(() => dmgFlash.classList.remove("show"), 150);
+        }
+        stage.classList.remove("shake-now");
+        void stage.offsetWidth;
+        stage.classList.add("shake-now");
+      };
+      const spawnBurst = (nx, ny, color, cnt = 14, spd = 0.36) => {
+        for (let i = 0; i < cnt; i++) {
+          const ang = (Math.PI * 2 * i) / Math.max(1, cnt) + (Math.random() - 0.5) * 0.45;
+          const v = spd * (0.4 + Math.random() * 0.8);
+          particles.push({
+            nx, ny,
+            vx: Math.cos(ang) * v,
+            vy: Math.sin(ang) * v - 0.08,
+            r: 3 + Math.random() * 4.5,
+            color,
+            life: 0.46 + Math.random() * 0.28,
+            maxLife: 0.74
+          });
+        }
+      };
+      const spawnFloat = (nx, ny, text, color = "#fde047") => {
+        floatTexts.push({ nx, ny, text, color, life: 0.85, maxLife: 0.85 });
+      };
+      const spawnSparklesOn = (arr, x, y, cnt = 18) => {
+        const cols = ["#fde047", "#ffffff", "#fda4af", "#f59e0b", "#c4b5fd"];
+        for (let i = 0; i < cnt; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 55 + Math.random() * 190;
+          arr.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 45,
+            size: 4 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 8,
+            life: 0.65 + Math.random() * 0.55,
+            maxLife: 1.2,
+            color: cols[i % cols.length]
+          });
+        }
+      };
+      const drawSparkles = (tCtx, arr, dt) => {
+        for (let i = arr.length - 1; i >= 0; i--) {
+          const p = arr[i];
+          p.life -= dt;
+          if (p.life <= 0) { arr.splice(i, 1); continue; }
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 170 * dt; p.rot += p.vrot * dt;
+          tCtx.save();
+          tCtx.translate(p.x, p.y);
+          tCtx.rotate(p.rot);
+          tCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          tCtx.fillStyle = p.color;
+          tCtx.beginPath();
+          tCtx.moveTo(0, -p.size);
+          tCtx.lineTo(p.size * 0.36, -p.size * 0.36);
+          tCtx.lineTo(p.size, 0);
+          tCtx.lineTo(p.size * 0.36, p.size * 0.36);
+          tCtx.lineTo(0, p.size);
+          tCtx.lineTo(-p.size * 0.36, p.size * 0.36);
+          tCtx.lineTo(-p.size, 0);
+          tCtx.lineTo(-p.size * 0.36, -p.size * 0.36);
+          tCtx.closePath();
+          tCtx.fill();
+          tCtx.restore();
+        }
+      };
+      const fitSingleLineBeat = (el) => {
+        if (!el || !introOv) return;
+        el.style.fontSize = "";
+        const maxW = Math.max(180, (introOv.clientWidth || window.innerWidth || 360) - 18);
+        let guard = 0;
+        while (el.scrollWidth > maxW && guard < 14) {
+          const cur = parseFloat(window.getComputedStyle(el).fontSize) || 22;
+          if (cur <= 12) break;
+          el.style.fontSize = `${(cur - 1.2).toFixed(1)}px`;
+          guard++;
+        }
+      };
+      const clearAllTimers = () => {
+        cutinTimers.forEach(clearTimeout); cutinTimers = [];
+        countdownTimers.forEach(clearTimeout); countdownTimers = [];
+        if (finishTimer) { clearTimeout(finishTimer); finishTimer = null; }
+        cdWrap?.classList.remove("show");
+      };
+
+      const getCurrentSpeed = () => yunoEasyMode
+        ? Math.min(0.30, 0.14 + elapsed * 0.0018 + sortedCount * 0.0012)
+        : Math.min(0.50, 0.20 + elapsed * 0.0036 + sortedCount * 0.0026);
+      const getSpawnInterval = () => yunoEasyMode
+        ? Math.max(1.15, 2.35 - elapsed * 0.014)
+        : Math.max(0.66, 1.85 - elapsed * 0.02);
+
+      const spawnItem = () => {
+        const laneScores = [0, 1, 2].map((l) => {
+          let minX = 9;
+          for (const it of items) {
+            if (it.state === "conveyor" && it.lane === l && it.nx < minX) minX = it.nx;
+          }
+          return { lane: l, minX };
+        });
+        const openLanes = laneScores.filter((s) => s.minX > 0.14);
+        const lane = openLanes.length
+          ? openLanes[Math.floor(Math.random() * openLanes.length)].lane
+          : laneScores.sort((a, b) => b.minX - a.minX)[0].lane;
+        const bombChance = yunoEasyMode ? 0 : Math.min(0.24, 0.14 + elapsed * 0.0012);
+        const type = Math.random() < bombChance
+          ? "bomb"
+          : ["red", "blue", "yellow"][Math.floor(Math.random() * 3)];
+        items.push({
+          id: itemSeq++,
+          type,
+          lane,
+          nx: -0.08,
+          ny: BELT_LANES[lane].restY,
+          vx: 0, vy: 0,
+          rot: 0, vrot: 0,
+          state: "conveyor",
+          variant: type === "bomb" ? Math.floor(Math.random() * 3) : Math.floor(Math.random() * 10),
+          animPhase: Math.random() * Math.PI * 2
+        });
+      };
+
+      const loseLife = (nx, ny, isBomb = false, label = "") => {
+        if (gameState !== "PLAYING") return;
+        lives = Math.max(0, lives - 1);
+        combo = 0;
+        triggerDamage();
+        if (isBomb) {
+          playBombBoomSfx();
+          forceVibrate([100, 30, 130]);
+          spawnBurst(nx, ny, "#f97316", 20, 0.44);
+          spawnBurst(nx, ny, "#fef08a", 12, 0.30);
+          spawnFloat(Math.max(0.16, Math.min(0.84, nx)), Math.max(0.12, ny - 0.04), "ドカーン！ -1", "#fca5a5");
+        } else {
+          playMissSfx();
+          forceVibrate([60, 25, 80]);
+          spawnBurst(nx, ny, "#ef4444", 12, 0.30);
+          spawnFloat(Math.max(0.18, Math.min(0.82, nx)), Math.max(0.12, ny - 0.04), label || "ミス！ -1", "#fca5a5");
+        }
+        updateHud();
+        if (lives <= 0) endGame();
+      };
+
+      const playIntroCutin = () => {
+        stopMiniGameCutinBoomSfx(0.12);
+        preloadMiniGameCutinBoomSfx();
+        clearAllTimers();
+        gameState = "TITLE";
+        introReady = false;
+        draggedItem = null; dragPid = null; hoverShelfType = null;
+        canvas.classList.remove("is-dragging");
+        introOv.classList.add("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        introStack?.classList.remove("is-impact-shake");
+        if (introBg) introBg.src = pickTitlePortrait();
+        if (introSkip) { introSkip.style.display = ""; introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
+        introModeRow?.classList.remove("ready");
+        if (easyBadge) easyBadge.classList.remove("show");
+        beats.forEach((b) => { if (b) { b.classList.remove("in"); b.style.fontSize = ""; } });
+        titleParticles = [];
+        resizeCanvases();
+        const times = [300, 1250, 2250, 3300];
+        times.forEach((ms, idx) => {
+          cutinTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "TITLE") return;
+            const b = beats[idx];
+            if (b) {
+              b.classList.add("in");
+              requestAnimationFrame(() => fitSingleLineBeat(b));
+            }
+            playCutInSfx(idx + 1);
+            if (idx === 3) {
+              introStack?.classList.remove("is-impact-shake");
+              void introStack?.offsetWidth;
+              introStack?.classList.add("is-impact-shake");
+              forceVibrate([80, 30, 120]);
+              spawnSparklesOn(titleParticles, cw * 0.5, ch * 0.72, 34);
+              spawnSparklesOn(titleParticles, cw * 0.25, ch * 0.65, 18);
+              spawnSparklesOn(titleParticles, cw * 0.75, ch * 0.65, 18);
+              introReady = true;
+              if (introSkip) introSkip.style.display = "none";
+              introModeRow?.classList.add("ready");
+            }
+          }, ms));
+        });
+      };
+
+      const showHowto = () => {
+        clearAllTimers();
+        gameState = "INSTRUCTION";
+        introReady = false;
+        introStack?.classList.remove("is-impact-shake");
+        introModeRow?.classList.remove("ready");
+        if (howtoTextEl) {
+          howtoTextEl.innerHTML = yunoEasyMode
+            ? "🌟 超イージーモード！！<br>☕ 爆弾なし！ゆっくり同色の棚へスライド！！"
+            : "☕ 同色の器・カップを右の棚へスライド！！<br>💣 爆弾は触らず放置（離せば落下）！！";
+        }
+        introOv.classList.remove("show");
+        resOv.classList.remove("show");
+        startOv.classList.add("show");
+      };
+
+      const showResult = () => {
+        gameState = "RESULT";
+        const isNewBest = score > bestScore && score > 0;
+        if (score > bestScore) {
+          bestScore = score;
+          try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch (_) {}
+        }
+        let medals = Math.floor(sortedCount / 2) + (maxCombo >= 20 ? 15 : maxCombo >= 10 ? 5 : 0);
+        if (sortedCount >= 1 && medals < 1) medals = 1;
+        medals = Math.min(50, medals);
+        if (medals > 0) {
+          syncCreditForTitleShop();
+          state.credit = Math.max(0, (state.credit || 0) + medals);
+          persistHallCredit();
+        }
+        const a = TITLE_A[Math.floor(Math.random() * TITLE_A.length)];
+        const b = TITLE_B[Math.floor(Math.random() * TITLE_B.length)];
+        const c = TITLE_C[Math.floor(Math.random() * TITLE_C.length)];
+        const serif = SERIFS[Math.floor(Math.random() * SERIFS.length)];
+        document.getElementById("yunoMgResScore").textContent = score.toLocaleString();
+        document.getElementById("yunoMgResCombo").textContent = String(maxCombo);
+        document.getElementById("yunoMgResSorted").textContent = `${sortedCount.toLocaleString()}個`;
+        document.getElementById("yunoMgResSortedTop").textContent = sortedCount.toLocaleString();
+        document.getElementById("yunoMgResMedal").textContent = `+${medals.toLocaleString()}枚`;
+        document.getElementById("yunoMgResRank").textContent = `🏷️ ${a} ${b} ${c}`;
+        document.getElementById("yunoMgResSpeech").textContent = serif;
+        const bestLbl = document.getElementById("yunoMgResBestLbl");
+        if (bestLbl) bestLbl.textContent = isNewBest ? "👑 NEW HIGH SCORE!! 👑" : "✨ HIGH SCORE ✨";
+        document.getElementById("yunoMgResBestNote").textContent = bestScore.toLocaleString();
+        if (resBg) resBg.src = pickResultPortrait();
+        resParticles = [];
+        resTapCount = 0;
+        resOv.classList.add("show");
+        spawnSparklesOn(resParticles, cw * 0.5, ch * 0.42, 26);
+      };
+
+      const endGame = () => {
+        if (gameState !== "PLAYING") return;
+        gameState = "FINISHING";
+        draggedItem = null; dragPid = null; hoverShelfType = null;
+        canvas.classList.remove("is-dragging");
+        playWhistleBurst(0, 0.11, 0.22);
+        playWhistleBurst(0.185, 0.44, 0.24);
+        finishTimer = setTimeout(() => {
+          finishTimer = null;
+          if (!modalOpen) return;
+          showResult();
+        }, 950);
+      };
+
+      const startGame = () => {
+        stopMiniGameCutinBoomSfx(0.22);
+        preloadAssets();
+        clearAllTimers();
+        score = 0; combo = 0; maxCombo = 0; sortedCount = 0; lives = 3;
+        elapsed = 0; spawnTimer = 0.7; conveyorOffset = 0; gearAngle = 0;
+        items = []; particles = []; floatTexts = [];
+        draggedItem = null; dragPid = null; hoverShelfType = null;
+        shelfFlash = { red: 0, blue: 0, yellow: 0 };
+        canvas.classList.remove("is-dragging");
+        introOv.classList.remove("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        resizeCanvases();
+        if (easyBadge) easyBadge.classList.toggle("show", yunoEasyMode);
+        updateHud();
+        spawnItem();
+        gameState = "COUNTDOWN";
+        if (cdWrap && cdTxt) {
+          cdTxt.textContent = "よーい";
+          cdWrap.classList.add("show");
+          playToneSimple(659, 659, 0.10, "triangle", 0.10);
+          countdownTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "COUNTDOWN") return;
+            cdTxt.textContent = "すたーと！！！";
+            cdWrap.classList.remove("show");
+            void cdWrap.offsetWidth;
+            cdWrap.classList.add("show");
+            playWhistleBurst(0, 0.36, 0.22);
+            forceVibrate(45);
+          }, 720));
+          countdownTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "COUNTDOWN") return;
+            cdWrap.classList.remove("show");
+            gameState = "PLAYING";
+          }, 1220));
+        } else {
+          gameState = "PLAYING";
+        }
+      };
+
+      const drawPlayfield = (timeSec) => {
+        // Fill full viewport seamlessly with blurred/darkened cover background (no black bars!)
+        if (isSpriteReady(bgKitchenImg)) {
+          const imgRatio = bgKitchenImg.naturalWidth / bgKitchenImg.naturalHeight;
+          const canRatio = cw / ch;
+          let dw, dh;
+          if (canRatio > imgRatio) { dw = cw * 1.08; dh = dw / imgRatio; }
+          else { dh = ch * 1.08; dw = dh * imgRatio; }
+          ctx.save();
+          if (pfX > 2 || pfY > 2) {
+            ctx.filter = "blur(8px) brightness(0.45)";
+            ctx.drawImage(bgKitchenImg, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
+            ctx.filter = "none";
+          } else {
+            ctx.fillStyle = "#1c1018";
+            ctx.fillRect(0, 0, cw, ch);
+          }
+          ctx.drawImage(bgKitchenImg, pfX, pfY, pfW, pfH);
+          ctx.restore();
+        } else {
+          const grad = ctx.createLinearGradient(0, 0, 0, ch);
+          grad.addColorStop(0, "#4a382d");
+          grad.addColorStop(1, "#211613");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, cw, ch);
+        }
+
+        // Animated scrolling wooden belt slats & spinning real brass gears aligned to Yunomin_001.webp
+        BELT_LANES.forEach((ln) => {
+          const y0 = pfY + ln.deckY0 * pfH;
+          const y1 = pfY + ln.deckY1 * pfH;
+          const xTop = pfX + ln.endXTop * pfW;
+          const xBot = pfX + ln.endXBot * pfW;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(pfX, y0);
+          ctx.lineTo(xTop, y0);
+          ctx.lineTo(xBot, y1);
+          ctx.lineTo(pfX, y1);
+          ctx.closePath();
+          ctx.clip();
+          const deckH = Math.max(4, y1 - y0);
+          if (isSpriteReady(beltSlatImg)) {
+            const tileW = Math.max(80, pfW * 0.36);
+            const off = conveyorOffset * tileW;
+            ctx.globalAlpha = 0.78;
+            for (let tx = pfX - tileW + (off % tileW); tx < xBot + 8; tx += tileW) {
+              ctx.drawImage(beltSlatImg, tx, y0 - 1, tileW + 1, deckH + 2);
+            }
+          } else {
+            const off = conveyorOffset * 28;
+            ctx.strokeStyle = "rgba(255,235,205,0.28)";
+            ctx.lineWidth = 2;
+            for (let tx = pfX - 28 + (off % 28); tx < xBot + 8; tx += 28) {
+              ctx.beginPath();
+              ctx.moveTo(tx, y0);
+              ctx.lineTo(tx - 6, y1);
+              ctx.stroke();
+            }
+          }
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = "rgba(255,220,160,0.32)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(pfX, y1 - 1);
+          ctx.lineTo(xBot, y1 - 1);
+          ctx.stroke();
+          ctx.restore();
+
+          ln.gears.forEach((gr) => {
+            const gImg = gearImgs[gr.g];
+            if (!isSpriteReady(gImg)) return;
+            const gx = pfX + gr.x * pfW;
+            const gy = pfY + gr.y * pfH;
+            const gs = gr.r * pfW * 2.05;
+            ctx.save();
+            ctx.translate(gx, gy);
+            ctx.rotate(gearAngle * gr.dir);
+            ctx.drawImage(gImg, -gs * 0.5, -gs * 0.5, gs, gs);
+            ctx.restore();
+          });
+        });
+
+        // Interactive shelves (highlight matching color when dragging, danger flash for bomb, sort pulse!)
+        SHELF_DEFS.forEach((sf) => {
+          const sx = pfX + sf.x * pfW;
+          const sy = pfY + sf.y * pfH;
+          const sw = sf.w * pfW;
+          const sh = sf.h * pfH;
+          const isHover = hoverShelfType === sf.type;
+          const isMatch = !!(draggedItem && draggedItem.type === sf.type);
+          const isBombHover = !!(isHover && draggedItem && draggedItem.type === "bomb");
+          const flash = shelfFlash[sf.type] || 0;
+          ctx.save();
+          if (isBombHover) {
+            ctx.fillStyle = "rgba(239, 68, 68, 0.34)";
+            ctx.strokeStyle = "#ef4444";
+            ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 8); ctx.fill(); ctx.stroke();
+          } else if (isHover || isMatch || flash > 0.02) {
+            const pulse = 0.72 + Math.sin(timeSec * 12) * 0.28;
+            ctx.fillStyle = isHover
+              ? "rgba(254, 240, 138, 0.26)"
+              : (flash > 0.02 ? `rgba(254, 240, 138, ${(flash * 0.38).toFixed(3)})` : "rgba(255, 255, 255, 0.11)");
+            ctx.strokeStyle = isHover ? "#fef08a" : sf.glow;
+            ctx.lineWidth = isHover ? 4.2 : (isMatch ? 2.8 * pulse + 1 : 3.2);
+            ctx.shadowColor = isHover ? "#fde047" : sf.glow;
+            ctx.shadowBlur = isHover ? 16 : (10 + flash * 16);
+            ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 8); ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0;
+          }
+          // Subtle color label pill at bottom of each shelf
+          const pillW = Math.min(sw - 10, 62);
+          const pillH = 19;
+          const px = sx + (sw - pillW) * 0.5;
+          const py = sy + sh - pillH - 6;
+          ctx.fillStyle = sf.badgeBg;
+          ctx.strokeStyle = (isHover || isMatch) ? "#fef08a" : "rgba(253,224,71,0.75)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(px, py, pillW, pillH, 999); ctx.fill(); ctx.stroke();
+          ctx.font = "900 10.5px system-ui, sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#fff7ed";
+          ctx.fillText(sf.label, px + pillW * 0.5, py + pillH * 0.5 + 0.5);
+          ctx.restore();
+        });
+
+        // Items (cups, blue bottles, yellow bottles, sparking bombs)
+        items.forEach((it) => {
+          const ix = pfX + it.nx * pfW;
+          const iy = pfY + it.ny * pfH;
+          const isBomb = it.type === "bomb";
+          const spriteArr = itemImgs[it.type];
+          const frameIdx = isBomb
+            ? Math.floor(timeSec * 10 + it.animPhase) % Math.max(1, spriteArr.length)
+            : (it.variant % Math.max(1, spriteArr.length));
+          const im = spriteArr[frameIdx];
+          const maxBox = (it.type === "red" ? 0.172 : (isBomb ? 0.178 : 0.195)) * pfW;
+          const scale = it.state === "dragged" ? 1.22 : 1.0;
+
+          ctx.save();
+          ctx.translate(ix, iy);
+          if (it.state === "conveyor") {
+            ctx.fillStyle = "rgba(0,0,0,0.34)";
+            ctx.beginPath();
+            ctx.ellipse(0, maxBox * 0.02, maxBox * 0.34, maxBox * 0.08, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (it.state === "dragged") {
+            ctx.shadowColor = isBomb ? "rgba(239,68,68,0.65)" : "rgba(253,224,71,0.70)";
+            ctx.shadowBlur = 16;
+          }
+          ctx.rotate(it.rot);
+          ctx.scale(scale, scale);
+          // Position sprite so its bottom rests cleanly on conveyor top deck (when not falling/dragged)
+          if (isSpriteReady(im)) {
+            const ratio = im.naturalWidth / Math.max(1, im.naturalHeight);
+            let dw, dh;
+            if (ratio >= 1) { dw = maxBox; dh = dw / ratio; }
+            else { dh = maxBox; dw = dh * ratio; }
+            const drawY = (it.state === "conveyor") ? (-dh + maxBox * 0.06) : (-dh * 0.5);
+            ctx.drawImage(im, -dw * 0.5, drawY, dw, dh);
+          } else {
+            const colMap = { red: "#ef4444", blue: "#3b82f6", yellow: "#eab308", bomb: "#1f2937" };
+            ctx.fillStyle = colMap[it.type] || "#fff";
+            ctx.beginPath(); ctx.arc(0, -maxBox * 0.3, maxBox * 0.3, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        // Particles & float texts
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(pfX + p.nx * pfW, pfY + p.ny * pfH, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        for (let i = floatTexts.length - 1; i >= 0; i--) {
+          const ft = floatTexts[i];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+          ctx.font = "900 18px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          const fx = pfX + ft.nx * pfW, fy = pfY + ft.ny * pfH;
+          ctx.strokeStyle = "#1f0a28"; ctx.lineWidth = 4;
+          ctx.strokeText(ft.text, fx, fy);
+          ctx.fillStyle = ft.color; ctx.fillText(ft.text, fx, fy);
+          ctx.restore();
+        }
+      };
+
+      const tick = (ts) => {
+        if (!modalOpen) { rafId = null; return; }
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+        lastTs = ts;
+        const timeSec = ts / 1000;
+
+        titleFxCtx.clearRect(0, 0, cw, ch);
+        resFxCtx.clearRect(0, 0, cw, ch);
+
+        if (gameState === "TITLE") {
+          drawSparkles(titleFxCtx, titleParticles, dt);
+        } else if (gameState === "RESULT") {
+          drawSparkles(resFxCtx, resParticles, dt);
+        }
+
+        if (gameState === "PLAYING") {
+          elapsed += dt;
+          const spd = getCurrentSpeed();
+          conveyorOffset = (conveyorOffset + spd * dt * 2.8) % 10;
+          gearAngle += spd * dt * 11.5;
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) {
+            spawnItem();
+            spawnTimer = getSpawnInterval();
+          }
+          ["red", "blue", "yellow"].forEach((k) => {
+            if (shelfFlash[k] > 0) shelfFlash[k] = Math.max(0, shelfFlash[k] - dt * 2.6);
+          });
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i];
+            if (it.state === "conveyor") {
+              it.nx += spd * dt;
+              const dropX = BELT_LANES[it.lane].dropX;
+              if (it.nx > dropX) {
+                it.state = "falling";
+                it.ny -= 0.04;
+                it.vx = spd * 0.42;
+                it.vy = -0.06;
+                it.vrot = 3.2;
+              }
+            } else if (it.state === "falling") {
+              it.vy += 1.05 * dt;
+              it.nx += it.vx * dt;
+              it.ny += it.vy * dt;
+              it.rot += it.vrot * dt;
+              if (it.ny > 1.08) {
+                items.splice(i, 1);
+                if (it.type === "bomb") {
+                  playBombSafeSfx();
+                  spawnBurst(Math.max(0.12, Math.min(0.88, it.nx)), 0.96, "#f97316", 12, 0.30);
+                  spawnFloat(Math.max(0.18, Math.min(0.82, it.nx)), 0.90, "セーフ！", "#7dd3fc");
+                } else {
+                  loseLife(Math.max(0.15, Math.min(0.85, it.nx)), 0.94, false, "落としちゃった！ -1");
+                }
+              }
+            }
+          }
+        }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt; if (p.life <= 0) { particles.splice(i, 1); continue; }
+          p.nx += p.vx * dt; p.ny += p.vy * dt; p.vy += 0.42 * dt;
+        }
+        for (let i = floatTexts.length - 1; i >= 0; i--) {
+          const ft = floatTexts[i];
+          ft.life -= dt; if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+          ft.ny -= 0.08 * dt;
+        }
+        drawPlayfield(timeSec);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const ensureLoop = () => {
+        if (rafId === null && modalOpen) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+      const openModal = () => {
+        preloadMiniGameCutinBoomSfx();
+        preloadAssets();
+        syncCreditForTitleShop();
+        modalOpen = true;
+        document.body.classList.add("yuno-mg-open");
+        modal.classList.add("open");
+        resizeCanvases();
+        updateHud();
+        playIntroCutin();
+        ensureLoop();
+      };
+      const closeModal = () => {
+        stopMiniGameCutinBoomSfx(0.22);
+        modalOpen = false;
+        gameState = "CLOSED";
+        draggedItem = null; dragPid = null; hoverShelfType = null;
+        canvas.classList.remove("is-dragging");
+        clearAllTimers();
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        items = []; particles = []; floatTexts = []; titleParticles = []; resParticles = [];
+        if (easyBadge) easyBadge.classList.remove("show");
+        introModeRow?.classList.remove("ready");
+        introOv.classList.remove("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        modal.classList.remove("open");
+        document.body.classList.remove("yuno-mg-open");
+      };
+
+      // Pointer drag-and-drop sorting
+      const getItemCenterNorm = (it) => ({ cx: it.nx, cy: it.state === "conveyor" ? (it.ny - 0.042) : it.ny });
+      const findShelfAt = (nx, ny) => {
+        if (nx < 0.64) return null;
+        for (const sf of SHELF_DEFS) {
+          if (ny >= sf.y - 0.03 && ny <= sf.y + sf.h + 0.03) return sf;
+        }
+        return null;
+      };
+      canvas.addEventListener("pointerdown", (e) => {
+        if (gameState !== "PLAYING") return;
+        const { nx, ny } = toNorm(e.clientX, e.clientY);
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          if (it.state === "falling") continue;
+          const { cx, cy } = getItemCenterNorm(it);
+          const dx = nx - cx;
+          const dy = (ny - cy) * (16 / 9);
+          if (dx * dx + dy * dy <= 0.145 * 0.145) {
+            draggedItem = it;
+            dragPid = e.pointerId;
+            it.state = "dragged";
+            it.ny = cy;
+            dragOffsetX = cx - nx;
+            dragOffsetY = cy - ny;
+            items.splice(i, 1);
+            items.push(it);
+            canvas.classList.add("is-dragging");
+            playGrabSfx();
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+            break;
+          }
+        }
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (gameState !== "PLAYING" || !draggedItem || e.pointerId !== dragPid) return;
+        const { nx, ny } = toNorm(e.clientX, e.clientY);
+        draggedItem.nx = Math.max(0.05, Math.min(0.95, nx + dragOffsetX));
+        draggedItem.ny = Math.max(0.06, Math.min(0.95, ny + dragOffsetY));
+        const sf = findShelfAt(draggedItem.nx, draggedItem.ny);
+        hoverShelfType = sf ? sf.type : null;
+      });
+      const onPointerEnd = (e) => {
+        if (!draggedItem || (dragPid !== null && e.pointerId !== dragPid)) return;
+        const it = draggedItem;
+        draggedItem = null; dragPid = null; hoverShelfType = null;
+        canvas.classList.remove("is-dragging");
+        if (gameState !== "PLAYING") return;
+        const sf = findShelfAt(it.nx, it.ny);
+        if (sf) {
+          const idx = items.indexOf(it);
+          if (idx !== -1) items.splice(idx, 1);
+          if (it.type === "bomb") {
+            loseLife(it.nx, it.ny, true);
+          } else if (it.type === sf.type) {
+            combo++;
+            if (combo > maxCombo) maxCombo = combo;
+            sortedCount++;
+            const gain = 100 + Math.min(200, (combo - 1) * 10);
+            score += gain;
+            shelfFlash[sf.type] = 1.0;
+            playSortOkSfx(combo);
+            forceVibrate(22);
+            const colMap = { red: "#fb7185", blue: "#60a5fa", yellow: "#fde047" };
+            spawnBurst(it.nx, it.ny, colMap[it.type], 14, 0.36);
+            spawnFloat(Math.max(0.18, Math.min(0.84, it.nx - 0.04)), Math.max(0.10, it.ny - 0.03), `+${gain}`, "#fef08a");
+            updateHud();
+          } else {
+            loseLife(it.nx, it.ny, false, "棚が違うよ！ -1");
+          }
+        } else {
+          it.state = "falling";
+          it.vx = (Math.random() - 0.5) * 0.12;
+          it.vy = -0.05;
+          it.vrot = (Math.random() - 0.5) * 6;
+        }
+      };
+      canvas.addEventListener("pointerup", onPointerEnd);
+      canvas.addEventListener("pointercancel", onPointerEnd);
+
+      // Tap interaction on Result screen (sparkle + new random serif, new portrait every 3 taps!)
+      resFxCanvas.addEventListener("pointerdown", (e) => {
+        if (gameState !== "RESULT") return;
+        const rect = resFxCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left, py = e.clientY - rect.top;
+        resTapCount++;
+        playToneSimple(660 + Math.random() * 260, 990, 0.12, "sine", 0.10);
+        spawnSparklesOn(resParticles, px, py, 18);
+        const sp = document.getElementById("yunoMgResSpeech");
+        if (sp) sp.textContent = SERIFS[Math.floor(Math.random() * SERIFS.length)];
+        if (resTapCount % 3 === 0 && resBg) resBg.src = pickResultPortrait();
+      });
+
+      openBtn.addEventListener("click", openModal);
+      modeNormalBtn?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!introReady) return;
+        yunoEasyMode = false;
+        showHowto();
+      });
+      modeEasyBtn?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!introReady) return;
+        yunoEasyMode = true;
+        showHowto();
+      });
+      introExitBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); closeModal(); });
+      howtoExitBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); closeModal(); });
+      closeBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); closeModal(); });
+      startBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); startGame(); });
+      retryBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); startGame(); });
+      backBtn?.addEventListener("click", (ev) => { ev.stopPropagation(); playIntroCutin(); });
+      window.addEventListener("resize", () => { if (modalOpen) resizeCanvases(); });
+
+      window._getYunoMgDebugState = () => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          gameState,
+          yunoEasyMode,
+          score,
+          combo,
+          maxCombo,
+          sortedCount,
+          lives,
+          pf: { x: pfX + rect.left, y: pfY + rect.top, w: pfW, h: pfH },
+          items: items.map((it) => {
+            const { cx, cy } = getItemCenterNorm(it);
+            return {
+              id: it.id, type: it.type, lane: it.lane, state: it.state,
+              clientX: rect.left + pfX + cx * pfW,
+              clientY: rect.top + pfY + cy * pfH
+            };
+          }),
+          shelves: SHELF_DEFS.map((sf) => ({
+            type: sf.type,
+            clientX: rect.left + pfX + (sf.x + sf.w * 0.5) * pfW,
+            clientY: rect.top + pfY + (sf.y + sf.h * 0.5) * pfH
+          }))
+        };
+      };
+    }
     function bindEvents() {
       document.getElementById("betBtn").addEventListener("click", () => {
         if (laserLongPressConsumed) { laserLongPressConsumed = false; return; }
@@ -28282,6 +29829,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
       bindMeoshiHallEvents();
       initKuromitsuMiniGame();
       initYochimoriMiniGame();
+      initYunominMiniGame();
       bindSecretDebugPerimeterGesture();
       initDebugPinAndDrag();
       bindLeverLongPress();
@@ -29132,7 +30680,7 @@ const APP_VERSION = "v2026.12.30-r9.12";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.12"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.13"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
