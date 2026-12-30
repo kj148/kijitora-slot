@@ -6194,7 +6194,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.10</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.11</div>
     </div>
   </div>
 
@@ -6276,7 +6276,7 @@
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
       <div class="title-gag-outer-wrap">
         <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.10</div>
+        <div class="title-version-badge" id="titleVersionBadge">r9.11</div>
       </div>
       <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
     </div>
@@ -6982,7 +6982,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.10";
+const APP_VERSION = "v2026.12.30-r9.11";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -14770,7 +14770,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.10"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.11"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -15719,10 +15719,9 @@ const APP_VERSION = "v2026.12.30-r9.10";
         bossLaser: "./assets/sfx/boss_laser.wav",
         bossBoomLong: "./assets/sfx/boss_explosion_long.mp3",
         bossBoomShort: "./assets/sfx/boss_explosion_short.mp3",
-        kijitoraOperaBgm: "./assets/sfx/kijitora_opera_bgm.mp3"
+        kijitoraOperaBgm: "./assets/sfx/kijitora_opera_bgm.mp3?v=2"
       };
-      const KIJITORA_OPERA_LOOP_START = 14.157732;
-      const KIJITORA_OPERA_LOOP_END = 45.462086;
+      const KIJITORA_OPERA_LOOP_START = 0;
       const shootingSfxRaw = {};
       const shootingSfxBufs = {};
       const shootingSfxDecoding = {};
@@ -15793,7 +15792,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
           kijitoraOperaGain.gain.linearRampToValueAtTime(Math.max(0.001, vol), now + Math.max(0.04, rampSec));
         } catch (_) {}
       };
-      const startKijitoraOperaBgm = (targetVol = 0.44) => {
+      const startKijitoraOperaBgm = (targetVol = 0.78) => {
         wantKijitoraOperaBgm = true;
         const ac = getAudioCtx(); if (!ac) return;
         ensureShootingSfxDecoded(ac);
@@ -15809,7 +15808,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
           srcNode.buffer = buf;
           srcNode.loop = true;
           srcNode.loopStart = KIJITORA_OPERA_LOOP_START;
-          srcNode.loopEnd = Math.min(buf.duration, KIJITORA_OPERA_LOOP_END);
+          srcNode.loopEnd = buf.duration;
           const g = ac.createGain();
           g.gain.setValueAtTime(0.001, now);
           g.gain.linearRampToValueAtTime(targetVol, now + 0.65);
@@ -15839,7 +15838,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
               p.then((buf) => {
                 shootingSfxBufs[key] = buf;
                 if (key === "kijitoraOperaBgm" && wantKijitoraOperaBgm && boss && boss.isKijitoraWeapon && boss.isBossBoss && boss.state !== "dying" && boss.state !== "dead") {
-                  startKijitoraOperaBgm(boss.state === "cockpit_closeup" ? 0.30 : 0.44);
+                  startKijitoraOperaBgm(boss.state === "cockpit_closeup" ? 0.50 : 0.78);
                 }
               }).catch(() => { shootingSfxDecoding[key] = false; });
             }
@@ -16500,7 +16499,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
         bossCoreCarved = 0;
         const coreCx = bw * 0.5;
         const coreCy = bh * 0.52;
-        const coreR = Math.round(Math.min(bw, bh) * (boss.isBossBoss ? 0.16 : 0.15));
+        const coreR = Math.round(Math.min(bw, bh) * (boss.isBossBoss ? 0.112 : 0.105));
         const coreR2 = coreR * coreR;
         boss.coreRelX = coreCx;
         boss.coreRelY = coreCy;
@@ -16991,7 +16990,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
           name: generateLaserBossName(bossIdx, !!asBossBoss),
           x: w * 0.5, y: initY, baseY: initY,
           maxSize, maxHeight, w: maxSize, h: Math.min(maxSize, maxHeight),
-          coreRelX: maxSize * 0.5, coreRelY: Math.min(maxSize, maxHeight) * 0.52, coreR: asBossBoss ? 68 : 48,
+          coreRelX: maxSize * 0.5, coreRelY: Math.min(maxSize, maxHeight) * 0.52, coreR: asBossBoss ? 48 : 34,
           coreExpose: 0, coreExposeTarget: 0, coreHitAccum: 0,
           pixelReady: false,
           hp: hpMax, maxHp: hpMax,
@@ -17035,7 +17034,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
         bossLasers = [];
         lastBossDyingSfxTs = 0;
         if (isKiji && asBossBoss) {
-          startKijitoraOperaBgm(0.40);
+          startKijitoraOperaBgm(0.68);
         } else {
           stopKijitoraOperaBgm(0.25);
         }
@@ -18340,7 +18339,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
                   boss.cockpitSteamSfx = false;
                   boss.cockpitVisorSfx = false;
                   boss.cockpitExhaustParticles = [];
-                  setKijitoraOperaBgmVolume(0.30, 0.4);
+                  setKijitoraOperaBgmVolume(0.50, 0.4);
                 } else {
                   boss.state = "active";
                   boss.hatchStartTs = now;
@@ -18432,7 +18431,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
                 boss.laserCooldown = 2600;
                 boss.laserMode = "idle";
                 boss.kijiSpecialCooldown = 3600;
-                setKijitoraOperaBgmVolume(0.46, 0.5);
+                setKijitoraOperaBgmVolume(0.80, 0.5);
               }
             } else if (boss.state === "hidden" || boss.state === "active") {
               if (boss.state === "active" && boss.isKijitoraWeapon) {
@@ -27610,9 +27609,11 @@ const APP_VERSION = "v2026.12.30-r9.10";
         targetCtx.fillText(text, bx + bw / 2, by + bh / 2 + 0.5);
         targetCtx.restore();
       };
+      const YOCHI_DOUBLE_RATIO = 0.61;
+      const YOCHI_TRIPLE_RATIO = 0.76;
       const drawScoreZoneLine = (timeSec, lineY, labelText, accentColor, fillAlpha, isTriple) => {
         const pulse = 0.78 + Math.sin(timeSec * 6) * 0.22;
-        const bottomY = isTriple ? ch : ch * 0.84;
+        const bottomY = isTriple ? ch : ch * YOCHI_TRIPLE_RATIO;
         ctx.save();
         const zoneGrad = ctx.createLinearGradient(0, lineY, 0, bottomY);
         zoneGrad.addColorStop(0, isTriple ? `rgba(255,59,141,${fillAlpha})` : `rgba(255,217,82,${fillAlpha})`);
@@ -27646,9 +27647,9 @@ const APP_VERSION = "v2026.12.30-r9.10";
         ctx.shadowColor = "rgba(255,59,141,0.45)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
         ctx.lineJoin = "round"; ctx.lineWidth = 10;
         ctx.strokeStyle = "rgba(37,11,54,0.72)";
-        ctx.strokeText(score.toLocaleString(), cw * 0.5, ch * 0.62);
+        ctx.strokeText(score.toLocaleString(), cw * 0.5, ch * 0.51);
         ctx.fillStyle = "rgba(255,244,179,0.76)";
-        ctx.fillText(score.toLocaleString(), cw * 0.5, ch * 0.62);
+        ctx.fillText(score.toLocaleString(), cw * 0.5, ch * 0.51);
         ctx.restore();
       };
 
@@ -27807,8 +27808,8 @@ const APP_VERSION = "v2026.12.30-r9.10";
             }
           }
           drawBackgroundScore();
-          drawScoreZoneLine(timeSec, ch * 0.70, "🌟ダブルスコア🌟", "#ffd952", 0.14, false);
-          drawScoreZoneLine(timeSec, ch * 0.84, "🌟トリプルスコア🌟", "#ff3b8d", 0.18, true);
+          drawScoreZoneLine(timeSec, ch * YOCHI_DOUBLE_RATIO, "🌟ダブルスコア🌟", "#ffd952", 0.14, false);
+          drawScoreZoneLine(timeSec, ch * YOCHI_TRIPLE_RATIO, "🌟トリプルスコア🌟", "#ff3b8d", 0.18, true);
           for (const ent of entities) {
             if (ent.type === "yochimori") drawYochiSprite(ctx, ent, timeSec, 96, 1, 1);
             else drawDistractionBird(ent, timeSec);
@@ -27900,7 +27901,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
           }
         }
         if (hitYochi.length > 0) {
-          const doubleY = ch * 0.70, tripleY = ch * 0.84;
+          const doubleY = ch * YOCHI_DOUBLE_RATIO, tripleY = ch * YOCHI_TRIPLE_RATIO;
           let bestMult = 1, totalPts = 0;
           for (const ent of hitYochi) {
             ent.caught = true; ent.catchTime = 0;
@@ -28852,7 +28853,7 @@ const APP_VERSION = "v2026.12.30-r9.10";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.10"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.11"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
