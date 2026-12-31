@@ -7071,7 +7071,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.17</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.18</div>
     </div>
   </div>
 
@@ -7115,7 +7115,7 @@
     <button class="maid-hitbox" id="hitEarRight" type="button" aria-label="耳" style="left:82%;top:24%;width:15%;height:15%;"></button>
     <button class="maid-hitbox" id="hitHairLeft" type="button" aria-label="髪" style="left:2%;top:31%;width:22%;height:24%;display:none;pointer-events:none;"></button>
     <button class="maid-hitbox" id="hitElbowLeft" type="button" aria-label="左肘" style="left:0%;top:78%;width:21%;height:18%;"></button>
-    <div class="title-xmas-bubble" id="titleXmasBubble" aria-label="くろみっちゃんー🌟 ねーーんまつーー よいお年をー！🌟🍣"><span class="xmas-line-1">くろみっちゃんー🌟<br>🎍ねーーんまつーー🎍<br>よいお年をー！🌟🍣</span><svg class="xmas-tail-svg" viewBox="0 0 22 22" aria-hidden="true"><path d="M1,4 L18,11 L1,18" fill="none" stroke="#fde047" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M1,4 L18,11 L1,18" fill="#fff8ee" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="4.8" width="7" height="12.4" fill="#fff8ee"/></svg></div>
+    <div class="title-xmas-bubble" id="titleXmasBubble" aria-label="くろみっちゃんー！！！🌟🎍𝗛𝗮𝗽𝗽𝘆 𝗡𝗲𝘄 𝗬𝗲𝗮𝗿🎍🌟"><span class="xmas-line-1">くろみっちゃんー！！！🌟<br>🎍𝗛𝗮𝗽𝗽𝘆 𝗡𝗲𝘄 𝗬𝗲𝗮𝗿🎍🌟</span><svg class="xmas-tail-svg" viewBox="0 0 22 22" aria-hidden="true"><path d="M1,4 L18,11 L1,18" fill="none" stroke="#fde047" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M1,4 L18,11 L1,18" fill="#fff8ee" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="4.8" width="7" height="12.4" fill="#fff8ee"/></svg></div>
     <div class="title-logo-outer" id="titleLogoBtn">きじとらーすろっと🌟</div>
     <div class="title-gag-toast" id="titleGagToast"></div>
     <div class="title-card maid-menu-board">
@@ -7173,7 +7173,7 @@
         <div class="title-bottom-credits">
           <div class="title-gag-outer-wrap">
             <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-            <div class="title-version-badge" id="titleVersionBadge">r9.17</div>
+            <div class="title-version-badge" id="titleVersionBadge">r9.18</div>
           </div>
           <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）／<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></div>
         </div>
@@ -8064,7 +8064,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.17";
+const APP_VERSION = "v2026.12.30-r9.18";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -15877,7 +15877,7 @@ const APP_VERSION = "v2026.12.30-r9.17";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.17"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.18"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -34343,7 +34343,7 @@ const APP_VERSION = "v2026.12.30-r9.17";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.17"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.18"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
