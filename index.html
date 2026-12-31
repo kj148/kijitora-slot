@@ -4975,6 +4975,38 @@
       transition: opacity 0.15s ease, transform 0.16s ease;
     }
     .paru-mg-fever-banner.show { opacity: 1; transform: translateX(-50%) scale(1); }
+    .paru-mg-fever-callout {
+      position: absolute;
+      top: 46.5%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      z-index: 8;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: calc(100% - 12px);
+      font-size: clamp(1.52rem, 7.5vw, 2.3rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #fff6a1;
+      -webkit-text-stroke: 2px #450a0a;
+      paint-order: stroke fill;
+      text-shadow:
+        0 3px 0 #7c2d12,
+        0 0 18px rgba(251, 191, 36, 0.98),
+        0 0 34px rgba(239, 68, 68, 0.85),
+        0 6px 16px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transition: opacity 0.14s ease, transform 0.18s cubic-bezier(0.18, 1.4, 0.35, 1);
+    }
+    .paru-mg-fever-callout.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: paruFeverCalloutPop 0.36s ease-in-out infinite alternate;
+    }
+    @keyframes paruFeverCalloutPop {
+      from { transform: translate(-50%, -50%) scale(0.97) rotate(-1.2deg); }
+      to { transform: translate(-50%, -50%) scale(1.06) rotate(1.2deg); }
+    }
     .paru-mg-intro-overlay {
       position: absolute;
       inset: 0;
@@ -6560,7 +6592,7 @@
       margin-top: 0;
     }
     .title-sfx-credit {
-      font-size: 0.66rem;
+      font-size: clamp(0.52rem, 2.25vw, 0.65rem);
       font-weight: 700;
       line-height: 1.35;
       color: rgba(255, 255, 255, 0.92);
@@ -6569,7 +6601,7 @@
       -webkit-backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 999px;
-      padding: 2px 10px;
+      padding: 2px 8px;
       max-width: 100%;
       text-align: center;
       white-space: nowrap;
@@ -7039,7 +7071,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.16</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.17</div>
     </div>
   </div>
 
@@ -7141,9 +7173,9 @@
         <div class="title-bottom-credits">
           <div class="title-gag-outer-wrap">
             <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-            <div class="title-version-badge" id="titleVersionBadge">r9.16</div>
+            <div class="title-version-badge" id="titleVersionBadge">r9.17</div>
           </div>
-          <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
+          <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）／<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></div>
         </div>
       </div>
     </div>
@@ -7811,7 +7843,8 @@
       <div class="paru-mg-damage-flash" id="paruMgDamageFlash" aria-hidden="true"></div>
       <div class="kuro-mg-top-score" id="paruMgScorePill">LV.1  SCORE 0</div>
       <div class="kuro-mg-easy-badge" id="paruMgEasyBadge">🌟 超イージーモード</div>
-      <div class="paru-mg-fever-banner" id="paruMgFeverBanner">🍻 連打フィーバー！！ 残り <span id="paruMgFeverTimer">6.00</span>s</div>
+      <div class="paru-mg-fever-banner" id="paruMgFeverBanner">🍻 フィーバー残り <span id="paruMgFeverTimer">6.00</span>s</div>
+      <div class="paru-mg-fever-callout" id="paruMgFeverCallout" aria-live="polite">連打！全てを空けろ！！</div>
       <div class="kuro-mg-foot-hud left"><span class="kuro-mg-foot-hearts" id="paruMgLivesPill">❤️❤️❤️</span></div>
       <div class="kuro-mg-foot-hud right"><span class="kuro-mg-foot-combo" id="paruMgComboPill">0 COMBO</span></div>
       <button type="button" class="kuro-mg-back-bottom-btn kuro-mg-stage-back" id="closeParuMgBtn">✕ もどる</button>
@@ -7841,7 +7874,7 @@
         <div class="kuro-mg-howto-panel paru-mg-howto-panel">
           <button type="button" class="kuro-mg-intro-exit-btn" id="paruMgHowtoExitBtn">✕ スロットへ</button>
           <div class="kuro-mg-howto-top-group">
-            <p class="kuro-mg-howto-text" id="paruMgHowtoText" style="font-size:clamp(0.92rem,3.9vw,1.12rem);">🍺 ぱるるんが指さして白く光る缶ビールをタップ！<br>💣 テーブルの爆弾はさわらないでね！</p>
+            <p class="kuro-mg-howto-text" id="paruMgHowtoText" style="font-size:clamp(0.82rem,3.55vw,1.04rem);line-height:1.45;">🍺 ぱるるんが指さす白く光る缶をタップ！<br>💣 テーブルの爆弾はさわらないでね！</p>
             <img class="kuro-mg-howto-shot" id="paruMgHowtoImg" src="./assets/minigame/parurun/howto_screen.webp" alt="ぱるるんあそびかた画面" />
           </div>
           <div class="kuro-mg-howto-bottom-group">
@@ -8031,7 +8064,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.16";
+const APP_VERSION = "v2026.12.30-r9.17";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -15844,7 +15877,7 @@ const APP_VERSION = "v2026.12.30-r9.16";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.16"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.17"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -31781,6 +31814,7 @@ const APP_VERSION = "v2026.12.30-r9.16";
       const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
       const dmgFlash = document.getElementById("paruMgDamageFlash");
       const feverBanner = document.getElementById("paruMgFeverBanner");
+      const feverCallout = document.getElementById("paruMgFeverCallout");
       const feverTimerEl = document.getElementById("paruMgFeverTimer");
       const titleFxCanvas = document.getElementById("paruMgTitleFxCanvas");
       const titleFxCtx = titleFxCanvas ? titleFxCanvas.getContext("2d") : null;
@@ -31880,12 +31914,67 @@ const APP_VERSION = "v2026.12.30-r9.16";
       const PARU_SFX_URLS = {
         open1: "./assets/sfx/parurun_can_open_1.mp3",
         open2: "./assets/sfx/parurun_can_open_2.mp3",
-        pour: "./assets/sfx/parurun_can_pour.mp3"
+        open3: "./assets/sfx/parurun_can_open_3.mp3",
+        pour: "./assets/sfx/parurun_can_pour.mp3",
+        clap: "./assets/sfx/parurun_clap.mp3",
+        drop: "./assets/sfx/parurun_can_drop.mp3"
       };
       const paruSfxRaw = {};
       const paruSfxBufs = {};
       const paruSfxFetching = {};
       const paruSfxDecoding = {};
+      let activeClapSrc = null;
+      let activeClapGain = null;
+      const stopParuClapLoop = (fadeSec = 0.16) => {
+        const oldSrc = activeClapSrc;
+        const oldGain = activeClapGain;
+        activeClapSrc = null;
+        activeClapGain = null;
+        if (!oldSrc) return;
+        const ac = audioCtx;
+        if (!ac || !oldGain || fadeSec <= 0.02) {
+          try { oldSrc.stop(); } catch (_) {}
+          try { oldSrc.disconnect(); } catch (_) {}
+          try { if (oldGain) oldGain.disconnect(); } catch (_) {}
+          return;
+        }
+        try {
+          const now = ac.currentTime;
+          oldGain.gain.cancelScheduledValues(now);
+          oldGain.gain.setValueAtTime(Math.max(0.001, oldGain.gain.value), now);
+          oldGain.gain.exponentialRampToValueAtTime(0.0005, now + fadeSec);
+          setTimeout(() => {
+            try { oldSrc.stop(); } catch (_) {}
+            try { oldSrc.disconnect(); } catch (_) {}
+            try { oldGain.disconnect(); } catch (_) {}
+          }, Math.ceil(fadeSec * 1000) + 50);
+        } catch (_) {
+          try { oldSrc.stop(); } catch (_) {}
+          try { oldSrc.disconnect(); } catch (_) {}
+          try { if (oldGain) oldGain.disconnect(); } catch (_) {}
+        }
+      };
+      const startParuClapLoop = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        decodeParuSfx(ac);
+        const buf = paruSfxBufs.clap;
+        if (!buf) return;
+        stopParuClapLoop(0.04);
+        try {
+          const now = ac.currentTime;
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          src.loopStart = Math.min(0.34, Math.max(0, buf.duration - 0.5));
+          src.loopEnd = Math.min(buf.duration - 0.05, 3.12);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.68, now);
+          src.connect(g); g.connect(ac.destination);
+          src.start(now, 0);
+          activeClapSrc = src;
+          activeClapGain = g;
+        } catch (_) {}
+      };
       const ensureParuSfxLoaded = () => {
         Object.entries(PARU_SFX_URLS).forEach(([k, url]) => {
           if (paruSfxRaw[k] || paruSfxBufs[k] || paruSfxFetching[k]) return;
@@ -31914,7 +32003,12 @@ const APP_VERSION = "v2026.12.30-r9.16";
           decodeMiniGameAudioCompat(
             ac,
             paruSfxRaw[k],
-            (buf) => { paruSfxBufs[k] = buf; },
+            (buf) => {
+              paruSfxBufs[k] = buf;
+              if (k === "clap" && gameState === "PLAYING" && phase === "fever" && !activeClapSrc) {
+                startParuClapLoop();
+              }
+            },
             () => { paruSfxDecoding[k] = false; }
           );
         });
@@ -31922,8 +32016,8 @@ const APP_VERSION = "v2026.12.30-r9.16";
       const playCanOpenSfx = (pitchMul = 1.0, vol = 0.62) => {
         const ac = getAudioCtx(); if (!ac) return;
         decodeParuSfx(ac);
-        const pickKey = Math.random() < 0.5 ? "open1" : "open2";
-        const buf = paruSfxBufs[pickKey] || paruSfxBufs.open1 || paruSfxBufs.open2;
+        const availOpen = [paruSfxBufs.open1, paruSfxBufs.open2, paruSfxBufs.open3].filter(Boolean);
+        const buf = availOpen.length ? availOpen[Math.floor(Math.random() * availOpen.length)] : null;
         if (buf) {
           try {
             const now = ac.currentTime;
@@ -31945,6 +32039,39 @@ const APP_VERSION = "v2026.12.30-r9.16";
           o.frequency.exponentialRampToValueAtTime(280, now + 0.08);
           g.gain.setValueAtTime(0.16, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
           o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.095);
+        } catch (_) {}
+      };
+      let lastCanDropSfxTs = 0;
+      const playCanDropSfx = (vol = 0.56, pitchMul = 1.0, full = false) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        decodeParuSfx(ac);
+        const buf = paruSfxBufs.drop;
+        if (!buf) return;
+        if (!full) {
+          const nowMs = performance.now();
+          if (nowMs - lastCanDropSfxTs < 110) return;
+          lastCanDropSfxTs = nowMs;
+        }
+        try {
+          const now = ac.currentTime;
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const rate = full ? pitchMul : Math.max(0.92, Math.min(1.16, pitchMul));
+          src.playbackRate.setValueAtTime(rate, now);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(vol, now);
+          src.connect(g); g.connect(ac.destination);
+          if (full) {
+            src.start(now, 0);
+          } else {
+            const offset = Math.min(0.20, Math.max(0, buf.duration - 0.3));
+            const playDur = Math.min(0.62, Math.max(0.18, buf.duration - offset));
+            const fadeStart = now + Math.max(0.05, (playDur - 0.22) / rate);
+            const endAt = now + playDur / rate;
+            g.gain.setValueAtTime(vol, fadeStart);
+            g.gain.exponentialRampToValueAtTime(0.001, endAt);
+            src.start(now, offset, playDur);
+          }
         } catch (_) {}
       };
       const playCanPourSfx = () => {
@@ -32032,6 +32159,17 @@ const APP_VERSION = "v2026.12.30-r9.16";
       };
       const playClatterSfx = () => {
         const ac = getAudioCtx(); if (!ac) return;
+        decodeParuSfx(ac);
+        if (paruSfxBufs.drop) {
+          [
+            { delayMs: 0, rate: 0.93, gain: 0.62 },
+            { delayMs: 135, rate: 1.06, gain: 0.50 },
+            { delayMs: 280, rate: 1.15, gain: 0.40 }
+          ].forEach((ev) => {
+            setTimeout(() => { playCanDropSfx(ev.gain, ev.rate, true); }, ev.delayMs);
+          });
+          return;
+        }
         for (let i = 0; i < 6; i++) {
           try {
             const t0 = ac.currentTime + i * 0.055;
@@ -32543,23 +32681,27 @@ const APP_VERSION = "v2026.12.30-r9.16";
         feverRemain = 6.00;
         if (feverTimerEl) feverTimerEl.textContent = feverRemain.toFixed(2);
         feverBanner?.classList.add("show");
+        feverCallout?.classList.add("show");
         stage.classList.add("is-fever");
         setCharPose(Math.random() < 0.5 ? "point_you" : "point_you2", "paru-bounce", false);
         showSpeech("じゃ⋯⋯⋯⋯⋯⋯君！！", "fever", 1300);
         playCanPourSfx();
+        startParuClapLoop();
         canSlots.forEach((s) => s.el?.classList.add("is-fever-glow"));
         if (clapTimer) clearInterval(clapTimer);
         clapTimer = setInterval(() => {
           if (gameState !== "PLAYING" || phase !== "fever") return;
           clapToggle = !clapToggle;
           setCharPose(clapToggle ? "clap1" : "clap2", "paru-clap", false);
-        }, 210);
+        }, 140);
       };
 
       const endFever = () => {
         phase = "cooldown";
         if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
+        stopParuClapLoop();
         feverBanner?.classList.remove("show");
+        feverCallout?.classList.remove("show");
         stage.classList.remove("is-fever");
         canSlots.forEach((s) => {
           s.el?.classList.remove("is-fever-glow");
@@ -32758,6 +32900,7 @@ const APP_VERSION = "v2026.12.30-r9.16";
           }
         }
         resPileCount++;
+        playCanDropSfx(0.52, 0.94 + Math.random() * 0.20, false);
         if (resSettledCans.length >= 260) resSettledCans.shift();
         resSettledCans.push({ canIdx: c.canIdx, x: c.x, y: c.y, w: c.w, h: c.h, rot: c.rot });
         if (!shakePromptShown && resPileCount >= 28) {
@@ -32776,7 +32919,7 @@ const APP_VERSION = "v2026.12.30-r9.16";
         if (resCollapsing) return;
         resTapBatch++;
         const count = Math.min(18, resTapBatch);
-        playCanOpenSfx(0.98 + Math.min(0.24, count * 0.015), 0.62);
+        playCanOpenSfx(0.98 + Math.min(0.24, count * 0.015), 0.42);
         let minH = 0;
         let lowestX = cw * 0.5;
         if (resPileCols.length) {
@@ -32996,8 +33139,8 @@ const APP_VERSION = "v2026.12.30-r9.16";
         introModeRow?.classList.remove("ready");
         if (howtoTextEl) {
           howtoTextEl.innerHTML = paruEasyMode
-            ? "🌟 超イージーモード！！<br>🍺 爆弾なし！白く光る缶ビールをタップ＆連打！"
-            : "🍺 ぱるるんが指さして白く光る缶ビールをタップ！<br>💣 テーブルの爆弾はさわらないでね！";
+            ? "🌟 超イージーモード！！<br>🍺 爆弾なし！白く光る缶をタップ＆連打！"
+            : "🍺 ぱるるんが指さす白く光る缶をタップ！<br>💣 テーブルの爆弾はさわらないでね！";
         }
         introOv.classList.remove("show");
         resOv.classList.remove("show");
@@ -33007,6 +33150,8 @@ const APP_VERSION = "v2026.12.30-r9.16";
       const showResult = () => {
         gameState = "RESULT";
         feverBanner?.classList.remove("show");
+        feverCallout?.classList.remove("show");
+        stopParuClapLoop();
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
         const isNewBest = score > highScore && score > 0;
@@ -33048,6 +33193,8 @@ const APP_VERSION = "v2026.12.30-r9.16";
         clearAllBombs();
         if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
         feverBanner?.classList.remove("show");
+        feverCallout?.classList.remove("show");
+        stopParuClapLoop();
         stage.classList.remove("is-fever");
         playWhistleBurst(0, 0.11, 0.22);
         playWhistleBurst(0.185, 0.44, 0.24);
@@ -33068,6 +33215,8 @@ const APP_VERSION = "v2026.12.30-r9.16";
         flyingCans = []; fxParticles = []; resParticles = [];
         lastSpeechText = "";
         feverBanner?.classList.remove("show");
+        feverCallout?.classList.remove("show");
+        stopParuClapLoop(0.08);
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
         resetResultPile();
@@ -33204,6 +33353,8 @@ const APP_VERSION = "v2026.12.30-r9.16";
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
         flyingCans = []; fxParticles = []; titleParticles = []; resParticles = [];
         feverBanner?.classList.remove("show");
+        feverCallout?.classList.remove("show");
+        stopParuClapLoop(0.08);
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
         if (easyBadge) easyBadge.classList.remove("show");
@@ -33294,6 +33445,12 @@ const APP_VERSION = "v2026.12.30-r9.16";
         resPileFillRatio: Number(getPileFillRatio().toFixed(3)),
         resPileFull,
         shakePromptVisible: !!resShakePrompt?.classList.contains("show"),
+        feverCalloutVisible: !!feverCallout?.classList.contains("show"),
+        feverCalloutText: feverCallout?.textContent || "",
+        clapLoaded: !!paruSfxBufs.clap,
+        clapPlaying: !!activeClapSrc,
+        dropLoaded: !!paruSfxBufs.drop,
+        open3Loaded: !!paruSfxBufs.open3,
         getCanSlots: () => canSlots.map((s) => {
           const r = s.el ? s.el.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
           return {
@@ -34186,7 +34343,7 @@ const APP_VERSION = "v2026.12.30-r9.16";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.16"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.17"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
