@@ -4526,17 +4526,29 @@
       background: #241022;
     }
     .yuno-mg-res-overlay.show { display: flex; }
+    .yuno-mg-res-pills-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      max-width: 100%;
+      flex-wrap: nowrap;
+    }
     .yuno-mg-res-count-pill {
-      padding: 4px 16px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: linear-gradient(90deg, rgba(88, 28, 135, 0.92), rgba(157, 23, 77, 0.92));
       border: 2px solid #fde047;
       color: #fff7ed;
-      font-size: clamp(0.84rem, 3.8vw, 1.0rem);
+      font-size: clamp(0.76rem, 3.4vw, 0.94rem);
       font-weight: 900;
       white-space: nowrap;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
       box-shadow: 0 0 14px rgba(251, 191, 36, 0.38), 0 4px 12px rgba(0, 0, 0, 0.52);
+    }
+    .yuno-mg-res-count-pill.is-sweets {
+      background: linear-gradient(90deg, rgba(157, 23, 77, 0.92), rgba(190, 24, 93, 0.92));
+      border-color: #fbcfe8;
     }
     .yuno-mg-res-count-pill strong {
       color: #fde047;
@@ -4587,6 +4599,19 @@
       position: relative;
       z-index: 6;
     }
+    #yunoMgResultOverlay { cursor: pointer; }
+    #yunoMgResultOverlay .kuro-mg-full-bg,
+    #yunoMgResultOverlay .yuno-mg-res-scrim { z-index: auto; }
+    #yunoMgResultOverlay .yochi-mg-res-top { z-index: auto; }
+    #yunoMgResultOverlay .kuro-mg-res-highscore { position: relative; z-index: 2; }
+    #yunoMgResultOverlay .yuno-mg-res-pills-row { position: relative; z-index: 8; }
+    #yunoMgResultOverlay .yochi-mg-res-bottom { z-index: auto; }
+    #yunoMgResultOverlay .yuno-mg-res-speech,
+    #yunoMgResultOverlay .yuno-mg-res-rank-banner { z-index: 2; }
+    #yunoMgResultOverlay .yuno-mg-res-card { position: relative; z-index: auto; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #yunoMgResFxCanvas { z-index: 6; pointer-events: none; }
+    #yunoMgResultOverlay .yuno-mg-res-card .kuro-mg-res-btn-row { position: relative; z-index: 8; }
+    #yunoMgResultOverlay .yuno-mg-res-card .kuro-mg-res-btn-row button { position: relative; z-index: 8; }
     .kuro-mg-modal {
       position: fixed;
       inset: 0;
@@ -5935,14 +5960,15 @@
     }
     .title-copy-link-btn {
       max-width: 100%;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 2px solid #fff6a1;
       background: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #8b5cf6 100%);
       color: #fff;
-      font-size: clamp(0.62rem, 2.6vw, 0.75rem);
+      font-size: clamp(0.54rem, 2.42vw, 0.74rem);
       font-weight: 900;
       line-height: 1.25;
+      white-space: nowrap;
       cursor: pointer;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
       box-shadow: 0 3px 0 #701a75, 0 4px 12px rgba(0, 0, 0, 0.36);
@@ -5983,6 +6009,55 @@
     .title-sfx-credit a {
       color: #fde68a;
       text-decoration: underline;
+    }
+    .title-bottom-meta-row {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .title-bottom-credits {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .title-mg-icon-btn.is-lastboss {
+      width: clamp(54px, 14.8vw, 62px);
+      flex-shrink: 0;
+      padding: 3px 3px 4px;
+      border-color: #fde047;
+      background: linear-gradient(160deg, rgba(220, 38, 38, 0.96), rgba(88, 28, 135, 0.96));
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.56), 0 0 14px rgba(251, 146, 60, 0.62);
+    }
+    .title-mg-icon-btn.is-lastboss .title-mg-thumb-wrap {
+      background: #1e0914;
+    }
+    .title-mg-icon-btn.is-lastboss .title-mg-thumb-wrap img {
+      object-position: 50% 24%;
+    }
+    .title-mg-icon-btn.is-lastboss .title-mg-label {
+      font-size: 0.45rem;
+      letter-spacing: -0.03em;
+    }
+    @media (max-height: 760px) {
+      .title-screen.maid-hero-title .title-bottom-area {
+        bottom: max(4px, env(safe-area-inset-bottom));
+        gap: 3px;
+      }
+      .title-bottom-credits { gap: 3px; }
+      .title-bottom-credits .title-sub-outer { padding: 4px 16px; font-size: 0.86rem; }
+      .title-mg-icon-btn.is-lastboss {
+        width: 48px;
+        padding: 2px 2px 3px;
+        border-radius: 11px;
+      }
+      .title-mg-icon-btn.is-lastboss .title-mg-label {
+        font-size: 0.40rem;
+      }
     }
     .menu-tune-toggle {
       position: fixed; right: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 44px); z-index: 130;
@@ -6386,7 +6461,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.14</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.15</div>
     </div>
   </div>
 
@@ -6472,11 +6547,21 @@
     <canvas class="title-snow-canvas" id="titleSnowCanvas" aria-hidden="true"></canvas>
     <div class="title-bottom-area">
       <button type="button" class="title-copy-link-btn" id="titleCopyLinkBtn">🔗 この『きじとらーすろっと』のリンクはここー！！！(クソデカボイス)</button>
-      <div class="title-gag-outer-wrap">
-        <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-        <div class="title-version-badge" id="titleVersionBadge">r9.14</div>
+      <div class="title-bottom-meta-row">
+        <button type="button" class="title-mg-icon-btn is-lastboss" id="openLastBossLaserBtn" aria-label="ラスボスちゃん（アラクト教皇国最終兵器きじとらーちゃん戦）">
+          <span class="title-mg-thumb-wrap">
+            <img src="./assets/bosses/parts/boss_20_cutin_01.webp" alt="ラスボスちゃん" />
+          </span>
+          <span class="title-mg-label">ラスボスちゃん</span>
+        </button>
+        <div class="title-bottom-credits">
+          <div class="title-gag-outer-wrap">
+            <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
+            <div class="title-version-badge" id="titleVersionBadge">r9.15</div>
+          </div>
+          <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
+        </div>
       </div>
-      <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
     </div>
   </section>
   <canvas class="title-sand-canvas" id="titleSandCanvas" aria-hidden="true"></canvas>
@@ -7079,7 +7164,7 @@
         <div class="kuro-mg-howto-panel yuno-mg-howto-panel">
           <button type="button" class="kuro-mg-intro-exit-btn" id="yunoMgHowtoExitBtn">✕ スロットへ</button>
           <div class="kuro-mg-howto-top-group">
-            <p class="kuro-mg-howto-text" id="yunoMgHowtoText" style="font-size:clamp(0.95rem,4.0vw,1.16rem);">☕ 器は右の棚へ！落ちても拾えるよ！<br>💣 爆弾は放置かスワイプで画面外へ！</p>
+            <p class="kuro-mg-howto-text" id="yunoMgHowtoText" style="font-size:clamp(0.95rem,4.0vw,1.16rem);">☕ 器は同色の棚へ！投げ＆拾いOK！<br>💣 爆弾は放置かスワイプで画面外へ！</p>
             <img class="kuro-mg-howto-shot" id="yunoMgHowtoImg" src="./assets/minigame/yunomin/howto_screen.webp" alt="ゆのみんあそびかた画面" />
           </div>
           <div class="kuro-mg-howto-bottom-group">
@@ -7099,7 +7184,10 @@
             <div class="kuro-mg-res-hs-lbl" id="yunoMgResBestLbl">✨ HIGH SCORE ✨</div>
             <div class="kuro-mg-res-hs-val" id="yunoMgResBestNote">0</div>
           </div>
-          <div class="yuno-mg-res-count-pill">運べた数 <strong id="yunoMgResSortedTop">0</strong>個</div>
+          <div class="yuno-mg-res-pills-row">
+            <div class="yuno-mg-res-count-pill">運べた数 <strong id="yunoMgResSortedTop">0</strong>個</div>
+            <div class="yuno-mg-res-count-pill is-sweets" id="yunoMgResSweetsPill">🍰 スイーツ <strong id="yunoMgResSweetsCount">0</strong>個</div>
+          </div>
         </div>
         <div class="yochi-mg-res-bottom">
           <div class="yuno-mg-res-speech" id="yunoMgResSpeech">ティーカップが多すぎます〜！</div>
@@ -7263,7 +7351,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.14";
+const APP_VERSION = "v2026.12.30-r9.15";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -15051,7 +15139,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.14"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.15"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -16385,7 +16473,12 @@ const APP_VERSION = "v2026.12.30-r9.14";
           decodeAudioDataCompat(
             ac,
             raw,
-            (buf) => { shootingSfxBufs[key] = buf; },
+            (buf) => {
+              shootingSfxBufs[key] = buf;
+              if (key === "playerShot" && laserActivePhase === "firing" && !beamShotSrc) {
+                startPlayerBeamSound(Math.max(10, fireRemainMs / 1000));
+              }
+            },
             () => { shootingSfxDecoding[key] = false; }
           );
         });
@@ -17041,7 +17134,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
         bossCoreTotal = 0;
         bossCoreCarved = 0;
         const coreCx = bw * 0.5;
-        const coreCy = bh * 0.52;
+        const coreCy = bh * (boss.isRotatingCircular ? 0.50 : 0.52);
         const coreR = Math.round(Math.min(bw, bh) * (boss.isBossBoss ? 0.112 : 0.105));
         const coreR2 = coreR * coreR;
         boss.coreRelX = coreCx;
@@ -17069,7 +17162,9 @@ const APP_VERSION = "v2026.12.30-r9.14";
               coreBottomCol[lx] = ly;
             }
             if (alpha >= 28) {
-              bossHpGrid[idx] = pxBase;
+              bossHpGrid[idx] = isCore
+                ? Math.max(4, Math.round(pxBase * 0.28))
+                : (ly >= coreCy - coreR * 0.25 ? Math.max(8, Math.round(pxBase * 0.52)) : pxBase);
               bossColFront[lx] = ly;
               bossSolidTotal++;
             } else {
@@ -17081,68 +17176,45 @@ const APP_VERSION = "v2026.12.30-r9.14";
         bossSolidTotal = Math.max(1, bossSolidTotal);
         bossCoreTotal = Math.max(1, bossCoreTotal);
 
-        // 黒鉄内部フレーム＆立体コア球体を全面テクスチャとして事前描画（drawArticulatedBossでライブシルエットへsource-atop合成するためはみ出し・残像ゼロ！）
+        // 崩れた機体・イラストの「下（内側）」にだけ配置する立体黒鉄コア球体（全面黒ベタ無し・完全透過背景！）
         bossCoreMaskCanvas.width = bw; bossCoreMaskCanvas.height = bh;
         bossIronCoreCanvas.width = bw; bossIronCoreCanvas.height = bh;
+        bossIronCoreCtx.setTransform(1, 0, 0, 1, 0, 0);
         bossIronCoreCtx.clearRect(0, 0, bw, bh);
         bossIronCoreCtx.globalCompositeOperation = "source-over";
-        // 1) 内部を覆う黒鉄の鋳造フレーム
-        const chG = bossIronCoreCtx.createRadialGradient(coreCx, coreCy + coreR * 0.15, coreR * 0.2, coreCx, bh * 0.62, Math.max(bw, bh) * 0.68);
-        chG.addColorStop(0.00, "#2f3643");
-        chG.addColorStop(0.32, "#171b23");
-        chG.addColorStop(0.72, "#0a0c11");
-        chG.addColorStop(1.00, "#040507");
-        bossIronCoreCtx.fillStyle = chG;
-        bossIronCoreCtx.fillRect(0, 0, bw, bh);
-        // 薄い鍛造パネルシーム＆金属リブ
-        bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.58)";
-        bossIronCoreCtx.lineWidth = 2;
-        for (let pyS = Math.round(bh * 0.42); pyS < bh; pyS += Math.max(22, Math.round(bh * 0.11))) {
-          bossIronCoreCtx.beginPath();
-          bossIronCoreCtx.moveTo(0, pyS);
-          bossIronCoreCtx.quadraticCurveTo(coreCx, pyS + 8, bw, pyS);
-          bossIronCoreCtx.stroke();
-          bossIronCoreCtx.strokeStyle = "rgba(148, 163, 184, 0.12)";
-          bossIronCoreCtx.lineWidth = 1;
-          bossIronCoreCtx.beginPath();
-          bossIronCoreCtx.moveTo(0, pyS + 2);
-          bossIronCoreCtx.quadraticCurveTo(coreCx, pyS + 10, bw, pyS + 2);
-          bossIronCoreCtx.stroke();
-          bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.58)";
-          bossIronCoreCtx.lineWidth = 2;
-        }
-        // 2) 中央の巨大な黒鉄の鋳造コア球体
         bossIronCoreCtx.save();
-        bossIronCoreCtx.fillStyle = "rgba(0, 0, 0, 0.65)";
-        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx + 2, coreCy + 4, coreR * 1.08, 0, Math.PI * 2); bossIronCoreCtx.fill();
         const sph = bossIronCoreCtx.createRadialGradient(coreCx - coreR * 0.34, coreCy - coreR * 0.36, coreR * 0.05, coreCx, coreCy, coreR * 1.02);
-        sph.addColorStop(0.00, "#7c8899");
-        sph.addColorStop(0.24, "#343c4a");
-        sph.addColorStop(0.58, "#11151d");
-        sph.addColorStop(0.88, "#05070a");
-        sph.addColorStop(1.00, "#020304");
+        sph.addColorStop(0.00, "#9aa8bc");
+        sph.addColorStop(0.22, "#3e485c");
+        sph.addColorStop(0.54, "#161c28");
+        sph.addColorStop(0.86, "#080b11");
+        sph.addColorStop(1.00, "#030407");
         bossIronCoreCtx.fillStyle = sph;
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.fill();
         bossIronCoreCtx.save();
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.clip();
-        bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.62)"; bossIronCoreCtx.lineWidth = 2.2;
+        // 鋳造コアの赤道シーム＆子午線シーム
+        bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.68)"; bossIronCoreCtx.lineWidth = 2.2;
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx, coreCy, coreR * 1.02, coreR * 0.28, -0.22, 0, Math.PI * 2); bossIronCoreCtx.stroke();
-        bossIronCoreCtx.strokeStyle = "rgba(255, 255, 255, 0.12)"; bossIronCoreCtx.lineWidth = 1.0;
+        bossIronCoreCtx.strokeStyle = "rgba(255, 255, 255, 0.24)"; bossIronCoreCtx.lineWidth = 1.0;
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx, coreCy - 1.5, coreR * 1.0, coreR * 0.28, -0.22, 0, Math.PI * 2); bossIronCoreCtx.stroke();
+        bossIronCoreCtx.strokeStyle = "rgba(0, 0, 0, 0.36)"; bossIronCoreCtx.lineWidth = 1.4;
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx, coreCy, coreR * 0.28, coreR * 1.02, -0.22, 0, Math.PI * 2); bossIronCoreCtx.stroke();
+        // 右下リム反射＆左上ハイライト
         const rim = bossIronCoreCtx.createRadialGradient(coreCx + coreR * 0.45, coreCy + coreR * 0.48, coreR * 0.1, coreCx + coreR * 0.25, coreCy + coreR * 0.28, coreR * 0.9);
-        rim.addColorStop(0, "rgba(148, 163, 184, 0.40)");
-        rim.addColorStop(0.6, "rgba(71, 85, 105, 0.12)");
+        rim.addColorStop(0, "rgba(186, 204, 224, 0.56)");
+        rim.addColorStop(0.6, "rgba(100, 116, 139, 0.18)");
         rim.addColorStop(1, "rgba(0, 0, 0, 0)");
         bossIronCoreCtx.fillStyle = rim;
         bossIronCoreCtx.fillRect(coreCx - coreR, coreCy - coreR, coreR * 2, coreR * 2);
-        bossIronCoreCtx.fillStyle = "rgba(241, 245, 249, 0.46)";
+        bossIronCoreCtx.fillStyle = "rgba(241, 245, 249, 0.48)";
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.ellipse(coreCx - coreR * 0.34, coreCy - coreR * 0.35, coreR * 0.20, coreR * 0.10, -0.68, 0, Math.PI * 2); bossIronCoreCtx.fill();
-        bossIronCoreCtx.fillStyle = "rgba(255, 255, 255, 0.78)";
+        bossIronCoreCtx.fillStyle = "rgba(255, 255, 255, 0.80)";
         bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx - coreR * 0.38, coreCy - coreR * 0.39, coreR * 0.068, 0, Math.PI * 2); bossIronCoreCtx.fill();
         bossIronCoreCtx.restore();
-        bossIronCoreCtx.strokeStyle = "rgba(148, 163, 184, 0.62)";
+        bossIronCoreCtx.strokeStyle = "rgba(186, 204, 224, 0.72)";
         bossIronCoreCtx.lineWidth = 1.8;
-        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, coreR, 0, Math.PI * 2); bossIronCoreCtx.stroke();
+        bossIronCoreCtx.beginPath(); bossIronCoreCtx.arc(coreCx, coreCy, Math.max(1, coreR - 0.9), 0, Math.PI * 2); bossIronCoreCtx.stroke();
         bossIronCoreCtx.restore();
         bossIronCoreCtx.globalCompositeOperation = "source-over";
         bossCarvedMaskCanvas.width = bw; bossCarvedMaskCanvas.height = bh;
@@ -17381,61 +17453,41 @@ const APP_VERSION = "v2026.12.30-r9.14";
           bossAnimCtx.restore();
         }
 
-        // 全ボス共通：コア被弾＆HP減少に応じて境界を滑らかにフェザーぼかしして黒鉄コア＋下半身を露出（ライブシルエットにsource-atop合成！）
-        if (boss.fullyRevealed && (boss.coreExpose || 0) > 0.005 && bossIronCoreCanvas.width === bw && bossIronCoreCanvas.height === bh && bossCoreMaskCanvas.width === bw && bossCoreMaskCanvas.height === bh) {
-          const ex = Math.max(0, Math.min(1, boss.coreExpose));
+        // 全ボス共通：崩れた機体・イラストの「下（内側）」に黒い玉を配置（destination-over）！
+        // 削れて崩れた穴からだけ奥の黒い鉄球コアが覗き、残った上側の装甲エッジから落ちる立体影で「中に入っていた」感を演出
+        if (boss.fullyRevealed && bossCoreCarved > 0 && bossIronCoreCanvas.width === bw && bossIronCoreCanvas.height === bh && bossCoreMaskCanvas.width === bw && bossCoreMaskCanvas.height === bh) {
+          bossCoreMaskCtx.save();
+          bossCoreMaskCtx.setTransform(1, 0, 0, 1, 0, 0);
           bossCoreMaskCtx.clearRect(0, 0, bw, bh);
-          bossCoreMaskCtx.globalCompositeOperation = "source-over";
-          // Phase 1: コア上から徐々に半分〜全体へ吹き飛ぶ滑らかな円形フェザー剥離
-          const cP = Math.min(1, ex / 0.50);
-          const p1Alpha = Math.min(1, ex / 0.14);
-          const kCx = boss.coreRelX;
-          const kCy = boss.coreRelY + boss.coreR * (0.42 - 0.34 * cP);
-          const kOuterR = Math.max(8, boss.coreR * (0.35 + cP * 0.85));
-          const kg = bossCoreMaskCtx.createRadialGradient(kCx, kCy, 0, kCx, kCy, kOuterR);
-          kg.addColorStop(0.00, `rgba(0, 0, 0, ${p1Alpha.toFixed(3)})`);
-          kg.addColorStop(0.42, `rgba(0, 0, 0, ${(p1Alpha * 0.92).toFixed(3)})`);
-          kg.addColorStop(0.72, `rgba(0, 0, 0, ${(p1Alpha * 0.42).toFixed(3)})`);
-          kg.addColorStop(1.00, "rgba(0, 0, 0, 0)");
-          bossCoreMaskCtx.fillStyle = kg;
-          bossCoreMaskCtx.beginPath();
-          bossCoreMaskCtx.arc(kCx, kCy, kOuterR, 0, Math.PI * 2);
-          bossCoreMaskCtx.fill();
-
-          // Phase 2: イラストの下半分まで境界線を滑らかに消しながら黒いコアフレームを露出（上半身0〜45%は保護！）
-          const lowerP = Math.max(0, Math.min(1, (ex - 0.38) / 0.62));
-          if (lowerP > 0.005) {
-            const peelMidY = bh * (0.94 - lowerP * 0.38);
-            const featherH = bh * 0.22;
-            const gTop = Math.max(bh * 0.45, peelMidY - featherH * 0.50);
-            const gBot = peelMidY + featherH * 0.55;
-            const lg = bossCoreMaskCtx.createLinearGradient(0, gTop, 0, gBot);
-            lg.addColorStop(0.00, "rgba(0, 0, 0, 0)");
-            lg.addColorStop(0.35, `rgba(0, 0, 0, ${(0.30 * lowerP).toFixed(3)})`);
-            lg.addColorStop(0.70, `rgba(0, 0, 0, ${(0.82 * lowerP).toFixed(3)})`);
-            lg.addColorStop(1.00, `rgba(0, 0, 0, ${(0.98 * lowerP).toFixed(3)})`);
-            bossCoreMaskCtx.fillStyle = lg;
-            bossCoreMaskCtx.fillRect(0, gTop, bw, gBot - gTop + 2);
-            if (gBot < bh) {
-              bossCoreMaskCtx.fillStyle = `rgba(0, 0, 0, ${(0.98 * lowerP).toFixed(3)})`;
-              bossCoreMaskCtx.fillRect(0, gBot, bw, bh - gBot);
-            }
-            const archY = boss.coreRelY + boss.coreR * 0.35;
-            const archR = Math.max(8, Math.min(archY - bh * 0.42, Math.min(bw, bh) * (0.18 + lowerP * 0.22)));
-            const ag = bossCoreMaskCtx.createRadialGradient(kCx, archY, archR * 0.30, kCx, archY, archR);
-            ag.addColorStop(0.00, `rgba(0, 0, 0, ${(0.85 * lowerP).toFixed(3)})`);
-            ag.addColorStop(0.58, `rgba(0, 0, 0, ${(0.38 * lowerP).toFixed(3)})`);
-            ag.addColorStop(1.00, "rgba(0, 0, 0, 0)");
-            bossCoreMaskCtx.fillStyle = ag;
-            bossCoreMaskCtx.beginPath();
-            bossCoreMaskCtx.arc(kCx, archY, archR, 0, Math.PI * 2);
-            bossCoreMaskCtx.fill();
+          if (!boss.isRotatingCircular && bossCarvedMaskCanvas.width === bw && bossCarvedMaskCanvas.height === bh) {
+            // 非回転ボス：削り穴マスクを2pxだけ柔らかく広げて黒い玉を切り出し（境界のアンチエイリアス隙間ゼロ＋未破壊の隙間漏れゼロ）
+            bossCoreMaskCtx.globalCompositeOperation = "source-over";
+            bossCoreMaskCtx.shadowColor = "#ffffff";
+            bossCoreMaskCtx.shadowBlur = 2;
+            bossCoreMaskCtx.shadowOffsetX = 0;
+            bossCoreMaskCtx.shadowOffsetY = 0;
+            bossCoreMaskCtx.drawImage(bossCarvedMaskCanvas, 0, 0, bw, bh);
+            bossCoreMaskCtx.shadowColor = "transparent";
+            bossCoreMaskCtx.shadowBlur = 0;
+            bossCoreMaskCtx.globalCompositeOperation = "source-in";
+            bossCoreMaskCtx.drawImage(bossIronCoreCanvas, 0, 0, bw, bh);
+          } else {
+            // 円形回転ボス（中央100%不透明ディスク）：そのまま静止した黒い玉を内側に配置
+            bossCoreMaskCtx.globalCompositeOperation = "source-over";
+            bossCoreMaskCtx.drawImage(bossIronCoreCanvas, 0, 0, bw, bh);
           }
-          bossCoreMaskCtx.globalCompositeOperation = "source-in";
-          bossCoreMaskCtx.drawImage(bossIronCoreCanvas, 0, 0, bw, bh);
-          bossCoreMaskCtx.globalCompositeOperation = "source-over";
+          // 上に残った崩れた機体・イラストから、下の黒い玉へ落ちる立体ドロップシャドウを焼き込み！
+          bossCoreMaskCtx.globalCompositeOperation = "source-atop";
+          bossCoreMaskCtx.shadowColor = "rgba(0, 0, 0, 0.92)";
+          bossCoreMaskCtx.shadowBlur = 10;
+          bossCoreMaskCtx.shadowOffsetX = 0;
+          bossCoreMaskCtx.shadowOffsetY = 4;
+          bossCoreMaskCtx.drawImage(bossAnimCanvas, -BOSS_ANIM_PAD, -BOSS_ANIM_PAD, cwCss, chCss);
+          bossCoreMaskCtx.restore();
+
+          // 崩れたイラスト（bossAnimCanvas）の「下側（destination-over）」に黒い玉を合成！
           bossAnimCtx.save();
-          bossAnimCtx.globalCompositeOperation = "source-atop";
+          bossAnimCtx.globalCompositeOperation = "destination-over";
           bossAnimCtx.drawImage(bossCoreMaskCanvas, BOSS_ANIM_PAD, BOSS_ANIM_PAD, bw, bh);
           bossAnimCtx.restore();
         }
@@ -17568,7 +17620,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
           laserPhaseTs: 0,
           laserWiperDir: 1,
           laserBarrageAcc: 0,
-          willIntrude: !asBossBoss && Math.random() < 0.55,
+          willIntrude: !asBossBoss && (forceKijitoraBossMode || Math.random() < 0.55),
           intrudeTriggerHp: hpMax * (0.72 + Math.random() * 0.14),
           intrudeTs: 0, intrudeDir: 1, intrudeBlasted: false,
           dyingTs: 0, boomBannerTs: 0
@@ -17586,7 +17638,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
       };
       const spawnBossBoss = (w, h, prevIdx) => {
         let pickIdx;
-        if (Math.random() < 0.50) {
+        if (forceKijitoraBossMode || Math.random() < 0.50) {
           pickIdx = KIJITORA_BOSS_IDX;
         } else {
           pickIdx = pickRandomNormalBossIdx(prevIdx);
@@ -17603,6 +17655,8 @@ const APP_VERSION = "v2026.12.30-r9.14";
       const COL_HARD_MID = packRGBA(249, 115, 22, 255);
       const COL_HARD_LOW = packRGBA(239, 68, 68, 255);
       let holdTimer = null, chargeRaf = null, fireRaf = null;
+      let forceKijitoraBossMode = false;
+      let laserLaunchedFromTitle = false;
       let chargeStartTs = 0, chargeRatio = 0, lastMaxVibeTs = 0, meterShown = false;
       let beamX = 0, beamWidth = 8, startWidth = 8, targetMaxWidth = 112;
       let fireLastTs = 0, fireRemainMs = 6000, fireTotalElapsedMs = 0;
@@ -17649,10 +17703,16 @@ const APP_VERSION = "v2026.12.30-r9.14";
           chargeOsc.start(now);
         } catch (_) {}
       };
-      const startFireSound = (durSec) => {
+      const stopPlayerBeamNodes = () => {
+        try { if (beamShotSrc) { beamShotSrc.stop(); beamShotSrc.disconnect(); } } catch (_) {}
+        try { if (beamOsc) { beamOsc.stop(); beamOsc.disconnect(); } } catch (_) {}
+        try { if (beamNoise) { beamNoise.stop(); beamNoise.disconnect(); } } catch (_) {}
+        try { if (beamGain) beamGain.disconnect(); } catch (_) {}
+        beamShotSrc = beamOsc = beamNoise = beamGain = null;
+      };
+      const startPlayerBeamSound = (durSec) => {
         const ac = getAudioCtx(); if (!ac) return;
-        stopLaserSounds();
-        ensureShootingSfxDecoded(ac);
+        stopPlayerBeamNodes();
         try {
           const now = ac.currentTime;
           const safeDur = Math.max(durSec, 480);
@@ -17701,6 +17761,12 @@ const APP_VERSION = "v2026.12.30-r9.14";
           beamNoise.connect(bp); bp.connect(beamGain);
           beamNoise.start(now);
         } catch (_) {}
+      };
+      const startFireSound = (durSec) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        stopLaserSounds();
+        ensureShootingSfxDecoded(ac);
+        startPlayerBeamSound(durSec);
       };
       const playDotCrunchTick = () => {
         const ac = getAudioCtx(); if (!ac) return;
@@ -17870,6 +17936,9 @@ const APP_VERSION = "v2026.12.30-r9.14";
         return Math.random() < 0.5 ? "#7dd3fc" : "#fde047";
       };
       const restoreLaserDestruction = () => {
+        const shouldReturnTitle = laserLaunchedFromTitle;
+        forceKijitoraBossMode = false;
+        laserLaunchedFromTitle = false;
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
         if (chargeRaf) { cancelAnimationFrame(chargeRaf); chargeRaf = null; }
         if (fireRaf) { cancelAnimationFrame(fireRaf); fireRaf = null; }
@@ -17942,6 +18011,13 @@ const APP_VERSION = "v2026.12.30-r9.14";
         canvas.classList.remove("active", "firing");
         erodeCtx.clearRect(0, 0, erodeCanvas.width, erodeCanvas.height);
         ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        if (shouldReturnTitle) {
+          const titleEl = document.getElementById("titleScreen");
+          if (titleEl) titleEl.classList.remove("hidden");
+          try { fitMaidMenuToBoard(); } catch (_) {}
+          try { renderSaveSlots(); } catch (_) {}
+          try { syncShopButtonVisibility(); } catch (_) {}
+        }
       };
       const updateGuidePos = () => {
         const clamped = Math.max(58, Math.min(window.innerWidth - 58, beamX));
@@ -19388,9 +19464,12 @@ const APP_VERSION = "v2026.12.30-r9.14";
                     for (let gx = bGxMin; gx <= bGxMax; gx++) {
                       const lx = gx - bx0Cur;
                       if (lx < 0 || lx >= bwR) continue;
-                      const bFrontLy = rotBossColFront[lx] >= 0 ? rotBossColFront[lx] : sampleFront(lx);
+                      const armFrontLy = rotBossColFront[lx] >= 0 ? rotBossColFront[lx] : sampleFront(lx);
+                      const coreBotLy = (boss.coreBottomCol && boss.coreBottomCol[lx] >= 0) ? boss.coreBottomCol[lx] : -1;
+                      const bFrontLy = Math.max(armFrontLy, coreBotLy);
                       if (bFrontLy < 0) continue;
-                      rotBossColFront[lx] = bFrontLy;
+                      rotBossColFront[lx] = armFrontLy;
+                      const coreExposedHit = (coreBotLy >= 0 && armFrontLy < coreBotLy);
                       const bossSurfaceY = by0Cur + bFrontLy;
                       if (bossSurfaceY > shipOriginY + 12) continue;
                       const slotFy = findCarveFrontAtOrAbove(gx, maxCarveGy);
@@ -19408,10 +19487,13 @@ const APP_VERSION = "v2026.12.30-r9.14";
                       const dy0 = bFrontLy - cyB;
                       const r20 = dx0 * dx0 + dy0 * dy0;
                       const isIn0 = r20 <= splitR2;
-                      const surfIsCore = isIn0;
+                      const surfIsCore = coreExposedHit || isIn0;
                       bossHitNow = true;
                       bossHitSumX += gx; bossHitSumY += bossSurfaceY; bossHitPtCnt++;
-                      if (surfIsCore) { bossCoreHitNow = true; coreHitSumX += gx; coreHitSumY += bossSurfaceY; coreHitPtCnt++; }
+                      if (surfIsCore) {
+                        bossCoreHitNow = true; coreHitSumX += gx; coreHitSumY += bossSurfaceY; coreHitPtCnt++;
+                        if (coreExposedHit) { pxHitsThisFrame++; coreHitsThisFrame++; }
+                      }
                       if (bossHitSamples.length < 10 && ((gx - bGxMin) % Math.max(1, Math.floor((bGxMax - bGxMin + 1) / 8)) === 0)) {
                         bossHitSamples.push({ x: gx, y: bossSurfaceY, hard: true, core: surfIsCore });
                       }
@@ -19426,9 +19508,16 @@ const APP_VERSION = "v2026.12.30-r9.14";
                           playBossWarningSiren(); triggerBigShake(); forceVibrate([180, 55, 260, 55, 180]);
                           break;
                         }
-                      } else if (boss.state === "active") {
+                      } else if (boss.state === "active" && armFrontLy >= 0) {
+                        const coreCarveCapY = Math.round(boss.coreRelY - boss.coreR * 0.58);
                         for (let s = 0; s < bHits; s++) {
-                          const lyTry = Math.max(0, Math.min(bhR - 1, bFrontLy - Math.floor(Math.random() * 5)));
+                          const lyTry = Math.max(0, Math.min(bhR - 1, armFrontLy - Math.floor(Math.random() * 5)));
+                          if (coreBotLy >= 0 && lyTry <= coreCarveCapY) {
+                            pxHitsThisFrame++;
+                            coreHitsThisFrame++;
+                            bossCoreHitNow = true;
+                            continue;
+                          }
                           const dyT = lyTry - cyB;
                           const r2T = dx0 * dx0 + dyT * dyT;
                           const isIn = r2T <= splitR2;
@@ -19445,7 +19534,6 @@ const APP_VERSION = "v2026.12.30-r9.14";
                           if (isCorePx) {
                             coreHitsThisFrame++;
                             bossCoreHitNow = true;
-                            continue;
                           }
                           const nextBHp = Math.max(0, curBHp - 1);
                           bossHpGrid[rIdx] = nextBHp;
@@ -19535,7 +19623,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
                     const surfIdx = bFrontLy * boss.w + lx;
                     const inCoreSpan = Math.abs(gx - (bx0Cur + boss.coreRelX)) <= boss.coreR * 1.05;
                     if (boss.state === "active" && inCoreSpan) centerSpanHitsThisFrame++;
-                    const surfIsCore = coreExposedHit || (bossCoreMask[surfIdx] === 1 && bossHpGrid[surfIdx] === 0) || (boss.state === "active" && inCoreSpan && (boss.coreExpose || 0) >= 0.35);
+                    const surfIsCore = coreExposedHit || (bossCoreMask[surfIdx] === 1 && bossHpGrid[surfIdx] === 0) || (boss.state === "active" && inCoreSpan && bossCoreCarved > 0 && (boss.coreExpose || 0) >= 0.35);
                     bossHitNow = true;
                     bossHitSumX += gx;
                     bossHitSumY += bossSurfaceY;
@@ -19569,10 +19657,19 @@ const APP_VERSION = "v2026.12.30-r9.14";
                         forceVibrate([180, 55, 260, 55, 180]);
                         break;
                       }
-                    } else if (boss.state === "active" && !coreExposedHit) {
-                      for (let s = 0; s < bHits; s++) {
+                    } else if (boss.state === "active") {
+                      const colInCore = (coreBotLy >= 0);
+                      const coreCarveCapY = Math.round(boss.coreRelY - boss.coreR * 0.58);
+                      const carveHits = coreExposedHit ? Math.max(2, Math.round(bHits * 0.90)) : bHits;
+                      for (let s = 0; s < carveHits; s++) {
                         const curLy = bossColFront[lx];
                         if (curLy < 0) break;
+                        if (colInCore && curLy <= coreCarveCapY) {
+                          pxHitsThisFrame++;
+                          coreHitsThisFrame++;
+                          bossCoreHitNow = true;
+                          break;
+                        }
                         const jLy = Math.max(0, curLy - Math.floor(Math.random() * 4));
                         const jIdx = jLy * boss.w + lx;
                         const lyUse = bossHpGrid[jIdx] > 0 ? jLy : curLy;
@@ -19584,7 +19681,6 @@ const APP_VERSION = "v2026.12.30-r9.14";
                         if (isCorePx) {
                           coreHitsThisFrame++;
                           bossCoreHitNow = true;
-                          continue;
                         }
                         const nextBHp = Math.max(0, curBHp - 1);
                         bossHpGrid[bIdx] = nextBHp;
@@ -19721,6 +19817,114 @@ const APP_VERSION = "v2026.12.30-r9.14";
                     }
                   }
                 }
+                if (boss.state === "active" && pxHitsThisFrame > 0) {
+                  const hpLostNow = 1 - Math.max(0, boss.hp) / Math.max(1, boss.maxHp);
+                  const shellPeelP = Math.max(0, Math.min(1, (hpLostNow - 0.18) / 0.64));
+                  if (shellPeelP > 0) {
+                    const coreCarveCapY = Math.round(boss.coreRelY - boss.coreR * 0.58);
+                    if (!boss.isRotatingCircular) {
+                      const spanHalf = boss.coreR * (1.05 + shellPeelP * 0.45);
+                      const lx0 = Math.max(0, Math.floor(boss.coreRelX - spanHalf));
+                      const lx1 = Math.min(boss.w - 1, Math.ceil(boss.coreRelX + spanHalf));
+                      const baseTopY = Math.max(coreCarveCapY, Math.round(boss.coreRelY + boss.coreR * (0.95 - shellPeelP * 1.53)));
+                      for (let lx = lx0; lx <= lx1; lx++) {
+                        const normX = Math.abs(lx - boss.coreRelX) / Math.max(1, spanHalf);
+                        const archDrop = Math.round(normX * normX * boss.coreR * 0.48);
+                        const jag = Math.round(Math.sin(lx * 0.21 + boss.idx * 1.7) * 4 + Math.cos(lx * 0.47) * 2.5);
+                        const colTopY = Math.max(coreCarveCapY, baseTopY + archDrop + jag);
+                        let peeled = 0;
+                        while (peeled < 6 && bossColFront[lx] > colTopY) {
+                          const pyC = bossColFront[lx];
+                          const bIdx = pyC * boss.w + lx;
+                          if (bossHpGrid[bIdx] > 0) {
+                            bossHpGrid[bIdx] = 0;
+                            bossBuf32[bIdx] = 0;
+                            if (bossCarvedMaskBuf32) bossCarvedMaskBuf32[bIdx] = 0xffffffff;
+                            if (bossScorchBuf32) bossScorchBuf32[bIdx] = 0;
+                            bossCarvedPx++;
+                            if (bossCoreMask[bIdx] === 1) bossCoreCarved++;
+                            if (lx < bdMinX) bdMinX = lx;
+                            if (lx > bdMaxX) bdMaxX = lx;
+                            if (pyC < bdMinY) bdMinY = pyC;
+                            if (pyC > bdMaxY) bdMaxY = pyC;
+                            peeled++;
+                          }
+                          bossColFront[lx]--;
+                          while (bossColFront[lx] >= 0 && bossHpGrid[bossColFront[lx] * boss.w + lx] === 0) {
+                            bossColFront[lx]--;
+                          }
+                        }
+                        if (peeled > 0 && bossColFront[lx] >= 0) {
+                          const eY = bossColFront[lx];
+                          const eIdx = eY * boss.w + lx;
+                          if (bossHpGrid[eIdx] > 0) {
+                            if (bossScorchBuf32) bossScorchBuf32[eIdx] = COL_HARD_LOW;
+                            if (eY < bdMinY) bdMinY = eY;
+                            if (eY > bdMaxY) bdMaxY = eY;
+                            if (eY > 0) {
+                              const eIdx2 = (eY - 1) * boss.w + lx;
+                              if (bossHpGrid[eIdx2] > 0 && bossScorchBuf32) {
+                                bossScorchBuf32[eIdx2] = COL_HARD_MID;
+                                if (eY - 1 < bdMinY) bdMinY = eY - 1;
+                              }
+                            }
+                          }
+                        }
+                      }
+                    } else if (ringInnerMaskBuf32 && ringInnerScorchBuf32) {
+                      const bwR = boss.w, bhR = boss.h;
+                      const cxR = boss.coreRelX, cyR = boss.coreRelY;
+                      const peelR = boss.coreR * (0.35 + shellPeelP * 0.60);
+                      const maxScanR = Math.ceil(peelR + 8);
+                      const rx0 = Math.max(0, Math.floor(cxR - maxScanR));
+                      const rx1 = Math.min(bwR - 1, Math.ceil(cxR + maxScanR));
+                      const ry0 = Math.max(0, Math.floor(cyR - maxScanR));
+                      const ry1 = Math.min(bhR - 1, Math.ceil(cyR + maxScanR));
+                      let eroded = 0;
+                      let riMinX = bwR, riMaxX = -1, riMinY = bhR, riMaxY = -1;
+                      for (let ly = ry0; ly <= ry1; ly++) {
+                        const dy = ly - cyR;
+                        const dy2 = dy * dy;
+                        const rowBase = ly * bwR;
+                        for (let lx = rx0; lx <= rx1; lx++) {
+                          const dx = lx - cxR;
+                          const dist2 = dx * dx + dy2;
+                          if (dist2 > maxScanR * maxScanR) continue;
+                          const rIdx = rowBase + lx;
+                          if (bossHpGrid[rIdx] <= 0) continue;
+                          const ang = Math.atan2(dy, dx);
+                          const wobble = Math.sin(ang * 7 + boss.idx) * 3.5 + Math.cos(ang * 11) * 2;
+                          const limR = Math.min(boss.coreR * 0.95, peelR + wobble);
+                          if (dist2 <= limR * limR) {
+                            if (eroded >= 96) continue;
+                            bossHpGrid[rIdx] = 0;
+                            bossBuf32[rIdx] = 0;
+                            ringInnerScorchBuf32[rIdx] = 0;
+                            ringInnerMaskBuf32[rIdx] = 0xffffffff;
+                            if (lx < riMinX) riMinX = lx;
+                            if (lx > riMaxX) riMaxX = lx;
+                            if (ly < riMinY) riMinY = ly;
+                            if (ly > riMaxY) riMaxY = ly;
+                            bossCarvedPx++;
+                            bossCoreCarved++;
+                            eroded++;
+                          } else if (dist2 <= (limR + 2.6) * (limR + 2.6)) {
+                            ringInnerScorchBuf32[rIdx] = dist2 <= (limR + 1.3) * (limR + 1.3) ? COL_HARD_LOW : COL_HARD_MID;
+                            if (lx < riMinX) riMinX = lx;
+                            if (lx > riMaxX) riMaxX = lx;
+                            if (ly < riMinY) riMinY = ly;
+                            if (ly > riMaxY) riMaxY = ly;
+                          }
+                        }
+                      }
+                      if (riMaxX >= riMinX && riMaxY >= riMinY) {
+                        const uw = riMaxX - riMinX + 1, uh = riMaxY - riMinY + 1;
+                        ringInnerMaskCtx.putImageData(ringInnerMaskImgData, 0, 0, riMinX, riMinY, uw, uh);
+                        ringInnerScorchCtx.putImageData(ringInnerScorchImgData, 0, 0, riMinX, riMinY, uw, uh);
+                      }
+                    }
+                  }
+                }
                 if (bdMaxX >= bdMinX && bdMaxY >= bdMinY) {
                   const uW = bdMaxX - bdMinX + 1, uH = bdMaxY - bdMinY + 1;
                   bossPixelCtx.putImageData(bossImgData, 0, 0, bdMinX, bdMinY, uW, uH);
@@ -19817,20 +20021,10 @@ const APP_VERSION = "v2026.12.30-r9.14";
                   }
                 }
                 if (boss.state === "active" || boss.state === "dying") {
-                  const hpLost = 1 - Math.max(0, boss.hp) / Math.max(1, boss.maxHp);
-                  if (coreHitsThisFrame > 0) {
-                    const step = Math.min(0.0042, coreHitsThisFrame * 0.000085 * dtScale);
-                    boss.coreHitAccum = Math.min(1, (boss.coreHitAccum || 0) + step);
-                  } else if (centerSpanHitsThisFrame > 0) {
-                    const step = Math.min(0.0022, centerSpanHitsThisFrame * 0.000042 * dtScale);
-                    boss.coreHitAccum = Math.min(1, (boss.coreHitAccum || 0) + step);
-                  }
-                  const maxAllowedByHp = Math.min(1, Math.max(0, (hpLost - 0.03) * 1.45));
-                  const hpBaseline = Math.min(1, Math.max(0, (hpLost - 0.14) / 0.78));
-                  const desiredExpose = Math.max(hpBaseline, Math.min(boss.coreHitAccum || 0, maxAllowedByHp));
-                  boss.coreExposeTarget = Math.min(1, Math.max(boss.coreExposeTarget || 0, desiredExpose));
+                  const carvedCoreFrac = Math.min(1, bossCoreCarved / Math.max(1, bossCoreTotal * 0.72));
+                  boss.coreExposeTarget = Math.max(boss.coreExposeTarget || 0, carvedCoreFrac);
                   boss.coreExpose = boss.coreExpose || 0;
-                  boss.coreExpose += (boss.coreExposeTarget - boss.coreExpose) * Math.min(1, dt * 0.0055);
+                  boss.coreExpose += (boss.coreExposeTarget - boss.coreExpose) * Math.min(1, dt * 0.012);
                   if (boss.coreExposeTarget - boss.coreExpose > 0.015 && particles.length < 720) {
                     const cwx = bx0Cur + boss.coreRelX;
                     const cwy = by0Cur + boss.coreRelY;
@@ -20128,7 +20322,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
 
               drawArticulatedBoss(now, beamX, shipOriginY, ctx2d, bx0, by0, false, null, 0, 0);
 
-              if (boss.state === "active" && bossCoreHitNow && (boss.coreExpose || 0) > 0.08) {
+              if (boss.state === "active" && bossCoreHitNow && bossCoreCarved > 0 && (boss.coreExpose || 0) > 0.08) {
                 const cWorldX = bx0 + boss.coreRelX;
                 const cWorldY = by0 + boss.coreRelY;
                 const cr = boss.coreR;
@@ -20349,7 +20543,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
               const lx = cx - bossClipX0;
               if (lx >= 0 && lx < boss.w) {
                 const armLy = (boss.isRotatingCircular && rotBossColFront) ? rotBossColFront[lx] : bossColFront[lx];
-                const coreBotLy = (!boss.isRotatingCircular && boss.coreBottomCol) ? boss.coreBottomCol[lx] : -1;
+                const coreBotLy = boss.coreBottomCol ? boss.coreBottomCol[lx] : -1;
                 const bLy = Math.max(armLy, coreBotLy);
                 if (bLy >= 0) {
                   const bWorldY = bossClipY0 + bLy;
@@ -21756,6 +21950,8 @@ const APP_VERSION = "v2026.12.30-r9.14";
 
       const startCharge = () => {
         if (isAnySecretDestructionActive() || isBlockedByOverlay()) return;
+        forceKijitoraBossMode = false;
+        laserLaunchedFromTitle = false;
         laserActivePhase = "charging";
         {
           const reqId = ++laserSurpriseReqId;
@@ -21838,6 +22034,8 @@ const APP_VERSION = "v2026.12.30-r9.14";
         if (isAnySecretDestructionActive() || isBlockedByOverlay()) return;
         if (ev.type === "mousedown" && ev.button !== 0) return;
         unlockKijitoraBgmAudio();
+        forceKijitoraBossMode = false;
+        laserLaunchedFromTitle = false;
         laserLongPressConsumed = false;
         if (holdTimer) clearTimeout(holdTimer);
         holdTimer = setTimeout(() => { holdTimer = null; startCharge(); }, HOLD_TRIGGER_MS);
@@ -21876,6 +22074,45 @@ const APP_VERSION = "v2026.12.30-r9.14";
           ev.stopPropagation();
           restoreLaserDestruction();
         });
+      }
+      const launchLastBossShootingFromTitle = (ev) => {
+        if (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+        if (isAnySecretDestructionActive()) return;
+        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open")) return;
+        unlockKijitoraBgmAudio();
+        const ac = getAudioCtx();
+        if (ac) ensureShootingSfxDecoded(ac);
+        // Sync save slot credit & unlocks BEFORE hiding #titleScreen (syncCreditForTitleShop checks !hidden)
+        try { syncCreditForTitleShop(); } catch (_) {}
+        const titleEl = document.getElementById("titleScreen");
+        const fromTitle = !!(titleEl && !titleEl.classList.contains("hidden"));
+        forceKijitoraBossMode = true;
+        laserLaunchedFromTitle = fromTitle;
+        if (fromTitle && titleEl) {
+          titleEl.classList.add("hidden");
+          try { measureSymbolHeight(); renderReels(); forceScrollToSlotTop(); } catch (_) {}
+        }
+        // Preload Kijitora boss art quietly so intrusion transition is instant
+        try {
+          const preloadKiji = new Image();
+          preloadKiji.decoding = "async";
+          preloadKiji.src = KIJITORA_BOSS_OPEN_SRC;
+        } catch (_) {}
+        // Start MAXBET shooting directly (same normal-boss carve/spawn flow, guaranteed Kijitora Boss-Boss intrusion)
+        startLaserBeam(0.85);
+      };
+      const lastBossBtn = document.getElementById("openLastBossLaserBtn");
+      if (lastBossBtn) {
+        lastBossBtn.addEventListener("pointerdown", (ev) => {
+          ev.stopPropagation();
+          unlockKijitoraBgmAudio();
+          const ac = getAudioCtx();
+          if (ac) ensureShootingSfxDecoded(ac);
+        });
+        lastBossBtn.addEventListener("click", launchLastBossShootingFromTitle);
       }
       canvas.addEventListener("pointerdown", (ev) => {
         if (laserActivePhase !== "firing") return;
@@ -21921,7 +22158,18 @@ const APP_VERSION = "v2026.12.30-r9.14";
         bossMaxHp: boss ? boss.maxHp : null,
         bossState: boss ? boss.state : null,
         isKijitora: !!(boss && boss.isKijitoraWeapon),
-        bossBossActiveMs: Math.round(bossBossActiveMs || 0)
+        bossBossActiveMs: Math.round(bossBossActiveMs || 0),
+        laserActivePhase,
+        forceKijitoraBossMode,
+        laserLaunchedFromTitle,
+        bossIdx: boss ? boss.idx : null,
+        bossIsBossBoss: !!(boss && boss.isBossBoss),
+        bossWillIntrude: !!(boss && boss.willIntrude),
+        bossCoreCarved,
+        bossCoreTotal,
+        bossCarvedPx,
+        coreExpose: boss ? Number((boss.coreExpose || 0).toFixed(3)) : 0,
+        bossX: boss ? Math.round(boss.x) : null
       });
       window._restoreLaserIfActive = restoreLaserDestruction;
     }
@@ -28952,9 +29200,16 @@ const APP_VERSION = "v2026.12.30-r9.14";
       let lastTs = 0;
       let cw = 390, ch = 844;
       let pfX = 0, pfY = 0, pfW = 390, pfH = 693;
-      let score = 0, combo = 0, maxCombo = 0, sortedCount = 0, lives = 3;
+      let score = 0, diffTier = 0, combo = 0, maxCombo = 0, sortedCount = 0, lives = 3;
+      const resPileCanvas = document.createElement("canvas");
+      const resPileCtx = resPileCanvas.getContext("2d");
+      const RES_PILE_COL_W = 10;
+      let resPileCols = [];
+      let resPileCount = 0;
+      let resPileFull = false;
+      let lastDisplayedSweetsCount = -1;
       let elapsed = 0, spawnTimer = 0.5, conveyorOffset = 0, gearAngle = 0;
-      let items = [], particles = [], smokePuffs = [], shards = [], floatTexts = [], titleParticles = [], resParticles = [], resSweets = [];
+      let items = [], particles = [], smokePuffs = [], shards = [], shelfEntries = [], floatTexts = [], titleParticles = [], resParticles = [], resSweets = [];
       let draggedItem = null, dragPid = null, dragOffsetX = 0, dragOffsetY = 0, hoverShelfType = null, dragSamples = [];
       let shelfFlash = { red: 0, blue: 0, yellow: 0 };
       let itemSeq = 1;
@@ -29029,6 +29284,15 @@ const APP_VERSION = "v2026.12.30-r9.14";
         const base = 523.25 + Math.min(c, 15) * 32;
         playToneSimple(base, base * 1.24, 0.11, "triangle", 0.14);
         setTimeout(() => playToneSimple(base * 1.5, base * 1.78, 0.14, "sine", 0.10), 48);
+      };
+      const playLevelUpSfx = () => {
+        playToneSimple(587.33, 659.25, 0.09, "triangle", 0.13);
+        setTimeout(() => playToneSimple(783.99, 880.0, 0.10, "triangle", 0.13), 65);
+        setTimeout(() => playToneSimple(1046.5, 1174.66, 0.16, "sine", 0.14), 130);
+      };
+      const playBombBounceSfx = () => {
+        playToneSimple(185, 74, 0.075, "triangle", 0.16);
+        playToneSimple(310, 120, 0.045, "square", 0.07);
       };
       const playMissSfx = () => playToneSimple(210, 92, 0.22, "sawtooth", 0.14);
       const playShatterSfx = () => {
@@ -29169,6 +29433,9 @@ const APP_VERSION = "v2026.12.30-r9.14";
         titleFxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         resFxCanvas.width = Math.round(cw * dpr); resFxCanvas.height = Math.round(ch * dpr);
         resFxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (resPileCanvas.width !== Math.round(cw * dpr) || resPileCanvas.height !== Math.round(ch * dpr)) {
+          resetResultPile();
+        }
         // 9:16 playfield centered inside stage so belts & shelves never crop
         const targetRatio = 9 / 16;
         if (cw / ch > targetRatio) {
@@ -29205,7 +29472,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
         };
       };
       const updateHud = () => {
-        if (scorePill) scorePill.textContent = `SCORE ${score.toLocaleString()}`;
+        if (scorePill) scorePill.textContent = `LV.${diffTier + 1}  SCORE ${score.toLocaleString()}`;
         if (comboPill) comboPill.textContent = `${combo} COMBO`;
         if (livesPill) livesPill.textContent = "❤️".repeat(Math.max(0, lives)) + "🤍".repeat(Math.max(0, 3 - lives));
       };
@@ -29336,37 +29603,180 @@ const APP_VERSION = "v2026.12.30-r9.14";
           });
         }
       };
+      const updateResultSweetsCounter = () => {
+        const total = resPileCount + resSweets.length;
+        if (total !== lastDisplayedSweetsCount) {
+          lastDisplayedSweetsCount = total;
+          const el = document.getElementById("yunoMgResSweetsCount");
+          if (el) el.textContent = total.toLocaleString();
+        }
+      };
+      const resetResultPile = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        resPileCanvas.width = Math.max(1, Math.round(cw * dpr));
+        resPileCanvas.height = Math.max(1, Math.round(ch * dpr));
+        if (resPileCtx) {
+          resPileCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          resPileCtx.clearRect(0, 0, cw, ch);
+        }
+        resPileCols = new Array(Math.max(1, Math.ceil(cw / RES_PILE_COL_W))).fill(0);
+        resPileCount = 0;
+        resPileFull = false;
+        lastDisplayedSweetsCount = -1;
+        updateResultSweetsCounter();
+      };
+      const getPileFillRatio = () => {
+        if (!resPileCols.length || ch <= 0) return 0;
+        let minH = resPileCols[0];
+        for (let i = 1; i < resPileCols.length; i++) {
+          if (resPileCols[i] < minH) minH = resPileCols[i];
+        }
+        return Math.max(0, Math.min(1, minH / ch));
+      };
+      const getPileColIndex = (x) => Math.max(0, Math.min(resPileCols.length - 1, Math.floor(x / RES_PILE_COL_W)));
+      const getPileSurfaceAt = (x) => {
+        if (!resPileCols.length) return 0;
+        return resPileCols[getPileColIndex(x)];
+      };
+      const stampSweetToPile = (s) => {
+        const baseCol = getPileColIndex(s.x);
+        const baseH = resPileCols[baseCol] || 0;
+        s.y = Math.max(s.size * 0.22, Math.min(ch - s.size * 0.30, ch - baseH - s.size * 0.28 + (Math.random() - 0.5) * 8));
+        if (resPileCtx) {
+          resPileCtx.save();
+          resPileCtx.translate(s.x, s.y);
+          resPileCtx.rotate(s.rot);
+          resPileCtx.font = `${Math.round(s.size)}px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', system-ui, sans-serif`;
+          resPileCtx.textAlign = "center";
+          resPileCtx.textBaseline = "middle";
+          resPileCtx.shadowColor = "rgba(0,0,0,0.38)";
+          resPileCtx.shadowBlur = 5;
+          resPileCtx.shadowOffsetY = 2;
+          resPileCtx.fillText(s.emoji, 0, 0);
+          resPileCtx.restore();
+        }
+        const radius = s.size * 0.62;
+        const c0 = Math.max(0, Math.floor((s.x - radius) / RES_PILE_COL_W));
+        const c1 = Math.min(resPileCols.length - 1, Math.ceil((s.x + radius) / RES_PILE_COL_W));
+        for (let c = c0; c <= c1; c++) {
+          const colCenterX = (c + 0.5) * RES_PILE_COL_W;
+          const dist = Math.abs(colCenterX - s.x);
+          if (dist <= radius && resPileCols[c] <= baseH + 28) {
+            const distNorm = Math.min(1, dist / Math.max(1, radius));
+            const dome = Math.cos(distNorm * Math.PI * 0.45);
+            const delta = s.size * 0.54 * dome;
+            resPileCols[c] = Math.min(ch + 28, resPileCols[c] + delta);
+          }
+        }
+        resPileCount++;
+        if (!resPileFull && getPileFillRatio() >= 0.95) {
+          resPileFull = true;
+          playLevelUpSfx();
+          spawnSparklesOn(resParticles, cw * 0.5, 48, 28);
+          const sp = document.getElementById("yunoMgResSpeech");
+          if (sp) sp.textContent = "うわぁぁ！スイーツで画面がいっぱいになっちゃいました〜！！🍰✨";
+        }
+      };
       const spawnResultSweets = (x, y) => {
-        const count = 5 + Math.floor(Math.random() * 3);
+        const count = 7 + Math.floor(Math.random() * 3);
+        let minH = 0;
+        let lowestX = cw * 0.5;
+        if (resPileCols.length) {
+          minH = resPileCols[0];
+          for (let c = 1; c < resPileCols.length; c++) {
+            if (resPileCols[c] < minH) minH = resPileCols[c];
+          }
+          const lowCols = [];
+          for (let c = 0; c < resPileCols.length; c++) {
+            if (resPileCols[c] <= minH + 24) lowCols.push(c);
+          }
+          const pickC = lowCols[Math.floor(Math.random() * lowCols.length)] || 0;
+          lowestX = (pickC + 0.5) * RES_PILE_COL_W;
+        }
+        const spawnY = Math.min(y, Math.max(36, ch - minH - 26));
         for (let i = 0; i < count; i++) {
+          const useLowestBias = Math.random() < 0.55;
           const t = count > 1 ? (i / (count - 1) - 0.5) * 2 : 0;
-          const vx = t * 130 + (Math.random() - 0.5) * 50;
-          const vy = -(190 + Math.random() * 170);
+          const vx = useLowestBias
+            ? Math.max(-280, Math.min(280, (lowestX - x) * (0.75 + Math.random() * 0.45)))
+            : Math.max(-220, Math.min(220, t * 185 + (Math.random() - 0.5) * 70));
+          const vy = -(145 + Math.random() * 145);
           resSweets.push({
             emoji: SWEETS_ICONS[Math.floor(Math.random() * SWEETS_ICONS.length)],
             x,
-            y,
-            vx: Math.max(-155, Math.min(155, vx)),
+            y: spawnY,
+            vx,
             vy,
-            size: 25 + Math.random() * 12,
-            rot: (Math.random() - 0.5) * 0.6,
-            vrot: (Math.random() - 0.5) * 5.2,
-            age: 0,
-            life: 2.8,
-            maxLife: 2.8
+            size: 38 + Math.random() * 14,
+            rot: (Math.random() - 0.5) * 0.8,
+            vrot: (Math.random() - 0.5) * 4.5,
+            bounces: 0,
+            age: 0
           });
         }
+        updateResultSweetsCounter();
       };
       const drawResultSweets = (tCtx, arr, dt) => {
+        if (resPileCount > 0 && resPileCanvas.width > 0) {
+          tCtx.drawImage(resPileCanvas, 0, 0, cw, ch);
+        }
         for (let i = arr.length - 1; i >= 0; i--) {
           const s = arr[i];
           s.age += dt;
-          s.life -= dt;
+          s.vy += 380 * dt;
+          s.vx *= Math.max(0, 1 - dt * 0.45);
           s.x += s.vx * dt;
           s.y += s.vy * dt;
-          s.vy += 580 * dt;
           s.rot += s.vrot * dt;
-          if (s.life <= 0 || s.y > ch + 56) {
+          const margin = s.size * 0.18;
+          if (s.x < margin) {
+            s.x = margin;
+            s.vx = Math.abs(s.vx) * 0.55;
+          } else if (s.x > cw - margin) {
+            s.x = cw - margin;
+            s.vx = -Math.abs(s.vx) * 0.55;
+          }
+          if (s.vy > 0) {
+            const surfH = getPileSurfaceAt(s.x);
+            const groundY = ch - surfH - s.size * 0.28;
+            if (s.y >= groundY) {
+              let rolled = false;
+              if (!resPileFull && s.bounces < 3) {
+                const leftOk = s.x - 36 >= margin;
+                const rightOk = s.x + 36 <= cw - margin;
+                const lh = leftOk ? getPileSurfaceAt(s.x - 36) : surfH;
+                const rh = rightOk ? getPileSurfaceAt(s.x + 36) : surfH;
+                const lowerL = leftOk && lh < surfH - 16;
+                const lowerR = rightOk && rh < surfH - 16;
+                if (lowerL || lowerR) {
+                  let dir = 0;
+                  if (lowerL && lowerR) dir = lh <= rh ? -1 : 1;
+                  else dir = lowerL ? -1 : 1;
+                  s.y = groundY - 2;
+                  s.vy = -(55 + Math.random() * 40);
+                  s.vx = dir * (80 + Math.random() * 65);
+                  s.bounces++;
+                  rolled = true;
+                }
+              }
+              if (!rolled) {
+                if (!resPileFull || resPileCount < 1200) {
+                  stampSweetToPile(s);
+                  arr.splice(i, 1);
+                  continue;
+                } else if (s.age > 1.8) {
+                  arr.splice(i, 1);
+                  continue;
+                } else {
+                  s.y = groundY;
+                  s.vy = 0;
+                  s.vx *= 0.85;
+                  s.vrot *= 0.85;
+                }
+              }
+            }
+          }
+          if (resPileFull && resPileCount >= 1200 && s.age > 1.8) {
             arr.splice(i, 1);
             continue;
           }
@@ -29375,7 +29785,9 @@ const APP_VERSION = "v2026.12.30-r9.14";
             const p = s.age / 0.14;
             scale = p < 0.65 ? (0.35 + (p / 0.65) * 0.79) : (1.14 - ((p - 0.65) / 0.35) * 0.14);
           }
-          const alpha = s.life < 0.35 ? Math.max(0, s.life / 0.35) : 1;
+          const alpha = (resPileFull && resPileCount >= 1200 && s.age > 1.4)
+            ? Math.max(0, 1 - (s.age - 1.4) / 0.4)
+            : 1;
           tCtx.save();
           tCtx.translate(s.x, s.y);
           tCtx.rotate(s.rot);
@@ -29390,9 +29802,10 @@ const APP_VERSION = "v2026.12.30-r9.14";
           tCtx.fillText(s.emoji, 0, 0);
           tCtx.restore();
         }
+        updateResultSweetsCounter();
       };
-      const spawnFloat = (nx, ny, text, color = "#fde047") => {
-        floatTexts.push({ nx, ny, text, color, life: 0.85, maxLife: 0.85 });
+      const spawnFloat = (nx, ny, text, color = "#fde047", life = 0.85, size = 18) => {
+        floatTexts.push({ nx, ny, text, color, life, maxLife: life, size });
       };
       const spawnSparklesOn = (arr, x, y, cnt = 18) => {
         const cols = ["#fde047", "#ffffff", "#fda4af", "#f59e0b", "#c4b5fd"];
@@ -29456,26 +29869,38 @@ const APP_VERSION = "v2026.12.30-r9.14";
         cdWrap?.classList.remove("show");
       };
 
-      const getCurrentSpeed = () => yunoEasyMode
-        ? Math.min(0.30, 0.14 + elapsed * 0.0018 + sortedCount * 0.0012)
-        : Math.min(0.50, 0.20 + elapsed * 0.0036 + sortedCount * 0.0026);
-      const getSpawnInterval = () => yunoEasyMode
-        ? Math.max(1.15, 2.35 - elapsed * 0.014)
-        : Math.max(0.66, 1.85 - elapsed * 0.02);
+      const getDifficultyTier = () => Math.floor(score / 3000);
+      const getCurrentSpeed = () => Math.min(0.78, 0.20 + getDifficultyTier() * 0.055);
+      const getSpawnInterval = () => Math.max(0.48, 1.80 - getDifficultyTier() * 0.16);
+      const getSpawnWaveCount = () => {
+        const tier = getDifficultyTier();
+        if (tier === 0) return 1;
+        if (tier === 1) return Math.random() < 0.30 ? 2 : 1;
+        if (tier === 2) return Math.random() < 0.55 ? 2 : 1;
+        if (tier === 3) {
+          const r = Math.random();
+          return r < 0.15 ? 3 : (r < 0.85 ? 2 : 1);
+        }
+        if (tier === 4) return Math.random() < 0.25 ? 3 : 2;
+        return Math.random() < Math.min(0.70, 0.40 + (tier - 5) * 0.10) ? 3 : 2;
+      };
 
-      const spawnItem = () => {
-        const laneScores = [0, 1, 2].map((l) => {
-          let minX = 9;
-          for (const it of items) {
-            if (it.state === "conveyor" && it.lane === l && it.nx < minX) minX = it.nx;
-          }
-          return { lane: l, minX };
-        });
-        const openLanes = laneScores.filter((s) => s.minX > 0.14);
-        const lane = openLanes.length
-          ? openLanes[Math.floor(Math.random() * openLanes.length)].lane
-          : laneScores.sort((a, b) => b.minX - a.minX)[0].lane;
-        const bombChance = yunoEasyMode ? 0 : Math.min(0.24, 0.14 + elapsed * 0.0012);
+      const spawnItem = (forcedLane = null, xOffset = 0, allowBomb = true) => {
+        let lane = forcedLane;
+        if (lane === null) {
+          const laneScores = [0, 1, 2].map((l) => {
+            let minX = 9;
+            for (const it of items) {
+              if (it.state === "conveyor" && it.lane === l && it.nx < minX) minX = it.nx;
+            }
+            return { lane: l, minX };
+          });
+          const openLanes = laneScores.filter((s) => s.minX > 0.14);
+          lane = openLanes.length
+            ? openLanes[Math.floor(Math.random() * openLanes.length)].lane
+            : laneScores.sort((a, b) => b.minX - a.minX)[0].lane;
+        }
+        const bombChance = yunoEasyMode || !allowBomb ? 0 : Math.min(0.28, 0.14 + getDifficultyTier() * 0.02);
         const type = Math.random() < bombChance
           ? "bomb"
           : ["red", "blue", "yellow"][Math.floor(Math.random() * 3)];
@@ -29483,7 +29908,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
           id: itemSeq++,
           type,
           lane,
-          nx: -0.08,
+          nx: -0.08 - xOffset,
           ny: BELT_LANES[lane].restY,
           vx: 0, vy: 0,
           rot: 0, vrot: 0,
@@ -29491,6 +29916,103 @@ const APP_VERSION = "v2026.12.30-r9.14";
           variant: type === "bomb" ? Math.floor(Math.random() * 3) : Math.floor(Math.random() * 10),
           animPhase: Math.random() * Math.PI * 2
         });
+        return type;
+      };
+
+      const spawnWave = () => {
+        let want = getSpawnWaveCount();
+        let conveyorCnt = 0;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].state === "conveyor") conveyorCnt++;
+        }
+        if (conveyorCnt >= 9) want = 1;
+        const openLanes = [];
+        for (let l = 0; l < 3; l++) {
+          let minX = 9;
+          for (const it of items) {
+            if (it.state === "conveyor" && it.lane === l && it.nx < minX) minX = it.nx;
+          }
+          if (minX > 0.12) openLanes.push(l);
+        }
+        if (!openLanes.length) {
+          spawnItem(null, 0, true);
+          return;
+        }
+        for (let i = openLanes.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = openLanes[i]; openLanes[i] = openLanes[j]; openLanes[j] = tmp;
+        }
+        const count = Math.min(want, Math.max(1, openLanes.length));
+        const maxBombs = getDifficultyTier() >= 5 ? 2 : 1;
+        let bombsInWave = 0;
+        for (let idx = 0; idx < count; idx++) {
+          const spawned = spawnItem(openLanes[idx], idx * 0.028, bombsInWave < maxBombs);
+          if (spawned === "bomb") bombsInWave++;
+        }
+      };
+
+      const completeSortSuccess = (it, sf, hitNx, hitNy, isThrow = false) => {
+        combo++;
+        if (combo > maxCombo) maxCombo = combo;
+        sortedCount++;
+        const gain = 100 + Math.min(200, (combo - 1) * 10);
+        score += gain;
+        const newTier = getDifficultyTier();
+        if (newTier > diffTier) {
+          diffTier = newTier;
+          playLevelUpSfx();
+          spawnBurst(0.50, 0.24, "#fde047", 18, 0.44);
+          spawnFloat(0.50, 0.24, `🔥 LV.${diffTier + 1} スピード＆個数UP！`, "#fef08a", 1.45, 20);
+          forceVibrate([35, 25, 55]);
+          spawnTimer = Math.min(spawnTimer, getSpawnInterval() * 0.55);
+        }
+        shelfFlash[sf.type] = 1.0;
+        playSortOkSfx(combo);
+        forceVibrate(22);
+        const colMap = { red: "#fb7185", blue: "#60a5fa", yellow: "#fde047" };
+        spawnBurst(hitNx, hitNy, colMap[it.type] || "#fde047", isThrow ? 18 : 14, isThrow ? 0.40 : 0.36);
+        const floatMaxX = isThrow ? 0.76 : 0.84;
+        const floatLabel = isThrow ? `ナイスイン！ +${gain}` : `+${gain}`;
+        spawnFloat(Math.max(0.18, Math.min(floatMaxX, hitNx - 0.04)), Math.max(0.10, hitNy - 0.03), floatLabel, "#fef08a");
+        if (isThrow) {
+          shelfEntries.push({
+            type: it.type,
+            variant: it.variant,
+            nx: hitNx,
+            ny: hitNy,
+            startNx: hitNx,
+            startNy: hitNy,
+            targetNx: sf.x + sf.w * 0.52,
+            targetNy: sf.y + sf.h * 0.48,
+            rot: it.rot,
+            life: 0.18,
+            maxLife: 0.18
+          });
+        }
+        updateHud();
+      };
+
+      const findThrownMatchingShelfHit = (it, prevNx, prevNy, curNx, curNy) => {
+        if (!it || it.type === "bomb" || !it.thrown) return null;
+        const matchSf = SHELF_DEFS.find((s) => s.type === it.type);
+        if (!matchSf) return null;
+        const topPad = matchSf.type === "red" ? 0.08 : 0.045;
+        const botPad = 0.045;
+        const samples = [0.25, 0.5, 0.75, 1.0];
+        for (let k = 0; k < samples.length; k++) {
+          const t = samples[k];
+          const sx = prevNx + (curNx - prevNx) * t;
+          const sy = prevNy + (curNy - prevNy) * t;
+          if (sx >= matchSf.x - 0.08 && sx <= matchSf.x + matchSf.w + 0.08 &&
+              sy >= matchSf.y - topPad && sy <= matchSf.y + matchSf.h + botPad) {
+            return {
+              sf: matchSf,
+              hitNx: Math.max(matchSf.x + 0.04, Math.min(matchSf.x + matchSf.w - 0.04, sx)),
+              hitNy: Math.max(matchSf.y + 0.04, Math.min(matchSf.y + matchSf.h - 0.04, sy))
+            };
+          }
+        }
+        return null;
       };
 
       const loseLife = (nx, ny, isBomb = false, label = "", isShatter = false) => {
@@ -29572,8 +30094,8 @@ const APP_VERSION = "v2026.12.30-r9.14";
         introModeRow?.classList.remove("ready");
         if (howtoTextEl) {
           howtoTextEl.innerHTML = yunoEasyMode
-            ? "🌟 超イージーモード！！<br>☕ 爆弾なし！落ちても拾って同色の棚へ！"
-            : "☕ 器は右の棚へ！落ちても拾えるよ！<br>💣 爆弾は放置かスワイプで画面外へ！";
+            ? "🌟 超イージーモード！！<br>☕ 爆弾なし！同色の棚へ投げ＆拾いOK！"
+            : "☕ 器は同色の棚へ！投げ＆拾いOK！<br>💣 爆弾は放置かスワイプで画面外へ！";
         }
         introOv.classList.remove("show");
         resOv.classList.remove("show");
@@ -29613,6 +30135,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
         if (resBg) resBg.src = pickResultPortrait();
         resParticles = [];
         resSweets = [];
+        resetResultPile();
         resTapCount = 0;
         resOv.classList.add("show");
         spawnSparklesOn(resParticles, cw * 0.5, ch * 0.42, 26);
@@ -29636,9 +30159,10 @@ const APP_VERSION = "v2026.12.30-r9.14";
         stopMiniGameCutinBoomSfx(0.22);
         preloadAssets();
         clearAllTimers();
-        score = 0; combo = 0; maxCombo = 0; sortedCount = 0; lives = 3;
+        score = 0; diffTier = 0; combo = 0; maxCombo = 0; sortedCount = 0; lives = 3;
         elapsed = 0; spawnTimer = 0.7; conveyorOffset = 0; gearAngle = 0;
-        items = []; particles = []; smokePuffs = []; shards = []; floatTexts = [];
+        items = []; particles = []; smokePuffs = []; shards = []; shelfEntries = []; floatTexts = []; resSweets = [];
+        resetResultPile();
         draggedItem = null; dragPid = null; hoverShelfType = null; dragSamples = [];
         shelfFlash = { red: 0, blue: 0, yellow: 0 };
         canvas.classList.remove("is-dragging");
@@ -29811,7 +30335,9 @@ const APP_VERSION = "v2026.12.30-r9.14";
             : (it.variant % Math.max(1, spriteArr.length));
           const im = spriteArr[frameIdx];
           const maxBox = (it.type === "red" ? 0.172 : (isBomb ? 0.178 : 0.195)) * pfW;
-          const scale = it.state === "dragged" ? 1.22 : 1.0;
+          const scale = it.state === "dragged"
+            ? 1.22
+            : (isBomb && it.bounced ? (1.0 + Math.sin(timeSec * 45) * 0.14) : 1.0);
 
           ctx.save();
           ctx.translate(ix, iy);
@@ -29824,6 +30350,9 @@ const APP_VERSION = "v2026.12.30-r9.14";
           if (it.state === "dragged") {
             ctx.shadowColor = isBomb ? "rgba(239,68,68,0.65)" : "rgba(253,224,71,0.70)";
             ctx.shadowBlur = 16;
+          } else if (isBomb && it.bounced) {
+            ctx.shadowColor = "rgba(239, 68, 68, 0.92)";
+            ctx.shadowBlur = 20;
           }
           ctx.rotate(it.rot);
           ctx.scale(scale, scale);
@@ -29842,6 +30371,38 @@ const APP_VERSION = "v2026.12.30-r9.14";
           }
           ctx.restore();
         });
+
+        // Smooth zip-in animation for thrown cups/bottles entering their matching shelf
+        for (let i = 0; i < shelfEntries.length; i++) {
+          const se = shelfEntries[i];
+          const p = Math.max(0, Math.min(1, 1 - se.life / se.maxLife));
+          const ease = 1 - Math.pow(1 - p, 2);
+          const curNx = se.startNx + (se.targetNx - se.startNx) * ease;
+          const curNy = se.startNy + (se.targetNy - se.startNy) * ease;
+          const ix = pfX + curNx * pfW;
+          const iy = pfY + curNy * pfH;
+          const scale = 1.0 - 0.58 * ease;
+          const spriteArr = itemImgs[se.type] || [];
+          const im = spriteArr[se.variant % Math.max(1, spriteArr.length)];
+          const maxBox = (se.type === "red" ? 0.172 : 0.195) * pfW;
+          ctx.save();
+          ctx.translate(ix, iy);
+          ctx.rotate(se.rot * (1 - ease));
+          ctx.scale(scale, scale);
+          ctx.globalAlpha = Math.max(0, 1 - p * 0.92);
+          if (isSpriteReady(im)) {
+            const ratio = im.naturalWidth / Math.max(1, im.naturalHeight);
+            let dw, dh;
+            if (ratio >= 1) { dw = maxBox; dh = dw / ratio; }
+            else { dh = maxBox; dw = dh * ratio; }
+            ctx.drawImage(im, -dw * 0.5, -dh * 0.5, dw, dh);
+          } else {
+            const colMap = { red: "#ef4444", blue: "#3b82f6", yellow: "#eab308" };
+            ctx.fillStyle = colMap[se.type] || "#fff";
+            ctx.beginPath(); ctx.arc(0, 0, maxBox * 0.3, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
 
         // Particles, shards, smoke puffs & float texts
         for (let i = shards.length - 1; i >= 0; i--) {
@@ -29905,7 +30466,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
           const ft = floatTexts[i];
           ctx.save();
           ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
-          ctx.font = "900 18px system-ui, sans-serif";
+          ctx.font = `900 ${ft.size || 18}px system-ui, sans-serif`;
           ctx.textAlign = "center";
           const fx = pfX + ft.nx * pfW, fy = pfY + ft.ny * pfH;
           ctx.strokeStyle = "#1f0a28"; ctx.lineWidth = 4;
@@ -29939,13 +30500,14 @@ const APP_VERSION = "v2026.12.30-r9.14";
           gearAngle += spd * dt * 11.5;
           spawnTimer -= dt;
           if (spawnTimer <= 0) {
-            spawnItem();
+            spawnWave();
             spawnTimer = getSpawnInterval();
           }
           ["red", "blue", "yellow"].forEach((k) => {
             if (shelfFlash[k] > 0) shelfFlash[k] = Math.max(0, shelfFlash[k] - dt * 2.6);
           });
           const b = getScreenBoundsNorm();
+          const trailCols = { red: "#fb7185", blue: "#60a5fa", yellow: "#fde047" };
           for (let i = items.length - 1; i >= 0; i--) {
             const it = items[i];
             if (it.state === "conveyor") {
@@ -29960,12 +30522,73 @@ const APP_VERSION = "v2026.12.30-r9.14";
                 it.vrot = 3.2;
               }
             } else if (it.state === "falling") {
-              const grav = it.thrown ? 0.95 : 0.86;
+              const prevNx = it.nx, prevNy = it.ny;
+              const grav = it.thrown ? (it.type === "bomb" ? 0.95 : 0.88) : 0.86;
               it.vy += grav * dt;
               it.nx += it.vx * dt;
               it.ny += it.vy * dt;
               it.rot += it.vrot * dt;
-              if (it.type === "bomb" && it.thrown && Math.random() < 0.40) {
+              if (it.type === "bomb" && it.bounced) {
+                it.fuseTimer -= dt;
+                if (Math.random() < 0.65) {
+                  particles.push({
+                    nx: it.nx + (Math.random() - 0.5) * 0.04,
+                    ny: it.ny + (Math.random() - 0.5) * 0.03,
+                    vx: (Math.random() - 0.5) * 0.24,
+                    vy: -0.10 - Math.random() * 0.16,
+                    r: 3.0 + Math.random() * 3.2,
+                    color: Math.random() < 0.5 ? "#fde047" : "#ef4444",
+                    life: 0.20 + Math.random() * 0.12,
+                    maxLife: 0.32
+                  });
+                }
+                if (it.fuseTimer <= 0 || it.ny > b.bottom || it.nx < b.left || it.nx > b.right) {
+                  items.splice(i, 1);
+                  const ex = Math.max(b.edgeLeft + 0.04, Math.min(b.edgeRight - 0.04, it.nx));
+                  const ey = Math.max(b.edgeTop + 0.04, Math.min(b.edgeBottom - 0.02, it.ny));
+                  if (it.bounceKind === "shelf") {
+                    spawnBombSmokeExplosion(ex, ey, -0.7, -0.45);
+                    loseLife(ex, ey, true);
+                  } else {
+                    playBombOffscreenBoomSfx();
+                    spawnBombSmokeExplosion(ex, ey, 0.78, -0.42);
+                    forceVibrate(40);
+                    spawnFloat(
+                      Math.max(0.22, Math.min(0.80, ex + 0.10)),
+                      Math.max(0.14, Math.min(0.86, ey - 0.05)),
+                      "ドカン！セーフ！",
+                      "#fde047"
+                    );
+                  }
+                  continue;
+                }
+              } else if (it.type === "bomb" && it.thrown && !it.bounced) {
+                if (it.nx <= b.edgeLeft + 0.035 && it.vx < 0) {
+                  it.nx = b.edgeLeft + 0.04;
+                  it.vx = Math.min(0.42, Math.max(0.18, Math.abs(it.vx) * 0.22));
+                  it.vy = Math.min(-0.14, Math.max(-0.32, it.vy * 0.22 - 0.16));
+                  it.vrot = 11 + Math.random() * 5;
+                  it.bounced = true;
+                  it.bounceKind = "wall";
+                  it.fuseTimer = 0.34;
+                  playBombBounceSfx();
+                  spawnBurst(b.edgeLeft + 0.02, Math.max(0.06, Math.min(0.94, it.ny)), "#fde047", 8, 0.24);
+                  continue;
+                }
+                if (it.nx >= 0.70 && it.vx > 0 && it.ny >= -0.02 && it.ny <= 1.02) {
+                  it.nx = 0.695;
+                  it.vx = -Math.min(0.42, Math.max(0.18, Math.abs(it.vx) * 0.22));
+                  it.vy = Math.min(-0.14, Math.max(-0.32, it.vy * 0.22 - 0.16));
+                  it.vrot = -(11 + Math.random() * 5);
+                  it.bounced = true;
+                  it.bounceKind = "shelf";
+                  it.fuseTimer = 0.34;
+                  playBombBounceSfx();
+                  spawnBurst(0.71, Math.max(0.06, Math.min(0.94, it.ny)), "#fb923c", 10, 0.28);
+                  continue;
+                }
+              }
+              if (it.type === "bomb" && it.thrown && !it.bounced && Math.random() < 0.40) {
                 particles.push({
                   nx: it.nx + (Math.random() - 0.5) * 0.03,
                   ny: it.ny + (Math.random() - 0.5) * 0.02,
@@ -29976,12 +30599,31 @@ const APP_VERSION = "v2026.12.30-r9.14";
                   life: 0.24 + Math.random() * 0.14,
                   maxLife: 0.38
                 });
+              } else if (it.type !== "bomb" && it.thrown && Math.random() < 0.35) {
+                particles.push({
+                  nx: it.nx + (Math.random() - 0.5) * 0.025,
+                  ny: it.ny + (Math.random() - 0.5) * 0.02,
+                  vx: (Math.random() - 0.5) * 0.10,
+                  vy: -0.04 - Math.random() * 0.08,
+                  r: 2.4 + Math.random() * 2.4,
+                  color: trailCols[it.type] || "#fde047",
+                  life: 0.22 + Math.random() * 0.14,
+                  maxLife: 0.36
+                });
+              }
+              if (it.type !== "bomb" && it.thrown) {
+                const hit = findThrownMatchingShelfHit(it, prevNx, prevNy, it.nx, it.ny);
+                if (hit) {
+                  items.splice(i, 1);
+                  completeSortSuccess(it, hit.sf, hit.hitNx, hit.hitNy, true);
+                  continue;
+                }
               }
               let exitEdge = null;
               if (it.ny > b.bottom) exitEdge = "bottom";
               else if (it.nx < b.left) exitEdge = "left";
               else if (it.nx > b.right) exitEdge = "right";
-              else if (it.thrown && it.ny < b.top) exitEdge = "top";
+              else if (it.type === "bomb" && it.thrown && it.ny < b.top) exitEdge = "top";
               if (exitEdge) {
                 items.splice(i, 1);
                 const clampX = Math.max(b.edgeLeft + 0.04, Math.min(b.edgeRight - 0.04, it.nx));
@@ -30010,6 +30652,10 @@ const APP_VERSION = "v2026.12.30-r9.14";
               }
             }
           }
+        }
+        for (let i = shelfEntries.length - 1; i >= 0; i--) {
+          const se = shelfEntries[i];
+          se.life -= dt; if (se.life <= 0) { shelfEntries.splice(i, 1); }
         }
         for (let i = shards.length - 1; i >= 0; i--) {
           const sh = shards[i];
@@ -30068,7 +30714,8 @@ const APP_VERSION = "v2026.12.30-r9.14";
         canvas.classList.remove("is-dragging");
         clearAllTimers();
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-        items = []; particles = []; smokePuffs = []; shards = []; floatTexts = []; titleParticles = []; resParticles = []; resSweets = [];
+        items = []; particles = []; smokePuffs = []; shards = []; shelfEntries = []; floatTexts = []; titleParticles = []; resParticles = []; resSweets = [];
+        resetResultPile();
         if (easyBadge) easyBadge.classList.remove("show");
         introModeRow?.classList.remove("ready");
         introOv.classList.remove("show");
@@ -30092,7 +30739,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
         const { nx, ny } = toNorm(e.clientX, e.clientY);
         for (let i = items.length - 1; i >= 0; i--) {
           const it = items[i];
-          if (it.state === "dragged") continue;
+          if (it.state === "dragged" || it.bounced) continue;
           const { cx, cy } = getItemCenterNorm(it);
           const dx = nx - cx;
           const dy = (ny - cy) * (16 / 9);
@@ -30104,6 +30751,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
             it.state = "dragged";
             it.ny = cy;
             it.vx = 0; it.vy = 0; it.rot = 0; it.vrot = 0; it.thrown = false;
+            it.bounced = false; it.bounceKind = null; it.fuseTimer = 0;
             dragOffsetX = cx - nx;
             dragOffsetY = cy - ny;
             dragSamples = [{ nx: cx, ny: cy, t: performance.now() }];
@@ -30157,30 +30805,23 @@ const APP_VERSION = "v2026.12.30-r9.14";
         draggedItem = null; dragPid = null; hoverShelfType = null;
         canvas.classList.remove("is-dragging");
         if (gameState !== "PLAYING") return;
-        const sf = findShelfAt(it.nx, it.ny);
+        let sf = findShelfAt(it.nx, it.ny);
+        if (it.type !== "bomb" && sf && sf.type !== it.type && it.nx < 0.72 && flingSpeed >= 0.85) {
+          sf = null;
+        }
         if (sf) {
           const idx = items.indexOf(it);
           if (idx !== -1) items.splice(idx, 1);
           if (it.type === "bomb") {
             loseLife(it.nx, it.ny, true);
           } else if (it.type === sf.type) {
-            combo++;
-            if (combo > maxCombo) maxCombo = combo;
-            sortedCount++;
-            const gain = 100 + Math.min(200, (combo - 1) * 10);
-            score += gain;
-            shelfFlash[sf.type] = 1.0;
-            playSortOkSfx(combo);
-            forceVibrate(22);
-            const colMap = { red: "#fb7185", blue: "#60a5fa", yellow: "#fde047" };
-            spawnBurst(it.nx, it.ny, colMap[it.type], 14, 0.36);
-            spawnFloat(Math.max(0.18, Math.min(0.84, it.nx - 0.04)), Math.max(0.10, it.ny - 0.03), `+${gain}`, "#fef08a");
-            updateHud();
+            completeSortSuccess(it, sf, it.nx, it.ny, false);
           } else {
             loseLife(it.nx, it.ny, false, "棚が違うよ！ -1");
           }
         } else if (it.type === "bomb") {
           it.state = "falling";
+          it.bounced = false; it.bounceKind = null; it.fuseTimer = 0;
           if (flingSpeed >= 0.45) {
             const targetSpd = Math.min(3.8, Math.max(0.95, flingSpeed * 1.18));
             const mul = targetSpd / flingSpeed;
@@ -30198,26 +30839,41 @@ const APP_VERSION = "v2026.12.30-r9.14";
           }
         } else {
           it.state = "falling";
-          it.thrown = false;
-          it.vx = Math.max(-0.42, Math.min(0.42, flingVx * 0.22));
-          it.vy = Math.max(-0.30, Math.min(0.22, flingVy * 0.18 - 0.04));
-          it.vrot = (Math.random() - 0.5) * 4.5;
+          if (flingSpeed >= 0.42) {
+            const targetSpd = Math.min(3.4, Math.max(0.95, flingSpeed * 1.12));
+            const mul = targetSpd / flingSpeed;
+            it.vx = flingVx * mul;
+            it.vy = flingVy * mul;
+            it.vrot = (it.vx >= 0 ? 1 : -1) * Math.min(14, 4.5 + flingSpeed * 2.8);
+            it.thrown = true;
+            playThrowSfx();
+            const colMap = { red: "#fb7185", blue: "#60a5fa", yellow: "#fde047" };
+            spawnBurst(it.nx, it.ny, colMap[it.type] || "#fde047", 6, 0.22);
+          } else {
+            it.thrown = false;
+            it.vx = Math.max(-0.35, Math.min(0.35, flingVx * 0.22));
+            it.vy = Math.max(-0.25, Math.min(0.20, flingVy * 0.18 - 0.04));
+            it.vrot = (Math.random() - 0.5) * 4.5;
+          }
         }
       };
       canvas.addEventListener("pointerup", onPointerEnd);
       canvas.addEventListener("pointercancel", onPointerEnd);
 
-      // Tap interaction on Result screen (sweets pop + sparkle + new random serif, new portrait every 3 taps!)
-      resFxCanvas.addEventListener("pointerdown", (e) => {
+      // Tap interaction on Result screen (piling sweets + sparkle + serif, new portrait every 3 taps!)
+      resOv.addEventListener("pointerdown", (e) => {
         if (gameState !== "RESULT") return;
-        const rect = resFxCanvas.getBoundingClientRect();
+        if (e.target && e.target.closest && e.target.closest("button")) return;
+        const rect = resOv.getBoundingClientRect();
         const px = e.clientX - rect.left, py = e.clientY - rect.top;
         resTapCount++;
         playToneSimple(660 + Math.random() * 260, 990, 0.12, "sine", 0.10);
         spawnResultSweets(px, py);
         spawnSparklesOn(resParticles, px, py, 10);
-        const sp = document.getElementById("yunoMgResSpeech");
-        if (sp) sp.textContent = SERIFS[Math.floor(Math.random() * SERIFS.length)];
+        if (!resPileFull) {
+          const sp = document.getElementById("yunoMgResSpeech");
+          if (sp) sp.textContent = SERIFS[Math.floor(Math.random() * SERIFS.length)];
+        }
         if (resTapCount % 3 === 0 && resBg) resBg.src = pickResultPortrait();
       });
 
@@ -30248,6 +30904,9 @@ const APP_VERSION = "v2026.12.30-r9.14";
           gameState,
           yunoEasyMode,
           score,
+          diffTier,
+          currentSpeed: +getCurrentSpeed().toFixed(4),
+          spawnInterval: +getSpawnInterval().toFixed(3),
           combo,
           maxCombo,
           sortedCount,
@@ -30255,13 +30914,20 @@ const APP_VERSION = "v2026.12.30-r9.14";
           lives,
           smokePuffsCount: smokePuffs.length,
           shardsCount: shards.length,
+          shelfEntriesCount: shelfEntries.length,
           resSweetsCount: resSweets.length,
+          resPileCount,
+          resPileFillRatio: +getPileFillRatio().toFixed(3),
+          resPileFull,
+          resVisibleSweetsTotal: resPileCount + resSweets.length,
           pf: { x: pfX + rect.left, y: pfY + rect.top, w: pfW, h: pfH },
           items: items.map((it) => {
             const { cx, cy } = getItemCenterNorm(it);
             return {
               id: it.id, type: it.type, lane: it.lane, state: it.state,
               thrown: !!it.thrown,
+              bounced: !!it.bounced,
+              bounceKind: it.bounceKind || null,
               clientX: rect.left + pfX + cx * pfW,
               clientY: rect.top + pfY + cy * pfH
             };
@@ -31139,7 +31805,7 @@ const APP_VERSION = "v2026.12.30-r9.14";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.14"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.15"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
