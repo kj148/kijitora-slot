@@ -4107,7 +4107,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: var(--mg-dock-gap, 6px);
       pointer-events: auto;
     }
     .title-mg-icon-btn {
@@ -4170,7 +4170,9 @@
     body.yochi-mg-open #titleScreen,
     body:has(#yochiMiniGameModal.open) #titleScreen,
     body.yuno-mg-open #titleScreen,
-    body:has(#yunoMiniGameModal.open) #titleScreen {
+    body:has(#yunoMiniGameModal.open) #titleScreen,
+    body.paru-mg-open #titleScreen,
+    body:has(#paruMiniGameModal.open) #titleScreen {
       visibility: hidden !important;
       pointer-events: none !important;
     }
@@ -4612,6 +4614,575 @@
     #yunoMgResFxCanvas { z-index: 6; pointer-events: none; }
     #yunoMgResultOverlay .yuno-mg-res-card .kuro-mg-res-btn-row { position: relative; z-index: 8; }
     #yunoMgResultOverlay .yuno-mg-res-card .kuro-mg-res-btn-row button { position: relative; z-index: 8; }
+
+    /* --- r9.16: ぱるるんミニゲーム --- */
+    .title-mg-icon-btn.is-paru {
+      background: linear-gradient(160deg, rgba(24, 24, 34, 0.96), rgba(180, 83, 9, 0.94));
+      border-color: #fde047;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.50), 0 0 12px rgba(251, 191, 36, 0.48);
+    }
+    .title-mg-icon-btn.is-paru .title-mg-thumb-wrap { background: #1e1b2e; }
+    .paru-mg-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 162;
+      display: none;
+      flex-direction: column;
+      background: #1c1412;
+      color: #fff;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .paru-mg-modal.open { display: flex; }
+    .paru-mg-stage {
+      position: relative;
+      flex: 1 1 auto;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      background: #231814;
+    }
+    .paru-mg-stage.shake-now { animation: yochiShakeShort 0.28s ease-in-out; }
+    .paru-mg-room-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      filter: brightness(0.90) saturate(1.06);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .paru-mg-room-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 75% 58% at 50% 42%, rgba(255, 244, 214, 0.14), rgba(28, 16, 12, 0.36) 100%);
+    }
+    .paru-mg-stage.is-fever .paru-mg-room-tint {
+      background: radial-gradient(ellipse 78% 60% at 50% 42%, rgba(254, 240, 138, 0.36), rgba(245, 158, 11, 0.22) 55%, rgba(236, 72, 153, 0.20) 100%);
+      animation: kuroFeverPulse 0.42s ease-in-out infinite alternate;
+    }
+    .paru-mg-char-wrap {
+      position: absolute;
+      left: 50%;
+      top: 9%;
+      transform: translateX(-50%);
+      width: min(86vw, 390px);
+      height: 60%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .paru-mg-char-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.48));
+      transition: filter 0.14s ease;
+    }
+    .paru-mg-char-img.is-sunn-dim {
+      filter: saturate(0.55) brightness(0.84) hue-rotate(-14deg) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.58));
+    }
+    .paru-mg-gloom {
+      position: absolute;
+      top: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58%;
+      height: 36%;
+      z-index: 3;
+      opacity: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(90deg, rgba(30, 58, 138, 0.55) 0 4px, transparent 4px 14px);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent);
+      transition: opacity 0.14s ease;
+    }
+    .paru-mg-gloom.show { opacity: 1; }
+    .paru-mg-char-wrap.paru-bounce { animation: paruBounce 0.24s cubic-bezier(0.18, 1.35, 0.35, 1); }
+    .paru-mg-char-wrap.paru-clap { animation: paruClap 0.20s ease-in-out; }
+    @keyframes paruBounce {
+      0% { transform: translateX(-50%) scale(1); }
+      45% { transform: translateX(-50%) scale(1.045) translateY(-7px); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+    @keyframes paruClap {
+      0% { transform: translateX(-50%) translateY(0) scale(1); }
+      50% { transform: translateX(-50%) translateY(-5px) scale(1.03); }
+      100% { transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    /* ぱるるんの近く（右上・肩〜頭横）の見やすい吹き出し */
+    .paru-mg-speech {
+      position: absolute;
+      top: calc(max(58px, env(safe-area-inset-top)) + 52px);
+      right: 10px;
+      max-width: min(56vw, 224px);
+      z-index: 7;
+      padding: 7px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.97);
+      color: #1f1624;
+      border: 2.5px solid #f59e0b;
+      font-size: clamp(0.80rem, 3.6vw, 0.98rem);
+      font-weight: 900;
+      line-height: 1.24;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      transform: scale(0.82) translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.18, 1.4, 0.35, 1);
+    }
+    .paru-mg-speech.show { opacity: 1; transform: scale(1) translateY(0); }
+    .paru-mg-speech::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      bottom: -9px;
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-right: 2.5px solid #f59e0b;
+      border-bottom: 2.5px solid #f59e0b;
+      transform: rotate(45deg);
+    }
+    .paru-mg-speech.is-sunn {
+      background: rgba(226, 232, 240, 0.96);
+      border-color: #475569;
+      color: #1e293b;
+    }
+    .paru-mg-speech.is-sunn::after { border-right-color: #475569; border-bottom-color: #475569; }
+    .paru-mg-speech.is-fever {
+      background: linear-gradient(135deg, #fef08a, #fbbf24);
+      border-color: #ffffff;
+      color: #451a03;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.85), 0 6px 18px rgba(0, 0, 0, 0.48);
+    }
+    .paru-mg-speech.is-fever::after { background: #fbbf24; border-right-color: #ffffff; border-bottom-color: #ffffff; }
+    .paru-mg-speech.is-cooldown {
+      background: rgba(240, 249, 255, 0.96);
+      border-color: #38bdf8;
+      color: #0c4a6e;
+    }
+    .paru-mg-speech.is-cooldown::after { border-right-color: #38bdf8; border-bottom-color: #38bdf8; }
+    .paru-mg-desk-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 56%;
+      bottom: 0;
+      z-index: 3;
+      pointer-events: none;
+      box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.45);
+    }
+    .paru-mg-desk-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .paru-mg-cans-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 51%;
+      bottom: calc(max(44px, env(safe-area-inset-bottom) + 38px));
+      z-index: 4;
+      pointer-events: none;
+    }
+    .paru-mg-can-slot {
+      position: absolute;
+      width: clamp(50px, 14.2vw, 66px);
+      height: clamp(92px, 26vw, 122px);
+      transform: translate(-50%, -50%) scale(var(--can-scale, 1));
+      pointer-events: auto;
+      touch-action: none;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .paru-mg-can-slot::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: 4%;
+      height: 14%;
+      border-radius: 50%;
+      background: rgba(15, 6, 2, 0.46);
+      filter: blur(4px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .paru-mg-can-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      transition: filter 0.12s ease, transform 0.12s ease;
+    }
+    .paru-mg-can-slot.is-target {
+      z-index: 120 !important;
+      transform: translate(-50%, -54%) scale(calc(var(--can-scale, 1) * 1.12));
+    }
+    .paru-mg-can-slot.is-target::before {
+      left: -8%;
+      right: -8%;
+      bottom: 1%;
+      height: 20%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #ffffff;
+      filter: blur(3px);
+      box-shadow: 0 0 18px 4px rgba(255, 255, 255, 0.96);
+    }
+    .paru-mg-can-slot.is-target .paru-mg-can-img {
+      filter:
+        drop-shadow(2.5px 0 0 #ffffff)
+        drop-shadow(-2.5px 0 0 #ffffff)
+        drop-shadow(0 2.5px 0 #ffffff)
+        drop-shadow(0 -2.5px 0 #ffffff)
+        drop-shadow(0 0 12px rgba(255, 255, 255, 0.98))
+        drop-shadow(0 0 22px rgba(254, 240, 138, 0.85));
+      animation: paruTargetPulse 0.46s ease-in-out infinite alternate;
+    }
+    @keyframes paruTargetPulse {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-4px) scale(1.04); }
+    }
+    .paru-mg-can-slot.is-fever-glow .paru-mg-can-img {
+      filter:
+        drop-shadow(2px 0 0 #fef08a)
+        drop-shadow(-2px 0 0 #fef08a)
+        drop-shadow(0 2px 0 #fde047)
+        drop-shadow(0 -2px 0 #ffffff)
+        drop-shadow(0 0 12px rgba(251, 191, 36, 0.95));
+      animation: paruTargetPulse 0.34s ease-in-out infinite alternate;
+    }
+    .paru-mg-can-slot.is-cooldown-dim {
+      opacity: 0.56;
+      filter: grayscale(0.45);
+    }
+    .paru-mg-can-slot.paru-pop-in .paru-mg-can-img {
+      animation: paruCanPopIn 0.22s cubic-bezier(0.18, 1.45, 0.35, 1);
+    }
+    @keyframes paruCanPopIn {
+      0% { transform: scale(0.35) translateY(18px); opacity: 0.2; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .paru-mg-bomb-visual {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 10%;
+    }
+    .paru-mg-bomb-emoji {
+      font-size: clamp(2.4rem, 11vw, 3.2rem);
+      line-height: 1;
+      filter:
+        drop-shadow(0 0 6px rgba(239, 68, 68, 0.95))
+        drop-shadow(0 0 14px rgba(251, 146, 60, 0.85))
+        drop-shadow(0 4px 6px rgba(0, 0, 0, 0.72));
+      animation: paruBombWobble 0.42s ease-in-out infinite alternate;
+    }
+    @keyframes paruBombWobble {
+      from { transform: scale(0.95) rotate(-6deg); }
+      to { transform: scale(1.06) rotate(6deg); }
+    }
+    .paru-mg-can-slot.is-bomb { z-index: 110 !important; }
+    .paru-mg-can-slot.is-bomb .paru-mg-can-img { visibility: hidden; }
+    .paru-mg-can-slot.is-bomb .paru-mg-bomb-visual { display: flex; }
+    .paru-mg-can-slot.is-bomb::before {
+      background: rgba(239, 68, 68, 0.65);
+      box-shadow: 0 0 14px 3px rgba(239, 68, 68, 0.82);
+    }
+    .paru-mg-can-timer {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: -8px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid #ffffff;
+      overflow: hidden;
+      display: none;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .paru-mg-can-timer-fill {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #ef4444, #facc15, #4ade80);
+    }
+    .paru-mg-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+      display: block;
+    }
+    .paru-mg-damage-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(239, 68, 68, 0.44);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 8;
+    }
+    .paru-mg-damage-flash.show { opacity: 1; }
+    .paru-mg-fever-banner {
+      position: absolute;
+      top: calc(max(8px, env(safe-area-inset-top)) + 48px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.92);
+      z-index: 8;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b45309, #f59e0b, #ec4899);
+      border: 2px solid #fff6a1;
+      color: #fff;
+      font-size: clamp(0.76rem, 3.3vw, 0.92rem);
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.78), 0 4px 12px rgba(0, 0, 0, 0.56);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.16s ease;
+    }
+    .paru-mg-fever-banner.show { opacity: 1; transform: translateX(-50%) scale(1); }
+    .paru-mg-intro-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: #1d1218;
+      cursor: default;
+    }
+    .paru-mg-intro-overlay.show { display: flex; }
+    .paru-mg-intro-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(24, 14, 18, 0.22) 0%, rgba(24, 14, 18, 0.05) 46%, rgba(20, 12, 16, 0.76) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .paru-mg-intro-stack {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      padding: 12px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .paru-mg-intro-stack.is-impact-shake {
+      animation: kuroIntroImpactShake 0.46s ease;
+    }
+    .paru-mg-beat {
+      opacity: 0;
+      transform: translateX(100%) skewX(-10deg) scale(1.16);
+      max-width: calc(100% - 14px);
+      box-sizing: border-box;
+      padding: 4px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      line-height: 1.12;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58);
+      transition: transform 0.36s cubic-bezier(0.16, 1.24, 0.34, 1), opacity 0.28s ease;
+    }
+    .paru-mg-beat.in {
+      opacity: 1;
+      transform: translateX(0) skewX(-6deg) scale(1);
+    }
+    .paru-mg-beat.b1 { font-size: clamp(1.0rem, 4.7vw, 1.48rem); color: #fff; background: linear-gradient(90deg, rgba(24, 24, 36, 0.96), rgba(88, 28, 135, 0.94)); border: 2px solid #fde047; }
+    .paru-mg-beat.b2 { font-size: clamp(1.24rem, 5.9vw, 1.88rem); color: #fff6a1; background: linear-gradient(90deg, rgba(146, 64, 14, 0.96), rgba(217, 119, 6, 0.96)); border: 2px solid #fde047; }
+    .paru-mg-beat.b3 { font-size: clamp(1.28rem, 6.1vw, 1.98rem); color: #fff; background: linear-gradient(90deg, rgba(190, 24, 93, 0.96), rgba(234, 88, 12, 0.96)); border: 2.5px solid #fff7d6; }
+    .paru-mg-beat.b4 { font-size: clamp(1.38rem, 6.4vw, 2.16rem); color: #fef08a; background: linear-gradient(90deg, #18181b, #b45309, #eab308); border: 3px solid #fff6a1; text-shadow: 0 3px 0 #451a03; }
+    .paru-mg-howto-panel {
+      background: linear-gradient(170deg, rgba(36, 22, 34, 0.98), rgba(113, 63, 18, 0.96)) !important;
+      border-color: #fde047 !important;
+    }
+    .paru-mg-res-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(max(10px, env(safe-area-inset-top)) + 4px) 10px calc(max(10px, env(safe-area-inset-bottom)) + 6px);
+      overflow: hidden;
+      background: #1d1218;
+      cursor: pointer;
+    }
+    .paru-mg-res-overlay.show { display: flex; }
+    .paru-mg-res-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(24, 14, 16, 0.50) 0%, rgba(24, 14, 16, 0.0) 24%, rgba(24, 14, 16, 0.0) 56%, rgba(20, 12, 16, 0.84) 100%);
+      z-index: auto;
+      pointer-events: none;
+    }
+    .paru-mg-res-top {
+      position: relative;
+      z-index: auto;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .paru-mg-res-top-row {
+      position: relative;
+      z-index: 8;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+    }
+    .paru-mg-res-top-row .kuro-mg-res-highscore {
+      flex: 1 1 52%;
+      min-width: 0;
+    }
+    #paruMgResultOverlay .paru-mg-res-top-row .kuro-mg-res-hs-lbl {
+      font-size: clamp(0.56rem, 2.5vw, 0.72rem);
+      white-space: nowrap;
+    }
+    .paru-mg-res-session-pill {
+      flex: 1 1 48%;
+      min-width: 0;
+      padding: 5px 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(146, 64, 14, 0.94), rgba(217, 119, 6, 0.94));
+      border: 2px solid #fde047;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.42), 0 4px 12px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+    }
+    .paru-mg-res-session-lbl {
+      font-size: clamp(0.60rem, 2.6vw, 0.72rem);
+      font-weight: 900;
+      color: #fef3c7;
+      white-space: nowrap;
+    }
+    .paru-mg-res-session-pill strong {
+      font-size: clamp(1.06rem, 4.8vw, 1.38rem);
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+    }
+    /* 枠なしの「スマホを振ると片付けるよー」テキスト */
+    .paru-mg-res-shake-text {
+      position: relative;
+      z-index: 8;
+      background: none;
+      border: none;
+      box-shadow: none;
+      padding: 0 4px;
+      margin: 0;
+      font-size: clamp(0.96rem, 4.4vw, 1.24rem);
+      font-weight: 900;
+      color: #fff6a1;
+      text-align: center;
+      text-shadow:
+        0 2px 0 #1f1008,
+        0 -2px 0 #1f1008,
+        2px 0 0 #1f1008,
+        -2px 0 0 #1f1008,
+        0 0 14px rgba(251, 191, 36, 0.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      cursor: pointer;
+    }
+    .paru-mg-res-shake-text.show {
+      opacity: 1;
+      pointer-events: auto;
+      animation: paruShakeTextBob 0.72s ease-in-out infinite alternate;
+    }
+    @keyframes paruShakeTextBob {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-3px) scale(1.05); }
+    }
+    .paru-mg-res-speech {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1f1624;
+      border: 2.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 6px 14px;
+      font-size: clamp(0.78rem, 3.5vw, 0.92rem);
+      font-weight: 900;
+      line-height: 1.28;
+      max-width: calc(100% - 12px);
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+    }
+    .paru-mg-res-rank-banner {
+      position: relative;
+      z-index: 2;
+      white-space: normal !important;
+      text-align: center;
+      line-height: 1.2;
+      font-size: clamp(0.76rem, 3.4vw, 0.94rem) !important;
+      max-width: 100%;
+    }
+    #paruMgResultOverlay .paru-mg-res-card {
+      position: relative;
+      z-index: auto;
+      pointer-events: auto;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: linear-gradient(175deg, rgba(36, 22, 34, 0.95), rgba(92, 46, 12, 0.95)) !important;
+      border-color: #fde047 !important;
+    }
+    #paruMgResultOverlay .paru-mg-res-card .kuro-mg-res-cell {
+      background: rgba(15, 23, 42, 0.58);
+      border-color: rgba(253, 224, 71, 0.46);
+    }
+    #paruMgResultOverlay .kuro-mg-full-bg { z-index: auto; }
+    #paruMgResultOverlay .yochi-mg-res-bottom { z-index: auto; }
+    #paruMgResFxCanvas { z-index: 6; pointer-events: none; }
+    #paruMgResultOverlay .paru-mg-res-card .kuro-mg-res-btn-row { position: relative; z-index: 8; }
+    #paruMgResultOverlay .paru-mg-res-card .kuro-mg-res-btn-row button { position: relative; z-index: 8; }
     .kuro-mg-modal {
       position: fixed;
       inset: 0;
@@ -6058,6 +6629,13 @@
       .title-mg-icon-btn.is-lastboss .title-mg-label {
         font-size: 0.40rem;
       }
+      .title-mg-dock .title-mg-icon-btn {
+        padding: 2px 2px 3px;
+        border-radius: 10px;
+      }
+      .title-mg-dock .title-mg-label {
+        font-size: 0.42rem;
+      }
     }
     .menu-tune-toggle {
       position: fixed; right: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 44px); z-index: 130;
@@ -6461,7 +7039,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.15</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.16</div>
     </div>
   </div>
 
@@ -6543,6 +7121,12 @@
         </span>
         <span class="title-mg-label">ゆのみん</span>
       </button>
+      <button type="button" class="title-mg-icon-btn is-paru" id="openParuMiniGameBtn" aria-label="ミニゲーム：ぱるるんのー！飲め飲め！！飲める！！！缶ビーーーール！！！！">
+        <span class="title-mg-thumb-wrap">
+          <img src="./assets/minigame/parurun/icon_face.webp" alt="ぱるるん" />
+        </span>
+        <span class="title-mg-label">ぱるるん</span>
+      </button>
     </div>
     <canvas class="title-snow-canvas" id="titleSnowCanvas" aria-hidden="true"></canvas>
     <div class="title-bottom-area">
@@ -6557,7 +7141,7 @@
         <div class="title-bottom-credits">
           <div class="title-gag-outer-wrap">
             <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-            <div class="title-version-badge" id="titleVersionBadge">r9.15</div>
+            <div class="title-version-badge" id="titleVersionBadge">r9.16</div>
           </div>
           <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）</div>
         </div>
@@ -7209,6 +7793,102 @@
     </div>
   </div>
 
+  <!-- ミニゲーム4: ぱるるんのー！飲め飲め！！飲める！！！缶ビーーーール！！！！ -->
+  <div class="paru-mg-modal" id="paruMiniGameModal" role="dialog" aria-modal="true" aria-label="ぱるるんのー！飲め飲め！！飲める！！！缶ビーーーール！！！！">
+    <div class="paru-mg-stage" id="paruMgStage">
+      <img class="paru-mg-room-bg" id="paruMgRoomBg" src="./assets/minigame/parurun/bg_room.webp" alt="" aria-hidden="true" />
+      <div class="paru-mg-room-tint" aria-hidden="true"></div>
+      <div class="paru-mg-char-wrap" id="paruMgCharWrap">
+        <img class="paru-mg-char-img" id="paruMgCharImg" src="./assets/minigame/parurun/pose_normal.webp" alt="ぱるるん" draggable="false" />
+        <div class="paru-mg-gloom" id="paruMgGloom" aria-hidden="true"></div>
+      </div>
+      <div class="paru-mg-speech" id="paruMgSpeechBubble" aria-live="polite"></div>
+      <div class="paru-mg-desk-wrap" aria-hidden="true">
+        <img class="paru-mg-desk-img" src="./assets/minigame/parurun/desk.webp" alt="" draggable="false" />
+      </div>
+      <div class="paru-mg-cans-layer" id="paruMgCansLayer"></div>
+      <canvas class="paru-mg-fx-canvas" id="paruMgFxCanvas" aria-hidden="true"></canvas>
+      <div class="paru-mg-damage-flash" id="paruMgDamageFlash" aria-hidden="true"></div>
+      <div class="kuro-mg-top-score" id="paruMgScorePill">LV.1  SCORE 0</div>
+      <div class="kuro-mg-easy-badge" id="paruMgEasyBadge">🌟 超イージーモード</div>
+      <div class="paru-mg-fever-banner" id="paruMgFeverBanner">🍻 連打フィーバー！！ 残り <span id="paruMgFeverTimer">6.00</span>s</div>
+      <div class="kuro-mg-foot-hud left"><span class="kuro-mg-foot-hearts" id="paruMgLivesPill">❤️❤️❤️</span></div>
+      <div class="kuro-mg-foot-hud right"><span class="kuro-mg-foot-combo" id="paruMgComboPill">0 COMBO</span></div>
+      <button type="button" class="kuro-mg-back-bottom-btn kuro-mg-stage-back" id="closeParuMgBtn">✕ もどる</button>
+      <div class="kuro-mg-countdown" id="paruMgCountdown"><div class="kuro-mg-countdown-txt" id="paruMgCountdownTxt">よーい</div></div>
+
+      <!-- 1. 4拍カットインタイトル画面 -->
+      <div class="paru-mg-intro-overlay" id="paruMgIntroOverlay">
+        <img class="kuro-mg-full-bg" id="paruMgIntroBg" src="./assets/minigame/parurun/title_01.webp" alt="ぱるるん" />
+        <div class="paru-mg-intro-scrim"></div>
+        <canvas class="yochi-mg-fx-canvas" id="paruMgTitleFxCanvas" aria-hidden="true"></canvas>
+        <button type="button" class="kuro-mg-intro-exit-btn" id="paruMgIntroExitBtn">✕ スロットへ</button>
+        <div class="paru-mg-intro-stack" id="paruMgIntroStack">
+          <div class="paru-mg-beat b1" id="paruMgBeat1">ぱるるんのー！</div>
+          <div class="paru-mg-beat b2" id="paruMgBeat2">飲め飲め！！</div>
+          <div class="paru-mg-beat b3" id="paruMgBeat3">飲める！！！</div>
+          <div class="paru-mg-beat b4" id="paruMgBeat4">缶ビーーーール！！！！</div>
+        </div>
+        <div class="yochi-mg-intro-skip" id="paruMgIntroSkip">⋯⋯</div>
+        <div class="kuro-mg-intro-mode-row" id="paruMgIntroModeRow">
+          <button type="button" class="kuro-mg-mode-btn normal" id="paruMgModeNormalBtn">▶ スタート！</button>
+          <button type="button" class="kuro-mg-mode-btn easy" id="paruMgModeEasyBtn">🌟 超イージーモード！！</button>
+        </div>
+      </div>
+
+      <!-- 2. 操作説明画面（くろみっちゃん・よちもり・ゆのみん基準） -->
+      <div class="kuro-mg-overlay" id="paruMgStartOverlay">
+        <div class="kuro-mg-howto-panel paru-mg-howto-panel">
+          <button type="button" class="kuro-mg-intro-exit-btn" id="paruMgHowtoExitBtn">✕ スロットへ</button>
+          <div class="kuro-mg-howto-top-group">
+            <p class="kuro-mg-howto-text" id="paruMgHowtoText" style="font-size:clamp(0.92rem,3.9vw,1.12rem);">🍺 ぱるるんが指さして白く光る缶ビールをタップ！<br>💣 テーブルの爆弾はさわらないでね！</p>
+            <img class="kuro-mg-howto-shot" id="paruMgHowtoImg" src="./assets/minigame/parurun/howto_screen.webp" alt="ぱるるんあそびかた画面" />
+          </div>
+          <div class="kuro-mg-howto-bottom-group">
+            <div class="kuro-mg-howto-tagline">ぱるるんと乾杯しよっ🍻🌟</div>
+            <button type="button" class="kuro-mg-btn" id="paruMgStartBtn">▶ スタート！</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. リザルト画面（くろみっちゃん・よちもり・ゆのみん基準） -->
+      <div class="paru-mg-res-overlay" id="paruMgResultOverlay">
+        <img class="kuro-mg-full-bg" id="paruMgResBg" src="./assets/minigame/parurun/res_01.webp" alt="ぱるるんリザルト" />
+        <div class="paru-mg-res-scrim"></div>
+        <canvas class="yochi-mg-fx-canvas interactive" id="paruMgResFxCanvas"></canvas>
+        <div class="yochi-mg-res-top paru-mg-res-top">
+          <div class="paru-mg-res-top-row">
+            <div class="kuro-mg-res-highscore">
+              <div class="kuro-mg-res-hs-lbl" id="paruMgResBestLbl">✨ HIGH SCORE ✨</div>
+              <div class="kuro-mg-res-hs-val" id="paruMgResBestNote">0</div>
+            </div>
+            <div class="paru-mg-res-session-pill">
+              <span class="paru-mg-res-session-lbl">🍺 飲み干した本数</span>
+              <strong id="paruMgResSessionCans">0本</strong>
+            </div>
+          </div>
+        </div>
+        <div class="yochi-mg-res-bottom">
+          <div class="paru-mg-res-shake-text" id="paruMgResShakePrompt" role="button" tabindex="0">スマホを振ると片付けるよー</div>
+          <div class="paru-mg-res-speech" id="paruMgResSpeech">おつかれ乾杯ーっ！もっと飲めるっしょ？🌟</div>
+          <div class="kuro-mg-res-rank-banner paru-mg-res-rank-banner" id="paruMgResRank">称号：見習い 宅飲みマスター ぱるるん</div>
+          <div class="kuro-mg-res-card paru-mg-res-card">
+            <div class="kuro-mg-result-grid">
+              <div class="kuro-mg-res-cell">SCORE<strong id="paruMgResScore">0</strong></div>
+              <div class="kuro-mg-res-cell">MAX COMBO<strong id="paruMgResCombo">0</strong></div>
+              <div class="kuro-mg-res-cell">獲得メダル<strong id="paruMgResMedal">+0枚</strong></div>
+              <div class="kuro-mg-res-cell">累計本数<strong id="paruMgResTotalCans">0本</strong></div>
+            </div>
+            <div class="kuro-mg-res-btn-row">
+              <button type="button" class="kuro-mg-btn" id="paruMgRetryBtn">🔁 もう一回！</button>
+              <button type="button" class="kuro-mg-btn sub" id="paruMgBackTitleBtn">🏠 タイトルへ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="secret-medal-toast" id="secretMedalToast" role="status" aria-live="polite"></div>
   <div class="shop-viewer" id="shopViewer">
     <div class="shop-viewer-stage" id="shopViewerStage">
@@ -7351,7 +8031,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.15";
+const APP_VERSION = "v2026.12.30-r9.16";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -8276,7 +8956,14 @@ const APP_VERSION = "v2026.12.30-r9.15";
     }
 
     let audioCtx = null;
-    function getAudioCtx() { if (!state.soundOn) return null; try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx && (audioCtx.state === "suspended" || audioCtx.state === "interrupted")) { try { audioCtx.resume()?.catch?.(() => {}); } catch (_) {} } return audioCtx; } catch (_) { return null; } }
+    function ensurePlaybackAudioSession() {
+      try {
+        if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (_) {}
+    }
+    function getAudioCtx() { if (!state.soundOn) return null; ensurePlaybackAudioSession(); try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx && (audioCtx.state === "suspended" || audioCtx.state === "interrupted")) { try { audioCtx.resume()?.catch?.(() => {}); } catch (_) {} } return audioCtx; } catch (_) { return null; } }
     function forceVibrate(pattern) { try { navigator.vibrate?.(pattern); } catch (_) {} }
     function vibrate(pattern) { if (!state.vibeOn) return; forceVibrate(pattern); }
 
@@ -9240,11 +9927,29 @@ const APP_VERSION = "v2026.12.30-r9.15";
       screen.style.setProperty("--xmas-left", `${xmasLeft.toFixed(1)}px`);
       screen.style.setProperty("--xmas-top", `${xmasTop.toFixed(1)}px`);
       const availLeft = Math.max(48, Math.min(64, left - 18));
-      const dockLeft = Math.max(3, Math.floor((left - availLeft) * 0.28));
-      const dockTop = Math.max(60, top - Math.round(rh * 0.017));
+      const dockCount = Math.max(1, document.querySelectorAll("#titleMinigameDock .title-mg-icon-btn").length || 4);
+      const bottomAreaEl = screen.querySelector(".title-bottom-area");
+      const bottomTop = (bottomAreaEl && bottomAreaEl.offsetHeight > 20)
+        ? (vh - bottomAreaEl.offsetHeight - (vh <= 760 ? 6 : 12))
+        : (vh - (vh <= 760 ? 104 : 124));
+      let dockGap = vh <= 760 ? 4 : 6;
+      const extraH = vh <= 760 ? 12 : 16;
+      let dockTop = Math.max(60, top - Math.round(rh * 0.017));
+      let dockW = availLeft;
+      const estTotalH = (w, g) => dockCount * (w + extraH) + (dockCount - 1) * g;
+      if (dockTop + estTotalH(dockW, dockGap) > bottomTop - 4) {
+        const minDockTop = Math.max(52, xmasTop + bh + 6);
+        const needLift = (dockTop + estTotalH(dockW, dockGap)) - (bottomTop - 4);
+        dockTop = Math.max(minDockTop, dockTop - needLift);
+        const availH = Math.max(160, bottomTop - 4 - dockTop);
+        dockGap = availH < 260 ? 4 : 5;
+        dockW = Math.max(40, Math.min(availLeft, Math.floor((availH - (dockCount - 1) * dockGap) / dockCount) - extraH));
+      }
+      const dockLeft = Math.max(3, Math.floor((left - dockW) * 0.28));
       screen.style.setProperty("--mg-dock-left", `${dockLeft}px`);
       screen.style.setProperty("--mg-dock-top", `${dockTop.toFixed(1)}px`);
-      screen.style.setProperty("--mg-dock-w", `${availLeft.toFixed(1)}px`);
+      screen.style.setProperty("--mg-dock-w", `${dockW.toFixed(1)}px`);
+      screen.style.setProperty("--mg-dock-gap", `${dockGap}px`);
     }
 
     function initMenuTune() {
@@ -11225,7 +11930,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
       const titleEl = document.getElementById("titleScreen");
       if (titleEl && !titleEl.classList.contains("hidden")) return false;
       if (document.getElementById("viewportFit")?.classList.contains("cinema-full")) return false;
-      if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open")) return false;
+      if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open, #paruMiniGameModal.open")) return false;
       return (state.mode !== "BIG" && (state.czRemain || 0) > 0)
         || (state.mode === "BIG" && (state.bigAddBoostActive || normalizeBoostStock(state.bigAddBoostPending) > 0));
     }
@@ -15139,7 +15844,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.15"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.16"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -16100,16 +16805,20 @@ const APP_VERSION = "v2026.12.30-r9.15";
       let activeAlertSrc = null;
       let lastBossAlertTs = 0;
       let beamShotSrc = null;
+      const SILENT_WAV_DATA_URL = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
       const kijitoraBgmAudio = new Audio();
       kijitoraBgmAudio.preload = "auto";
-      kijitoraBgmAudio.loop = true;
+      kijitoraBgmAudio.loop = false;
       kijitoraBgmAudio.playsInline = true;
       kijitoraBgmAudio.setAttribute("playsinline", "");
-      kijitoraBgmAudio.src = KIJITORA_OPERA_BGM_URL;
+      kijitoraBgmAudio.src = SILENT_WAV_DATA_URL;
+      let kijitoraBgmSrcLoaded = false;
       let kijitoraBgmElUnlocked = false;
       let kijitoraBgmUnlockInFlight = false;
       let kijitoraBgmFadeTimer = null;
       let kijitoraBgmFadeGen = 0;
+      let kijitoraBgmWatchdog = null;
+      let webAudioSilentWoken = false;
       let kijitoraOperaTargetVol = 0.85;
       let kijitoraOperaSrc = null;
       let kijitoraOperaWebStartAcTime = 0;
@@ -16120,13 +16829,13 @@ const APP_VERSION = "v2026.12.30-r9.15";
       let wantKijitoraOperaBgm = false;
       let lastBossDyingSfxTs = 0;
       const isKijitoraBgmActiveBoss = () => !!(boss && boss.isKijitoraWeapon && boss.isBossBoss && boss.state !== "dying" && boss.state !== "dead");
-      const isKijitoraBgmPlaying = () => ((!kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended && !kijitoraBgmAudio.muted) || !!kijitoraOperaSrc);
+      const isKijitoraBgmPlaying = () => ((kijitoraBgmSrcLoaded && !kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended && !kijitoraBgmAudio.muted) || !!kijitoraOperaSrc);
       const getKijitoraOperaElapsedSec = () => {
         const fallbackSec = (boss && boss.isKijitoraWeapon && boss.isBossBoss)
           ? ((boss.kijiActiveStartSec || ((BOSS_KIJITORA_INTRO_MS + BOSS_KIJITORA_COCKPIT_MS) / 1000)) + (bossBossActiveMs || 0) / 1000)
           : 0;
         let sec = fallbackSec;
-        if (!kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended && Number.isFinite(kijitoraBgmAudio.currentTime) && kijitoraBgmAudio.currentTime > 0) {
+        if (kijitoraBgmSrcLoaded && !kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended && Number.isFinite(kijitoraBgmAudio.currentTime) && kijitoraBgmAudio.currentTime > 0) {
           sec = kijitoraBgmAudio.currentTime;
           if (boss && boss.isKijitoraWeapon) {
             if ((boss.kijiMaxBgmSec || 0) > KIJITORA_OPERA_BGM_DURATION_SEC - 6 && sec < 20) {
@@ -16144,11 +16853,25 @@ const APP_VERSION = "v2026.12.30-r9.15";
         }
         return Math.max(0, sec);
       };
+      const clearKijitoraBgmWatchdog = () => {
+        if (kijitoraBgmWatchdog) {
+          clearTimeout(kijitoraBgmWatchdog);
+          kijitoraBgmWatchdog = null;
+        }
+      };
       const clearKijitoraBgmFade = () => {
         kijitoraBgmFadeGen++;
         if (kijitoraBgmFadeTimer) {
           clearInterval(kijitoraBgmFadeTimer);
           kijitoraBgmFadeTimer = null;
+        }
+      };
+      const ensureKijitoraRealSrcLoaded = () => {
+        if (!kijitoraBgmSrcLoaded) {
+          kijitoraBgmSrcLoaded = true;
+          kijitoraBgmAudio.loop = true;
+          kijitoraBgmAudio.src = KIJITORA_OPERA_BGM_URL;
+          try { kijitoraBgmAudio.load(); } catch (_) {}
         }
       };
       const rampHtmlAudioVolume = (el, targetVol, rampSec, onDone) => {
@@ -16189,6 +16912,45 @@ const APP_VERSION = "v2026.12.30-r9.15";
           if (p && typeof p.then === "function") p.then(ok, fail);
         } catch (err) {
           fail(err);
+        }
+      };
+      const prefetchKijitoraOperaWebAudio = () => {
+        if (kijitoraOperaWebBuf || kijitoraOperaWebLoading) return;
+        const ac = audioCtx || (state.soundOn ? getAudioCtx() : null);
+        const decodeRaw = (raw) => {
+          const curAc = audioCtx || ac;
+          if (!curAc || kijitoraOperaWebBuf || kijitoraOperaWebLoading) return;
+          kijitoraOperaWebLoading = true;
+          decodeAudioDataCompat(
+            curAc,
+            raw,
+            (buf) => {
+              kijitoraOperaWebBuf = buf;
+              kijitoraOperaWebLoading = false;
+              if (wantKijitoraOperaBgm && state.soundOn && isKijitoraBgmActiveBoss() && !kijitoraOperaSrc && (kijitoraBgmAudio.paused || !kijitoraBgmSrcLoaded || kijitoraBgmAudio.currentTime < 0.04)) {
+                startKijitoraOperaWebFallback(kijitoraOperaTargetVol);
+              }
+            },
+            () => { kijitoraOperaWebLoading = false; }
+          );
+        };
+        if (kijitoraOperaWebRaw) {
+          if (ac) decodeRaw(kijitoraOperaWebRaw);
+          return;
+        }
+        kijitoraOperaWebLoading = true;
+        try {
+          fetch(KIJITORA_OPERA_BGM_URL)
+            .then((r) => (r.ok ? r.arrayBuffer() : null))
+            .then((ab) => {
+              kijitoraOperaWebLoading = false;
+              if (!ab) return;
+              kijitoraOperaWebRaw = ab;
+              if (audioCtx || state.soundOn) decodeRaw(ab);
+            })
+            .catch(() => { kijitoraOperaWebLoading = false; });
+        } catch (_) {
+          kijitoraOperaWebLoading = false;
         }
       };
       const stopKijitoraOperaWebAudio = (fadeSec = 0) => {
@@ -16245,11 +17007,14 @@ const APP_VERSION = "v2026.12.30-r9.15";
       };
       const stopKijitoraOperaBgm = (fadeSec = 0.6) => {
         wantKijitoraOperaBgm = false;
+        clearKijitoraBgmWatchdog();
         clearKijitoraBgmFade();
         stopKijitoraOperaWebAudio(fadeSec);
-        if (fadeSec <= 0.02 || kijitoraBgmAudio.paused) {
+        if (fadeSec <= 0.02 || !kijitoraBgmSrcLoaded || kijitoraBgmAudio.paused) {
           try { kijitoraBgmAudio.pause(); } catch (_) {}
-          try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+          if (kijitoraBgmSrcLoaded) {
+            try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+          }
           kijitoraBgmAudio.muted = false;
           return;
         }
@@ -16263,11 +17028,18 @@ const APP_VERSION = "v2026.12.30-r9.15";
       };
       const startKijitoraOperaWebFallback = (targetVol) => {
         if (!wantKijitoraOperaBgm || !state.soundOn || !isKijitoraBgmActiveBoss()) return;
+        ensurePlaybackAudioSession();
         const ac = getAudioCtx(); if (!ac) return;
+        try { if (ac.state === "suspended" || ac.state === "interrupted") ac.resume()?.catch?.(() => {}); } catch (_) {}
         kijitoraOperaTargetVol = Math.max(0.05, Math.min(1, targetVol));
+        const canStartWeb = () => (
+          !kijitoraOperaSrc &&
+          (!kijitoraBgmSrcLoaded || kijitoraBgmAudio.paused || kijitoraBgmAudio.currentTime < 0.04)
+        );
         const playBuf = (buf) => {
-          if (!buf || !wantKijitoraOperaBgm || !state.soundOn || !isKijitoraBgmActiveBoss() || isKijitoraBgmPlaying()) return;
+          if (!buf || !wantKijitoraOperaBgm || !state.soundOn || !isKijitoraBgmActiveBoss() || !canStartWeb()) return;
           try {
+            if (!kijitoraBgmAudio.paused) { try { kijitoraBgmAudio.pause(); } catch (_) {} }
             const now = ac.currentTime;
             const srcNode = ac.createBufferSource();
             srcNode.buffer = buf;
@@ -16337,61 +17109,99 @@ const APP_VERSION = "v2026.12.30-r9.15";
             } catch (_) {}
           }
         }
-        if (!kijitoraBgmAudio.paused) {
+        if (kijitoraBgmSrcLoaded && !kijitoraBgmAudio.paused) {
           rampHtmlAudioVolume(kijitoraBgmAudio, kijitoraOperaTargetVol, rampSec);
         }
+      };
+      const armKijitoraBgmWatchdog = () => {
+        clearKijitoraBgmWatchdog();
+        kijitoraBgmWatchdog = setTimeout(() => {
+          kijitoraBgmWatchdog = null;
+          if (!wantKijitoraOperaBgm || !state.soundOn || !isKijitoraBgmActiveBoss() || kijitoraOperaSrc) return;
+          if (!kijitoraBgmSrcLoaded || kijitoraBgmAudio.paused || kijitoraBgmAudio.currentTime < 0.04) {
+            try { kijitoraBgmAudio.pause(); } catch (_) {}
+            startKijitoraOperaWebFallback(kijitoraOperaTargetVol);
+          }
+        }, 650);
       };
       const startKijitoraOperaBgm = (targetVol = 0.90) => {
         wantKijitoraOperaBgm = true;
         kijitoraOperaTargetVol = Math.max(0.05, Math.min(1, targetVol));
         if (!state.soundOn) return;
+        ensurePlaybackAudioSession();
+        prefetchKijitoraOperaWebAudio();
         clearKijitoraBgmFade();
-        if (!kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended) {
+        if (kijitoraBgmSrcLoaded && !kijitoraBgmAudio.paused && !kijitoraBgmAudio.ended) {
           kijitoraBgmAudio.muted = false;
           rampHtmlAudioVolume(kijitoraBgmAudio, kijitoraOperaTargetVol, 0.35);
-          stopKijitoraOperaWebAudio(0.15);
+          if (kijitoraBgmAudio.currentTime >= 0.04) {
+            stopKijitoraOperaWebAudio(0.15);
+          } else {
+            armKijitoraBgmWatchdog();
+          }
           return;
         }
         if (kijitoraOperaSrc) {
           setKijitoraOperaBgmVolume(kijitoraOperaTargetVol, 0.35);
           return;
         }
+        ensureKijitoraRealSrcLoaded();
         kijitoraBgmAudio.loop = true;
         kijitoraBgmAudio.muted = false;
         if (kijitoraBgmAudio.readyState >= 1) {
           try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
         }
         try { kijitoraBgmAudio.volume = Math.max(0.05, Math.min(1, kijitoraOperaTargetVol)); } catch (_) {}
+        armKijitoraBgmWatchdog();
         try {
           const p = kijitoraBgmAudio.play();
           if (p && typeof p.then === "function") {
             p.then(() => {
               kijitoraBgmElUnlocked = true;
               if (!wantKijitoraOperaBgm || !state.soundOn || !isKijitoraBgmActiveBoss()) {
+                clearKijitoraBgmWatchdog();
                 try { kijitoraBgmAudio.pause(); } catch (_) {}
                 try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
                 return;
               }
-              stopKijitoraOperaWebAudio(0.15);
+              if (kijitoraBgmAudio.currentTime >= 0.04) {
+                stopKijitoraOperaWebAudio(0.15);
+              }
               try { kijitoraBgmAudio.volume = Math.max(0.05, Math.min(1, kijitoraOperaTargetVol)); } catch (_) {}
             }).catch(() => {
+              clearKijitoraBgmWatchdog();
               if (wantKijitoraOperaBgm && state.soundOn) startKijitoraOperaWebFallback(kijitoraOperaTargetVol);
             });
           } else {
             kijitoraBgmElUnlocked = true;
-            stopKijitoraOperaWebAudio(0.15);
           }
         } catch (_) {
+          clearKijitoraBgmWatchdog();
           if (wantKijitoraOperaBgm && state.soundOn) startKijitoraOperaWebFallback(kijitoraOperaTargetVol);
         }
       };
       kijitoraBgmAudio.addEventListener("error", () => {
-        if (wantKijitoraOperaBgm && state.soundOn && !kijitoraOperaSrc) {
+        if (kijitoraBgmSrcLoaded && wantKijitoraOperaBgm && state.soundOn && !kijitoraOperaSrc) {
+          clearKijitoraBgmWatchdog();
           startKijitoraOperaWebFallback(kijitoraOperaTargetVol);
         }
       });
       const unlockKijitoraBgmAudio = () => {
-        getAudioCtx();
+        ensurePlaybackAudioSession();
+        const ac = getAudioCtx();
+        if (ac && !webAudioSilentWoken) {
+          try {
+            const silentBuf = ac.createBuffer(1, 1, 22050);
+            const silentSrc = ac.createBufferSource();
+            silentSrc.buffer = silentBuf;
+            silentSrc.connect(ac.destination);
+            silentSrc.start(0);
+            webAudioSilentWoken = true;
+          } catch (_) {}
+        }
+        if (kijitoraOperaWebRaw || laserActivePhase !== "idle") {
+          prefetchKijitoraOperaWebAudio();
+        }
         if (!state.soundOn) return;
         if (wantKijitoraOperaBgm && !isKijitoraBgmPlaying() && isKijitoraBgmActiveBoss()) {
           startKijitoraOperaBgm(kijitoraOperaTargetVol);
@@ -16399,42 +17209,38 @@ const APP_VERSION = "v2026.12.30-r9.15";
         }
         if (kijitoraBgmElUnlocked || kijitoraBgmUnlockInFlight) return;
         kijitoraBgmUnlockInFlight = true;
-        kijitoraBgmAudio.muted = true;
+        // iOS Safari: bless HTMLAudioElement with an UNMUTED silent WAV inside a user gesture!
+        kijitoraBgmAudio.muted = false;
+        kijitoraBgmAudio.loop = false;
+        if (!kijitoraBgmSrcLoaded && kijitoraBgmAudio.src !== SILENT_WAV_DATA_URL) {
+          kijitoraBgmAudio.src = SILENT_WAV_DATA_URL;
+        }
+        const finishUnlockSuccess = () => {
+          kijitoraBgmElUnlocked = true;
+          kijitoraBgmUnlockInFlight = false;
+          if (!kijitoraBgmSrcLoaded) {
+            try { kijitoraBgmAudio.pause(); } catch (_) {}
+            ensureKijitoraRealSrcLoaded();
+          }
+          if (wantKijitoraOperaBgm && state.soundOn && isKijitoraBgmActiveBoss()) {
+            startKijitoraOperaBgm(kijitoraOperaTargetVol);
+          } else {
+            try { kijitoraBgmAudio.pause(); } catch (_) {}
+            try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
+            kijitoraBgmAudio.muted = false;
+          }
+        };
         try {
           const p = kijitoraBgmAudio.play();
           if (p && typeof p.then === "function") {
-            p.then(() => {
-              kijitoraBgmElUnlocked = true;
+            p.then(finishUnlockSuccess).catch(() => {
               kijitoraBgmUnlockInFlight = false;
-              if (wantKijitoraOperaBgm && state.soundOn && isKijitoraBgmActiveBoss()) {
-                kijitoraBgmAudio.muted = false;
-                stopKijitoraOperaWebAudio(0.15);
-                try { kijitoraBgmAudio.volume = Math.max(0.05, Math.min(1, kijitoraOperaTargetVol)); } catch (_) {}
-              } else {
-                try { kijitoraBgmAudio.pause(); } catch (_) {}
-                try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
-                kijitoraBgmAudio.muted = false;
-              }
-            }).catch(() => {
-              kijitoraBgmUnlockInFlight = false;
-              kijitoraBgmAudio.muted = false;
             });
           } else {
-            kijitoraBgmElUnlocked = true;
-            kijitoraBgmUnlockInFlight = false;
-            if (wantKijitoraOperaBgm && state.soundOn && isKijitoraBgmActiveBoss()) {
-              kijitoraBgmAudio.muted = false;
-              stopKijitoraOperaWebAudio(0.15);
-              try { kijitoraBgmAudio.volume = Math.max(0.05, Math.min(1, kijitoraOperaTargetVol)); } catch (_) {}
-            } else {
-              try { kijitoraBgmAudio.pause(); } catch (_) {}
-              try { kijitoraBgmAudio.currentTime = 0; } catch (_) {}
-              kijitoraBgmAudio.muted = false;
-            }
+            finishUnlockSuccess();
           }
         } catch (_) {
           kijitoraBgmUnlockInFlight = false;
-          kijitoraBgmAudio.muted = false;
         }
       };
       const fetchShootingSfxKey = (key, url) => {
@@ -17671,7 +18477,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
       const isBlockedByOverlay = () => {
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open, #paruMiniGameModal.open");
       };
       const stopLaserSounds = () => {
         stopKijitoraOperaBgm(0);
@@ -18128,6 +18934,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
 
       const startLaserBeam = (finalCharge) => {
         laserActivePhase = "firing";
+        prefetchKijitoraOperaWebAudio();
         glowEl.classList.remove("active", "is-max");
         glowEl.style.opacity = "";
         sizeCanvases();
@@ -21953,6 +22760,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
         forceKijitoraBossMode = false;
         laserLaunchedFromTitle = false;
         laserActivePhase = "charging";
+        prefetchKijitoraOperaWebAudio();
         {
           const reqId = ++laserSurpriseReqId;
           const gw = Math.max(1, Math.floor(window.innerWidth));
@@ -22081,8 +22889,9 @@ const APP_VERSION = "v2026.12.30-r9.15";
           ev.stopPropagation();
         }
         if (isAnySecretDestructionActive()) return;
-        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open")) return;
+        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open, #paruMiniGameModal.open")) return;
         unlockKijitoraBgmAudio();
+        prefetchKijitoraOperaWebAudio();
         const ac = getAudioCtx();
         if (ac) ensureShootingSfxDecoded(ac);
         // Sync save slot credit & unlocks BEFORE hiding #titleScreen (syncCreditForTitleShop checks !hidden)
@@ -22109,6 +22918,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
         lastBossBtn.addEventListener("pointerdown", (ev) => {
           ev.stopPropagation();
           unlockKijitoraBgmAudio();
+          prefetchKijitoraOperaWebAudio();
           const ac = getAudioCtx();
           if (ac) ensureShootingSfxDecoded(ac);
         });
@@ -22139,12 +22949,20 @@ const APP_VERSION = "v2026.12.30-r9.15";
       window._cancelLaserHoldIfPending = () => {
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
       };
-      document.addEventListener("pointerdown", () => { unlockKijitoraBgmAudio(); }, { passive: true });
+      const onAnyUserGestureUnlockBgm = () => { unlockKijitoraBgmAudio(); };
+      document.addEventListener("touchstart", onAnyUserGestureUnlockBgm, { passive: true });
+      document.addEventListener("touchend", onAnyUserGestureUnlockBgm, { passive: true });
+      document.addEventListener("click", onAnyUserGestureUnlockBgm, { passive: true });
+      document.addEventListener("pointerdown", onAnyUserGestureUnlockBgm, { passive: true });
       window._unlockKijitoraBgmAudio = unlockKijitoraBgmAudio;
       window._stopKijitoraOperaBgm = stopKijitoraOperaBgm;
-      window._getKijitoraBgmDebugState = () => ({
+      window._startKijitoraOperaBgm = startKijitoraOperaBgm;
+      window._prefetchKijitoraOperaWebAudio = prefetchKijitoraOperaWebAudio;
+      const getKijitoraBgmDiag = () => ({
         want: wantKijitoraOperaBgm,
+        unlocked: kijitoraBgmElUnlocked,
         elUnlocked: kijitoraBgmElUnlocked,
+        htmlSrcIsReal: !!(kijitoraBgmSrcLoaded && String(kijitoraBgmAudio.src || "").includes("kijitora_opera_bgm")),
         elPaused: kijitoraBgmAudio.paused,
         elMuted: kijitoraBgmAudio.muted,
         elVolume: kijitoraBgmAudio.volume,
@@ -22152,6 +22970,10 @@ const APP_VERSION = "v2026.12.30-r9.15";
         elReadyState: kijitoraBgmAudio.readyState,
         elSrc: kijitoraBgmAudio.src,
         webActive: !!kijitoraOperaSrc,
+        webPlaying: !!kijitoraOperaSrc,
+        webBufReady: !!kijitoraOperaWebBuf,
+        webRawReady: !!kijitoraOperaWebRaw,
+        audioSessionType: (() => { try { return navigator.audioSession ? navigator.audioSession.type : null; } catch (_) { return null; } })(),
         targetVol: kijitoraOperaTargetVol,
         bgmElapsedSec: getKijitoraOperaElapsedSec(),
         bossHp: boss ? Math.ceil(boss.hp) : null,
@@ -22171,6 +22993,8 @@ const APP_VERSION = "v2026.12.30-r9.15";
         coreExpose: boss ? Number((boss.coreExpose || 0).toFixed(3)) : 0,
         bossX: boss ? Math.round(boss.x) : null
       });
+      window._getKijitoraBgmDebugState = getKijitoraBgmDiag;
+      window._kijitoraBgmDebug = getKijitoraBgmDiag;
       window._restoreLaserIfActive = restoreLaserDestruction;
     }
 
@@ -22246,7 +23070,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
         if (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || state.goldRedBlueActive || state.meoshiActive) return true;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open, #paruMiniGameModal.open");
       };
       const loadYochiSprites = () => {
         const s1 = (state.images && state.images.runnerYochiFly1) || EMBEDDED_IMAGES.runnerYochiFly1 || "";
@@ -22941,7 +23765,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
         if (activeLastChanceGame || activeBarMiniGame || barMiniGamePending || state.goldRedBlueActive || state.meoshiActive) return true;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) return true;
-        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open");
+        return !!document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open, #paruMiniGameModal.open");
       };
       const stopChargeAudio = () => {
         try { if (chargeOsc) { chargeOsc.stop(); chargeOsc.disconnect(); } } catch (_) {}
@@ -23989,7 +24813,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
       };
       const triggerShakeCrumble = () => {
         if (isAnySecretDestructionActive() || titleSandActive) return;
-        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open")) return;
+        if (document.querySelector(".modal-backdrop.open, .shop-viewer.open, .data-counter-screen.open, .result-screen.open, #meoshiHallModal.open, #hallDealerLightbox.open, #kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open, #paruMiniGameModal.open")) return;
         const title = document.getElementById("titleScreen");
         if (title && !title.classList.contains("hidden")) {
           triggerTitleSandCrumble();
@@ -30940,6 +31764,1562 @@ const APP_VERSION = "v2026.12.30-r9.15";
         };
       };
     }
+
+    // =========================================================
+    // ミニゲーム4: ぱるるんのー！飲め飲め！！飲める！！！缶ビーーーール！！！！
+    // =========================================================
+    function initParurunMiniGame() {
+      const openBtn = document.getElementById("openParuMiniGameBtn");
+      const modal = document.getElementById("paruMiniGameModal");
+      const stage = document.getElementById("paruMgStage");
+      const charWrap = document.getElementById("paruMgCharWrap");
+      const charImg = document.getElementById("paruMgCharImg");
+      const gloomEl = document.getElementById("paruMgGloom");
+      const speechEl = document.getElementById("paruMgSpeechBubble");
+      const cansLayer = document.getElementById("paruMgCansLayer");
+      const fxCanvas = document.getElementById("paruMgFxCanvas");
+      const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+      const dmgFlash = document.getElementById("paruMgDamageFlash");
+      const feverBanner = document.getElementById("paruMgFeverBanner");
+      const feverTimerEl = document.getElementById("paruMgFeverTimer");
+      const titleFxCanvas = document.getElementById("paruMgTitleFxCanvas");
+      const titleFxCtx = titleFxCanvas ? titleFxCanvas.getContext("2d") : null;
+      const resFxCanvas = document.getElementById("paruMgResFxCanvas");
+      const resFxCtx = resFxCanvas ? resFxCanvas.getContext("2d") : null;
+      const closeBtn = document.getElementById("closeParuMgBtn");
+      const startBtn = document.getElementById("paruMgStartBtn");
+      const retryBtn = document.getElementById("paruMgRetryBtn");
+      const backBtn = document.getElementById("paruMgBackTitleBtn");
+      const introOv = document.getElementById("paruMgIntroOverlay");
+      const introBg = document.getElementById("paruMgIntroBg");
+      const introStack = document.getElementById("paruMgIntroStack");
+      const introSkip = document.getElementById("paruMgIntroSkip");
+      const introModeRow = document.getElementById("paruMgIntroModeRow");
+      const modeNormalBtn = document.getElementById("paruMgModeNormalBtn");
+      const modeEasyBtn = document.getElementById("paruMgModeEasyBtn");
+      const howtoTextEl = document.getElementById("paruMgHowtoText");
+      const easyBadge = document.getElementById("paruMgEasyBadge");
+      const introExitBtn = document.getElementById("paruMgIntroExitBtn");
+      const howtoExitBtn = document.getElementById("paruMgHowtoExitBtn");
+      const startOv = document.getElementById("paruMgStartOverlay");
+      const resOv = document.getElementById("paruMgResultOverlay");
+      const resBg = document.getElementById("paruMgResBg");
+      const resShakePrompt = document.getElementById("paruMgResShakePrompt");
+      const cdWrap = document.getElementById("paruMgCountdown");
+      const cdTxt = document.getElementById("paruMgCountdownTxt");
+      const scorePill = document.getElementById("paruMgScorePill");
+      const comboPill = document.getElementById("paruMgComboPill");
+      const livesPill = document.getElementById("paruMgLivesPill");
+      const beats = [1, 2, 3, 4].map((n) => document.getElementById(`paruMgBeat${n}`));
+      if (!openBtn || !modal || !stage || !charImg || !cansLayer || !fxCanvas || !fxCtx || !titleFxCanvas || !titleFxCtx || !resFxCanvas || !resFxCtx) return;
+
+      const LS_HIGH = "parurun_beer_highscore_v1";
+      const LS_TOTAL = "parurun_beer_total_cans_v1";
+      const BASE_DIR = "./assets/minigame/parurun";
+      const TITLE_PORTRAITS = [1, 2, 3, 4].map((n) => `${BASE_DIR}/title_0${n}.webp`);
+      const RESULT_PORTRAITS = [1, 2, 3, 4, 5, 6].map((n) => `${BASE_DIR}/res_0${n}.webp`);
+      const CAN_COUNT_ASSETS = 30;
+      const CAN_CLOSED_SRCS = Array.from({ length: CAN_COUNT_ASSETS }, (_, i) => `${BASE_DIR}/can_closed_${String(i + 1).padStart(2, "0")}.webp`);
+      const CAN_OPEN_SRCS = Array.from({ length: CAN_COUNT_ASSETS }, (_, i) => `${BASE_DIR}/can_open_${String(i + 1).padStart(2, "0")}.webp`);
+      const POSE_KEYS = [
+        "normal", "point_l", "point_l2", "point_dl", "point_ml", "point_mr",
+        "point_dr", "point_r", "point_r2", "point_you", "point_you2", "lookup",
+        "clap1", "clap2", "smile1", "smile2", "smile3", "smile4", "smile5",
+        "heart1", "heart2", "giggle", "peace1", "peace2"
+      ];
+      const POSE_SRCS = {};
+      POSE_KEYS.forEach((k) => { POSE_SRCS[k] = `${BASE_DIR}/pose_${k}.webp`; });
+
+      const SUNN_LINES = [
+        "あ……そうなんだ……", "あー、はいはい……", "そういうことするの……", "まだだよ……", "そうじゃない……",
+        "もぅ……", "……ふーん……", "へぇー……いいけど……", "……気が早いね……", "……ちがうし……",
+        "……聞いてた？", "……別に、怒ってないけど……", "……あ、そっち行くんだ……", "……ふぅん、なるほどね……", "……今、じゃ、ない……",
+        "……はー……そうくるんだ……", "……ちゃんと見ててよ……", "……うん、好きにしたら……", "……なんか、冷めたかも……", "……もう一回、やり直しね……"
+      ];
+      const LINES_HAPPY = [
+        "うん🌟", "ありがと！", "うれしい！", "そうそう🌟", "いいねぇ！",
+        "はい！つぎー🌟", "あははは🌟", "ナイスー！", "ばっちり🌟", "いい感じっ！",
+        "わかってるぅ🌟", "天才かも！", "にこっ🌟", "最高じゃん！"
+      ];
+      const LINES_BEER = [
+        "うまー！", "くはー！！", "うめぇーー！！", "ぷしゅーっ🌟", "冷えてるぅ！",
+        "かんぱーい🍻", "喉ごし最高！", "ごくごくっ！", "泡がきれい🌟", "これこれー！",
+        "おかわりっ！", "クラフト最高！", "幸せのあわ🌟"
+      ];
+      const LINES_HYPE = [
+        "まだいける！！", "その調子っ！", "止まんないね🌟", "もっと開けてー！", "手が早いっ！",
+        "いい音ー！！", "ノってきた🌟", "どんどんいこー！", "見逃さないね！", "おっ、速い！",
+        "キレッキレ🌟", "まだ終わんないよ！", "いくよーっ🌟"
+      ];
+      const TITLE_SET_1 = [
+        "見習い", "伝説の", "ほろ酔い", "漆黒の", "究極の", "孤高の", "幻の", "銀河一の", "天才", "覚醒した",
+        "深夜の", "無敵の", "爆速の", "常連の", "気高き", "哀愁の", "奇跡の", "禁断の", "黄金の", "限界突破",
+        "蒼き", "紅蓮の", "甘えん坊", "ツンデレ", "夜行性", "完全体", "暴走する", "眠気眼の", "至高の", "選ばれし",
+        "新米", "熟練の", "名もなき", "期待の", "伝説級", "異次元の", "超絶", "華麗なる", "可憐な", "自由な",
+        "しぶとい", "元気な", "陽気な", "ご機嫌な", "うっかり", "お茶目な", "静かなる", "情熱の", "鉄壁の", "電光石火",
+        "奇跡級", "秘密の", "放課後の", "週末の", "祝日モード", "平日夜の", "真夜中の", "朝帰りの", "二度寝系", "永久不滅"
+      ];
+      const TITLE_SET_2 = [
+        "さっきまで", "ほろ酔いで", "プルタブを", "空き缶ごと", "泡まみれで", "座布団の上", "机の下から", "冷蔵庫前で", "無言のまま", "すんっとした",
+        "真顔のまま", "笑いながら", "手拍子しつつ", "うっかりして", "勢い余って", "両手持ちで", "キンキンに", "ぬるくなる前", "グラス無しで", "一気呵成に",
+        "おつまみ無し", "枝豆片手に", "ポテチと共に", "唐揚げ待ちで", "終電逃して", "部屋着のまま", "黒スーツ着て", "猫耳つけて", "尻尾を振って", "目を輝かせて",
+        "ウィンクしつつ", "指さしながら", "連打しすぎて", "鼻歌まじりに", "ご満悦そうに", "ちょっと照れて", "赤面しながら", "ニヤニヤして", "ドヤ顔キメて", "全力疾走で",
+        "のんびり屋の", "超スピードで", "リズムに乗って", "フィーバー中で", "フェイントに", "ついついまた", "おかわり待ち", "二本目突入", "三本目突入", "無限ループで",
+        "喉ごし重視で", "香りを楽しむ", "ラベルを愛でる", "冷蔵庫から", "コンビニ帰り", "宅飲み勢の", "乾杯直後の", "飲みかけ放置", "開けまくった", "飲み干し済みの"
+      ];
+      const TITLE_SET_3 = [
+        "猫耳メイド", "ぱるるん推し", "空き缶職人", "宅飲みマスター", "ビールソムリエ", "開栓のプロ", "プルタブ覇者", "泡の魔術師", "冷え冷え番長", "黒猫バトラー",
+        "乾杯大臣", "酔いどれ賢者", "冷蔵庫の主", "座布団の帝王", "指さしハンター", "連打の鬼神", "おつまみ奉行", "クラフト愛好家", "喉ごし探求者", "黄金の騎士",
+        "深夜の召喚士", "ホップの妖精", "麦芽の精霊", "炭酸の支配者", "シュワシュワ姫", "缶ビール長者", "おかわり将軍", "二日酔い仙人", "肝臓ガーディアン", "宴会リーダー",
+        "部屋飲み王子", "宅飲みプリンセス", "にゃんこ店員", "黒スーツ紳士", "猫耳オーナー", "机上の策士", "フェイント師匠", "すんっ鑑定士", "拍手喝采マン", "笑顔製造機",
+        "コンボの達人", "スコアの覇王", "ハイスコアハンター", "累計記録員", "メダル収集家", "夜更かし職人", "週末エンジョイ勢", "ご褒美ハンター", "癒やしの相棒", "至福の相方",
+        "乾杯マスター", "開栓ファンタジスタ", "ぷしゅー職人", "泡立ちマイスター", "冷房大好き猫", "こたつ待ち猫", "晩酌チャンピオン", "無限おかわり勢", "ぱるるん専属", "宅飲みレジェンド"
+      ];
+
+      // Pull-tab SFX (OtoLogic MP3s decoded via Web Audio + crisp synth fallback)
+      const PARU_SFX_URLS = {
+        open1: "./assets/sfx/parurun_can_open_1.mp3",
+        open2: "./assets/sfx/parurun_can_open_2.mp3",
+        pour: "./assets/sfx/parurun_can_pour.mp3"
+      };
+      const paruSfxRaw = {};
+      const paruSfxBufs = {};
+      const paruSfxFetching = {};
+      const paruSfxDecoding = {};
+      const ensureParuSfxLoaded = () => {
+        Object.entries(PARU_SFX_URLS).forEach(([k, url]) => {
+          if (paruSfxRaw[k] || paruSfxBufs[k] || paruSfxFetching[k]) return;
+          paruSfxFetching[k] = true;
+          try {
+            fetch(url)
+              .then((r) => (r.ok ? r.arrayBuffer() : null))
+              .then((ab) => {
+                paruSfxFetching[k] = false;
+                if (!ab) return;
+                paruSfxRaw[k] = ab;
+                const ac = audioCtx || (state.soundOn ? getAudioCtx() : null);
+                if (ac) decodeParuSfx(ac);
+              })
+              .catch(() => { paruSfxFetching[k] = false; });
+          } catch (_) {
+            paruSfxFetching[k] = false;
+          }
+        });
+      };
+      const decodeParuSfx = (ac) => {
+        if (!ac || typeof ac.decodeAudioData !== "function") return;
+        Object.keys(PARU_SFX_URLS).forEach((k) => {
+          if (!paruSfxRaw[k] || paruSfxBufs[k] || paruSfxDecoding[k]) return;
+          paruSfxDecoding[k] = true;
+          decodeMiniGameAudioCompat(
+            ac,
+            paruSfxRaw[k],
+            (buf) => { paruSfxBufs[k] = buf; },
+            () => { paruSfxDecoding[k] = false; }
+          );
+        });
+      };
+      const playCanOpenSfx = (pitchMul = 1.0, vol = 0.62) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        decodeParuSfx(ac);
+        const pickKey = Math.random() < 0.5 ? "open1" : "open2";
+        const buf = paruSfxBufs[pickKey] || paruSfxBufs.open1 || paruSfxBufs.open2;
+        if (buf) {
+          try {
+            const now = ac.currentTime;
+            const src = ac.createBufferSource();
+            src.buffer = buf;
+            src.playbackRate.setValueAtTime(Math.max(0.86, Math.min(1.26, pitchMul * (0.96 + Math.random() * 0.14))), now);
+            const g = ac.createGain();
+            g.gain.setValueAtTime(vol, now);
+            src.connect(g); g.connect(ac.destination);
+            src.start(now, 0);
+            return;
+          } catch (_) {}
+        }
+        // Synth fallback while MP3 decodes
+        try {
+          const now = ac.currentTime;
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = "triangle"; o.frequency.setValueAtTime(1150 * pitchMul, now);
+          o.frequency.exponentialRampToValueAtTime(280, now + 0.08);
+          g.gain.setValueAtTime(0.16, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.095);
+        } catch (_) {}
+      };
+      const playCanPourSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        decodeParuSfx(ac);
+        const buf = paruSfxBufs.pour || paruSfxBufs.open1;
+        if (!buf) { playCanOpenSfx(1.05, 0.72); return; }
+        try {
+          const now = ac.currentTime;
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.72, now);
+          src.connect(g); g.connect(ac.destination);
+          src.start(now, 0);
+        } catch (_) {}
+      };
+      const playSunnSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(340, now);
+          o.frequency.exponentialRampToValueAtTime(200, now + 0.19);
+          g.gain.setValueAtTime(0.13, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+          o.connect(g); g.connect(ac.destination);
+          o.start(now); o.stop(now + 0.22);
+        } catch (_) {}
+      };
+      const playBombBoomSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        ensureMiniGameCutinDecoded(ac);
+        const buf = miniGameCutinBufs.short || miniGameCutinBufs.long;
+        if (buf) {
+          try {
+            const now = ac.currentTime;
+            const src = ac.createBufferSource();
+            src.buffer = buf;
+            src.playbackRate.setValueAtTime(1.08, now);
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.78, now);
+            src.connect(g); g.connect(ac.destination);
+            src.start(now, 0);
+            return;
+          } catch (_) {}
+        }
+        try {
+          const now = ac.currentTime;
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = "sawtooth"; o.frequency.setValueAtTime(170, now);
+          o.frequency.exponentialRampToValueAtTime(34, now + 0.34);
+          g.gain.setValueAtTime(0.24, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.37);
+        } catch (_) {}
+      };
+      const playLevelUpSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          try {
+            const now = ac.currentTime + idx * 0.055;
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = "triangle"; o.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.17);
+          } catch (_) {}
+        });
+      };
+      const playWhistleBurst = (delaySec, durSec, peak = 0.20) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const t0 = ac.currentTime + delaySec;
+          const o = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain(), g = ac.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(2680, t0);
+          lfo.frequency.setValueAtTime(28, t0); lg.gain.setValueAtTime(55, t0);
+          lfo.connect(lg); lg.connect(o.frequency);
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.linearRampToValueAtTime(peak, t0 + 0.015);
+          g.gain.setValueAtTime(peak, Math.max(t0 + 0.02, t0 + durSec - 0.04));
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + durSec);
+          o.connect(g); g.connect(ac.destination);
+          o.start(t0); lfo.start(t0); o.stop(t0 + durSec + 0.02); lfo.stop(t0 + durSec + 0.02);
+        } catch (_) {}
+      };
+      const playClatterSfx = () => {
+        const ac = getAudioCtx(); if (!ac) return;
+        for (let i = 0; i < 6; i++) {
+          try {
+            const t0 = ac.currentTime + i * 0.055;
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(420 + Math.random() * 520, t0);
+            o.frequency.exponentialRampToValueAtTime(160 + Math.random() * 140, t0 + 0.07);
+            g.gain.setValueAtTime(0.09, t0);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.08);
+            o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + 0.085);
+          } catch (_) {}
+        }
+      };
+
+      // Preload images for instant zero-flicker pose & opened-can swapping
+      let assetsPreloaded = false;
+      const openCanImgs = new Array(CAN_COUNT_ASSETS).fill(null);
+      const preloadAssets = () => {
+        if (assetsPreloaded) return;
+        assetsPreloaded = true;
+        ensureParuSfxLoaded();
+        Object.values(POSE_SRCS).forEach((s) => { const im = new Image(); im.src = s; });
+        CAN_CLOSED_SRCS.forEach((s) => { const im = new Image(); im.src = s; });
+        CAN_OPEN_SRCS.forEach((s, i) => {
+          const im = new Image();
+          im.src = s;
+          openCanImgs[i] = im;
+        });
+        TITLE_PORTRAITS.concat(RESULT_PORTRAITS).forEach((s) => { const im = new Image(); im.src = s; });
+      };
+      const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+      // Persistent stats & session state
+      let highScore = 0;
+      let totalCans = 0;
+      try { highScore = Number(localStorage.getItem(LS_HIGH) || 0) || 0; } catch (_) {}
+      try { totalCans = Number(localStorage.getItem(LS_TOTAL) || 0) || 0; } catch (_) {}
+
+      let modalOpen = false;
+      let gameState = "CLOSED"; // CLOSED | TITLE | INSTRUCTION | COUNTDOWN | PLAYING | FINISHING | RESULT
+      let paruEasyMode = false;
+      let introReady = false;
+      let lastTitleIdx = -1;
+      let lastResIdx = -1;
+      let score = 0;
+      let normalScore = 0;
+      let diffTier = 0;
+      let combo = 0;
+      let maxCombo = 0;
+      let sessionCans = 0;
+      let lives = 3;
+      let hit30 = false;
+      let hit40 = false;
+      let phase = "normal"; // normal | tame | fever | cooldown
+      let feverRemain = 0;
+      let turnsSinceEvent = 0;
+      let bombTurnsSinceSeen = 0;
+      let clapToggle = false;
+      let lastSpeechText = "";
+
+      let canSlots = []; // { id, xPct, yPct, rowIdx, scale, canIdx, el, imgEl, barEl, fillEl, isBomb, bombEl }
+      let targets = new Map(); // id -> { remain, maxTime }
+      let bombs = new Set(); // slot ids currently holding bomb hazard (Normal Mode ONLY)
+      let flyingCans = []; // { img, x, y, vx, vy, rot, vrot, w, h, life, maxLife }
+      let fxParticles = []; // foam/sparkle/smoke puffs on gameplay canvas
+      let titleParticles = [];
+      let resParticles = [];
+
+      // Result screen full-screen opened beer can piling (Yunomin exact-column additive heightmap)
+      const RES_PILE_COL_W = 8;
+      const resPileCanvas = document.createElement("canvas");
+      const resPileCtx = resPileCanvas.getContext("2d");
+      let resPileCols = [];
+      let resSettledCans = []; // kept up to 260 for awesome shake-collapse physics!
+      let resFallingCans = [];
+      let resPileCount = 0;
+      let resPileFull = false;
+      let resTapBatch = 0;
+      let resCollapsing = false;
+      let shakePromptShown = false;
+      let lastShakeTs = 0;
+      let motionPermissionAsked = false;
+
+      let cw = 390;
+      let ch = 844;
+      let rafId = null;
+      let lastTs = 0;
+      let cutinTimers = [];
+      let countdownTimers = [];
+      let speechTimer = null;
+      let pickNextTimer = null;
+      let tameTimers = [];
+      let cooldownTimer = null;
+      let clapTimer = null;
+      let finishTimer = null;
+
+      const resizeCanvases = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = stage.clientWidth || modal.clientWidth || window.innerWidth || 390;
+        ch = stage.clientHeight || modal.clientHeight || window.innerHeight || 844;
+        [
+          [fxCanvas, fxCtx],
+          [titleFxCanvas, titleFxCtx],
+          [resFxCanvas, resFxCtx]
+        ].forEach(([cv, cx]) => {
+          cv.width = Math.max(1, Math.round(cw * dpr));
+          cv.height = Math.max(1, Math.round(ch * dpr));
+          cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+        if (!resPileCols.length || resPileCanvas.width === 0) {
+          resPileCanvas.width = Math.max(1, Math.round(cw * dpr));
+          resPileCanvas.height = Math.max(1, Math.round(ch * dpr));
+          if (resPileCtx) resPileCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      };
+      window.addEventListener("resize", () => { if (modalOpen) resizeCanvases(); });
+
+      const clearAllTimers = () => {
+        cutinTimers.forEach(clearTimeout); cutinTimers = [];
+        countdownTimers.forEach(clearTimeout); countdownTimers = [];
+        tameTimers.forEach(clearTimeout); tameTimers = [];
+        if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+        if (pickNextTimer) { clearTimeout(pickNextTimer); pickNextTimer = null; }
+        if (cooldownTimer) { clearTimeout(cooldownTimer); cooldownTimer = null; }
+        if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
+        if (finishTimer) { clearTimeout(finishTimer); finishTimer = null; }
+        cdWrap?.classList.remove("show");
+      };
+
+      const pickTitlePortrait = () => {
+        let i = Math.floor(Math.random() * TITLE_PORTRAITS.length);
+        if (i === lastTitleIdx) i = (i + 1) % TITLE_PORTRAITS.length;
+        lastTitleIdx = i;
+        return TITLE_PORTRAITS[i];
+      };
+      const pickResultPortrait = () => {
+        let i = Math.floor(Math.random() * RESULT_PORTRAITS.length);
+        if (i === lastResIdx) i = (i + 1) % RESULT_PORTRAITS.length;
+        lastResIdx = i;
+        return RESULT_PORTRAITS[i];
+      };
+
+      const setCharPose = (poseKey, anim = "", isSunn = false) => {
+        const src = POSE_SRCS[poseKey] || POSE_SRCS.normal;
+        if (charImg.getAttribute("src") !== src) charImg.setAttribute("src", src);
+        charImg.classList.toggle("is-sunn-dim", !!isSunn);
+        if (gloomEl) gloomEl.classList.toggle("show", !!isSunn);
+        if (charWrap) {
+          charWrap.classList.remove("paru-bounce", "paru-clap");
+          if (anim) {
+            void charWrap.offsetWidth;
+            charWrap.classList.add(anim);
+          }
+        }
+      };
+
+      const showSpeech = (text, mode = "normal", durationMs = 1350) => {
+        if (!speechEl) return;
+        lastSpeechText = text;
+        speechEl.textContent = text;
+        speechEl.classList.remove("is-sunn", "is-cooldown", "is-fever");
+        if (mode === "sunn") speechEl.classList.add("is-sunn");
+        else if (mode === "cooldown") speechEl.classList.add("is-cooldown");
+        else if (mode === "fever") speechEl.classList.add("is-fever");
+        speechEl.classList.add("show");
+        if (speechTimer) clearTimeout(speechTimer);
+        speechTimer = setTimeout(() => {
+          speechEl.classList.remove("show");
+          speechTimer = null;
+        }, durationMs);
+      };
+
+      const pickComboLine = (c, m30, m40) => {
+        if (m30 || m40) return pickRandom(["かんぱーい🍻", "うめぇーー！！"]);
+        const r = Math.random();
+        if (c <= 4) return r < 0.78 ? pickRandom(LINES_HAPPY) : pickRandom(LINES_BEER);
+        if (c <= 9) return r < 0.48 ? pickRandom(LINES_HAPPY) : (r < 0.88 ? pickRandom(LINES_BEER) : pickRandom(LINES_HYPE));
+        if (c <= 19) return r < 0.25 ? pickRandom(LINES_HAPPY) : (r < 0.75 ? pickRandom(LINES_BEER) : pickRandom(LINES_HYPE));
+        return r < 0.35 ? pickRandom(LINES_BEER) : pickRandom(LINES_HYPE);
+      };
+
+      const updateHud = () => {
+        if (scorePill) scorePill.textContent = `LV.${diffTier + 1}  SCORE ${score.toLocaleString()}`;
+        if (comboPill) comboPill.textContent = `${combo} COMBO`;
+        if (livesPill) livesPill.textContent = "❤️".repeat(Math.max(0, lives)) + "🤍".repeat(Math.max(0, 3 - lives));
+      };
+
+      const triggerDamageFlash = () => {
+        if (dmgFlash) {
+          dmgFlash.classList.add("show");
+          setTimeout(() => dmgFlash.classList.remove("show"), 160);
+        }
+        stage.classList.remove("shake-now");
+        void stage.offsetWidth;
+        stage.classList.add("shake-now");
+      };
+
+      const spawnSparklesOn = (arr, x, y, cnt = 18, palette = null) => {
+        const cols = palette || ["#fde047", "#ffffff", "#fbbf24", "#fef08a", "#fb923c"];
+        for (let i = 0; i < cnt; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 60 + Math.random() * 195;
+          arr.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 55,
+            size: 4 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 8,
+            life: 0.62 + Math.random() * 0.52,
+            maxLife: 1.14,
+            color: cols[i % cols.length]
+          });
+        }
+      };
+
+      const drawSparkles = (tCtx, arr, dt) => {
+        for (let i = arr.length - 1; i >= 0; i--) {
+          const p = arr[i];
+          p.life -= dt;
+          if (p.life <= 0) { arr.splice(i, 1); continue; }
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 170 * dt; p.rot += p.vrot * dt;
+          tCtx.save();
+          tCtx.translate(p.x, p.y);
+          tCtx.rotate(p.rot);
+          tCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          tCtx.fillStyle = p.color;
+          tCtx.beginPath();
+          tCtx.moveTo(0, -p.size);
+          tCtx.lineTo(p.size * 0.36, -p.size * 0.36);
+          tCtx.lineTo(p.size, 0);
+          tCtx.lineTo(p.size * 0.36, p.size * 0.36);
+          tCtx.lineTo(0, p.size);
+          tCtx.lineTo(-p.size * 0.36, p.size * 0.36);
+          tCtx.lineTo(-p.size, 0);
+          tCtx.lineTo(-p.size * 0.36, -p.size * 0.36);
+          tCtx.closePath();
+          tCtx.fill();
+          tCtx.restore();
+        }
+      };
+
+      const spawnFoamBurst = (x, y, isBomb = false) => {
+        if (isBomb) {
+          for (let i = 0; i < 20; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const sp = 55 + Math.random() * 195;
+            fxParticles.push({
+              kind: i < 12 ? "smoke" : "spark",
+              x, y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp - 40,
+              r: i < 12 ? 14 + Math.random() * 14 : 4 + Math.random() * 4,
+              life: i < 12 ? 0.72 + Math.random() * 0.45 : 0.42 + Math.random() * 0.25,
+              maxLife: 1.1,
+              color: i < 12 ? (i % 2 === 0 ? "rgba(63,63,70,0.88)" : "rgba(161,161,170,0.8)") : (i % 2 === 0 ? "#fb923c" : "#fde047")
+            });
+          }
+          return;
+        }
+        for (let i = 0; i < 14; i++) {
+          const a = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.4;
+          const sp = 80 + Math.random() * 195;
+          fxParticles.push({
+            kind: "foam",
+            x: x + (Math.random() - 0.5) * 14,
+            y: y - 10,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            r: 3 + Math.random() * 5.5,
+            life: 0.42 + Math.random() * 0.32,
+            maxLife: 0.74,
+            color: i % 3 === 0 ? "#fef08a" : "#ffffff"
+          });
+        }
+      };
+
+      const spawnFlyingOpenedCan = (slot) => {
+        const rect = slot.el.getBoundingClientRect();
+        const stRect = stage.getBoundingClientRect();
+        const x = rect.left - stRect.left + rect.width * 0.5;
+        const y = rect.top - stRect.top + rect.height * 0.5;
+        const img = openCanImgs[slot.canIdx] || null;
+        flyingCans.push({
+          img,
+          x, y,
+          vx: (x < cw * 0.5 ? -1 : 1) * (45 + Math.random() * 85),
+          vy: -(390 + Math.random() * 130),
+          rot: 0,
+          vrot: (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 5),
+          w: Math.max(46, rect.width * 1.05),
+          h: Math.max(88, rect.height * 1.05),
+          life: 0.62,
+          maxLife: 0.62
+        });
+        spawnFoamBurst(x, y - rect.height * 0.28, false);
+      };
+
+      // Zone-matched Parurun pointing pose from tabletop (xPct, yPct)
+      const poseForSlot = (xPct, yPct) => {
+        if (xPct < 24 && yPct >= 66) return "point_dl";
+        if (xPct < 30) return Math.random() < 0.5 ? "point_l" : "point_l2";
+        if (xPct < 50) return "point_ml";
+        if (xPct < 70) return "point_mr";
+        if (xPct >= 76 && yPct >= 66) return "point_dr";
+        return Math.random() < 0.5 ? "point_r" : "point_r2";
+      };
+
+      // Build 12 randomly scattered, non-overlapping tabletop beer cans across 3 depth rows
+      const buildTableCans = () => {
+        cansLayer.innerHTML = "";
+        canSlots = [];
+        targets.clear();
+        bombs.clear();
+
+        // 3 depth rows inside #paruMgCansLayer (0..100% mapped onto the wooden table region)
+        const rows = [
+          { count: 4, yMin: 11, yMax: 24, scale: 0.86, minDistX: 18 },
+          { count: 4, yMin: 35, yMax: 50, scale: 0.96, minDistX: 18 },
+          { count: 4, yMin: 62, yMax: 78, scale: 1.06, minDistX: 19 }
+        ];
+        let id = 0;
+        const placed = [];
+        rows.forEach((row, rowIdx) => {
+          const bandW = 84 / row.count;
+          for (let i = 0; i < row.count; i++) {
+            const xLo = 8 + i * bandW + 2;
+            const xHi = 8 + (i + 1) * bandW - 2;
+            let xPct = (xLo + xHi) * 0.5;
+            let yPct = (row.yMin + row.yMax) * 0.5;
+            for (let tries = 0; tries < 24; tries++) {
+              const cx = xLo + Math.random() * Math.max(1, xHi - xLo);
+              const cy = row.yMin + Math.random() * (row.yMax - row.yMin);
+              const ok = placed.every((p) => Math.abs(p.xPct - cx) >= row.minDistX || Math.abs(p.yPct - cy) >= 18);
+              if (ok || tries === 23) {
+                xPct = cx;
+                yPct = cy;
+                break;
+              }
+            }
+            const canIdx = Math.floor(Math.random() * CAN_COUNT_ASSETS);
+            const slotObj = { id, xPct, yPct, rowIdx, scale: row.scale, canIdx, isBomb: false, el: null, imgEl: null, barEl: null, fillEl: null, bombEl: null };
+            placed.push(slotObj);
+            canSlots.push(slotObj);
+            id++;
+          }
+        });
+
+        // Sort back-to-front by Y so closer cans overlap further cans naturally
+        const sortedForDom = [...canSlots].sort((a, b) => a.yPct - b.yPct);
+        sortedForDom.forEach((s) => {
+          const el = document.createElement("div");
+          el.className = "paru-mg-can-slot";
+          el.dataset.slotId = String(s.id);
+          el.style.left = `${s.xPct.toFixed(1)}%`;
+          el.style.top = `${s.yPct.toFixed(1)}%`;
+          el.style.zIndex = String(Math.round(10 + s.yPct));
+          el.style.setProperty("--can-scale", String(s.scale));
+
+          const img = document.createElement("img");
+          img.className = "paru-mg-can-img";
+          img.src = CAN_CLOSED_SRCS[s.canIdx];
+          img.alt = "缶ビール";
+          img.draggable = false;
+          el.appendChild(img);
+
+          const bombBadge = document.createElement("div");
+          bombBadge.className = "paru-mg-bomb-visual";
+          bombBadge.innerHTML = `<span class="paru-mg-bomb-emoji" aria-hidden="true">💣</span>`;
+          el.appendChild(bombBadge);
+
+          const bar = document.createElement("div");
+          bar.className = "paru-mg-can-timer";
+          const fill = document.createElement("div");
+          fill.className = "paru-mg-can-timer-fill";
+          bar.appendChild(fill);
+          el.appendChild(bar);
+
+          let sx = 0, sy = 0, fired = false;
+          const trigger = () => {
+            if (fired || gameState !== "PLAYING") return;
+            fired = true;
+            onSlotInteract(s.id);
+          };
+          el.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            sx = e.clientX; sy = e.clientY; fired = false;
+            trigger();
+          });
+          el.addEventListener("pointermove", (e) => {
+            if (fired || (e.buttons === 0 && e.pointerType === "mouse")) return;
+            if (Math.hypot(e.clientX - sx, e.clientY - sy) > 20) trigger();
+          });
+
+          cansLayer.appendChild(el);
+          s.el = el;
+          s.imgEl = img;
+          s.barEl = bar;
+          s.fillEl = fill;
+          s.bombEl = bombBadge;
+        });
+      };
+
+      const refreshSlotCanArt = (slot) => {
+        const nextIdx = Math.floor(Math.random() * CAN_COUNT_ASSETS);
+        slot.canIdx = nextIdx;
+        if (slot.imgEl) slot.imgEl.src = CAN_CLOSED_SRCS[nextIdx];
+      };
+
+      const setSlotBomb = (slot, on) => {
+        slot.isBomb = !!on;
+        if (on) bombs.add(slot.id);
+        else bombs.delete(slot.id);
+        if (slot.el) slot.el.classList.toggle("is-bomb", !!on);
+      };
+
+      const clearAllBombs = () => {
+        canSlots.forEach((s) => { if (s.isBomb) setSlotBomb(s, false); });
+        bombs.clear();
+      };
+
+      const clearAllTargets = () => {
+        targets.forEach((_, id) => {
+          const s = canSlots[id];
+          if (s && s.el) {
+            s.el.classList.remove("is-target");
+            s.barEl.style.display = "none";
+          }
+        });
+        targets.clear();
+      };
+
+      // Shared difficulty curves (IDENTICAL in Normal & Super Easy — ONLY bombs differ!)
+      const desiredTargetCount = () => Math.min(3, 1 + Math.floor(normalScore / 3000));
+      const baseTargetTime = () => Math.max(1.45, 2.75 - Math.min(1.15, normalScore / 18000));
+
+      const maybePlaceBombs = () => {
+        clearAllBombs();
+        if (paruEasyMode || phase !== "normal" || gameState !== "PLAYING") return;
+        bombTurnsSinceSeen++;
+        const wantCount = diffTier >= 2 ? 2 : 1;
+        const chance = bombTurnsSinceSeen >= 2 ? 1.0 : Math.min(0.68, 0.36 + diffTier * 0.08);
+        if (Math.random() >= chance) return;
+        const candidates = canSlots.filter((s) => !targets.has(s.id) && !s.isBomb);
+        for (let k = 0; k < wantCount && candidates.length > 0; k++) {
+          const idx = Math.floor(Math.random() * candidates.length);
+          const chosen = candidates.splice(idx, 1)[0];
+          setSlotBomb(chosen, true);
+          bombTurnsSinceSeen = 0;
+        }
+      };
+
+      const pickNewTargets = () => {
+        if (phase !== "normal" || gameState !== "PLAYING") return;
+        turnsSinceEvent++;
+        if (turnsSinceEvent >= 7) {
+          turnsSinceEvent = 0;
+          startTameSequence();
+          return;
+        }
+        const need = desiredTargetCount();
+        let lastChosen = null;
+        while (targets.size < need) {
+          const candidates = canSlots.filter((s) => !targets.has(s.id) && !s.isBomb);
+          if (!candidates.length) break;
+          const chosen = pickRandom(candidates);
+          const maxT = baseTargetTime();
+          targets.set(chosen.id, { remain: maxT, maxTime: maxT });
+          chosen.el.classList.add("is-target");
+          chosen.barEl.style.display = "block";
+          chosen.fillEl.style.transform = "scaleX(1)";
+          lastChosen = chosen;
+        }
+        if (lastChosen) {
+          setCharPose(poseForSlot(lastChosen.xPct, lastChosen.yPct), "paru-bounce", false);
+        }
+        maybePlaceBombs();
+      };
+
+      const startTameSequence = () => {
+        phase = "tame";
+        tameTimers.forEach(clearTimeout); tameTimers = [];
+        clearAllTargets();
+        clearAllBombs();
+        setCharPose("normal", "", false);
+        showSpeech("じゃ⋯⋯", "normal", 920);
+        tameTimers.push(setTimeout(() => {
+          if (gameState !== "PLAYING" || phase !== "tame") return;
+          showSpeech("じゃ⋯⋯⋯⋯⋯⋯", "normal", 960);
+          tameTimers.push(setTimeout(() => {
+            if (gameState !== "PLAYING" || phase !== "tame") return;
+            if (Math.random() < 0.60) {
+              startFever();
+            } else {
+              phase = "normal";
+              showSpeech("こっち！", "normal", 850);
+              pickNewTargets();
+            }
+          }, 900));
+        }, 850));
+      };
+
+      const startFever = () => {
+        phase = "fever";
+        tameTimers.forEach(clearTimeout); tameTimers = [];
+        clearAllTargets();
+        clearAllBombs();
+        feverRemain = 6.00;
+        if (feverTimerEl) feverTimerEl.textContent = feverRemain.toFixed(2);
+        feverBanner?.classList.add("show");
+        stage.classList.add("is-fever");
+        setCharPose(Math.random() < 0.5 ? "point_you" : "point_you2", "paru-bounce", false);
+        showSpeech("じゃ⋯⋯⋯⋯⋯⋯君！！", "fever", 1300);
+        playCanPourSfx();
+        canSlots.forEach((s) => s.el?.classList.add("is-fever-glow"));
+        if (clapTimer) clearInterval(clapTimer);
+        clapTimer = setInterval(() => {
+          if (gameState !== "PLAYING" || phase !== "fever") return;
+          clapToggle = !clapToggle;
+          setCharPose(clapToggle ? "clap1" : "clap2", "paru-clap", false);
+        }, 210);
+      };
+
+      const endFever = () => {
+        phase = "cooldown";
+        if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
+        feverBanner?.classList.remove("show");
+        stage.classList.remove("is-fever");
+        canSlots.forEach((s) => {
+          s.el?.classList.remove("is-fever-glow");
+          s.el?.classList.add("is-cooldown-dim");
+        });
+        setCharPose("heart2", "paru-bounce", false);
+        showSpeech("おつかれ🌟（ちょっと休憩）", "cooldown", 950);
+        if (cooldownTimer) clearTimeout(cooldownTimer);
+        cooldownTimer = setTimeout(() => {
+          cooldownTimer = null;
+          if (gameState !== "PLAYING" || phase !== "cooldown") return;
+          canSlots.forEach((s) => s.el?.classList.remove("is-cooldown-dim"));
+          phase = "normal";
+          pickNewTargets();
+        }, 950);
+      };
+
+      const triggerSunn = (customMsg = "") => {
+        playSunnSfx();
+        setCharPose("normal", "", true);
+        showSpeech(customMsg || pickRandom(SUNN_LINES), "sunn", 1250);
+      };
+
+      const handleMiss = (slotId, kind = "wrong") => {
+        if (gameState !== "PLAYING") return;
+        const slot = canSlots[slotId];
+        if (kind === "bomb" && slot) {
+          const rect = slot.el.getBoundingClientRect();
+          const stRect = stage.getBoundingClientRect();
+          spawnFoamBurst(rect.left - stRect.left + rect.width * 0.5, rect.top - stRect.top + rect.height * 0.5, true);
+          setSlotBomb(slot, false);
+          playBombBoomSfx();
+          forceVibrate([100, 35, 130]);
+        } else {
+          playSunnSfx();
+          forceVibrate([60, 25, 80]);
+        }
+        if (kind === "timeout" && slot) {
+          targets.delete(slotId);
+          slot.el.classList.remove("is-target");
+          slot.barEl.style.display = "none";
+        }
+        combo = 0;
+        lives = Math.max(0, lives - 1);
+        triggerDamageFlash();
+        triggerSunn(kind === "bomb" ? "ボンッ！ばくだん触ったね……" : pickRandom(SUNN_LINES));
+        updateHud();
+        if (lives <= 0) {
+          endGame();
+          return;
+        }
+        if (targets.size === 0 && phase === "normal") {
+          if (pickNextTimer) clearTimeout(pickNextTimer);
+          pickNextTimer = setTimeout(() => {
+            pickNextTimer = null;
+            if (gameState === "PLAYING" && phase === "normal") pickNewTargets();
+          }, 420);
+        }
+      };
+
+      const onSlotInteract = (slotId) => {
+        if (gameState !== "PLAYING") return;
+        if (phase === "cooldown") return;
+        const slot = canSlots[slotId];
+        if (!slot) return;
+
+        if (phase === "tame") {
+          triggerSunn();
+          return;
+        }
+
+        if (phase === "fever") {
+          playCanOpenSfx(1.06 + Math.random() * 0.16, 0.58);
+          spawnFlyingOpenedCan(slot);
+          refreshSlotCanArt(slot);
+          slot.el.classList.remove("paru-pop-in");
+          void slot.el.offsetWidth;
+          slot.el.classList.add("paru-pop-in");
+          combo++;
+          if (combo > maxCombo) maxCombo = combo;
+          sessionCans++;
+          totalCans++;
+          try { localStorage.setItem(LS_TOTAL, String(totalCans)); } catch (_) {}
+          score += 180 + combo * 5;
+          if (Math.random() < 0.32) showSpeech(pickComboLine(combo, false, false), "fever", 800);
+          updateHud();
+          return;
+        }
+
+        if (slot.isBomb) {
+          handleMiss(slotId, "bomb");
+          return;
+        }
+
+        if (targets.has(slotId)) {
+          targets.delete(slotId);
+          slot.el.classList.remove("is-target");
+          slot.barEl.style.display = "none";
+          playCanOpenSfx(0.96 + Math.random() * 0.14, 0.65);
+          forceVibrate(22);
+          spawnFlyingOpenedCan(slot);
+          refreshSlotCanArt(slot);
+          slot.el.classList.remove("paru-pop-in");
+          void slot.el.offsetWidth;
+          slot.el.classList.add("paru-pop-in");
+
+          combo++;
+          if (combo > maxCombo) maxCombo = combo;
+          sessionCans++;
+          totalCans++;
+          try { localStorage.setItem(LS_TOTAL, String(totalCans)); } catch (_) {}
+          const gained = 150 + combo * 15;
+          score += gained;
+          normalScore += gained;
+          const newTier = Math.floor(normalScore / 3000);
+          if (newTier > diffTier) {
+            diffTier = newTier;
+            playLevelUpSfx();
+            spawnSparklesOn(fxParticles, cw * 0.5, ch * 0.36, 22);
+            showSpeech(`🔥 LV.${diffTier + 1}！もっと飲もう！！`, "fever", 1250);
+          } else {
+            let m30 = false, m40 = false;
+            if (combo === 30 && !hit30) { hit30 = true; m30 = true; }
+            if (combo === 40 && !hit40) { hit40 = true; m40 = true; }
+            if (m30 || m40 || Math.random() < 0.50) {
+              showSpeech(pickComboLine(combo, m30, m40), "normal", 980);
+            }
+          }
+          setCharPose(pickRandom(["smile1", "smile2", "smile3", "smile4", "smile5", "heart1", "heart2", "giggle"]), "paru-bounce", false);
+          updateHud();
+          if (targets.size === 0) {
+            if (pickNextTimer) clearTimeout(pickNextTimer);
+            pickNextTimer = setTimeout(() => {
+              pickNextTimer = null;
+              if (gameState === "PLAYING" && phase === "normal") pickNewTargets();
+            }, 250);
+          }
+        } else {
+          handleMiss(slotId, "wrong");
+        }
+      };
+
+      // Result screen full-screen opened beer can piling (exact-column additive heightmap + shake-to-clear)
+      const resetResultPile = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        resPileCanvas.width = Math.max(1, Math.round(cw * dpr));
+        resPileCanvas.height = Math.max(1, Math.round(ch * dpr));
+        if (resPileCtx) {
+          resPileCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          resPileCtx.clearRect(0, 0, cw, ch);
+        }
+        resPileCols = new Array(Math.max(1, Math.ceil(cw / RES_PILE_COL_W))).fill(0);
+        resSettledCans = [];
+        resFallingCans = [];
+        resPileCount = 0;
+        resPileFull = false;
+        resTapBatch = 0;
+        resCollapsing = false;
+        shakePromptShown = false;
+        resShakePrompt?.classList.remove("show");
+      };
+      const getPileColIndex = (x) => Math.max(0, Math.min(resPileCols.length - 1, Math.floor(x / RES_PILE_COL_W)));
+      const getPileSurfaceAt = (x) => (resPileCols.length ? resPileCols[getPileColIndex(x)] : 0);
+      const getPileFillRatio = () => {
+        if (!resPileCols.length || ch <= 0) return 0;
+        let minH = resPileCols[0];
+        for (let i = 1; i < resPileCols.length; i++) {
+          if (resPileCols[i] < minH) minH = resPileCols[i];
+        }
+        return Math.max(0, Math.min(1, minH / ch));
+      };
+      const stampCanToPile = (c) => {
+        const baseCol = getPileColIndex(c.x);
+        const baseH = resPileCols[baseCol] || 0;
+        c.y = Math.max(c.h * 0.25, Math.min(ch - c.h * 0.34, ch - baseH - c.h * 0.34 + (Math.random() - 0.5) * 6));
+        const im = openCanImgs[c.canIdx];
+        if (resPileCtx && im && im.complete && im.naturalWidth > 0) {
+          resPileCtx.save();
+          resPileCtx.translate(c.x, c.y);
+          resPileCtx.rotate(c.rot);
+          resPileCtx.shadowColor = "rgba(0,0,0,0.42)";
+          resPileCtx.shadowBlur = 5;
+          resPileCtx.shadowOffsetY = 2;
+          resPileCtx.drawImage(im, -c.w * 0.5, -c.h * 0.5, c.w, c.h);
+          resPileCtx.restore();
+        }
+        const radius = c.w * 0.62;
+        const c0 = Math.max(0, Math.floor((c.x - radius) / RES_PILE_COL_W));
+        const c1 = Math.min(resPileCols.length - 1, Math.ceil((c.x + radius) / RES_PILE_COL_W));
+        for (let col = c0; col <= c1; col++) {
+          const dist = Math.abs((col + 0.5) * RES_PILE_COL_W - c.x);
+          if (dist <= radius && resPileCols[col] <= baseH + 34) {
+            const dn = Math.min(1, dist / Math.max(1, radius));
+            const dome = Math.cos(dn * Math.PI * 0.44);
+            resPileCols[col] = Math.min(ch + 32, resPileCols[col] + c.h * 0.44 * dome);
+          }
+        }
+        resPileCount++;
+        if (resSettledCans.length >= 260) resSettledCans.shift();
+        resSettledCans.push({ canIdx: c.canIdx, x: c.x, y: c.y, w: c.w, h: c.h, rot: c.rot });
+        if (!shakePromptShown && resPileCount >= 28) {
+          shakePromptShown = true;
+          resShakePrompt?.classList.add("show");
+        }
+        if (!resPileFull && getPileFillRatio() >= 0.94) {
+          resPileFull = true;
+          playLevelUpSfx();
+          spawnSparklesOn(resParticles, cw * 0.5, 48, 28);
+          const sp = document.getElementById("paruMgResSpeech");
+          if (sp) sp.textContent = "うわぁぁ！缶ビールで画面いっぱいだよ〜！！🍻✨";
+        }
+      };
+      const spawnResultCans = (x, y) => {
+        if (resCollapsing) return;
+        resTapBatch++;
+        const count = Math.min(18, resTapBatch);
+        playCanOpenSfx(0.98 + Math.min(0.24, count * 0.015), 0.62);
+        let minH = 0;
+        let lowestX = cw * 0.5;
+        if (resPileCols.length) {
+          minH = resPileCols[0];
+          for (let c = 1; c < resPileCols.length; c++) {
+            if (resPileCols[c] < minH) minH = resPileCols[c];
+          }
+          const lowCols = [];
+          for (let c = 0; c < resPileCols.length; c++) {
+            if (resPileCols[c] <= minH + 28) lowCols.push(c);
+          }
+          const pickC = lowCols[Math.floor(Math.random() * lowCols.length)] || 0;
+          lowestX = (pickC + 0.5) * RES_PILE_COL_W;
+        }
+        const spawnY = Math.min(y, Math.max(38, ch - minH - 30));
+        for (let i = 0; i < count; i++) {
+          const useLowBias = Math.random() < 0.58;
+          const t = count > 1 ? (i / (count - 1) - 0.5) * 2 : 0;
+          const vx = useLowBias
+            ? Math.max(-290, Math.min(290, (lowestX - x) * (0.72 + Math.random() * 0.5)))
+            : Math.max(-230, Math.min(230, t * 190 + (Math.random() - 0.5) * 75));
+          const scale = 0.88 + Math.random() * 0.24;
+          resFallingCans.push({
+            canIdx: Math.floor(Math.random() * CAN_COUNT_ASSETS),
+            x: Math.max(18, Math.min(cw - 18, x + (Math.random() - 0.5) * 30)),
+            y: spawnY + (Math.random() - 0.5) * 16,
+            vx,
+            vy: -(130 + Math.random() * 140),
+            w: 36 * scale,
+            h: 69 * scale,
+            rot: (Math.random() - 0.5) * 0.55,
+            vrot: (Math.random() - 0.5) * 5.0,
+            bounces: 0,
+            age: 0,
+            collapsing: false
+          });
+        }
+        if (!shakePromptShown && (resPileCount + resFallingCans.length) >= 28) {
+          shakePromptShown = true;
+          resShakePrompt?.classList.add("show");
+        }
+      };
+      const triggerShakeCollapse = () => {
+        if (gameState !== "RESULT" || resCollapsing) return;
+        if (resPileCount === 0 && resFallingCans.length === 0) return;
+        resCollapsing = true;
+        shakePromptShown = false;
+        resShakePrompt?.classList.remove("show");
+        playClatterSfx();
+        forceVibrate([45, 25, 65]);
+        // Clear static pile & tumble settled cans off bottom
+        if (resPileCtx) resPileCtx.clearRect(0, 0, cw, ch);
+        resPileCols = new Array(Math.max(1, Math.ceil(cw / RES_PILE_COL_W))).fill(0);
+        const tumbled = resSettledCans.map((sc) => {
+          const dir = sc.x < cw * 0.5 ? -1 : 1;
+          return {
+            canIdx: sc.canIdx,
+            x: sc.x, y: sc.y, w: sc.w, h: sc.h, rot: sc.rot,
+            vx: dir * (120 + Math.random() * 280),
+            vy: -(180 + Math.random() * 260),
+            vrot: dir * (5 + Math.random() * 8),
+            bounces: 99,
+            age: 0,
+            collapsing: true
+          };
+        });
+        resFallingCans.forEach((fc) => {
+          const dir = fc.x < cw * 0.5 ? -1 : 1;
+          fc.collapsing = true;
+          fc.vx = dir * (120 + Math.random() * 240);
+          fc.vy = -(160 + Math.random() * 200);
+          fc.vrot = dir * (5 + Math.random() * 7);
+        });
+        resFallingCans = resFallingCans.concat(tumbled);
+        resSettledCans = [];
+        resPileCount = 0;
+        resPileFull = false;
+      };
+      const drawResultCans = (tCtx, dt) => {
+        if (resPileCount > 0 && resPileCanvas.width > 0) {
+          tCtx.drawImage(resPileCanvas, 0, 0, cw, ch);
+        }
+        let activeCollapseCount = 0;
+        for (let i = resFallingCans.length - 1; i >= 0; i--) {
+          const c = resFallingCans[i];
+          c.age += dt;
+          if (c.collapsing) {
+            c.vy += 980 * dt;
+            c.x += c.vx * dt;
+            c.y += c.vy * dt;
+            c.rot += c.vrot * dt;
+            if (c.y > ch + 110) {
+              resFallingCans.splice(i, 1);
+              continue;
+            }
+            activeCollapseCount++;
+          } else {
+            c.vy += 520 * dt;
+            c.vx *= Math.max(0, 1 - dt * 0.45);
+            c.x += c.vx * dt;
+            c.y += c.vy * dt;
+            c.rot += c.vrot * dt;
+            const margin = c.w * 0.35;
+            if (c.x < margin) { c.x = margin; c.vx = Math.abs(c.vx) * 0.55; }
+            else if (c.x > cw - margin) { c.x = cw - margin; c.vx = -Math.abs(c.vx) * 0.55; }
+            if (c.vy > 0) {
+              const surfH = getPileSurfaceAt(c.x);
+              const groundY = ch - surfH - c.h * 0.34;
+              if (c.y >= groundY) {
+                let rolled = false;
+                if (!resPileFull && c.bounces < 3) {
+                  const lh = c.x - 32 >= margin ? getPileSurfaceAt(c.x - 32) : surfH;
+                  const rh = c.x + 32 <= cw - margin ? getPileSurfaceAt(c.x + 32) : surfH;
+                  const lowerL = c.x - 32 >= margin && lh < surfH - 18;
+                  const lowerR = c.x + 32 <= cw - margin && rh < surfH - 18;
+                  if (lowerL || lowerR) {
+                    const dir = (lowerL && lowerR) ? (lh <= rh ? -1 : 1) : (lowerL ? -1 : 1);
+                    c.y = groundY - 2;
+                    c.vy = -(75 + Math.random() * 55);
+                    c.vx = dir * (95 + Math.random() * 75);
+                    c.bounces++;
+                    rolled = true;
+                  }
+                }
+                if (!rolled) {
+                  if (!resPileFull || resPileCount < 680) {
+                    stampCanToPile(c);
+                    resFallingCans.splice(i, 1);
+                    continue;
+                  } else if (c.age > 1.6) {
+                    resFallingCans.splice(i, 1);
+                    continue;
+                  }
+                }
+              }
+            }
+          }
+          const im = openCanImgs[c.canIdx];
+          if (im && im.complete && im.naturalWidth > 0) {
+            tCtx.save();
+            tCtx.translate(c.x, c.y);
+            tCtx.rotate(c.rot);
+            tCtx.shadowColor = "rgba(0,0,0,0.42)";
+            tCtx.shadowBlur = 6;
+            tCtx.shadowOffsetY = 2;
+            tCtx.drawImage(im, -c.w * 0.5, -c.h * 0.5, c.w, c.h);
+            tCtx.restore();
+          }
+        }
+        if (resCollapsing && activeCollapseCount === 0 && resFallingCans.length === 0) {
+          resCollapsing = false;
+          resTapBatch = 0;
+        }
+      };
+
+      const fitSingleLineBeat = (el) => {
+        if (!el || !introOv) return;
+        el.style.fontSize = "";
+        const maxW = Math.max(180, (introOv.clientWidth || window.innerWidth || 360) - 18);
+        let guard = 0;
+        while (el.scrollWidth > maxW && guard < 14) {
+          const cur = parseFloat(window.getComputedStyle(el).fontSize) || 22;
+          if (cur <= 12) break;
+          el.style.fontSize = `${(cur - 1.2).toFixed(1)}px`;
+          guard++;
+        }
+      };
+
+      const playIntroCutin = () => {
+        stopMiniGameCutinBoomSfx(0.12);
+        preloadMiniGameCutinBoomSfx();
+        clearAllTimers();
+        gameState = "TITLE";
+        introReady = false;
+        introOv.classList.add("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        introStack?.classList.remove("is-impact-shake");
+        if (introBg) introBg.src = pickTitlePortrait();
+        if (introSkip) { introSkip.style.display = ""; introSkip.textContent = "⋯⋯"; introSkip.classList.remove("ready"); }
+        introModeRow?.classList.remove("ready");
+        if (easyBadge) easyBadge.classList.remove("show");
+        beats.forEach((b) => { if (b) { b.classList.remove("in"); b.style.fontSize = ""; } });
+        titleParticles = [];
+        resizeCanvases();
+        const times = [300, 1250, 2250, 3300];
+        times.forEach((ms, idx) => {
+          cutinTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "TITLE") return;
+            const b = beats[idx];
+            if (b) {
+              b.classList.add("in");
+              requestAnimationFrame(() => fitSingleLineBeat(b));
+            }
+            playMiniGameCutinBoomSfx(idx + 1);
+            if (idx === 3) {
+              introStack?.classList.remove("is-impact-shake");
+              void introStack?.offsetWidth;
+              introStack?.classList.add("is-impact-shake");
+              forceVibrate([80, 30, 120]);
+              spawnSparklesOn(titleParticles, cw * 0.5, ch * 0.72, 34);
+              spawnSparklesOn(titleParticles, cw * 0.24, ch * 0.65, 18);
+              spawnSparklesOn(titleParticles, cw * 0.76, ch * 0.65, 18);
+              introReady = true;
+              if (introSkip) introSkip.style.display = "none";
+              introModeRow?.classList.add("ready");
+            }
+          }, ms));
+        });
+      };
+
+      const showHowto = () => {
+        clearAllTimers();
+        gameState = "INSTRUCTION";
+        introReady = false;
+        introStack?.classList.remove("is-impact-shake");
+        introModeRow?.classList.remove("ready");
+        if (howtoTextEl) {
+          howtoTextEl.innerHTML = paruEasyMode
+            ? "🌟 超イージーモード！！<br>🍺 爆弾なし！白く光る缶ビールをタップ＆連打！"
+            : "🍺 ぱるるんが指さして白く光る缶ビールをタップ！<br>💣 テーブルの爆弾はさわらないでね！";
+        }
+        introOv.classList.remove("show");
+        resOv.classList.remove("show");
+        startOv.classList.add("show");
+      };
+
+      const showResult = () => {
+        gameState = "RESULT";
+        feverBanner?.classList.remove("show");
+        stage.classList.remove("is-fever");
+        speechEl?.classList.remove("show");
+        const isNewBest = score > highScore && score > 0;
+        if (score > highScore) {
+          highScore = score;
+          try { localStorage.setItem(LS_HIGH, String(highScore)); } catch (_) {}
+        }
+        let medals = Math.floor(score / 500) + Math.floor(maxCombo / 2);
+        if (sessionCans >= 1 && medals < 1) medals = 1;
+        medals = Math.min(50, medals);
+        if (medals > 0) {
+          syncCreditForTitleShop();
+          state.credit = Math.max(0, (state.credit || 0) + medals);
+          persistHallCredit();
+        }
+        const rankStr = `称号：${pickRandom(TITLE_SET_1)} ${pickRandom(TITLE_SET_2)} ${pickRandom(TITLE_SET_3)}`;
+        document.getElementById("paruMgResScore").textContent = score.toLocaleString();
+        document.getElementById("paruMgResCombo").textContent = String(maxCombo);
+        document.getElementById("paruMgResSessionCans").textContent = `${sessionCans.toLocaleString()}本`;
+        document.getElementById("paruMgResTotalCans").textContent = `${totalCans.toLocaleString()}本`;
+        document.getElementById("paruMgResMedal").textContent = `+${medals.toLocaleString()}枚`;
+        document.getElementById("paruMgResRank").textContent = rankStr;
+        const bestLbl = document.getElementById("paruMgResBestLbl");
+        if (bestLbl) bestLbl.textContent = isNewBest ? "👑 NEW HIGH SCORE!! 👑" : "✨ HIGH SCORE ✨";
+        document.getElementById("paruMgResBestNote").textContent = highScore.toLocaleString();
+        const resSp = document.getElementById("paruMgResSpeech");
+        if (resSp) resSp.textContent = sessionCans >= 20 ? "ぷはーーっ！すっごい飲みっぷりじゃん🍻🌟" : "おつかれ乾杯ーっ！もっと飲めるっしょ？🌟";
+        if (resBg) resBg.src = pickResultPortrait();
+        resParticles = [];
+        resetResultPile();
+        resOv.classList.add("show");
+        spawnSparklesOn(resParticles, cw * 0.5, ch * 0.42, 26);
+      };
+
+      const endGame = () => {
+        if (gameState !== "PLAYING") return;
+        gameState = "FINISHING";
+        clearAllTargets();
+        clearAllBombs();
+        if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
+        feverBanner?.classList.remove("show");
+        stage.classList.remove("is-fever");
+        playWhistleBurst(0, 0.11, 0.22);
+        playWhistleBurst(0.185, 0.44, 0.24);
+        finishTimer = setTimeout(() => {
+          finishTimer = null;
+          if (!modalOpen) return;
+          showResult();
+        }, 900);
+      };
+
+      const startGame = () => {
+        stopMiniGameCutinBoomSfx(0.22);
+        preloadAssets();
+        clearAllTimers();
+        score = 0; normalScore = 0; diffTier = 0; combo = 0; maxCombo = 0;
+        sessionCans = 0; lives = 3; hit30 = false; hit40 = false;
+        phase = "normal"; feverRemain = 0; turnsSinceEvent = 0; bombTurnsSinceSeen = 0;
+        flyingCans = []; fxParticles = []; resParticles = [];
+        lastSpeechText = "";
+        feverBanner?.classList.remove("show");
+        stage.classList.remove("is-fever");
+        speechEl?.classList.remove("show");
+        resetResultPile();
+        buildTableCans();
+        setCharPose("normal", "", false);
+        introOv.classList.remove("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        resizeCanvases();
+        if (easyBadge) easyBadge.classList.toggle("show", paruEasyMode);
+        updateHud();
+        gameState = "COUNTDOWN";
+        if (cdWrap && cdTxt) {
+          cdTxt.textContent = "よーい";
+          cdWrap.classList.add("show");
+          countdownTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "COUNTDOWN") return;
+            cdTxt.textContent = "すたーと！！！";
+            cdWrap.classList.remove("show");
+            void cdWrap.offsetWidth;
+            cdWrap.classList.add("show");
+            playWhistleBurst(0, 0.34, 0.22);
+            forceVibrate(45);
+          }, 680));
+          countdownTimers.push(setTimeout(() => {
+            if (!modalOpen || gameState !== "COUNTDOWN") return;
+            cdWrap.classList.remove("show");
+            gameState = "PLAYING";
+            pickNewTargets();
+          }, 1150));
+        } else {
+          gameState = "PLAYING";
+          pickNewTargets();
+        }
+      };
+
+      const tick = (ts) => {
+        if (!modalOpen) { rafId = null; return; }
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+        lastTs = ts;
+
+        if (gameState === "TITLE") {
+          titleFxCtx.clearRect(0, 0, cw, ch);
+          drawSparkles(titleFxCtx, titleParticles, dt);
+        } else if (gameState === "RESULT") {
+          resFxCtx.clearRect(0, 0, cw, ch);
+          drawResultCans(resFxCtx, dt);
+          drawSparkles(resFxCtx, resParticles, dt);
+        } else if (gameState === "PLAYING" || gameState === "FINISHING") {
+          if (gameState === "PLAYING") {
+            if (phase === "fever") {
+              feverRemain -= dt;
+              if (feverTimerEl) feverTimerEl.textContent = Math.max(0, feverRemain).toFixed(2);
+              if (feverRemain <= 0) endFever();
+            } else if (phase === "normal") {
+              const expired = [];
+              targets.forEach((info, id) => {
+                info.remain -= dt;
+                const s = canSlots[id];
+                if (s && s.fillEl) {
+                  const ratio = Math.max(0, info.remain / info.maxTime);
+                  s.fillEl.style.transform = `scaleX(${ratio})`;
+                }
+                if (info.remain <= 0) expired.push(id);
+              });
+              expired.forEach((id) => handleMiss(id, "timeout"));
+            }
+          }
+          // Render flying opened beer cans & foam/smoke FX
+          fxCtx.clearRect(0, 0, cw, ch);
+          for (let i = flyingCans.length - 1; i >= 0; i--) {
+            const fc = flyingCans[i];
+            fc.life -= dt;
+            if (fc.life <= 0) { flyingCans.splice(i, 1); continue; }
+            fc.x += fc.vx * dt;
+            fc.y += fc.vy * dt;
+            fc.vy += 420 * dt;
+            fc.rot += fc.vrot * dt;
+            fxCtx.save();
+            fxCtx.translate(fc.x, fc.y);
+            fxCtx.rotate(fc.rot);
+            fxCtx.globalAlpha = Math.max(0, Math.min(1, fc.life / 0.25));
+            if (fc.img && fc.img.complete && fc.img.naturalWidth > 0) {
+              fxCtx.drawImage(fc.img, -fc.w * 0.5, -fc.h * 0.5, fc.w, fc.h);
+            }
+            fxCtx.restore();
+          }
+          for (let i = fxParticles.length - 1; i >= 0; i--) {
+            const p = fxParticles[i];
+            p.life -= dt;
+            if (p.life <= 0) { fxParticles.splice(i, 1); continue; }
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.kind === "foam") p.vy += 320 * dt;
+            else if (p.kind === "smoke") { p.vy -= 45 * dt; p.r += 24 * dt; }
+            else { p.vy += 260 * dt; }
+            fxCtx.save();
+            fxCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            fxCtx.fillStyle = p.color;
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, Math.max(1, p.r || p.size || 4), 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          }
+        }
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const ensureLoop = () => {
+        if (rafId === null && modalOpen) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const openModal = () => {
+        preloadMiniGameCutinBoomSfx();
+        preloadAssets();
+        syncCreditForTitleShop();
+        modalOpen = true;
+        document.body.classList.add("paru-mg-open");
+        modal.classList.add("open");
+        resizeCanvases();
+        updateHud();
+        playIntroCutin();
+        ensureLoop();
+      };
+
+      const closeModal = () => {
+        stopMiniGameCutinBoomSfx(0.22);
+        modalOpen = false;
+        gameState = "CLOSED";
+        clearAllTimers();
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        flyingCans = []; fxParticles = []; titleParticles = []; resParticles = [];
+        feverBanner?.classList.remove("show");
+        stage.classList.remove("is-fever");
+        speechEl?.classList.remove("show");
+        if (easyBadge) easyBadge.classList.remove("show");
+        introModeRow?.classList.remove("ready");
+        introOv.classList.remove("show");
+        startOv.classList.remove("show");
+        resOv.classList.remove("show");
+        resetResultPile();
+        modal.classList.remove("open");
+        document.body.classList.remove("paru-mg-open");
+      };
+
+      // Event bindings
+      openBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        preloadMiniGameCutinBoomSfx();
+        openModal();
+      });
+      closeBtn?.addEventListener("click", closeModal);
+      introExitBtn?.addEventListener("click", closeModal);
+      howtoExitBtn?.addEventListener("click", closeModal);
+      modeNormalBtn?.addEventListener("click", () => {
+        if (!introReady) return;
+        paruEasyMode = false;
+        stopMiniGameCutinBoomSfx(0.22);
+        showHowto();
+      });
+      modeEasyBtn?.addEventListener("click", () => {
+        if (!introReady) return;
+        paruEasyMode = true;
+        stopMiniGameCutinBoomSfx(0.22);
+        showHowto();
+      });
+      startBtn?.addEventListener("click", startGame);
+      retryBtn?.addEventListener("click", startGame);
+      backBtn?.addEventListener("click", () => {
+        clearAllTimers();
+        resetResultPile();
+        playIntroCutin();
+      });
+      resShakePrompt?.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        triggerShakeCollapse();
+      });
+      resOv.addEventListener("pointerdown", (e) => {
+        if (gameState !== "RESULT") return;
+        if (e.target.closest("button") || e.target === resShakePrompt) return;
+        // Request iOS 13+ DeviceMotion permission cleanly on first tap inside result screen
+        if (!motionPermissionAsked && typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+          motionPermissionAsked = true;
+          try { DeviceMotionEvent.requestPermission().catch(() => {}); } catch (_) {}
+        }
+        const rect = resOv.getBoundingClientRect();
+        spawnResultCans(e.clientX - rect.left, e.clientY - rect.top);
+      });
+      window.addEventListener("devicemotion", (e) => {
+        if (!modalOpen || gameState !== "RESULT" || !shakePromptShown || resCollapsing) return;
+        const acc = e.accelerationIncludingGravity || e.acceleration;
+        if (!acc) return;
+        const mag = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
+        const now = performance.now();
+        if (mag > 26 && now - lastShakeTs > 500) {
+          lastShakeTs = now;
+          triggerShakeCollapse();
+        }
+      });
+
+      // Deterministic debug/test hook
+      window._paruMiniGameDebug = () => ({
+        modalOpen,
+        gameState,
+        phase,
+        easyMode: paruEasyMode,
+        score,
+        normalScore,
+        diffTier,
+        lives,
+        combo,
+        maxCombo,
+        sessionCans,
+        totalCans,
+        feverRemain: Number(feverRemain.toFixed(2)),
+        targetIds: Array.from(targets.keys()),
+        bombIds: Array.from(bombs),
+        canCount: canSlots.length,
+        speechText: lastSpeechText,
+        resPileCount,
+        resPileFillRatio: Number(getPileFillRatio().toFixed(3)),
+        resPileFull,
+        shakePromptVisible: !!resShakePrompt?.classList.contains("show"),
+        getCanSlots: () => canSlots.map((s) => {
+          const r = s.el ? s.el.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
+          return {
+            id: s.id,
+            isTarget: targets.has(s.id),
+            isBomb: !!s.isBomb,
+            xPct: s.xPct,
+            yPct: s.yPct,
+            cx: r.left + r.width * 0.5,
+            cy: r.top + r.height * 0.5
+          };
+        }),
+        triggerTame: () => { if (gameState === "PLAYING") startTameSequence(); },
+        triggerFever: () => { if (gameState === "PLAYING") startFever(); },
+        spawnBombNow: () => {
+          if (paruEasyMode || gameState !== "PLAYING") return -1;
+          const cand = canSlots.find((s) => !targets.has(s.id) && !s.isBomb);
+          if (!cand) return -1;
+          setSlotBomb(cand, true);
+          return cand.id;
+        },
+        triggerShakeCollapse,
+        forceEndGame: () => { if (gameState === "PLAYING") { clearAllTimers(); showResult(); } }
+      });
+    }
+
     function bindEvents() {
       document.getElementById("betBtn").addEventListener("click", () => {
         if (laserLongPressConsumed) { laserLongPressConsumed = false; return; }
@@ -30955,6 +33335,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
       initKuromitsuMiniGame();
       initYochimoriMiniGame();
       initYunominMiniGame();
+      initParurunMiniGame();
       bindSecretDebugPerimeterGesture();
       initDebugPinAndDrag();
       bindLeverLongPress();
@@ -31805,7 +34186,7 @@ const APP_VERSION = "v2026.12.30-r9.15";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.15"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.16"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
