@@ -7071,7 +7071,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.18</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2027.01.01-r9.19</div>
     </div>
   </div>
 
@@ -7173,7 +7173,7 @@
         <div class="title-bottom-credits">
           <div class="title-gag-outer-wrap">
             <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-            <div class="title-version-badge" id="titleVersionBadge">r9.18</div>
+            <div class="title-version-badge" id="titleVersionBadge">r9.19</div>
           </div>
           <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）／<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></div>
         </div>
@@ -7429,6 +7429,14 @@
     <div class="bottom-controls">
       <button class="util-btn" id="soundBtn">🔊 音声: ON</button>
       <button class="util-btn" id="vibeBtn">📳 バイブ: ON</button>
+      <div class="panel-bright-control">
+        <div class="panel-bright-head"><span>🎵 BGMの音量</span><span class="panel-bright-val" id="bgmVolVal">60%</span></div>
+        <div class="panel-bright-row"><input type="range" id="bgmVolRange" min="0" max="100" step="5" value="60" aria-label="BGMの音量" /></div>
+      </div>
+      <div class="panel-bright-control">
+        <div class="panel-bright-head"><span>🔔 効果音の音量</span><span class="panel-bright-val" id="sfxVolVal">100%</span></div>
+        <div class="panel-bright-row"><input type="range" id="sfxVolRange" min="0" max="100" step="5" value="100" aria-label="効果音の音量" /></div>
+      </div>
       <div class="panel-bright-control">
         <div class="panel-bright-head">
           <span>☀️ 上下パネル背景の明るさ</span>
@@ -8064,7 +8072,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.18";
+const APP_VERSION = "v2027.01.01-r9.19";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -8996,7 +9004,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
       } catch (_) {}
     }
-    function getAudioCtx() { if (!state.soundOn) return null; ensurePlaybackAudioSession(); try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx && (audioCtx.state === "suspended" || audioCtx.state === "interrupted")) { try { audioCtx.resume()?.catch?.(() => {}); } catch (_) {} } return audioCtx; } catch (_) { return null; } }
+    function getAudioCtx() { if (!state.soundOn) return null; ensurePlaybackAudioSession(); try { if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); try { const realDest = audioCtx.destination; const sfxGain = audioCtx.createGain(); sfxGain.gain.value = (typeof window._kjSfxVol === "number" ? window._kjSfxVol : 1); sfxGain.connect(realDest); window._kjSfxGain = sfxGain; Object.defineProperty(audioCtx, "destination", { get: () => sfxGain, configurable: true }); } catch (_) {} } if (audioCtx && (audioCtx.state === "suspended" || audioCtx.state === "interrupted")) { try { audioCtx.resume()?.catch?.(() => {}); } catch (_) {} } return audioCtx; } catch (_) { return null; } }
     function forceVibrate(pattern) { try { navigator.vibrate?.(pattern); } catch (_) {} }
     function vibrate(pattern) { if (!state.vibeOn) return; forceVibrate(pattern); }
 
@@ -15877,7 +15885,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.18"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.19"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -17040,6 +17048,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       };
       const stopKijitoraOperaBgm = (fadeSec = 0.6) => {
         wantKijitoraOperaBgm = false;
+        try { window._kjBgmDuck && window._kjBgmDuck(false); } catch (_) {}
         clearKijitoraBgmWatchdog();
         clearKijitoraBgmFade();
         stopKijitoraOperaWebAudio(fadeSec);
@@ -17159,6 +17168,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       };
       const startKijitoraOperaBgm = (targetVol = 0.90) => {
         wantKijitoraOperaBgm = true;
+        try { window._kjBgmDuck && window._kjBgmDuck(true); } catch (_) {}
         kijitoraOperaTargetVol = Math.max(0.05, Math.min(1, targetVol));
         if (!state.soundOn) return;
         ensurePlaybackAudioSession();
@@ -32239,11 +32249,12 @@ const APP_VERSION = "v2026.12.30-r9.18";
       let resParticles = [];
 
       // Result screen full-screen opened beer can piling (Yunomin exact-column additive heightmap)
-      const RES_PILE_COL_W = 8;
+      const RES_PILE_COL_W = 10;
       const resPileCanvas = document.createElement("canvas");
       const resPileCtx = resPileCanvas.getContext("2d");
       let resPileCols = [];
-      let resSettledCans = []; // kept up to 260 for awesome shake-collapse physics!
+      let resSettledCans = []; // 缶つぶれ演出の描き直し用に最大800まで保持（シェイク時は最後の260本だけ転がす）
+      let resCrushStage = 0;
       let resFallingCans = [];
       let resPileCount = 0;
       let resPileFull = false;
@@ -32855,6 +32866,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
         resPileCols = new Array(Math.max(1, Math.ceil(cw / RES_PILE_COL_W))).fill(0);
         resSettledCans = [];
+        resCrushStage = 0;
         resFallingCans = [];
         resPileCount = 0;
         resPileFull = false;
@@ -32872,6 +32884,70 @@ const APP_VERSION = "v2026.12.30-r9.18";
           if (resPileCols[i] < minH) minH = resPileCols[i];
         }
         return Math.max(0, Math.min(1, minH / ch));
+      };
+      /* 缶つぶれ演出：画面の半分くらいまで積もると下の缶が「パキっ」とつぶれる */
+      const playCanCrushSfx = (vol = 0.5) => {
+        const ac = getAudioCtx(); if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const len = Math.floor(ac.sampleRate * 0.07);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+          const src = ac.createBufferSource(); src.buffer = buf;
+          const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1800 + Math.random() * 900;
+          const g = ac.createGain(); g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          src.connect(hp); hp.connect(g); g.connect(ac.destination); src.start(now);
+          const o = ac.createOscillator(), og = ac.createGain();
+          o.type = "square"; o.frequency.setValueAtTime(2600 + Math.random() * 600, now); o.frequency.exponentialRampToValueAtTime(900, now + 0.03);
+          og.gain.setValueAtTime(vol * 0.35, now); og.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          o.connect(og); og.connect(ac.destination); o.start(now); o.stop(now + 0.05);
+        } catch (_) {}
+      };
+      const redrawCanPile = () => {
+        if (!resPileCtx) return;
+        resPileCtx.clearRect(0, 0, cw, ch);
+        for (const sc of resSettledCans) {
+          const im = openCanImgs[sc.canIdx];
+          if (!im || !im.complete || !im.naturalWidth) continue;
+          const k = sc.crush || 0;
+          resPileCtx.save();
+          resPileCtx.translate(sc.x, sc.y + sc.h * 0.22 * k);
+          resPileCtx.rotate(sc.rot);
+          resPileCtx.scale(1 + 0.28 * k, 1 - 0.48 * k);
+          resPileCtx.shadowColor = "rgba(0,0,0,0.42)";
+          resPileCtx.shadowBlur = 5;
+          resPileCtx.shadowOffsetY = 2;
+          if (k > 0) resPileCtx.filter = `brightness(${1 - 0.18 * k})`;
+          resPileCtx.drawImage(im, -sc.w * 0.5, -sc.h * 0.5, sc.w, sc.h);
+          resPileCtx.restore();
+        }
+      };
+      const crushBottomCans = (zoneTop) => {
+        const targets = resSettledCans.filter((sc) => !sc.crush && sc.y > zoneTop).sort((a, b) => b.y - a.y).slice(0, 40);
+        if (!targets.length) return;
+        targets.forEach((sc, i) => {
+          setTimeout(() => {
+            const t0 = performance.now();
+            const step = () => {
+              const p = Math.min(1, (performance.now() - t0) / 180);
+              sc.crush = 1 - Math.pow(1 - p, 3);
+              redrawCanPile();
+              if (p < 1) requestAnimationFrame(step);
+            };
+            if (i % 3 === 0) playCanCrushSfx(0.42 + Math.random() * 0.2);
+            if (i % 6 === 0) spawnSparklesOn(resParticles, sc.x, sc.y, 3);
+            step();
+          }, i * 45 + Math.random() * 30);
+        });
+      };
+      const checkCanCrush = () => {
+        if (!resPileCols.length || ch <= 0) return;
+        let sum = 0;
+        for (let i = 0; i < resPileCols.length; i++) sum += resPileCols[i];
+        const avg = sum / resPileCols.length / ch;
+        if (resCrushStage === 0 && avg >= 0.5) { resCrushStage = 1; crushBottomCans(ch * 0.72); }
+        else if (resCrushStage === 1 && avg >= 0.75) { resCrushStage = 2; crushBottomCans(ch * 0.55); }
       };
       const stampCanToPile = (c) => {
         const baseCol = getPileColIndex(c.x);
@@ -32901,8 +32977,9 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
         resPileCount++;
         playCanDropSfx(0.52, 0.94 + Math.random() * 0.20, false);
-        if (resSettledCans.length >= 260) resSettledCans.shift();
-        resSettledCans.push({ canIdx: c.canIdx, x: c.x, y: c.y, w: c.w, h: c.h, rot: c.rot });
+        if (resSettledCans.length >= 800) resSettledCans.shift();
+        resSettledCans.push({ canIdx: c.canIdx, x: c.x, y: c.y, w: c.w, h: c.h, rot: c.rot, crush: 0 });
+        checkCanCrush();
         if (!shakePromptShown && resPileCount >= 28) {
           shakePromptShown = true;
           resShakePrompt?.classList.add("show");
@@ -32918,7 +32995,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       const spawnResultCans = (x, y) => {
         if (resCollapsing) return;
         resTapBatch++;
-        const count = Math.min(18, resTapBatch);
+        const count = 7 + Math.floor(Math.random() * 3); // ゆのみん式：1タップ7〜9本
         playCanOpenSfx(0.98 + Math.min(0.24, count * 0.015), 0.42);
         let minH = 0;
         let lowestX = cw * 0.5;
@@ -32944,8 +33021,8 @@ const APP_VERSION = "v2026.12.30-r9.18";
           const scale = 0.88 + Math.random() * 0.24;
           resFallingCans.push({
             canIdx: Math.floor(Math.random() * CAN_COUNT_ASSETS),
-            x: Math.max(18, Math.min(cw - 18, x + (Math.random() - 0.5) * 30)),
-            y: spawnY + (Math.random() - 0.5) * 16,
+            x: Math.max(18, Math.min(cw - 18, x)),
+            y: spawnY,
             vx,
             vy: -(130 + Math.random() * 140),
             w: 36 * scale,
@@ -32973,7 +33050,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         // Clear static pile & tumble settled cans off bottom
         if (resPileCtx) resPileCtx.clearRect(0, 0, cw, ch);
         resPileCols = new Array(Math.max(1, Math.ceil(cw / RES_PILE_COL_W))).fill(0);
-        const tumbled = resSettledCans.map((sc) => {
+        const tumbled = resSettledCans.slice(-260).map((sc) => {
           const dir = sc.x < cw * 0.5 ? -1 : 1;
           return {
             canIdx: sc.canIdx,
@@ -32995,6 +33072,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         });
         resFallingCans = resFallingCans.concat(tumbled);
         resSettledCans = [];
+        resCrushStage = 0;
         resPileCount = 0;
         resPileFull = false;
       };
@@ -33017,7 +33095,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
             }
             activeCollapseCount++;
           } else {
-            c.vy += 520 * dt;
+            c.vy += 380 * dt;
             c.vx *= Math.max(0, 1 - dt * 0.45);
             c.x += c.vx * dt;
             c.y += c.vy * dt;
@@ -33963,7 +34041,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         document.getElementById("floatingDebugPanel")?.classList.add("collapsed");
       }));
 
-      document.getElementById("soundBtn").addEventListener("click", (e) => { state.soundOn = !state.soundOn; e.target.textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; if (!state.soundOn) { if (typeof window._stopKijitoraOperaBgm === "function") window._stopKijitoraOperaBgm(0.15); } else { if (typeof window._unlockKijitoraBgmAudio === "function") window._unlockKijitoraBgmAudio(); } persistBundleToStorage(); });
+      document.getElementById("soundBtn").addEventListener("click", (e) => { state.soundOn = !state.soundOn; e.target.textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; if (!state.soundOn) { if (typeof window._stopKijitoraOperaBgm === "function") window._stopKijitoraOperaBgm(0.15); } else { if (typeof window._unlockKijitoraBgmAudio === "function") window._unlockKijitoraBgmAudio(); } if (typeof window._kjBgmSync === "function") window._kjBgmSync(); persistBundleToStorage(); });
       document.getElementById("vibeBtn").addEventListener("click", (e) => { state.vibeOn = !state.vibeOn; e.target.textContent = state.vibeOn ? "📳 バイブ: ON" : "📴 バイブ: OFF"; persistBundleToStorage(); });
       document.getElementById("panelBgBrightnessRange")?.addEventListener("input", (e) => {
         applyPanelBgBrightness(e.target.value);
@@ -34343,7 +34421,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.18"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.19"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
@@ -34943,5 +35021,41 @@ const APP_VERSION = "v2026.12.30-r9.18";
       });
     })();
   </script>
+
+<script>
+/* メインBGM（タイトル＆スロット共通）：2曲からランダム・ループ・音声ON/OFF連動・BGM/効果音の音量別調整 */
+(() => {
+  const KEY = "kijisuro_volume_v1";
+  const TRACKS = ["./assets/bgm/bgm_01.mp3", "./assets/bgm/bgm_02.mp3"];
+  let vol = { bgm: 0.6, sfx: 1 };
+  try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v) { if (typeof v.bgm === "number") vol.bgm = v.bgm; if (typeof v.sfx === "number") vol.sfx = v.sfx; } } catch (_) {}
+  window._kjSfxVol = vol.sfx;
+  const audio = new Audio();
+  audio.loop = true; audio.preload = "none"; audio.setAttribute("playsinline", "");
+  let ducked = false, picked = false, unlocked = false;
+  const soundOn = () => { try { return !!state.soundOn; } catch (_) { return true; } };
+  const pick = () => { audio.src = TRACKS[Math.floor(Math.random() * TRACKS.length)]; picked = true; };
+  const sync = () => {
+    audio.volume = Math.max(0, Math.min(1, vol.bgm));
+    const want = unlocked && soundOn() && !ducked && vol.bgm > 0 && !document.hidden;
+    if (want) { if (!picked) pick(); if (audio.paused) { const pr = audio.play(); if (pr && pr.catch) pr.catch(() => {}); } }
+    else if (!audio.paused) audio.pause();
+  };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(vol)); } catch (_) {} };
+  window._kjBgmSync = sync;
+  window._kjBgmDuck = (on) => { ducked = !!on; sync(); };
+  const unlock = () => { if (unlocked) return; unlocked = true; sync(); };
+  ["pointerdown", "touchend", "click", "keydown"].forEach((ev) => document.addEventListener(ev, unlock, { capture: true, passive: true }));
+  document.addEventListener("visibilitychange", sync);
+  const bind = (id, valId, key, onChange) => {
+    const r = document.getElementById(id), out = document.getElementById(valId);
+    if (!r) return;
+    r.value = String(Math.round(vol[key] * 100)); if (out) out.textContent = r.value + "%";
+    r.addEventListener("input", () => { vol[key] = Number(r.value) / 100; if (out) out.textContent = r.value + "%"; onChange(); save(); });
+  };
+  bind("bgmVolRange", "bgmVolVal", "bgm", sync);
+  bind("sfxVolRange", "sfxVolVal", "sfx", () => { window._kjSfxVol = vol.sfx; if (window._kjSfxGain) window._kjSfxGain.gain.value = vol.sfx; });
+})();
+</script>
 </body>
 </html>
