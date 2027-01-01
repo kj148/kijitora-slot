@@ -4708,7 +4708,20 @@
       mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent);
       transition: opacity 0.14s ease;
     }
-    .paru-mg-gloom.show { opacity: 1; }
+    .paru-mg-gloom.show { opacity: 0; display: none; }
+    .paru-whistle { display: inline-block; vertical-align: -0.08em; margin-right: 0.12em; animation: paruWhistleBlow 0.18s ease-in-out infinite alternate; }
+    @keyframes paruWhistleBlow { from { transform: rotate(-10deg) scale(1); } to { transform: rotate(6deg) scale(1.12); } }
+    #paruMgFeverCallout { font-size: clamp(1.25rem, 6.3vw, 2.05rem); }
+    .paru-mg-jaa-callout { color: #ffffff; font-size: clamp(1.9rem, 9.5vw, 2.8rem); }
+    #paruMgComboPill .paru-combo-num { font-size: 2.1em; line-height: 1; color: #fff1f8; -webkit-text-stroke: 1.5px #9d174d; paint-order: stroke fill; text-shadow: 0 0 10px rgba(244,114,182,0.9), 0 3px 0 #831843; margin-right: 0.12em; vertical-align: -0.12em; }
+    #paruMgResultOverlay .kuro-mg-res-hs-val { font-size: clamp(2rem, 9.5vw, 2.9rem) !important; line-height: 1.05; }
+    #paruMgResultOverlay .paru-mg-res-top-row .kuro-mg-res-hs-lbl { font-size: clamp(0.72rem, 3.1vw, 0.9rem) !important; }
+    /* 吹き出し：ぱるるんの顔の左右、しっぽは顔の方へ */
+    .paru-mg-speech { top: 15.5% !important; right: auto !important; left: auto; max-width: min(44vw, 190px) !important; }
+    .paru-mg-speech.side-l { right: calc(50% + 62px) !important; }
+    .paru-mg-speech.side-r { left: calc(50% + 62px) !important; }
+    .paru-mg-speech.side-l::after { left: auto !important; right: -9px; bottom: 40% !important; transform: rotate(-45deg) !important; }
+    .paru-mg-speech.side-r::after { left: -9px !important; bottom: 40% !important; transform: rotate(135deg) !important; }
     .paru-mg-char-wrap.paru-bounce { animation: paruBounce 0.24s cubic-bezier(0.18, 1.35, 0.35, 1); }
     .paru-mg-char-wrap.paru-clap { animation: paruClap 0.20s ease-in-out; }
     @keyframes paruBounce {
@@ -4977,7 +4990,7 @@
     .paru-mg-fever-banner.show { opacity: 1; transform: translateX(-50%) scale(1); }
     .paru-mg-fever-callout {
       position: absolute;
-      top: 46.5%;
+      top: 37%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.7);
       z-index: 8;
@@ -5166,7 +5179,7 @@
     }
     .paru-mg-res-shake-text.show {
       opacity: 1;
-      pointer-events: auto;
+      pointer-events: none;
       animation: paruShakeTextBob 0.72s ease-in-out infinite alternate;
     }
     @keyframes paruShakeTextBob {
@@ -7071,7 +7084,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2027.01.01-r9.19</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2027.01.01-r9.20</div>
     </div>
   </div>
 
@@ -7173,7 +7186,7 @@
         <div class="title-bottom-credits">
           <div class="title-gag-outer-wrap">
             <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-            <div class="title-version-badge" id="titleVersionBadge">r9.19</div>
+            <div class="title-version-badge" id="titleVersionBadge">r9.20</div>
           </div>
           <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）／<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></div>
         </div>
@@ -7852,7 +7865,8 @@
       <div class="kuro-mg-top-score" id="paruMgScorePill">LV.1  SCORE 0</div>
       <div class="kuro-mg-easy-badge" id="paruMgEasyBadge">🌟 超イージーモード</div>
       <div class="paru-mg-fever-banner" id="paruMgFeverBanner">🍻 フィーバー残り <span id="paruMgFeverTimer">6.00</span>s</div>
-      <div class="paru-mg-fever-callout" id="paruMgFeverCallout" aria-live="polite">連打！全てを空けろ！！</div>
+      <div class="paru-mg-fever-callout" id="paruMgFeverCallout" aria-live="polite"><span class="paru-whistle" aria-hidden="true"><svg viewBox="0 0 64 40" width="1.35em" height="0.85em"><circle cx="38" cy="22" r="15" fill="#e5e7eb" stroke="#450a0a" stroke-width="3"/><rect x="2" y="9" width="32" height="12" rx="4" fill="#cbd5e1" stroke="#450a0a" stroke-width="3"/><circle cx="38" cy="22" r="5" fill="#64748b"/><circle cx="58" cy="8" r="5" fill="none" stroke="#450a0a" stroke-width="3"/></svg></span>連打！全てを空けろ！！</div>
+      <div class="paru-mg-fever-callout paru-mg-jaa-callout" id="paruMgJaaCallout" aria-live="polite">じゃ⋯⋯</div>
       <div class="kuro-mg-foot-hud left"><span class="kuro-mg-foot-hearts" id="paruMgLivesPill">❤️❤️❤️</span></div>
       <div class="kuro-mg-foot-hud right"><span class="kuro-mg-foot-combo" id="paruMgComboPill">0 COMBO</span></div>
       <button type="button" class="kuro-mg-back-bottom-btn kuro-mg-stage-back" id="closeParuMgBtn">✕ もどる</button>
@@ -7904,21 +7918,21 @@
               <div class="kuro-mg-res-hs-val" id="paruMgResBestNote">0</div>
             </div>
             <div class="paru-mg-res-session-pill">
-              <span class="paru-mg-res-session-lbl">🍺 飲み干した本数</span>
+              <span class="paru-mg-res-session-lbl">🍺 空き缶</span>
               <strong id="paruMgResSessionCans">0本</strong>
             </div>
           </div>
         </div>
         <div class="yochi-mg-res-bottom">
-          <div class="paru-mg-res-shake-text" id="paruMgResShakePrompt" role="button" tabindex="0">スマホを振ると片付けるよー</div>
+          <div class="paru-mg-res-shake-text" id="paruMgResShakePrompt" aria-hidden="true">スマホを振ると片付けるよー</div>
           <div class="paru-mg-res-speech" id="paruMgResSpeech">おつかれ乾杯ーっ！もっと飲めるっしょ？🌟</div>
           <div class="kuro-mg-res-rank-banner paru-mg-res-rank-banner" id="paruMgResRank">称号：見習い 宅飲みマスター ぱるるん</div>
           <div class="kuro-mg-res-card paru-mg-res-card">
             <div class="kuro-mg-result-grid">
               <div class="kuro-mg-res-cell">SCORE<strong id="paruMgResScore">0</strong></div>
               <div class="kuro-mg-res-cell">MAX COMBO<strong id="paruMgResCombo">0</strong></div>
-              <div class="kuro-mg-res-cell">獲得メダル<strong id="paruMgResMedal">+0枚</strong></div>
               <div class="kuro-mg-res-cell">累計本数<strong id="paruMgResTotalCans">0本</strong></div>
+              <div class="kuro-mg-res-cell">獲得メダル<strong id="paruMgResMedal">+0枚</strong></div>
             </div>
             <div class="kuro-mg-res-btn-row">
               <button type="button" class="kuro-mg-btn" id="paruMgRetryBtn">🔁 もう一回！</button>
@@ -8072,7 +8086,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2027.01.01-r9.19";
+const APP_VERSION = "v2027.01.01-r9.20";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -15885,7 +15899,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.19"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.20"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -31825,6 +31839,15 @@ const APP_VERSION = "v2027.01.01-r9.19";
       const dmgFlash = document.getElementById("paruMgDamageFlash");
       const feverBanner = document.getElementById("paruMgFeverBanner");
       const feverCallout = document.getElementById("paruMgFeverCallout");
+      const jaaCallout = document.getElementById("paruMgJaaCallout");
+      let speechSide = "r";
+      const showJaa = (text, ms) => {
+        if (!jaaCallout) return;
+        jaaCallout.textContent = text;
+        jaaCallout.classList.add("show");
+        clearTimeout(showJaa._t);
+        showJaa._t = setTimeout(() => jaaCallout.classList.remove("show"), ms);
+      };
       const feverTimerEl = document.getElementById("paruMgFeverTimer");
       const titleFxCanvas = document.getElementById("paruMgTitleFxCanvas");
       const titleFxCtx = titleFxCanvas ? titleFxCanvas.getContext("2d") : null;
@@ -32146,8 +32169,8 @@ const APP_VERSION = "v2027.01.01-r9.19";
             const now = ac.currentTime + idx * 0.055;
             const o = ac.createOscillator(), g = ac.createGain();
             o.type = "triangle"; o.frequency.setValueAtTime(f, now);
-            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.17);
+            g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.23);
           } catch (_) {}
         });
       };
@@ -32341,7 +32364,9 @@ const APP_VERSION = "v2027.01.01-r9.19";
         if (!speechEl) return;
         lastSpeechText = text;
         speechEl.textContent = text;
-        speechEl.classList.remove("is-sunn", "is-cooldown", "is-fever");
+        speechEl.classList.remove("is-sunn", "is-cooldown", "is-fever", "side-l", "side-r");
+        speechSide = speechSide === "r" ? "l" : "r";
+        speechEl.classList.add("side-" + speechSide);
         if (mode === "sunn") speechEl.classList.add("is-sunn");
         else if (mode === "cooldown") speechEl.classList.add("is-cooldown");
         else if (mode === "fever") speechEl.classList.add("is-fever");
@@ -32364,7 +32389,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
 
       const updateHud = () => {
         if (scorePill) scorePill.textContent = `LV.${diffTier + 1}  SCORE ${score.toLocaleString()}`;
-        if (comboPill) comboPill.textContent = `${combo} COMBO`;
+        if (comboPill) comboPill.innerHTML = `<span class="paru-combo-num">${combo}</span>COMBO`;
         if (livesPill) livesPill.textContent = "❤️".repeat(Math.max(0, lives)) + "🤍".repeat(Math.max(0, 3 - lives));
       };
 
@@ -32498,9 +32523,9 @@ const APP_VERSION = "v2027.01.01-r9.19";
 
         // 3 depth rows inside #paruMgCansLayer (0..100% mapped onto the wooden table region)
         const rows = [
-          { count: 4, yMin: 11, yMax: 24, scale: 0.86, minDistX: 18 },
-          { count: 4, yMin: 35, yMax: 50, scale: 0.96, minDistX: 18 },
-          { count: 4, yMin: 62, yMax: 78, scale: 1.06, minDistX: 19 }
+          { count: 5, yMin: 11, yMax: 24, scale: 0.80, minDistX: 15 },
+          { count: 5, yMin: 35, yMax: 50, scale: 0.90, minDistX: 15 },
+          { count: 5, yMin: 62, yMax: 78, scale: 0.98, minDistX: 16 }
         ];
         let id = 0;
         const placed = [];
@@ -32668,9 +32693,11 @@ const APP_VERSION = "v2027.01.01-r9.19";
         clearAllBombs();
         setCharPose("normal", "", false);
         showSpeech("じゃ⋯⋯", "normal", 920);
+        showJaa("じゃ⋯⋯", 900);
         tameTimers.push(setTimeout(() => {
           if (gameState !== "PLAYING" || phase !== "tame") return;
           showSpeech("じゃ⋯⋯⋯⋯⋯⋯", "normal", 960);
+          showJaa("じゃ⋯⋯⋯⋯", 950);
           tameTimers.push(setTimeout(() => {
             if (gameState !== "PLAYING" || phase !== "tame") return;
             if (Math.random() < 0.60) {
@@ -32692,10 +32719,12 @@ const APP_VERSION = "v2027.01.01-r9.19";
         feverRemain = 6.00;
         if (feverTimerEl) feverTimerEl.textContent = feverRemain.toFixed(2);
         feverBanner?.classList.add("show");
+        jaaCallout?.classList.remove("show");
         feverCallout?.classList.add("show");
+        try { playWhistleBurst(0, 0.18, 0.22); playWhistleBurst(0.24, 0.42, 0.24); } catch (_) {}
         stage.classList.add("is-fever");
         setCharPose(Math.random() < 0.5 ? "point_you" : "point_you2", "paru-bounce", false);
-        showSpeech("じゃ⋯⋯⋯⋯⋯⋯君！！", "fever", 1300);
+        showSpeech("じゃ⋯⋯君！！", "fever", 1300);
         playCanPourSfx();
         startParuClapLoop();
         canSlots.forEach((s) => s.el?.classList.add("is-fever-glow"));
@@ -32712,7 +32741,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
         if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
         stopParuClapLoop();
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        feverCallout?.classList.remove("show"); jaaCallout?.classList.remove("show");
         stage.classList.remove("is-fever");
         canSlots.forEach((s) => {
           s.el?.classList.remove("is-fever-glow");
@@ -32732,7 +32761,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
 
       const triggerSunn = (customMsg = "") => {
         playSunnSfx();
-        setCharPose("normal", "", true);
+        setCharPose(pickRandom(["smile1", "smile2", "smile3", "giggle"]), "paru-bounce", false);
         showSpeech(customMsg || pickRandom(SUNN_LINES), "sunn", 1250);
       };
 
@@ -33228,7 +33257,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
       const showResult = () => {
         gameState = "RESULT";
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        feverCallout?.classList.remove("show"); jaaCallout?.classList.remove("show");
         stopParuClapLoop();
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
@@ -33271,7 +33300,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
         clearAllBombs();
         if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        feverCallout?.classList.remove("show"); jaaCallout?.classList.remove("show");
         stopParuClapLoop();
         stage.classList.remove("is-fever");
         playWhistleBurst(0, 0.11, 0.22);
@@ -33293,7 +33322,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
         flyingCans = []; fxParticles = []; resParticles = [];
         lastSpeechText = "";
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        feverCallout?.classList.remove("show"); jaaCallout?.classList.remove("show");
         stopParuClapLoop(0.08);
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
@@ -33431,7 +33460,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
         flyingCans = []; fxParticles = []; titleParticles = []; resParticles = [];
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        feverCallout?.classList.remove("show"); jaaCallout?.classList.remove("show");
         stopParuClapLoop(0.08);
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
@@ -34421,7 +34450,7 @@ const APP_VERSION = "v2027.01.01-r9.19";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.19"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.20"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
