@@ -7129,7 +7129,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.19</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2027.01.02-r9.21</div>
     </div>
   </div>
 
@@ -7231,7 +7231,7 @@
         <div class="title-bottom-credits">
           <div class="title-gag-outer-wrap">
             <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-            <div class="title-version-badge" id="titleVersionBadge">r9.19</div>
+            <div class="title-version-badge" id="titleVersionBadge">r9.21</div>
           </div>
           <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）／<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></div>
         </div>
@@ -7487,6 +7487,14 @@
     <div class="bottom-controls">
       <button class="util-btn" id="soundBtn">🔊 音声: ON</button>
       <button class="util-btn" id="vibeBtn">📳 バイブ: ON</button>
+      <div class="panel-bright-control">
+        <div class="panel-bright-head"><span>🎵 BGMの音量</span><span class="panel-bright-val" id="bgmVolVal">60%</span></div>
+        <div class="panel-bright-row"><input type="range" id="bgmVolRange" min="0" max="100" step="5" value="60" aria-label="BGMの音量" /></div>
+      </div>
+      <div class="panel-bright-control">
+        <div class="panel-bright-head"><span>🔔 効果音の音量</span><span class="panel-bright-val" id="sfxVolVal">100%</span></div>
+        <div class="panel-bright-row"><input type="range" id="sfxVolRange" min="0" max="100" step="5" value="100" aria-label="効果音の音量" /></div>
+      </div>
       <div class="panel-bright-control">
         <div class="panel-bright-head">
           <span>☀️ 上下パネル背景の明るさ</span>
@@ -8121,7 +8129,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.19";
+const APP_VERSION = "v2027.01.02-r9.21";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -9045,6 +9053,24 @@ const APP_VERSION = "v2026.12.30-r9.19";
       if (dbgVer) dbgVer.textContent = APP_VERSION;
     }
 
+    const KJ_VOL_KEY = "kijisuro_volume_v1";
+    const kjVolSettings = { bgm: 0.6, sfx: 1.0 };
+    try {
+      const savedVol = JSON.parse(localStorage.getItem(KJ_VOL_KEY) || "null");
+      if (savedVol && typeof savedVol === "object") {
+        if (typeof savedVol.bgm === "number" && Number.isFinite(savedVol.bgm)) {
+          kjVolSettings.bgm = Math.max(0, Math.min(1, savedVol.bgm));
+        }
+        if (typeof savedVol.sfx === "number" && Number.isFinite(savedVol.sfx)) {
+          kjVolSettings.sfx = Math.max(0, Math.min(1, savedVol.sfx));
+        }
+      }
+    } catch (_) {}
+    window._kjSfxVol = kjVolSettings.sfx;
+    function saveKjVolSettings() {
+      try { localStorage.setItem(KJ_VOL_KEY, JSON.stringify(kjVolSettings)); } catch (_) {}
+    }
+
     let audioCtx = null;
     let globalAudioUnlocked = false;
     let webAudioWakeDone = false;
@@ -9089,6 +9115,14 @@ const APP_VERSION = "v2026.12.30-r9.19";
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return null;
           audioCtx = new AC();
+          try {
+            const realDest = audioCtx.destination;
+            const sfxGain = audioCtx.createGain();
+            sfxGain.gain.value = (typeof window._kjSfxVol === "number" ? window._kjSfxVol : kjVolSettings.sfx);
+            sfxGain.connect(realDest);
+            window._kjSfxGain = sfxGain;
+            Object.defineProperty(audioCtx, "destination", { get: () => sfxGain, configurable: true });
+          } catch (_) {}
         }
         if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
           try {
@@ -9162,7 +9196,7 @@ const APP_VERSION = "v2026.12.30-r9.19";
       { id: "jackpot",  name: "Jackpot Stage",  url: "./assets/bgm/bgm_05_jackpot_stage.mp3" },
       { id: "eternite", name: "Éternité Brisée", url: "./assets/bgm/bgm_06_eternite_brisee.mp3" }
     ];
-    const SLOT_BGM_TARGET_VOL = 0.44;
+    const getSlotBgmTargetVol = () => Math.max(0, Math.min(1, kjVolSettings.bgm));
     const slotBgmAudio = new Audio();
     slotBgmAudio.preload = "auto";
     slotBgmAudio.loop = false;
@@ -9222,6 +9256,7 @@ const APP_VERSION = "v2026.12.30-r9.19";
       const inSlotOrShoot = !!titleEl && titleEl.classList.contains("hidden");
       return !!(
         state.soundOn &&
+        kjVolSettings.bgm > 0 &&
         !document.hidden &&
         inSlotOrShoot &&
         !isAnyMiniGameModalOpenForBgm() &&
@@ -9267,7 +9302,8 @@ const APP_VERSION = "v2026.12.30-r9.19";
       }
       try { slotBgmAudio.currentTime = 0; } catch (_) {}
       slotBgmAudio.muted = false;
-      try { slotBgmAudio.volume = Math.min(0.08, SLOT_BGM_TARGET_VOL); } catch (_) {}
+      const targetVol = getSlotBgmTargetVol();
+      try { slotBgmAudio.volume = Math.min(0.08, targetVol); } catch (_) {}
       try {
         const p = slotBgmAudio.play();
         if (p && typeof p.then === "function") {
@@ -9278,13 +9314,13 @@ const APP_VERSION = "v2026.12.30-r9.19";
               return;
             }
             slotBgmPendingGesture = false;
-            rampSlotBgmVol(SLOT_BGM_TARGET_VOL, fadeInSec);
+            rampSlotBgmVol(getSlotBgmTargetVol(), fadeInSec);
           }).catch(() => {
             slotBgmPendingGesture = true;
           });
         } else {
           slotBgmPendingGesture = false;
-          rampSlotBgmVol(SLOT_BGM_TARGET_VOL, fadeInSec);
+          rampSlotBgmVol(getSlotBgmTargetVol(), fadeInSec);
         }
       } catch (_) {
         slotBgmPendingGesture = true;
@@ -9340,7 +9376,8 @@ const APP_VERSION = "v2026.12.30-r9.19";
       }
       ensurePlaybackAudioSession();
       slotBgmAudio.muted = false;
-      try { slotBgmAudio.volume = Math.min(0.12, SLOT_BGM_TARGET_VOL); } catch (_) {}
+      const targetVol = getSlotBgmTargetVol();
+      try { slotBgmAudio.volume = Math.min(0.12, targetVol); } catch (_) {}
       try {
         const p = slotBgmAudio.play();
         if (p && typeof p.then === "function") {
@@ -9350,13 +9387,13 @@ const APP_VERSION = "v2026.12.30-r9.19";
               return;
             }
             slotBgmPendingGesture = false;
-            rampSlotBgmVol(SLOT_BGM_TARGET_VOL, 0.35);
+            rampSlotBgmVol(getSlotBgmTargetVol(), 0.35);
           }).catch(() => {
             slotBgmPendingGesture = true;
           });
         } else {
           slotBgmPendingGesture = false;
-          rampSlotBgmVol(SLOT_BGM_TARGET_VOL, 0.35);
+          rampSlotBgmVol(getSlotBgmTargetVol(), 0.35);
         }
       } catch (_) {
         slotBgmPendingGesture = true;
@@ -16300,7 +16337,7 @@ const APP_VERSION = "v2026.12.30-r9.19";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.19"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.21"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -34710,6 +34747,46 @@ const APP_VERSION = "v2026.12.30-r9.19";
         persistBundleToStorage();
         playTone(720, 0.05, "triangle", 0.05);
       });
+      (() => {
+        const bgmRange = document.getElementById("bgmVolRange");
+        const bgmVal = document.getElementById("bgmVolVal");
+        const sfxRange = document.getElementById("sfxVolRange");
+        const sfxVal = document.getElementById("sfxVolVal");
+        if (bgmRange) {
+          const pct = Math.round(kjVolSettings.bgm * 100);
+          bgmRange.value = String(pct);
+          if (bgmVal) bgmVal.textContent = `${pct}%`;
+          bgmRange.addEventListener("input", () => {
+            const v = Math.max(0, Math.min(1, Number(bgmRange.value) / 100));
+            kjVolSettings.bgm = v;
+            if (bgmVal) bgmVal.textContent = `${Math.round(v * 100)}%`;
+            saveKjVolSettings();
+            if (v <= 0) {
+              stopSlotBgm(0.08);
+            } else if (isSlotBgmActivelyPlaying()) {
+              clearSlotBgmFade();
+              try { slotBgmAudio.volume = getSlotBgmTargetVol(); } catch (_) {}
+            } else {
+              resumeSlotBgmIfNeeded();
+            }
+          });
+        }
+        if (sfxRange) {
+          const pct = Math.round(kjVolSettings.sfx * 100);
+          sfxRange.value = String(pct);
+          if (sfxVal) sfxVal.textContent = `${pct}%`;
+          sfxRange.addEventListener("input", () => {
+            const v = Math.max(0, Math.min(1, Number(sfxRange.value) / 100));
+            kjVolSettings.sfx = v;
+            window._kjSfxVol = v;
+            if (window._kjSfxGain) {
+              try { window._kjSfxGain.gain.value = v; } catch (_) {}
+            }
+            if (sfxVal) sfxVal.textContent = `${Math.round(v * 100)}%`;
+            saveKjVolSettings();
+          });
+        }
+      })();
       document.getElementById("quickSaveBtn").addEventListener("click", () => {
         const ok = saveToSlot(state.activeSlot);
         alert(ok ? `SLOT ${state.activeSlot + 1} にセーブしたよ！` : "ブラウザの保存がブロックされているみたい💦（シークレットモード等をOFFにしてみてね）");
@@ -35079,7 +35156,7 @@ const APP_VERSION = "v2026.12.30-r9.19";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.19"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.21"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
