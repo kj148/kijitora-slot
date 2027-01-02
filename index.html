@@ -4690,25 +4690,6 @@
       filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.48));
       transition: filter 0.14s ease;
     }
-    .paru-mg-char-img.is-sunn-dim {
-      filter: saturate(0.55) brightness(0.84) hue-rotate(-14deg) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.58));
-    }
-    .paru-mg-gloom {
-      position: absolute;
-      top: 6%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 58%;
-      height: 36%;
-      z-index: 3;
-      opacity: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(90deg, rgba(30, 58, 138, 0.55) 0 4px, transparent 4px 14px);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent);
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent);
-      transition: opacity 0.14s ease;
-    }
-    .paru-mg-gloom.show { opacity: 1; }
     .paru-mg-char-wrap.paru-bounce { animation: paruBounce 0.24s cubic-bezier(0.18, 1.35, 0.35, 1); }
     .paru-mg-char-wrap.paru-clap { animation: paruClap 0.20s ease-in-out; }
     @keyframes paruBounce {
@@ -4721,60 +4702,73 @@
       50% { transform: translateX(-50%) translateY(-5px) scale(1.03); }
       100% { transform: translateX(-50%) translateY(0) scale(1); }
     }
-    /* ぱるるんの近く（右上・肩〜頭横）の見やすい吹き出し */
+    /* ぱるるんの顔の左右に配置する吹き出し（しっぽも顔の方向へ） */
     .paru-mg-speech {
       position: absolute;
-      top: calc(max(58px, env(safe-area-inset-top)) + 52px);
-      right: 10px;
-      max-width: min(56vw, 224px);
+      top: 28.5%;
+      max-width: min(35vw, 152px);
       z-index: 7;
-      padding: 7px 12px;
-      border-radius: 16px;
+      padding: 6px 10px;
+      border-radius: 15px;
       background: rgba(255, 255, 255, 0.97);
       color: #1f1624;
       border: 2.5px solid #f59e0b;
-      font-size: clamp(0.80rem, 3.6vw, 0.98rem);
+      font-size: clamp(0.74rem, 3.3vw, 0.92rem);
       font-weight: 900;
       line-height: 1.24;
       text-align: center;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
       opacity: 0;
-      transform: scale(0.82) translateY(6px);
+      transform: translateY(-50%) scale(0.82);
       pointer-events: none;
       transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.18, 1.4, 0.35, 1);
     }
-    .paru-mg-speech.show { opacity: 1; transform: scale(1) translateY(0); }
+    .paru-mg-speech.show { opacity: 1; transform: translateY(-50%) scale(1); }
+    .paru-mg-speech.side-left { left: 6px; right: auto; }
+    .paru-mg-speech.side-right { right: 6px; left: auto; }
     .paru-mg-speech::after {
       content: "";
       position: absolute;
-      left: 14px;
-      bottom: -9px;
-      width: 12px;
-      height: 12px;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      margin-top: -5.5px;
       background: inherit;
       border-right: 2.5px solid #f59e0b;
       border-bottom: 2.5px solid #f59e0b;
-      transform: rotate(45deg);
+    }
+    .paru-mg-speech.side-left::after {
+      right: -7px;
+      left: auto;
+      transform: rotate(-45deg);
+    }
+    .paru-mg-speech.side-right::after {
+      left: -7px;
+      right: auto;
+      transform: rotate(135deg);
     }
     .paru-mg-speech.is-sunn {
-      background: rgba(226, 232, 240, 0.96);
-      border-color: #475569;
-      color: #1e293b;
+      background: rgba(255, 241, 242, 0.97);
+      border-color: #f43f5e;
+      color: #881337;
     }
-    .paru-mg-speech.is-sunn::after { border-right-color: #475569; border-bottom-color: #475569; }
+    .paru-mg-speech.is-sunn::after { background: rgba(255, 241, 242, 0.97); border-right-color: #f43f5e; border-bottom-color: #f43f5e; }
     .paru-mg-speech.is-fever {
       background: linear-gradient(135deg, #fef08a, #fbbf24);
       border-color: #ffffff;
       color: #451a03;
       box-shadow: 0 0 18px rgba(251, 191, 36, 0.85), 0 6px 18px rgba(0, 0, 0, 0.48);
     }
-    .paru-mg-speech.is-fever::after { background: #fbbf24; border-right-color: #ffffff; border-bottom-color: #ffffff; }
+    .paru-mg-speech.side-left.is-fever::after { background: #fbbf24; border-right-color: #ffffff; border-bottom-color: #ffffff; }
+    .paru-mg-speech.side-right.is-fever::after { background: #fef08a; border-right-color: #ffffff; border-bottom-color: #ffffff; }
     .paru-mg-speech.is-cooldown {
       background: rgba(240, 249, 255, 0.96);
       border-color: #38bdf8;
       color: #0c4a6e;
     }
-    .paru-mg-speech.is-cooldown::after { border-right-color: #38bdf8; border-bottom-color: #38bdf8; }
+    .paru-mg-speech.is-cooldown::after { background: rgba(240, 249, 255, 0.96); border-right-color: #38bdf8; border-bottom-color: #38bdf8; }
     .paru-mg-desk-wrap {
       position: absolute;
       left: 0;
@@ -4803,8 +4797,8 @@
     }
     .paru-mg-can-slot {
       position: absolute;
-      width: clamp(50px, 14.2vw, 66px);
-      height: clamp(92px, 26vw, 122px);
+      width: clamp(44px, 12.6vw, 58px);
+      height: clamp(82px, 23vw, 108px);
       transform: translate(-50%, -50%) scale(var(--can-scale, 1));
       pointer-events: auto;
       touch-action: none;
@@ -4977,7 +4971,7 @@
     .paru-mg-fever-banner.show { opacity: 1; transform: translateX(-50%) scale(1); }
     .paru-mg-fever-callout {
       position: absolute;
-      top: 46.5%;
+      top: 47.5%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.7);
       z-index: 8;
@@ -5003,9 +4997,67 @@
       transform: translate(-50%, -50%) scale(1);
       animation: paruFeverCalloutPop 0.36s ease-in-out infinite alternate;
     }
+    .paru-mg-fever-callout.is-tame {
+      font-size: clamp(1.5rem, 7.6vw, 2.35rem);
+      color: #ffffff;
+      -webkit-text-stroke: 2.5px #312e81;
+      text-shadow:
+        0 3px 0 #1e1b4b,
+        0 0 18px rgba(254, 240, 138, 0.95),
+        0 0 30px rgba(99, 102, 241, 0.85),
+        0 6px 16px rgba(0, 0, 0, 0.88);
+    }
+    .paru-mg-fever-callout.show.is-tame {
+      animation: paruTameCalloutPulse 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes paruTameCalloutPulse {
+      from { transform: translate(-50%, -50%) scale(0.98); }
+      to { transform: translate(-50%, -50%) scale(1.05); }
+    }
     @keyframes paruFeverCalloutPop {
       from { transform: translate(-50%, -50%) scale(0.97) rotate(-1.2deg); }
       to { transform: translate(-50%, -50%) scale(1.06) rotate(1.2deg); }
+    }
+    #paruMgScorePill.is-lvup {
+      animation: paruLvUpPop 0.56s cubic-bezier(0.18, 1.45, 0.35, 1);
+    }
+    @keyframes paruLvUpPop {
+      0% { transform: translateX(-50%) scale(1); box-shadow: 0 0 18px rgba(253, 224, 71, 0.55); }
+      35% { transform: translateX(-50%) scale(1.18); box-shadow: 0 0 34px rgba(254, 240, 138, 1), 0 0 54px rgba(249, 115, 22, 0.9); }
+      100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 18px rgba(253, 224, 71, 0.55); }
+    }
+    .paru-mg-combo-hud {
+      padding: 0 6px 2px;
+    }
+    .paru-mg-combo-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .paru-combo-num {
+      display: inline-block;
+      font-size: clamp(1.95rem, 8.8vw, 2.65rem);
+      font-weight: 900;
+      line-height: 0.92;
+      color: #fff6a1;
+      -webkit-text-stroke: 2px #4c0519;
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 #4c0519, 0 0 14px rgba(251, 191, 36, 0.95), 0 4px 10px rgba(0, 0, 0, 0.85);
+      font-variant-numeric: tabular-nums;
+    }
+    .paru-combo-num.pop {
+      animation: paruComboPop 0.22s cubic-bezier(0.18, 1.5, 0.35, 1);
+    }
+    @keyframes paruComboPop {
+      0% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+    .paru-combo-lbl {
+      font-size: clamp(0.76rem, 3.3vw, 0.95rem);
+      font-weight: 900;
+      color: #fbcfe8;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #4c0519, 0 2px 8px rgba(0, 0, 0, 0.9);
     }
     .paru-mg-intro-overlay {
       position: absolute;
@@ -5106,17 +5158,25 @@
       gap: 8px;
     }
     .paru-mg-res-top-row .kuro-mg-res-highscore {
-      flex: 1 1 52%;
+      flex: 1.75 1 66%;
       min-width: 0;
+      padding: 8px 10px 10px;
     }
     #paruMgResultOverlay .paru-mg-res-top-row .kuro-mg-res-hs-lbl {
-      font-size: clamp(0.56rem, 2.5vw, 0.72rem);
+      font-size: clamp(0.68rem, 3.0vw, 0.84rem);
+      letter-spacing: 0.08em;
       white-space: nowrap;
     }
+    #paruMgResultOverlay .paru-mg-res-top-row .kuro-mg-res-hs-val {
+      font-size: clamp(2.45rem, 11.2vw, 3.35rem);
+      line-height: 1.02;
+      white-space: nowrap;
+      max-width: 100%;
+    }
     .paru-mg-res-session-pill {
-      flex: 1 1 48%;
+      flex: 0.82 1 32%;
       min-width: 0;
-      padding: 5px 10px;
+      padding: 6px 8px;
       border-radius: 14px;
       background: linear-gradient(135deg, rgba(146, 64, 14, 0.94), rgba(217, 119, 6, 0.94));
       border: 2px solid #fde047;
@@ -5128,13 +5188,13 @@
       line-height: 1.15;
     }
     .paru-mg-res-session-lbl {
-      font-size: clamp(0.60rem, 2.6vw, 0.72rem);
+      font-size: clamp(0.68rem, 3.0vw, 0.82rem);
       font-weight: 900;
       color: #fef3c7;
       white-space: nowrap;
     }
     .paru-mg-res-session-pill strong {
-      font-size: clamp(1.06rem, 4.8vw, 1.38rem);
+      font-size: clamp(1.18rem, 5.2vw, 1.48rem);
       font-weight: 900;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -5162,11 +5222,9 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease;
-      cursor: pointer;
     }
     .paru-mg-res-shake-text.show {
       opacity: 1;
-      pointer-events: auto;
       animation: paruShakeTextBob 0.72s ease-in-out infinite alternate;
     }
     @keyframes paruShakeTextBob {
@@ -7071,7 +7129,7 @@
       <button class="debug-btn debug-tool-btn" id="openResultFromGameBtn" type="button">🖼️ リザルト確認・DL</button>
       <button class="debug-btn debug-tool-btn" id="openModalBtn" type="button">🖼️ 画像設定・JSON・Base64保存</button>
       <button class="debug-btn hide-secret" id="hideSecretDebugBtn" type="button">🙈 テストパネルを隠す</button>
-      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.18</div>
+      <div class="floating-debug-ver" id="floatingDebugVer">v2026.12.30-r9.19</div>
     </div>
   </div>
 
@@ -7173,7 +7231,7 @@
         <div class="title-bottom-credits">
           <div class="title-gag-outer-wrap">
             <div class="title-sub-outer" id="titleGagBtn">きじにゃーGAMEs</div>
-            <div class="title-version-badge" id="titleVersionBadge">r9.18</div>
+            <div class="title-version-badge" id="titleVersionBadge">r9.19</div>
           </div>
           <div class="title-sfx-credit">効果音：<a href="https://otologic.jp" target="_blank" rel="noopener noreferrer">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>・一部加工）／<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></div>
         </div>
@@ -7831,10 +7889,9 @@
       <img class="paru-mg-room-bg" id="paruMgRoomBg" src="./assets/minigame/parurun/bg_room.webp" alt="" aria-hidden="true" />
       <div class="paru-mg-room-tint" aria-hidden="true"></div>
       <div class="paru-mg-char-wrap" id="paruMgCharWrap">
-        <img class="paru-mg-char-img" id="paruMgCharImg" src="./assets/minigame/parurun/pose_normal.webp" alt="ぱるるん" draggable="false" />
-        <div class="paru-mg-gloom" id="paruMgGloom" aria-hidden="true"></div>
+        <img class="paru-mg-char-img" id="paruMgCharImg" src="./assets/minigame/parurun/pose_smile1.webp" alt="ぱるるん" draggable="false" />
       </div>
-      <div class="paru-mg-speech" id="paruMgSpeechBubble" aria-live="polite"></div>
+      <div class="paru-mg-speech side-right" id="paruMgSpeechBubble" aria-live="polite"></div>
       <div class="paru-mg-desk-wrap" aria-hidden="true">
         <img class="paru-mg-desk-img" src="./assets/minigame/parurun/desk.webp" alt="" draggable="false" />
       </div>
@@ -7846,7 +7903,7 @@
       <div class="paru-mg-fever-banner" id="paruMgFeverBanner">🍻 フィーバー残り <span id="paruMgFeverTimer">6.00</span>s</div>
       <div class="paru-mg-fever-callout" id="paruMgFeverCallout" aria-live="polite">連打！全てを空けろ！！</div>
       <div class="kuro-mg-foot-hud left"><span class="kuro-mg-foot-hearts" id="paruMgLivesPill">❤️❤️❤️</span></div>
-      <div class="kuro-mg-foot-hud right"><span class="kuro-mg-foot-combo" id="paruMgComboPill">0 COMBO</span></div>
+      <div class="kuro-mg-foot-hud right paru-mg-combo-hud"><span class="kuro-mg-foot-combo paru-mg-combo-pill" id="paruMgComboPill"><span class="paru-combo-num" id="paruMgComboNum">0</span><span class="paru-combo-lbl">COMBO</span></span></div>
       <button type="button" class="kuro-mg-back-bottom-btn kuro-mg-stage-back" id="closeParuMgBtn">✕ もどる</button>
       <div class="kuro-mg-countdown" id="paruMgCountdown"><div class="kuro-mg-countdown-txt" id="paruMgCountdownTxt">よーい</div></div>
 
@@ -7896,21 +7953,21 @@
               <div class="kuro-mg-res-hs-val" id="paruMgResBestNote">0</div>
             </div>
             <div class="paru-mg-res-session-pill">
-              <span class="paru-mg-res-session-lbl">🍺 飲み干した本数</span>
+              <span class="paru-mg-res-session-lbl">🍺 空き缶</span>
               <strong id="paruMgResSessionCans">0本</strong>
             </div>
           </div>
         </div>
         <div class="yochi-mg-res-bottom">
-          <div class="paru-mg-res-shake-text" id="paruMgResShakePrompt" role="button" tabindex="0">スマホを振ると片付けるよー</div>
+          <div class="paru-mg-res-shake-text" id="paruMgResShakePrompt">スマホを振ると片付けるよー</div>
           <div class="paru-mg-res-speech" id="paruMgResSpeech">おつかれ乾杯ーっ！もっと飲めるっしょ？🌟</div>
           <div class="kuro-mg-res-rank-banner paru-mg-res-rank-banner" id="paruMgResRank">称号：見習い 宅飲みマスター ぱるるん</div>
           <div class="kuro-mg-res-card paru-mg-res-card">
             <div class="kuro-mg-result-grid">
               <div class="kuro-mg-res-cell">SCORE<strong id="paruMgResScore">0</strong></div>
               <div class="kuro-mg-res-cell">MAX COMBO<strong id="paruMgResCombo">0</strong></div>
-              <div class="kuro-mg-res-cell">獲得メダル<strong id="paruMgResMedal">+0枚</strong></div>
               <div class="kuro-mg-res-cell">累計本数<strong id="paruMgResTotalCans">0本</strong></div>
+              <div class="kuro-mg-res-cell">獲得メダル<strong id="paruMgResMedal">+0枚</strong></div>
             </div>
             <div class="kuro-mg-res-btn-row">
               <button type="button" class="kuro-mg-btn" id="paruMgRetryBtn">🔁 もう一回！</button>
@@ -8064,7 +8121,7 @@
   </div>
 
   <script id="mainSlotScript">
-const APP_VERSION = "v2026.12.30-r9.18";
+const APP_VERSION = "v2026.12.30-r9.19";
     const LIFETIME_SPINS_KEY = "kijitora_lifetime_spins_v1";
     const GOLD_RED_BLUE_TICKET_PRICE = 5000;
     const MM_PER_SPIN = 2417;
@@ -8989,6 +9046,18 @@ const APP_VERSION = "v2026.12.30-r9.18";
     }
 
     let audioCtx = null;
+    let globalAudioUnlocked = false;
+    let webAudioWakeDone = false;
+    const audioUnlockHooks = [];
+    function registerAudioUnlockHook(fn) {
+      if (typeof fn === "function") audioUnlockHooks.push(fn);
+    }
+    function fireAudioUnlockHooks(ac) {
+      if (!ac) return;
+      for (let i = 0; i < audioUnlockHooks.length; i++) {
+        try { audioUnlockHooks[i](ac); } catch (_) {}
+      }
+    }
     function ensurePlaybackAudioSession() {
       try {
         if (navigator.audioSession && navigator.audioSession.type !== "playback") {
@@ -8996,7 +9065,352 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
       } catch (_) {}
     }
-    function getAudioCtx() { if (!state.soundOn) return null; ensurePlaybackAudioSession(); try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx && (audioCtx.state === "suspended" || audioCtx.state === "interrupted")) { try { audioCtx.resume()?.catch?.(() => {}); } catch (_) {} } return audioCtx; } catch (_) { return null; } }
+    function wakeSilentWebAudioIfRunning(ac) {
+      if (!ac || ac.state !== "running") return false;
+      globalAudioUnlocked = true;
+      if (!webAudioWakeDone) {
+        try {
+          const silentBuf = ac.createBuffer(1, 1, 22050);
+          const silentSrc = ac.createBufferSource();
+          silentSrc.buffer = silentBuf;
+          silentSrc.connect(ac.destination);
+          silentSrc.start(0);
+          webAudioWakeDone = true;
+        } catch (_) {}
+      }
+      return true;
+    }
+    function getAudioCtx() {
+      if (!state.soundOn) return null;
+      ensurePlaybackAudioSession();
+      try {
+        if (audioCtx && audioCtx.state === "closed") audioCtx = null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+          try {
+            const p = audioCtx.resume();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                if (audioCtx && audioCtx.state === "running") {
+                  wakeSilentWebAudioIfRunning(audioCtx);
+                  fireAudioUnlockHooks(audioCtx);
+                }
+              }).catch(() => {});
+            }
+          } catch (_) {}
+        } else if (audioCtx.state === "running") {
+          wakeSilentWebAudioIfRunning(audioCtx);
+        }
+        return audioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+    function unlockWebAudioOnGesture(isStrongActivation = false) {
+      ensurePlaybackAudioSession();
+      if (!state.soundOn) return;
+      if (!isStrongActivation && !audioCtx) return;
+      const ac = getAudioCtx();
+      if (ac) {
+        if (ac.state === "running") {
+          wakeSilentWebAudioIfRunning(ac);
+          fireAudioUnlockHooks(ac);
+        } else {
+          try {
+            const p = ac.resume();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                if (ac.state === "running") {
+                  wakeSilentWebAudioIfRunning(ac);
+                  fireAudioUnlockHooks(ac);
+                }
+              }).catch(() => {});
+            }
+          } catch (_) {}
+        }
+      }
+      if (isStrongActivation) {
+        if (typeof resumeSlotBgmIfNeeded === "function" && slotBgmPendingGesture) {
+          resumeSlotBgmIfNeeded();
+        }
+        if (typeof window._unlockKijitoraBgmAudio === "function") {
+          try { window._unlockKijitoraBgmAudio(); } catch (_) {}
+        }
+      }
+    }
+    // Capture-phase listeners ensure stopPropagation() on minigames/buttons never blocks Android/iOS audio unlock
+    ["touchend", "pointerup", "click", "keydown"].forEach((evt) => {
+      window.addEventListener(evt, () => unlockWebAudioOnGesture(true), { capture: true, passive: true });
+    });
+    ["touchstart", "pointerdown"].forEach((evt) => {
+      window.addEventListener(evt, () => unlockWebAudioOnGesture(false), { capture: true, passive: true });
+    });
+
+    // =========================================================
+    // スロット通常/BIG/通常ボスBGMコントローラ（6曲・ステージ切替ごとにランダム切替）
+    // ※ ラスボスちゃん（きじとらーちゃん）中は専用オペラBGMが排他再生される
+    // =========================================================
+    const SLOT_BGM_TRACKS = [
+      { id: "kirakira", name: "きらきら🌟らぶ", url: "./assets/bgm/bgm_01_kirakira_love.mp3" },
+      { id: "toki",     name: "Toki",           url: "./assets/bgm/bgm_02_toki.mp3" },
+      { id: "kimi",     name: "君のこと",        url: "./assets/bgm/bgm_03_kiminokoto.mp3" },
+      { id: "spin",     name: "Spin to Fall",   url: "./assets/bgm/bgm_04_spin_to_fall.mp3" },
+      { id: "jackpot",  name: "Jackpot Stage",  url: "./assets/bgm/bgm_05_jackpot_stage.mp3" },
+      { id: "eternite", name: "Éternité Brisée", url: "./assets/bgm/bgm_06_eternite_brisee.mp3" }
+    ];
+    const SLOT_BGM_TARGET_VOL = 0.44;
+    const slotBgmAudio = new Audio();
+    slotBgmAudio.preload = "auto";
+    slotBgmAudio.loop = false;
+    slotBgmAudio.playsInline = true;
+    slotBgmAudio.setAttribute("playsinline", "");
+    let slotBgmCurrentIdx = -1;
+    let slotBgmSwitchCount = 0;
+    let slotBgmWantPlay = false;
+    let slotBgmPendingGesture = false;
+    let slotBgmBlockedByKijitora = false;
+    let slotBgmPausedByHide = false;
+    let slotBgmFadeTimer = null;
+    let slotBgmFadeGen = 0;
+    let slotBgmSrcLoaded = false;
+
+    function clearSlotBgmFade() {
+      slotBgmFadeGen++;
+      if (slotBgmFadeTimer) {
+        clearInterval(slotBgmFadeTimer);
+        slotBgmFadeTimer = null;
+      }
+    }
+    function rampSlotBgmVol(to, durSec = 0.35, onDone = null) {
+      clearSlotBgmFade();
+      const gen = slotBgmFadeGen;
+      const target = Math.max(0, Math.min(1, to));
+      if (durSec <= 0.02) {
+        try { slotBgmAudio.volume = target; } catch (_) {}
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+      const from = (typeof slotBgmAudio.volume === "number" && Number.isFinite(slotBgmAudio.volume)) ? slotBgmAudio.volume : target;
+      const steps = Math.max(1, Math.round((durSec * 1000) / 30));
+      let step = 0;
+      slotBgmFadeTimer = setInterval(() => {
+        if (gen !== slotBgmFadeGen) {
+          clearInterval(slotBgmFadeTimer);
+          slotBgmFadeTimer = null;
+          return;
+        }
+        step++;
+        const t = Math.min(1, step / steps);
+        try { slotBgmAudio.volume = Math.max(0, Math.min(1, from + (target - from) * t)); } catch (_) {}
+        if (step >= steps) {
+          clearInterval(slotBgmFadeTimer);
+          slotBgmFadeTimer = null;
+          try { slotBgmAudio.volume = target; } catch (_) {}
+          if (typeof onDone === "function") onDone();
+        }
+      }, 30);
+    }
+    function isAnyMiniGameModalOpenForBgm() {
+      return !!document.querySelector("#kuroMiniGameModal.open, #yochiMiniGameModal.open, #yunoMiniGameModal.open, #paruMiniGameModal.open");
+    }
+    function shouldSlotBgmPlay() {
+      const titleEl = document.getElementById("titleScreen");
+      const inSlotOrShoot = !!titleEl && titleEl.classList.contains("hidden");
+      return !!(
+        state.soundOn &&
+        !document.hidden &&
+        inSlotOrShoot &&
+        !isAnyMiniGameModalOpenForBgm() &&
+        !slotBgmBlockedByKijitora
+      );
+    }
+    function isSlotBgmActivelyPlaying() {
+      return !!(slotBgmSrcLoaded && !slotBgmAudio.paused && !slotBgmAudio.ended && !slotBgmAudio.muted);
+    }
+    function setSlotBgmBlockedByKijitora(blocked) {
+      slotBgmBlockedByKijitora = !!blocked;
+      if (slotBgmBlockedByKijitora) {
+        clearSlotBgmFade();
+        try { slotBgmAudio.pause(); } catch (_) {}
+        slotBgmPendingGesture = false;
+      }
+    }
+    function pickNextSlotBgmIdx() {
+      if (SLOT_BGM_TRACKS.length <= 1) return 0;
+      let idx = Math.floor(Math.random() * SLOT_BGM_TRACKS.length);
+      if (idx === slotBgmCurrentIdx) {
+        idx = (idx + 1 + Math.floor(Math.random() * (SLOT_BGM_TRACKS.length - 1))) % SLOT_BGM_TRACKS.length;
+      }
+      return idx;
+    }
+    function playSlotBgmTrack(idx, fadeInSec = 0.45) {
+      if (idx < 0 || idx >= SLOT_BGM_TRACKS.length) return;
+      const track = SLOT_BGM_TRACKS[idx];
+      slotBgmCurrentIdx = idx;
+      slotBgmSwitchCount++;
+      slotBgmWantPlay = true;
+      slotBgmPausedByHide = false;
+      if (!shouldSlotBgmPlay()) {
+        slotBgmPendingGesture = false;
+        return;
+      }
+      ensurePlaybackAudioSession();
+      clearSlotBgmFade();
+      const targetUrl = track.url;
+      if (!slotBgmSrcLoaded || !String(slotBgmAudio.src || "").endsWith(targetUrl.replace(/^\.\//, ""))) {
+        slotBgmAudio.src = targetUrl;
+        slotBgmSrcLoaded = true;
+      }
+      try { slotBgmAudio.currentTime = 0; } catch (_) {}
+      slotBgmAudio.muted = false;
+      try { slotBgmAudio.volume = Math.min(0.08, SLOT_BGM_TARGET_VOL); } catch (_) {}
+      try {
+        const p = slotBgmAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            if (!slotBgmWantPlay || !shouldSlotBgmPlay()) {
+              clearSlotBgmFade();
+              try { slotBgmAudio.pause(); } catch (_) {}
+              return;
+            }
+            slotBgmPendingGesture = false;
+            rampSlotBgmVol(SLOT_BGM_TARGET_VOL, fadeInSec);
+          }).catch(() => {
+            slotBgmPendingGesture = true;
+          });
+        } else {
+          slotBgmPendingGesture = false;
+          rampSlotBgmVol(SLOT_BGM_TARGET_VOL, fadeInSec);
+        }
+      } catch (_) {
+        slotBgmPendingGesture = true;
+      }
+    }
+    function switchSlotBgmRandom(fadeSec = 0.32) {
+      const nextIdx = pickNextSlotBgmIdx();
+      if (!shouldSlotBgmPlay()) {
+        slotBgmCurrentIdx = nextIdx;
+        slotBgmSwitchCount++;
+        slotBgmWantPlay = !!(document.getElementById("titleScreen")?.classList.contains("hidden") && !isAnyMiniGameModalOpenForBgm() && !slotBgmBlockedByKijitora);
+        return;
+      }
+      if (isSlotBgmActivelyPlaying() && fadeSec > 0.04) {
+        const plannedIdx = nextIdx;
+        slotBgmWantPlay = true;
+        rampSlotBgmVol(0, fadeSec, () => {
+          if (shouldSlotBgmPlay() && slotBgmWantPlay) {
+            playSlotBgmTrack(plannedIdx, 0.45);
+          }
+        });
+      } else {
+        playSlotBgmTrack(nextIdx, 0.45);
+      }
+    }
+    function stopSlotBgm(fadeSec = 0.30) {
+      slotBgmWantPlay = false;
+      slotBgmPendingGesture = false;
+      slotBgmPausedByHide = false;
+      if (!slotBgmSrcLoaded || slotBgmAudio.paused || fadeSec <= 0.02) {
+        clearSlotBgmFade();
+        try { slotBgmAudio.pause(); } catch (_) {}
+        return;
+      }
+      rampSlotBgmVol(0, fadeSec, () => {
+        if (!slotBgmWantPlay) {
+          try { slotBgmAudio.pause(); } catch (_) {}
+        }
+      });
+    }
+    function resumeSlotBgmIfNeeded() {
+      if (!shouldSlotBgmPlay()) return;
+      if (isSlotBgmActivelyPlaying()) return;
+      if (slotBgmCurrentIdx < 0) {
+        playSlotBgmTrack(pickNextSlotBgmIdx(), 0.40);
+        return;
+      }
+      slotBgmWantPlay = true;
+      slotBgmPausedByHide = false;
+      if (!slotBgmSrcLoaded) {
+        playSlotBgmTrack(slotBgmCurrentIdx, 0.40);
+        return;
+      }
+      ensurePlaybackAudioSession();
+      slotBgmAudio.muted = false;
+      try { slotBgmAudio.volume = Math.min(0.12, SLOT_BGM_TARGET_VOL); } catch (_) {}
+      try {
+        const p = slotBgmAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            if (!shouldSlotBgmPlay() || !slotBgmWantPlay) {
+              try { slotBgmAudio.pause(); } catch (_) {}
+              return;
+            }
+            slotBgmPendingGesture = false;
+            rampSlotBgmVol(SLOT_BGM_TARGET_VOL, 0.35);
+          }).catch(() => {
+            slotBgmPendingGesture = true;
+          });
+        } else {
+          slotBgmPendingGesture = false;
+          rampSlotBgmVol(SLOT_BGM_TARGET_VOL, 0.35);
+        }
+      } catch (_) {
+        slotBgmPendingGesture = true;
+      }
+    }
+    slotBgmAudio.addEventListener("ended", () => {
+      if (shouldSlotBgmPlay() && slotBgmWantPlay) {
+        playSlotBgmTrack(pickNextSlotBgmIdx(), 0.40);
+      }
+    });
+    const onAppVisibilityOrFocusResume = () => {
+      if (document.hidden) {
+        if (isSlotBgmActivelyPlaying()) {
+          slotBgmPausedByHide = true;
+          clearSlotBgmFade();
+          try { slotBgmAudio.pause(); } catch (_) {}
+        }
+        return;
+      }
+      if (!state.soundOn) return;
+      if (audioCtx && (audioCtx.state === "suspended" || audioCtx.state === "interrupted")) {
+        try { audioCtx.resume()?.then?.(() => { if (audioCtx && audioCtx.state === "running") { wakeSilentWebAudioIfRunning(audioCtx); fireAudioUnlockHooks(audioCtx); } })?.catch?.(() => {}); } catch (_) {}
+      }
+      if (slotBgmPausedByHide || (slotBgmPendingGesture && slotBgmWantPlay)) {
+        resumeSlotBgmIfNeeded();
+      }
+    };
+    document.addEventListener("visibilitychange", onAppVisibilityOrFocusResume);
+    window.addEventListener("pageshow", onAppVisibilityOrFocusResume);
+    window.addEventListener("focus", onAppVisibilityOrFocusResume);
+    window._slotBgmDebug = () => {
+      const tr = SLOT_BGM_TRACKS[slotBgmCurrentIdx] || null;
+      return {
+        trackIdx: slotBgmCurrentIdx,
+        trackId: tr ? tr.id : null,
+        trackName: tr ? tr.name : null,
+        trackUrl: tr ? tr.url : null,
+        switchCount: slotBgmSwitchCount,
+        totalTracks: SLOT_BGM_TRACKS.length,
+        paused: slotBgmAudio.paused,
+        ended: slotBgmAudio.ended,
+        playing: isSlotBgmActivelyPlaying(),
+        volume: Number((slotBgmAudio.volume || 0).toFixed(3)),
+        wantPlay: slotBgmWantPlay,
+        pendingGesture: slotBgmPendingGesture,
+        blockedByKijitora: slotBgmBlockedByKijitora,
+        shouldPlay: shouldSlotBgmPlay(),
+        audioCtxState: audioCtx ? audioCtx.state : "none",
+        globalAudioUnlocked,
+        webAudioWakeDone,
+        soundOn: state.soundOn
+      };
+    };
+
     function forceVibrate(pattern) { try { navigator.vibrate?.(pattern); } catch (_) {} }
     function vibrate(pattern) { if (!state.vibeOn) return; forceVibrate(pattern); }
 
@@ -10075,6 +10489,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       applyBigTheme(); buildStrips(); updateHUD();
       document.getElementById("titleScreen").classList.add("hidden");
       measureSymbolHeight(); renderReels(); forceScrollToSlotTop();
+      switchSlotBgmRandom(0.25);
     }
     function renderSaveSlots() {
       applyCafeMaidImage();
@@ -10099,6 +10514,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
             loadFromSlot(idx);
             document.getElementById("menuTunePanel")?.classList.remove("open");
             buildStrips(); document.getElementById("titleScreen").classList.add("hidden"); measureSymbolHeight(); renderReels(); forceScrollToSlotTop();
+            switchSlotBgmRandom(0.25);
           } else {
             startNewGameFromTitle(idx);
           }
@@ -11541,10 +11957,16 @@ const APP_VERSION = "v2026.12.30-r9.18";
       state.normalStage = nextStage;
       state.stageSpinsLeft = nextStage === "morning" ? 0 : spinsDuration;
       applyNormalStageTheme();
-      if (changed && announce && state.mode !== "BIG") {
-        triggerStageBgWaveTransition(prevUrls.topUrl, prevUrls.botUrl);
-        showStageChangeBanner(prevStage, nextStage);
-        playStageWaveSound(nextStage);
+      if (changed && state.mode !== "BIG") {
+        const tEl = document.getElementById("titleScreen");
+        if (!tEl || tEl.classList.contains("hidden")) {
+          switchSlotBgmRandom(0.35);
+        }
+        if (announce) {
+          triggerStageBgWaveTransition(prevUrls.topUrl, prevUrls.botUrl);
+          showStageChangeBanner(prevStage, nextStage);
+          playStageWaveSound(nextStage);
+        }
       }
     }
     function stepUpNormalStage(announce = true) {
@@ -12257,7 +12679,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       const cfg = BIG_TYPES[charType] || BIG_TYPES.kijitora;
       return pickImageFromKey(cfg.aimCutinKey) || pickImageFromKey(cfg.cutinKey) || state.images[cfg.symbol] || state.images.cutinBig || state.images.big || "";
     }
-    function resetBigToNormal() { if (barMiniGameCutinTimer) { clearTimeout(barMiniGameCutinTimer); barMiniGameCutinTimer = null; } if (barMiniGameStartTimer) { clearTimeout(barMiniGameStartTimer); barMiniGameStartTimer = null; } if (barMiniGameFinishTimer1) { clearTimeout(barMiniGameFinishTimer1); barMiniGameFinishTimer1 = null; } if (barMiniGameFinishTimer2) { clearTimeout(barMiniGameFinishTimer2); barMiniGameFinishTimer2 = null; } document.getElementById("viewportFit")?.classList.remove("bar-minigame-theme"); document.getElementById("reelStage")?.classList.remove("bar-minigame-active"); if (lastChanceStartTimer) { clearTimeout(lastChanceStartTimer); lastChanceStartTimer = null; } barMiniGamePending = false; activeBarMiniGame = null; activeLastChanceGame = null; for (let r = 0; r < 3; r++) { state.spinning[r] = false; state.speed[r] = 0; state.targetSpeed[r] = 0; clearReelLaunchFx(r); setStopBtnDisabled(r, true); } document.getElementById("barPickBanner")?.classList.remove("active"); document.getElementById("lastChanceBanner")?.classList.remove("active"); if (cockpitDockTimer) { clearTimeout(cockpitDockTimer); cockpitDockTimer = null; } if (bigRemainTimer) { clearInterval(bigRemainTimer); bigRemainTimer = null; } if (autoStopTimer) { clearTimeout(autoStopTimer); autoStopTimer = null; } if (silentSpinTimer) { clearTimeout(silentSpinTimer); silentSpinTimer = null; } if (lastChancePreDelayTimer) { clearTimeout(lastChancePreDelayTimer); lastChancePreDelayTimer = null; } document.getElementById("aimSevenBanner")?.classList.remove("active"); document.getElementById("question3Banner")?.classList.remove("active"); clearAimSevenWinOverlay(); clearBoostResultDelay(); clearReelDimOverlay(); clearReelJudgeMarks(); hideWinMaiPopup(); hideHeaderSpeechBubble(); state.repStreak = 0; state.blackoutStepPlan = 0; state.blackoutStepDone = 0; if (forceCancelLeverHold) forceCancelLeverHold(); clearRescueSequence(); cancelBetAnim(); closeDiffHistoryRail(); closeDistancePopup(); unlockViewportFx(); hideCutin(); clearCertainReelBlackout(); exitCinemaMode(true); document.getElementById("shatterStage")?.classList.remove("active"); state.mode = "NORMAL"; state.bigRemain = 0; state.displayedBigRemain = 0; state.bigTotalPay = 0; state.bigSessionCount = 0; state.czRemain = 0; state.bigAddBoostPending = 0; state.bigAddBoostActive = false; state.bigFinishing = false; state.bonusStock = null; state.oneGameRenStock = 0; state.oneGameRenQueue = []; state.oneGameRenBigType = null; state.oneGameRenLaunching = false; state.pendingRenAfterResult = 0; state.renChainActive = false; state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null; state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false; state.forceBigWmBoost = false; state.certainBigActive = false; state.certainFxEnabled = false; state.chanceCutinActive = false; state.instant777Active = false; state.teaserSpinActive = false; state.lockedReachLine = null; state.goldRedBlueHoldAfter = false; state.threeStepQueue = []; state.forcedPattern = null; state.naviMode = "NONE"; state.naviMistake = false; state.naviWasSudden = false; state.cockpitTransformed = false; document.getElementById("topBezel").classList.remove("cockpit-eject", "cockpit-dock", "big-orbit"); document.getElementById("cabinetDeck").classList.remove("cockpit-eject", "cockpit-dock", "big-orbit", "big-screw-bolt", "big-screw-cake", "big-screw-beer"); document.getElementById("viewportFit").classList.remove("big-finishing", "rise-shake", "certain-stop-shake"); applyBigTheme(); buildStrips(); updateHUD(); playLeverClunk(); }
+    function resetBigToNormal() { if (barMiniGameCutinTimer) { clearTimeout(barMiniGameCutinTimer); barMiniGameCutinTimer = null; } if (barMiniGameStartTimer) { clearTimeout(barMiniGameStartTimer); barMiniGameStartTimer = null; } if (barMiniGameFinishTimer1) { clearTimeout(barMiniGameFinishTimer1); barMiniGameFinishTimer1 = null; } if (barMiniGameFinishTimer2) { clearTimeout(barMiniGameFinishTimer2); barMiniGameFinishTimer2 = null; } document.getElementById("viewportFit")?.classList.remove("bar-minigame-theme"); document.getElementById("reelStage")?.classList.remove("bar-minigame-active"); if (lastChanceStartTimer) { clearTimeout(lastChanceStartTimer); lastChanceStartTimer = null; } barMiniGamePending = false; activeBarMiniGame = null; activeLastChanceGame = null; for (let r = 0; r < 3; r++) { state.spinning[r] = false; state.speed[r] = 0; state.targetSpeed[r] = 0; clearReelLaunchFx(r); setStopBtnDisabled(r, true); } document.getElementById("barPickBanner")?.classList.remove("active"); document.getElementById("lastChanceBanner")?.classList.remove("active"); if (cockpitDockTimer) { clearTimeout(cockpitDockTimer); cockpitDockTimer = null; } if (bigRemainTimer) { clearInterval(bigRemainTimer); bigRemainTimer = null; } if (autoStopTimer) { clearTimeout(autoStopTimer); autoStopTimer = null; } if (silentSpinTimer) { clearTimeout(silentSpinTimer); silentSpinTimer = null; } if (lastChancePreDelayTimer) { clearTimeout(lastChancePreDelayTimer); lastChancePreDelayTimer = null; } document.getElementById("aimSevenBanner")?.classList.remove("active"); document.getElementById("question3Banner")?.classList.remove("active"); clearAimSevenWinOverlay(); clearBoostResultDelay(); clearReelDimOverlay(); clearReelJudgeMarks(); hideWinMaiPopup(); hideHeaderSpeechBubble(); state.repStreak = 0; state.blackoutStepPlan = 0; state.blackoutStepDone = 0; if (forceCancelLeverHold) forceCancelLeverHold(); clearRescueSequence(); cancelBetAnim(); closeDiffHistoryRail(); closeDistancePopup(); unlockViewportFx(); hideCutin(); clearCertainReelBlackout(); exitCinemaMode(true); document.getElementById("shatterStage")?.classList.remove("active"); state.mode = "NORMAL"; state.bigRemain = 0; state.displayedBigRemain = 0; state.bigTotalPay = 0; state.bigSessionCount = 0; state.czRemain = 0; state.bigAddBoostPending = 0; state.bigAddBoostActive = false; state.bigFinishing = false; state.bonusStock = null; state.oneGameRenStock = 0; state.oneGameRenQueue = []; state.oneGameRenBigType = null; state.oneGameRenLaunching = false; state.pendingRenAfterResult = 0; state.renChainActive = false; state.aimSevenActive = false; state.aimSevenHit = false; state.aimSevenCharType = null; state.questionTargetReel = -1; state.questionPickedReel = -1; state.questionHit = false; state.forceBigWmBoost = false; state.certainBigActive = false; state.certainFxEnabled = false; state.chanceCutinActive = false; state.instant777Active = false; state.teaserSpinActive = false; state.lockedReachLine = null; state.goldRedBlueHoldAfter = false; state.threeStepQueue = []; state.forcedPattern = null; state.naviMode = "NONE"; state.naviMistake = false; state.naviWasSudden = false; state.cockpitTransformed = false; document.getElementById("topBezel").classList.remove("cockpit-eject", "cockpit-dock", "big-orbit"); document.getElementById("cabinetDeck").classList.remove("cockpit-eject", "cockpit-dock", "big-orbit", "big-screw-bolt", "big-screw-cake", "big-screw-beer"); document.getElementById("viewportFit").classList.remove("big-finishing", "rise-shake", "certain-stop-shake"); applyBigTheme(); buildStrips(); updateHUD(); playLeverClunk(); switchSlotBgmRandom(0.35); }
     function triggerCockpitTransform() { const top = document.getElementById("topBezel"), bot = document.getElementById("cabinetDeck"); if (cockpitDockTimer) clearTimeout(cockpitDockTimer); state.cockpitTransformed = true; top.classList.remove("cockpit-dock", "cockpit-eject"); bot.classList.remove("cockpit-dock", "cockpit-eject"); void top.offsetWidth; top.classList.add("cockpit-eject"); bot.classList.add("cockpit-eject"); playTone(130, 0.35, "sawtooth", 0.08); cockpitDockTimer = setTimeout(() => { applyBigTheme(); top.classList.remove("cockpit-eject"); bot.classList.remove("cockpit-eject"); void top.offsetWidth; top.classList.add("cockpit-dock"); bot.classList.add("cockpit-dock"); playLeverClunk(); forceVibrate([90, 50, 160]); }, 2500); }
 
     let auraTimer = null;
@@ -14912,6 +15334,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       if (!wasBig) {
         bigDeckPanelState.src = "";
         triggerCockpitTransform();
+        switchSlotBgmRandom(0.30);
       }
       applyBigTheme(); updateHUD();
     }
@@ -15877,7 +16300,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       "脳汁ドバドバ注意報発令！", "今日の設定は「夢」です♡", "ざわ⋯⋯ざわ⋯⋯", "もう引き返せないぷぺー！",
       "奇跡は起こる！\n起こすんじゃない！\n起こるんだ！！！！！", "さて、何枚溶けるかな？w"
     ];
-    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.18"])[0];
+    const APP_SHORT_VER = (APP_VERSION.match(/r[\d.]+/i) || ["r9.19"])[0];
     const BOSS_DEFEAT_COUNT_KEY = "kijitora_boss_defeat_count_v1";
     let secretMedalToastTimer = null;
     function getTotalBossDefeatCount() {
@@ -16949,7 +17372,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       };
       const prefetchKijitoraOperaWebAudio = () => {
         if (kijitoraOperaWebBuf || kijitoraOperaWebLoading) return;
-        const ac = audioCtx || (state.soundOn ? getAudioCtx() : null);
+        const ac = audioCtx;
         const decodeRaw = (raw) => {
           const curAc = audioCtx || ac;
           if (!curAc || kijitoraOperaWebBuf || kijitoraOperaWebLoading) return;
@@ -16968,7 +17391,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
           );
         };
         if (kijitoraOperaWebRaw) {
-          if (ac) decodeRaw(kijitoraOperaWebRaw);
+          if (ac && state.soundOn) decodeRaw(kijitoraOperaWebRaw);
           return;
         }
         kijitoraOperaWebLoading = true;
@@ -16979,7 +17402,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
               kijitoraOperaWebLoading = false;
               if (!ab) return;
               kijitoraOperaWebRaw = ab;
-              if (audioCtx || state.soundOn) decodeRaw(ab);
+              if (audioCtx && state.soundOn) decodeRaw(ab);
             })
             .catch(() => { kijitoraOperaWebLoading = false; });
         } catch (_) {
@@ -17040,6 +17463,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       };
       const stopKijitoraOperaBgm = (fadeSec = 0.6) => {
         wantKijitoraOperaBgm = false;
+        if (!forceKijitoraBossMode) setSlotBgmBlockedByKijitora(false);
         clearKijitoraBgmWatchdog();
         clearKijitoraBgmFade();
         stopKijitoraOperaWebAudio(fadeSec);
@@ -17159,6 +17583,8 @@ const APP_VERSION = "v2026.12.30-r9.18";
       };
       const startKijitoraOperaBgm = (targetVol = 0.90) => {
         wantKijitoraOperaBgm = true;
+        setSlotBgmBlockedByKijitora(true);
+        stopSlotBgm(0.22);
         kijitoraOperaTargetVol = Math.max(0.05, Math.min(1, targetVol));
         if (!state.soundOn) return;
         ensurePlaybackAudioSession();
@@ -17222,7 +17648,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       const unlockKijitoraBgmAudio = () => {
         ensurePlaybackAudioSession();
         const ac = getAudioCtx();
-        if (ac && !webAudioSilentWoken) {
+        if (ac && !webAudioSilentWoken && ac.state === "running") {
           try {
             const silentBuf = ac.createBuffer(1, 1, 22050);
             const silentSrc = ac.createBufferSource();
@@ -17241,6 +17667,8 @@ const APP_VERSION = "v2026.12.30-r9.18";
           return;
         }
         if (kijitoraBgmElUnlocked || kijitoraBgmUnlockInFlight) return;
+        // Avoid stealing Android/iOS audio focus with silent WAV while slot BGM is playing
+        if (!wantKijitoraOperaBgm && typeof isSlotBgmActivelyPlaying === "function" && isSlotBgmActivelyPlaying()) return;
         kijitoraBgmUnlockInFlight = true;
         // iOS Safari: bless HTMLAudioElement with an UNMUTED silent WAV inside a user gesture!
         kijitoraBgmAudio.muted = false;
@@ -17296,6 +17724,10 @@ const APP_VERSION = "v2026.12.30-r9.18";
       };
       Object.entries(SHOOTING_SFX_URLS).forEach(([key, url]) => {
         fetchShootingSfxKey(key, url);
+      });
+      if (typeof registerAudioUnlockHook === "function") registerAudioUnlockHook((ac) => {
+        ensureShootingSfxDecoded(ac);
+        if (kijitoraOperaWebRaw || laserActivePhase !== "idle") prefetchKijitoraOperaWebAudio();
       });
       const ensureShootingSfxDecoded = (ac) => {
         if (!ac || typeof ac.decodeAudioData !== "function") return;
@@ -18775,6 +19207,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         return Math.random() < 0.5 ? "#7dd3fc" : "#fde047";
       };
       const restoreLaserDestruction = () => {
+        const wasLaserActive = laserActivePhase !== "idle";
         const shouldReturnTitle = laserLaunchedFromTitle;
         forceKijitoraBossMode = false;
         laserLaunchedFromTitle = false;
@@ -18850,12 +19283,16 @@ const APP_VERSION = "v2026.12.30-r9.18";
         canvas.classList.remove("active", "firing");
         erodeCtx.clearRect(0, 0, erodeCanvas.width, erodeCanvas.height);
         ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        setSlotBgmBlockedByKijitora(false);
         if (shouldReturnTitle) {
+          stopSlotBgm(0.25);
           const titleEl = document.getElementById("titleScreen");
           if (titleEl) titleEl.classList.remove("hidden");
           try { fitMaidMenuToBoard(); } catch (_) {}
           try { renderSaveSlots(); } catch (_) {}
           try { syncShopButtonVisibility(); } catch (_) {}
+        } else if (wasLaserActive) {
+          switchSlotBgmRandom(0.35);
         }
       };
       const updateGuidePos = () => {
@@ -18967,6 +19404,13 @@ const APP_VERSION = "v2026.12.30-r9.18";
 
       const startLaserBeam = (finalCharge) => {
         laserActivePhase = "firing";
+        if (forceKijitoraBossMode) {
+          setSlotBgmBlockedByKijitora(true);
+          stopSlotBgm(0.18);
+        } else {
+          setSlotBgmBlockedByKijitora(false);
+          switchSlotBgmRandom(0.25);
+        }
         prefetchKijitoraOperaWebAudio();
         glowEl.classList.remove("active", "is-max");
         glowEl.style.opacity = "";
@@ -22932,6 +23376,8 @@ const APP_VERSION = "v2026.12.30-r9.18";
         const titleEl = document.getElementById("titleScreen");
         const fromTitle = !!(titleEl && !titleEl.classList.contains("hidden"));
         forceKijitoraBossMode = true;
+        setSlotBgmBlockedByKijitora(true);
+        stopSlotBgm(0.18);
         laserLaunchedFromTitle = fromTitle;
         if (fromTitle && titleEl) {
           titleEl.classList.add("hidden");
@@ -22982,11 +23428,6 @@ const APP_VERSION = "v2026.12.30-r9.18";
       window._cancelLaserHoldIfPending = () => {
         if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
       };
-      const onAnyUserGestureUnlockBgm = () => { unlockKijitoraBgmAudio(); };
-      document.addEventListener("touchstart", onAnyUserGestureUnlockBgm, { passive: true });
-      document.addEventListener("touchend", onAnyUserGestureUnlockBgm, { passive: true });
-      document.addEventListener("click", onAnyUserGestureUnlockBgm, { passive: true });
-      document.addEventListener("pointerdown", onAnyUserGestureUnlockBgm, { passive: true });
       window._unlockKijitoraBgmAudio = unlockKijitoraBgmAudio;
       window._stopKijitoraOperaBgm = stopKijitoraOperaBgm;
       window._startKijitoraOperaBgm = startKijitoraOperaBgm;
@@ -27511,6 +27952,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       });
     };
     Object.entries(MINIGAME_CUTIN_SFX_URLS).forEach(([k, u]) => fetchMiniGameCutinKey(k, u));
+    if (typeof registerAudioUnlockHook === "function") registerAudioUnlockHook((ac) => ensureMiniGameCutinDecoded(ac));
     const preloadMiniGameCutinBoomSfx = () => {
       const ac = getAudioCtx();
       if (ac) ensureMiniGameCutinDecoded(ac);
@@ -28578,8 +29020,10 @@ const APP_VERSION = "v2026.12.30-r9.18";
         if (fanLayer) fanLayer.innerHTML = "";
         modal.classList.remove("open");
         document.body.classList.remove("kuro-mg-open");
+        resumeSlotBgmIfNeeded();
       };
       openBtn.addEventListener("click", () => {
+        stopSlotBgm(0.22);
         preloadMiniGameCutinBoomSfx();
         preloadAll();
         syncCreditForTitleShop();
@@ -29712,6 +30156,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
       };
       const openModal = () => {
+        stopSlotBgm(0.22);
         preloadMiniGameCutinBoomSfx();
         preloadAssets();
         syncCreditForTitleShop();
@@ -29740,6 +30185,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         resOv.classList.remove("show");
         modal.classList.remove("open");
         document.body.classList.remove("yochi-mg-open");
+        resumeSlotBgmIfNeeded();
       };
 
       // ゲームプレイ中のタップ捕獲（重なり同時捕獲＆おじゃま鳥誤爆防止！）
@@ -31552,6 +31998,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
       };
       const openModal = () => {
+        stopSlotBgm(0.22);
         preloadMiniGameCutinBoomSfx();
         preloadAssets();
         syncCreditForTitleShop();
@@ -31580,6 +32027,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         resOv.classList.remove("show");
         modal.classList.remove("open");
         document.body.classList.remove("yuno-mg-open");
+        resumeSlotBgmIfNeeded();
       };
 
       // Pointer drag-and-drop sorting (mid-air recovery + bomb swipe-to-throw)
@@ -31807,7 +32255,6 @@ const APP_VERSION = "v2026.12.30-r9.18";
       const stage = document.getElementById("paruMgStage");
       const charWrap = document.getElementById("paruMgCharWrap");
       const charImg = document.getElementById("paruMgCharImg");
-      const gloomEl = document.getElementById("paruMgGloom");
       const speechEl = document.getElementById("paruMgSpeechBubble");
       const cansLayer = document.getElementById("paruMgCansLayer");
       const fxCanvas = document.getElementById("paruMgFxCanvas");
@@ -31843,6 +32290,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       const cdTxt = document.getElementById("paruMgCountdownTxt");
       const scorePill = document.getElementById("paruMgScorePill");
       const comboPill = document.getElementById("paruMgComboPill");
+      const comboNumEl = document.getElementById("paruMgComboNum");
       const livesPill = document.getElementById("paruMgLivesPill");
       const beats = [1, 2, 3, 4].map((n) => document.getElementById(`paruMgBeat${n}`));
       if (!openBtn || !modal || !stage || !charImg || !cansLayer || !fxCanvas || !fxCtx || !titleFxCanvas || !titleFxCtx || !resFxCanvas || !resFxCtx) return;
@@ -31856,7 +32304,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       const CAN_CLOSED_SRCS = Array.from({ length: CAN_COUNT_ASSETS }, (_, i) => `${BASE_DIR}/can_closed_${String(i + 1).padStart(2, "0")}.webp`);
       const CAN_OPEN_SRCS = Array.from({ length: CAN_COUNT_ASSETS }, (_, i) => `${BASE_DIR}/can_open_${String(i + 1).padStart(2, "0")}.webp`);
       const POSE_KEYS = [
-        "normal", "point_l", "point_l2", "point_dl", "point_ml", "point_mr",
+        "point_l", "point_l2", "point_dl", "point_ml", "point_mr",
         "point_dr", "point_r", "point_r2", "point_you", "point_you2", "lookup",
         "clap1", "clap2", "smile1", "smile2", "smile3", "smile4", "smile5",
         "heart1", "heart2", "giggle", "peace1", "peace2"
@@ -31986,8 +32434,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
                 paruSfxFetching[k] = false;
                 if (!ab) return;
                 paruSfxRaw[k] = ab;
-                const ac = audioCtx || (state.soundOn ? getAudioCtx() : null);
-                if (ac) decodeParuSfx(ac);
+                if (audioCtx && state.soundOn) decodeParuSfx(audioCtx);
               })
               .catch(() => { paruSfxFetching[k] = false; });
           } catch (_) {
@@ -32013,6 +32460,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
           );
         });
       };
+      if (typeof registerAudioUnlockHook === "function") registerAudioUnlockHook((ac) => { if (modalOpen) decodeParuSfx(ac); });
       const playCanOpenSfx = (pitchMul = 1.0, vol = 0.62) => {
         const ac = getAudioCtx(); if (!ac) return;
         decodeParuSfx(ac);
@@ -32129,19 +32577,78 @@ const APP_VERSION = "v2026.12.30-r9.18";
           o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.37);
         } catch (_) {}
       };
-      const playLevelUpSfx = () => {
+      const playCanCrushSfx = () => {
         const ac = getAudioCtx(); if (!ac) return;
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-          try {
-            const now = ac.currentTime + idx * 0.055;
+        try {
+          const now = ac.currentTime;
+          // Crisp aluminum crinkle burst
+          const len = Math.max(1, Math.floor(ac.sampleRate * 0.14));
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const env = Math.exp(-i / (len * 0.32)) * (0.65 + 0.35 * Math.sin(i * 0.14));
+            d[i] = (Math.random() * 2 - 1) * env;
+          }
+          const ns = ac.createBufferSource(); ns.buffer = buf;
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(2200, now); bp.Q.setValueAtTime(1.6, now);
+          const ng = ac.createGain(); ng.gain.setValueAtTime(0.22, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          ns.connect(bp); bp.connect(ng); ng.connect(ac.destination); ns.start(now);
+          // Metallic dent bends
+          [[540, 220, 0, 0.08], [820, 310, 0.045, 0.09]].forEach(([f0, f1, dl, dur]) => {
             const o = ac.createOscillator(), g = ac.createGain();
-            o.type = "triangle"; o.frequency.setValueAtTime(f, now);
-            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.17);
+            o.type = "triangle";
+            o.frequency.setValueAtTime(f0, now + dl);
+            o.frequency.exponentialRampToValueAtTime(f1, now + dl + dur);
+            g.gain.setValueAtTime(0.001, now + dl);
+            g.gain.linearRampToValueAtTime(0.11, now + dl + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.001, now + dl + dur);
+            o.connect(g); g.connect(ac.destination); o.start(now + dl); o.stop(now + dl + dur + 0.01);
+          });
+        } catch (_) {}
+      };
+      const playLevelUpSfx = () => {
+        levelUpSfxCount++;
+        const ac = getAudioCtx(); if (!ac) return;
+        const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51];
+        const base = ac.currentTime + 0.035;
+        notes.forEach((f, idx) => {
+          try {
+            const t0 = base + idx * 0.056;
+            const isLast = idx === notes.length - 1;
+            const dur = isLast ? 0.36 : 0.22;
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(f, t0);
+            g.gain.setValueAtTime(0.001, t0);
+            g.gain.linearRampToValueAtTime(isLast ? 0.34 : 0.30, t0 + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+            o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+
+            const o2 = ac.createOscillator(), g2 = ac.createGain();
+            o2.type = "sine";
+            o2.frequency.setValueAtTime(f * 2, t0);
+            const dur2 = isLast ? 0.26 : 0.15;
+            g2.gain.setValueAtTime(0.001, t0);
+            g2.gain.linearRampToValueAtTime(0.13, t0 + 0.01);
+            g2.gain.exponentialRampToValueAtTime(0.001, t0 + dur2);
+            o2.connect(g2); g2.connect(ac.destination); o2.start(t0); o2.stop(t0 + dur2 + 0.02);
+          } catch (_) {}
+        });
+        [1046.5, 1318.51, 1567.98].forEach((f) => {
+          try {
+            const t0 = base + 0.36;
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = "sine";
+            o.frequency.setValueAtTime(f, t0);
+            g.gain.setValueAtTime(0.001, t0);
+            g.gain.linearRampToValueAtTime(0.14, t0 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.40);
+            o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + 0.42);
           } catch (_) {}
         });
       };
       const playWhistleBurst = (delaySec, durSec, peak = 0.20) => {
+        whistleCount++;
         const ac = getAudioCtx(); if (!ac) return;
         try {
           const t0 = ac.currentTime + delaySec;
@@ -32229,6 +32736,12 @@ const APP_VERSION = "v2026.12.30-r9.18";
       let bombTurnsSinceSeen = 0;
       let clapToggle = false;
       let lastSpeechText = "";
+      let speechSideToggle = false;
+      let lastSpeechSide = "right";
+      let tameLaunchingFever = false;
+      let lastDisplayedCombo = 0;
+      let whistleCount = 0;
+      let levelUpSfxCount = 0;
 
       let canSlots = []; // { id, xPct, yPct, rowIdx, scale, canIdx, el, imgEl, barEl, fillEl, isBomb, bombEl }
       let targets = new Map(); // id -> { remain, maxTime }
@@ -32243,10 +32756,12 @@ const APP_VERSION = "v2026.12.30-r9.18";
       const resPileCanvas = document.createElement("canvas");
       const resPileCtx = resPileCanvas.getContext("2d");
       let resPileCols = [];
-      let resSettledCans = []; // kept up to 260 for awesome shake-collapse physics!
+      let resSettledCans = []; // kept up to 520 for bottom-layer crush & shake-collapse physics!
       let resFallingCans = [];
       let resPileCount = 0;
       let resPileFull = false;
+      let crushStarted = false;
+      let lastCrushSfxTs = 0;
       let resTapBatch = 0;
       let resCollapsing = false;
       let shakePromptShown = false;
@@ -32285,7 +32800,12 @@ const APP_VERSION = "v2026.12.30-r9.18";
           if (resPileCtx) resPileCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
       };
-      window.addEventListener("resize", () => { if (modalOpen) resizeCanvases(); });
+      window.addEventListener("resize", () => {
+        if (modalOpen) {
+          resizeCanvases();
+          if (gameState === "RESULT") fitResHighScore();
+        }
+      });
 
       const clearAllTimers = () => {
         cutinTimers.forEach(clearTimeout); cutinTimers = [];
@@ -32312,11 +32832,52 @@ const APP_VERSION = "v2026.12.30-r9.18";
         return RESULT_PORTRAITS[i];
       };
 
-      const setCharPose = (poseKey, anim = "", isSunn = false) => {
-        const src = POSE_SRCS[poseKey] || POSE_SRCS.normal;
+      const showCenterCallout = (text, kind = "fever") => {
+        if (!feverCallout) return;
+        feverCallout.textContent = text;
+        feverCallout.style.fontSize = "";
+        feverCallout.classList.remove("is-tame", "is-fever");
+        feverCallout.classList.add(kind === "tame" ? "is-tame" : "is-fever");
+        feverCallout.classList.add("show");
+        const fit = () => {
+          if (!feverCallout.classList.contains("show")) return;
+          feverCallout.style.fontSize = "";
+          const maxW = Math.max(180, (stage.clientWidth || cw || 360) - 14);
+          let guard = 0;
+          while (feverCallout.scrollWidth > maxW && guard < 18) {
+            const cur = parseFloat(window.getComputedStyle(feverCallout).fontSize) || 24;
+            if (cur <= 14) break;
+            feverCallout.style.fontSize = `${(cur - 1.2).toFixed(1)}px`;
+            guard++;
+          }
+        };
+        fit();
+        requestAnimationFrame(fit);
+      };
+
+      const hideCenterCallout = () => {
+        if (!feverCallout) return;
+        feverCallout.classList.remove("show", "is-tame", "is-fever");
+        feverCallout.style.fontSize = "";
+      };
+
+      const fitResHighScore = () => {
+        const el = document.getElementById("paruMgResBestNote");
+        if (!el || !el.parentElement) return;
+        el.style.fontSize = "";
+        const maxW = Math.max(100, el.parentElement.clientWidth - 16);
+        let guard = 0;
+        while (el.scrollWidth > maxW && guard < 24) {
+          const cur = parseFloat(window.getComputedStyle(el).fontSize) || 38;
+          if (cur <= 18) break;
+          el.style.fontSize = `${(cur - 1.2).toFixed(1)}px`;
+          guard++;
+        }
+      };
+
+      const setCharPose = (poseKey, anim = "") => {
+        const src = POSE_SRCS[poseKey] || POSE_SRCS.smile1;
         if (charImg.getAttribute("src") !== src) charImg.setAttribute("src", src);
-        charImg.classList.toggle("is-sunn-dim", !!isSunn);
-        if (gloomEl) gloomEl.classList.toggle("show", !!isSunn);
         if (charWrap) {
           charWrap.classList.remove("paru-bounce", "paru-clap");
           if (anim) {
@@ -32326,11 +32887,16 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
       };
 
-      const showSpeech = (text, mode = "normal", durationMs = 1350) => {
+      const showSpeech = (text, mode = "normal", durationMs = 1350, preferredSide = "") => {
         if (!speechEl) return;
         lastSpeechText = text;
+        const side = (preferredSide === "left" || preferredSide === "right")
+          ? preferredSide
+          : ((speechSideToggle = !speechSideToggle) ? "left" : "right");
+        lastSpeechSide = side;
         speechEl.textContent = text;
-        speechEl.classList.remove("is-sunn", "is-cooldown", "is-fever");
+        speechEl.classList.remove("is-sunn", "is-cooldown", "is-fever", "side-left", "side-right");
+        speechEl.classList.add(side === "left" ? "side-left" : "side-right");
         if (mode === "sunn") speechEl.classList.add("is-sunn");
         else if (mode === "cooldown") speechEl.classList.add("is-cooldown");
         else if (mode === "fever") speechEl.classList.add("is-fever");
@@ -32353,7 +32919,17 @@ const APP_VERSION = "v2026.12.30-r9.18";
 
       const updateHud = () => {
         if (scorePill) scorePill.textContent = `LV.${diffTier + 1}  SCORE ${score.toLocaleString()}`;
-        if (comboPill) comboPill.textContent = `${combo} COMBO`;
+        if (comboNumEl) {
+          comboNumEl.textContent = String(combo);
+          if (combo > lastDisplayedCombo) {
+            comboNumEl.classList.remove("pop");
+            void comboNumEl.offsetWidth;
+            comboNumEl.classList.add("pop");
+          }
+          lastDisplayedCombo = combo;
+        } else if (comboPill) {
+          comboPill.textContent = `${combo} COMBO`;
+        }
         if (livesPill) livesPill.textContent = "❤️".repeat(Math.max(0, lives)) + "🤍".repeat(Math.max(0, 3 - lives));
       };
 
@@ -32478,7 +33054,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         return Math.random() < 0.5 ? "point_r" : "point_r2";
       };
 
-      // Build 12 randomly scattered, non-overlapping tabletop beer cans across 3 depth rows
+      // Build 16 randomly scattered, non-overlapping tabletop beer cans across 3 depth rows
       const buildTableCans = () => {
         cansLayer.innerHTML = "";
         canSlots = [];
@@ -32487,23 +33063,23 @@ const APP_VERSION = "v2026.12.30-r9.18";
 
         // 3 depth rows inside #paruMgCansLayer (0..100% mapped onto the wooden table region)
         const rows = [
-          { count: 4, yMin: 11, yMax: 24, scale: 0.86, minDistX: 18 },
-          { count: 4, yMin: 35, yMax: 50, scale: 0.96, minDistX: 18 },
-          { count: 4, yMin: 62, yMax: 78, scale: 1.06, minDistX: 19 }
+          { count: 5, yMin: 9, yMax: 22, scale: 0.84, minDistX: 14.5 },
+          { count: 6, yMin: 34, yMax: 49, scale: 0.92, minDistX: 13.5 },
+          { count: 5, yMin: 61, yMax: 77, scale: 1.02, minDistX: 15.0 }
         ];
         let id = 0;
         const placed = [];
         rows.forEach((row, rowIdx) => {
-          const bandW = 84 / row.count;
+          const bandW = 86 / row.count;
           for (let i = 0; i < row.count; i++) {
-            const xLo = 8 + i * bandW + 2;
-            const xHi = 8 + (i + 1) * bandW - 2;
+            const xLo = 7 + i * bandW + 1.4;
+            const xHi = 7 + (i + 1) * bandW - 1.4;
             let xPct = (xLo + xHi) * 0.5;
             let yPct = (row.yMin + row.yMax) * 0.5;
             for (let tries = 0; tries < 24; tries++) {
               const cx = xLo + Math.random() * Math.max(1, xHi - xLo);
               const cy = row.yMin + Math.random() * (row.yMax - row.yMin);
-              const ok = placed.every((p) => Math.abs(p.xPct - cx) >= row.minDistX || Math.abs(p.yPct - cy) >= 18);
+              const ok = placed.every((p) => Math.abs(p.xPct - cx) >= row.minDistX || Math.abs(p.yPct - cy) >= 16);
               if (ok || tries === 23) {
                 xPct = cx;
                 yPct = cy;
@@ -32645,29 +33221,39 @@ const APP_VERSION = "v2026.12.30-r9.18";
           lastChosen = chosen;
         }
         if (lastChosen) {
-          setCharPose(poseForSlot(lastChosen.xPct, lastChosen.yPct), "paru-bounce", false);
+          setCharPose(poseForSlot(lastChosen.xPct, lastChosen.yPct), "paru-bounce");
         }
         maybePlaceBombs();
       };
 
       const startTameSequence = () => {
         phase = "tame";
+        tameLaunchingFever = false;
         tameTimers.forEach(clearTimeout); tameTimers = [];
         clearAllTargets();
         clearAllBombs();
-        setCharPose("normal", "", false);
-        showSpeech("じゃ⋯⋯", "normal", 920);
+        if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+        speechEl?.classList.remove("show");
+        setCharPose(pickRandom(["smile1", "smile2", "giggle"]), "");
+        showCenterCallout("じゃ⋯⋯", "tame");
         tameTimers.push(setTimeout(() => {
           if (gameState !== "PLAYING" || phase !== "tame") return;
-          showSpeech("じゃ⋯⋯⋯⋯⋯⋯", "normal", 960);
+          showCenterCallout("じゃ⋯⋯⋯⋯⋯⋯", "tame");
           tameTimers.push(setTimeout(() => {
             if (gameState !== "PLAYING" || phase !== "tame") return;
             if (Math.random() < 0.60) {
-              startFever();
+              tameLaunchingFever = true;
+              setCharPose(Math.random() < 0.5 ? "point_you" : "point_you2", "paru-bounce");
+              showCenterCallout("じゃ⋯⋯⋯⋯⋯⋯君！！", "tame");
+              tameTimers.push(setTimeout(() => {
+                if (gameState !== "PLAYING" || phase !== "tame") return;
+                startFever();
+              }, 460));
             } else {
+              hideCenterCallout();
               phase = "normal";
-              showSpeech("こっち！", "normal", 850);
               pickNewTargets();
+              showSpeech("こっち！", "normal", 900);
             }
           }, 900));
         }, 850));
@@ -32675,16 +33261,19 @@ const APP_VERSION = "v2026.12.30-r9.18";
 
       const startFever = () => {
         phase = "fever";
+        tameLaunchingFever = false;
         tameTimers.forEach(clearTimeout); tameTimers = [];
         clearAllTargets();
         clearAllBombs();
+        if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+        speechEl?.classList.remove("show");
         feverRemain = 6.00;
         if (feverTimerEl) feverTimerEl.textContent = feverRemain.toFixed(2);
         feverBanner?.classList.add("show");
-        feverCallout?.classList.add("show");
+        showCenterCallout("連打！全てを空けろ！！", "fever");
         stage.classList.add("is-fever");
-        setCharPose(Math.random() < 0.5 ? "point_you" : "point_you2", "paru-bounce", false);
-        showSpeech("じゃ⋯⋯⋯⋯⋯⋯君！！", "fever", 1300);
+        setCharPose(Math.random() < 0.5 ? "point_you" : "point_you2", "paru-bounce");
+        playWhistleBurst(0, 0.38, 0.28);
         playCanPourSfx();
         startParuClapLoop();
         canSlots.forEach((s) => s.el?.classList.add("is-fever-glow"));
@@ -32692,22 +33281,23 @@ const APP_VERSION = "v2026.12.30-r9.18";
         clapTimer = setInterval(() => {
           if (gameState !== "PLAYING" || phase !== "fever") return;
           clapToggle = !clapToggle;
-          setCharPose(clapToggle ? "clap1" : "clap2", "paru-clap", false);
+          setCharPose(clapToggle ? "clap1" : "clap2", "paru-clap");
         }, 140);
       };
 
       const endFever = () => {
         phase = "cooldown";
+        tameLaunchingFever = false;
         if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
         stopParuClapLoop();
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        hideCenterCallout();
         stage.classList.remove("is-fever");
         canSlots.forEach((s) => {
           s.el?.classList.remove("is-fever-glow");
           s.el?.classList.add("is-cooldown-dim");
         });
-        setCharPose("heart2", "paru-bounce", false);
+        setCharPose("heart2", "paru-bounce");
         showSpeech("おつかれ🌟（ちょっと休憩）", "cooldown", 950);
         if (cooldownTimer) clearTimeout(cooldownTimer);
         cooldownTimer = setTimeout(() => {
@@ -32719,9 +33309,9 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }, 950);
       };
 
-      const triggerSunn = (customMsg = "") => {
-        playSunnSfx();
-        setCharPose("normal", "", true);
+      const triggerSunn = (customMsg = "", skipSfx = false) => {
+        if (!skipSfx) playSunnSfx();
+        setCharPose(pickRandom(["smile1", "smile2", "smile3", "smile4", "smile5", "giggle"]), "paru-bounce");
         showSpeech(customMsg || pickRandom(SUNN_LINES), "sunn", 1250);
       };
 
@@ -32747,7 +33337,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         combo = 0;
         lives = Math.max(0, lives - 1);
         triggerDamageFlash();
-        triggerSunn(kind === "bomb" ? "ボンッ！ばくだん触ったね……" : pickRandom(SUNN_LINES));
+        triggerSunn(kind === "bomb" ? "ボンッ！ばくだん触ったね……" : pickRandom(SUNN_LINES), true);
         updateHud();
         if (lives <= 0) {
           endGame();
@@ -32769,7 +33359,11 @@ const APP_VERSION = "v2026.12.30-r9.18";
         if (!slot) return;
 
         if (phase === "tame") {
-          triggerSunn();
+          if (tameLaunchingFever) {
+            startFever();
+          } else {
+            triggerSunn();
+          }
           return;
         }
 
@@ -32822,6 +33416,12 @@ const APP_VERSION = "v2026.12.30-r9.18";
             playLevelUpSfx();
             spawnSparklesOn(fxParticles, cw * 0.5, ch * 0.36, 22);
             showSpeech(`🔥 LV.${diffTier + 1}！もっと飲もう！！`, "fever", 1250);
+            if (scorePill) {
+              scorePill.classList.remove("is-lvup");
+              void scorePill.offsetWidth;
+              scorePill.classList.add("is-lvup");
+              setTimeout(() => scorePill?.classList.remove("is-lvup"), 650);
+            }
           } else {
             let m30 = false, m40 = false;
             if (combo === 30 && !hit30) { hit30 = true; m30 = true; }
@@ -32830,7 +33430,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
               showSpeech(pickComboLine(combo, m30, m40), "normal", 980);
             }
           }
-          setCharPose(pickRandom(["smile1", "smile2", "smile3", "smile4", "smile5", "heart1", "heart2", "giggle"]), "paru-bounce", false);
+          setCharPose(pickRandom(["smile1", "smile2", "smile3", "smile4", "smile5", "heart1", "heart2", "giggle"]), "paru-bounce");
           updateHud();
           if (targets.size === 0) {
             if (pickNextTimer) clearTimeout(pickNextTimer);
@@ -32844,7 +33444,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
       };
 
-      // Result screen full-screen opened beer can piling (exact-column additive heightmap + shake-to-clear)
+      // Result screen full-screen opened beer can piling (Yunomin exact-column additive heightmap + half-screen crush + shake-to-clear)
       const resetResultPile = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         resPileCanvas.width = Math.max(1, Math.round(cw * dpr));
@@ -32858,6 +33458,8 @@ const APP_VERSION = "v2026.12.30-r9.18";
         resFallingCans = [];
         resPileCount = 0;
         resPileFull = false;
+        crushStarted = false;
+        lastCrushSfxTs = 0;
         resTapBatch = 0;
         resCollapsing = false;
         shakePromptShown = false;
@@ -32873,41 +33475,147 @@ const APP_VERSION = "v2026.12.30-r9.18";
         }
         return Math.max(0, Math.min(1, minH / ch));
       };
+      const getPileAvgFillRatio = () => {
+        if (!resPileCols.length || ch <= 0) return 0;
+        let sum = 0;
+        for (let i = 0; i < resPileCols.length; i++) sum += resPileCols[i];
+        return Math.max(0, Math.min(1, (sum / resPileCols.length) / ch));
+      };
+      const getPileMaxFillRatio = () => {
+        if (!resPileCols.length || ch <= 0) return 0;
+        let maxH = resPileCols[0];
+        for (let i = 1; i < resPileCols.length; i++) {
+          if (resPileCols[i] > maxH) maxH = resPileCols[i];
+        }
+        return Math.max(0, Math.min(1, maxH / ch));
+      };
+      const drawCanSprite = (tCtx, c, popScale = 1) => {
+        const im = openCanImgs[c.canIdx];
+        if (!im || !im.complete || im.naturalWidth <= 0) return;
+        const crush = Math.max(0, Math.min(1, c.crush || 0));
+        const sx = (1 + crush * 0.24) * popScale;
+        const sy = (1 - crush * 0.54) * popScale;
+        const rot = (c.rot || 0) + crush * (c.crushTilt || 0);
+        tCtx.save();
+        tCtx.translate(c.x, c.y);
+        tCtx.rotate(rot);
+        tCtx.scale(sx, sy);
+        tCtx.shadowColor = "rgba(0,0,0,0.42)";
+        tCtx.shadowBlur = 5;
+        tCtx.shadowOffsetY = 2;
+        tCtx.drawImage(im, -c.w * 0.5, -c.h * 0.5, c.w, c.h);
+        if (crush > 0.12) {
+          tCtx.shadowColor = "transparent";
+          tCtx.shadowBlur = 0;
+          tCtx.shadowOffsetY = 0;
+          // Subtle aluminum dent shadow band + metallic crease zigzag on crushed cans
+          tCtx.fillStyle = `rgba(15, 23, 42, ${(0.36 * crush).toFixed(3)})`;
+          tCtx.beginPath();
+          tCtx.moveTo(-c.w * 0.36, -c.h * 0.16);
+          tCtx.lineTo(c.w * 0.36, -c.h * 0.04);
+          tCtx.lineTo(c.w * 0.34, c.h * 0.16);
+          tCtx.lineTo(-c.w * 0.34, c.h * 0.06);
+          tCtx.closePath();
+          tCtx.fill();
+          tCtx.strokeStyle = `rgba(255, 255, 255, ${(0.44 * crush).toFixed(3)})`;
+          tCtx.lineWidth = Math.max(1, c.w * 0.055);
+          tCtx.lineJoin = "round";
+          tCtx.beginPath();
+          tCtx.moveTo(-c.w * 0.32, -c.h * 0.06);
+          tCtx.lineTo(-c.w * 0.08, c.h * 0.08);
+          tCtx.lineTo(c.w * 0.10, -c.h * 0.09);
+          tCtx.lineTo(c.w * 0.32, c.h * 0.05);
+          tCtx.stroke();
+        }
+        tCtx.restore();
+      };
+      const updateAndRebuildCrushedPile = () => {
+        if (!resPileCtx || !resSettledCans.length) return;
+        let anyChanged = false;
+        let anyCrushed = false;
+        let sampleX = cw * 0.5;
+        let sampleY = ch * 0.85;
+        for (let i = 0; i < resSettledCans.length; i++) {
+          const sc = resSettledCans[i];
+          const colH = resPileCols[getPileColIndex(sc.x)] || 0;
+          const abovePx = Math.max(0, colH - (ch - sc.baseY));
+          if (abovePx > ch * 0.22) {
+            const targetCrush = Math.min(1, (abovePx - ch * 0.22) / (ch * 0.36));
+            const nextCrush = Math.max(sc.crush, Math.min(targetCrush, sc.crush + 0.28));
+            if (nextCrush - sc.crush >= 0.04) {
+              sc.crush = nextCrush;
+              const squishedHalf = sc.h * (1 - sc.crush * 0.54) * 0.34;
+              sc.y = Math.min(ch - squishedHalf, sc.baseY + sc.crush * sc.h * 0.24);
+              anyChanged = true;
+              sampleX = sc.x;
+              sampleY = sc.y;
+            }
+            if (sc.crush >= 0.2) anyCrushed = true;
+          }
+        }
+        if (anyChanged) {
+          resPileCtx.clearRect(0, 0, cw, ch);
+          for (let i = 0; i < resSettledCans.length; i++) {
+            drawCanSprite(resPileCtx, resSettledCans[i], 1);
+          }
+          const nowMs = performance.now();
+          if (nowMs - lastCrushSfxTs >= 420) {
+            lastCrushSfxTs = nowMs;
+            playCanCrushSfx();
+            spawnSparklesOn(resParticles, sampleX, sampleY, 8, ["#e2e8f0", "#ffffff", "#fde047", "#94a3b8"]);
+          }
+          if (!crushStarted && anyCrushed) {
+            crushStarted = true;
+            if (!resPileFull) {
+              const sp = document.getElementById("paruMgResSpeech");
+              if (sp) sp.textContent = "あっ！重みで下の缶がつぶれてきた〜！！😆🍺";
+            }
+          }
+        }
+      };
       const stampCanToPile = (c) => {
         const baseCol = getPileColIndex(c.x);
         const baseH = resPileCols[baseCol] || 0;
-        c.y = Math.max(c.h * 0.25, Math.min(ch - c.h * 0.34, ch - baseH - c.h * 0.34 + (Math.random() - 0.5) * 6));
-        const im = openCanImgs[c.canIdx];
-        if (resPileCtx && im && im.complete && im.naturalWidth > 0) {
-          resPileCtx.save();
-          resPileCtx.translate(c.x, c.y);
-          resPileCtx.rotate(c.rot);
-          resPileCtx.shadowColor = "rgba(0,0,0,0.42)";
-          resPileCtx.shadowBlur = 5;
-          resPileCtx.shadowOffsetY = 2;
-          resPileCtx.drawImage(im, -c.w * 0.5, -c.h * 0.5, c.w, c.h);
-          resPileCtx.restore();
+        const baseY = Math.max(c.h * 0.22, Math.min(ch - c.h * 0.32, ch - baseH - c.h * 0.32 + (Math.random() - 0.5) * 8));
+        c.y = baseY;
+        const settled = {
+          canIdx: c.canIdx,
+          x: c.x,
+          baseY,
+          y: baseY,
+          w: c.w,
+          h: c.h,
+          rot: c.rot,
+          crush: 0,
+          crushTilt: (Math.random() - 0.5) * 0.28,
+          seed: Math.random()
+        };
+        if (resPileCtx) {
+          drawCanSprite(resPileCtx, settled, 1);
         }
         const radius = c.w * 0.62;
         const c0 = Math.max(0, Math.floor((c.x - radius) / RES_PILE_COL_W));
         const c1 = Math.min(resPileCols.length - 1, Math.ceil((c.x + radius) / RES_PILE_COL_W));
         for (let col = c0; col <= c1; col++) {
           const dist = Math.abs((col + 0.5) * RES_PILE_COL_W - c.x);
-          if (dist <= radius && resPileCols[col] <= baseH + 34) {
+          if (dist <= radius && resPileCols[col] <= baseH + 28) {
             const dn = Math.min(1, dist / Math.max(1, radius));
-            const dome = Math.cos(dn * Math.PI * 0.44);
-            resPileCols[col] = Math.min(ch + 32, resPileCols[col] + c.h * 0.44 * dome);
+            const dome = Math.cos(dn * Math.PI * 0.45);
+            resPileCols[col] = Math.min(ch + 28, resPileCols[col] + c.h * 0.34 * dome);
           }
         }
         resPileCount++;
         playCanDropSfx(0.52, 0.94 + Math.random() * 0.20, false);
-        if (resSettledCans.length >= 260) resSettledCans.shift();
-        resSettledCans.push({ canIdx: c.canIdx, x: c.x, y: c.y, w: c.w, h: c.h, rot: c.rot });
+        if (resSettledCans.length >= 520) resSettledCans.shift();
+        resSettledCans.push(settled);
+        if (getPileAvgFillRatio() >= 0.44 || getPileMaxFillRatio() >= 0.52) {
+          updateAndRebuildCrushedPile();
+        }
         if (!shakePromptShown && resPileCount >= 28) {
           shakePromptShown = true;
           resShakePrompt?.classList.add("show");
         }
-        if (!resPileFull && getPileFillRatio() >= 0.94) {
+        if (!resPileFull && getPileFillRatio() >= 0.95) {
           resPileFull = true;
           playLevelUpSfx();
           spawnSparklesOn(resParticles, cw * 0.5, 48, 28);
@@ -32917,9 +33625,8 @@ const APP_VERSION = "v2026.12.30-r9.18";
       };
       const spawnResultCans = (x, y) => {
         if (resCollapsing) return;
-        resTapBatch++;
-        const count = Math.min(18, resTapBatch);
-        playCanOpenSfx(0.98 + Math.min(0.24, count * 0.015), 0.42);
+        const count = 7 + Math.floor(Math.random() * 3);
+        playCanOpenSfx(0.98 + Math.random() * 0.16, 0.42);
         let minH = 0;
         let lowestX = cw * 0.5;
         if (resPileCols.length) {
@@ -32929,31 +33636,33 @@ const APP_VERSION = "v2026.12.30-r9.18";
           }
           const lowCols = [];
           for (let c = 0; c < resPileCols.length; c++) {
-            if (resPileCols[c] <= minH + 28) lowCols.push(c);
+            if (resPileCols[c] <= minH + 24) lowCols.push(c);
           }
           const pickC = lowCols[Math.floor(Math.random() * lowCols.length)] || 0;
           lowestX = (pickC + 0.5) * RES_PILE_COL_W;
         }
-        const spawnY = Math.min(y, Math.max(38, ch - minH - 30));
+        const spawnY = Math.min(y, Math.max(36, ch - minH - 26));
         for (let i = 0; i < count; i++) {
-          const useLowBias = Math.random() < 0.58;
+          const useLowBias = Math.random() < 0.55;
           const t = count > 1 ? (i / (count - 1) - 0.5) * 2 : 0;
           const vx = useLowBias
-            ? Math.max(-290, Math.min(290, (lowestX - x) * (0.72 + Math.random() * 0.5)))
-            : Math.max(-230, Math.min(230, t * 190 + (Math.random() - 0.5) * 75));
+            ? Math.max(-280, Math.min(280, (lowestX - x) * (0.75 + Math.random() * 0.45)))
+            : Math.max(-220, Math.min(220, t * 185 + (Math.random() - 0.5) * 70));
           const scale = 0.88 + Math.random() * 0.24;
           resFallingCans.push({
             canIdx: Math.floor(Math.random() * CAN_COUNT_ASSETS),
-            x: Math.max(18, Math.min(cw - 18, x + (Math.random() - 0.5) * 30)),
-            y: spawnY + (Math.random() - 0.5) * 16,
+            x: Math.max(18, Math.min(cw - 18, x + (Math.random() - 0.5) * 26)),
+            y: spawnY + (Math.random() - 0.5) * 14,
             vx,
-            vy: -(130 + Math.random() * 140),
+            vy: -(140 + Math.random() * 140),
             w: 36 * scale,
             h: 69 * scale,
-            rot: (Math.random() - 0.5) * 0.55,
-            vrot: (Math.random() - 0.5) * 5.0,
+            rot: (Math.random() - 0.5) * 0.8,
+            vrot: (Math.random() - 0.5) * 4.5,
             bounces: 0,
             age: 0,
+            crush: 0,
+            crushTilt: 0,
             collapsing: false
           });
         }
@@ -32966,11 +33675,12 @@ const APP_VERSION = "v2026.12.30-r9.18";
         if (gameState !== "RESULT" || resCollapsing) return;
         if (resPileCount === 0 && resFallingCans.length === 0) return;
         resCollapsing = true;
+        crushStarted = false;
         shakePromptShown = false;
         resShakePrompt?.classList.remove("show");
         playClatterSfx();
         forceVibrate([45, 25, 65]);
-        // Clear static pile & tumble settled cans off bottom
+        // Clear static pile & tumble settled cans (preserving crushed deformation!) off bottom
         if (resPileCtx) resPileCtx.clearRect(0, 0, cw, ch);
         resPileCols = new Array(Math.max(1, Math.ceil(cw / RES_PILE_COL_W))).fill(0);
         const tumbled = resSettledCans.map((sc) => {
@@ -32978,11 +33688,13 @@ const APP_VERSION = "v2026.12.30-r9.18";
           return {
             canIdx: sc.canIdx,
             x: sc.x, y: sc.y, w: sc.w, h: sc.h, rot: sc.rot,
+            crush: sc.crush || 0,
+            crushTilt: sc.crushTilt || 0,
             vx: dir * (120 + Math.random() * 280),
             vy: -(180 + Math.random() * 260),
             vrot: dir * (5 + Math.random() * 8),
             bounces: 99,
-            age: 0,
+            age: 0.2,
             collapsing: true
           };
         });
@@ -33017,57 +33729,67 @@ const APP_VERSION = "v2026.12.30-r9.18";
             }
             activeCollapseCount++;
           } else {
-            c.vy += 520 * dt;
+            c.vy += 380 * dt;
             c.vx *= Math.max(0, 1 - dt * 0.45);
             c.x += c.vx * dt;
             c.y += c.vy * dt;
             c.rot += c.vrot * dt;
-            const margin = c.w * 0.35;
+            const margin = c.w * 0.22;
             if (c.x < margin) { c.x = margin; c.vx = Math.abs(c.vx) * 0.55; }
             else if (c.x > cw - margin) { c.x = cw - margin; c.vx = -Math.abs(c.vx) * 0.55; }
             if (c.vy > 0) {
               const surfH = getPileSurfaceAt(c.x);
-              const groundY = ch - surfH - c.h * 0.34;
+              const groundY = ch - surfH - c.h * 0.30;
               if (c.y >= groundY) {
                 let rolled = false;
                 if (!resPileFull && c.bounces < 3) {
-                  const lh = c.x - 32 >= margin ? getPileSurfaceAt(c.x - 32) : surfH;
-                  const rh = c.x + 32 <= cw - margin ? getPileSurfaceAt(c.x + 32) : surfH;
-                  const lowerL = c.x - 32 >= margin && lh < surfH - 18;
-                  const lowerR = c.x + 32 <= cw - margin && rh < surfH - 18;
+                  const lh = c.x - 34 >= margin ? getPileSurfaceAt(c.x - 34) : surfH;
+                  const rh = c.x + 34 <= cw - margin ? getPileSurfaceAt(c.x + 34) : surfH;
+                  const lowerL = c.x - 34 >= margin && lh < surfH - 16;
+                  const lowerR = c.x + 34 <= cw - margin && rh < surfH - 16;
                   if (lowerL || lowerR) {
                     const dir = (lowerL && lowerR) ? (lh <= rh ? -1 : 1) : (lowerL ? -1 : 1);
                     c.y = groundY - 2;
-                    c.vy = -(75 + Math.random() * 55);
-                    c.vx = dir * (95 + Math.random() * 75);
+                    c.vy = -(55 + Math.random() * 40);
+                    c.vx = dir * (80 + Math.random() * 65);
                     c.bounces++;
                     rolled = true;
                   }
                 }
                 if (!rolled) {
-                  if (!resPileFull || resPileCount < 680) {
+                  if (!resPileFull || resPileCount < 1200) {
                     stampCanToPile(c);
                     resFallingCans.splice(i, 1);
                     continue;
-                  } else if (c.age > 1.6) {
+                  } else if (c.age > 1.8) {
                     resFallingCans.splice(i, 1);
                     continue;
+                  } else {
+                    c.y = groundY;
+                    c.vy = 0;
+                    c.vx *= 0.85;
+                    c.vrot *= 0.85;
                   }
                 }
               }
             }
+            if (resPileFull && resPileCount >= 1200 && c.age > 1.8) {
+              resFallingCans.splice(i, 1);
+              continue;
+            }
           }
-          const im = openCanImgs[c.canIdx];
-          if (im && im.complete && im.naturalWidth > 0) {
-            tCtx.save();
-            tCtx.translate(c.x, c.y);
-            tCtx.rotate(c.rot);
-            tCtx.shadowColor = "rgba(0,0,0,0.42)";
-            tCtx.shadowBlur = 6;
-            tCtx.shadowOffsetY = 2;
-            tCtx.drawImage(im, -c.w * 0.5, -c.h * 0.5, c.w, c.h);
-            tCtx.restore();
+          let popScale = 1.0;
+          if (!c.collapsing && c.age < 0.14) {
+            const p = c.age / 0.14;
+            popScale = p < 0.65 ? (0.35 + (p / 0.65) * 0.79) : (1.14 - ((p - 0.65) / 0.35) * 0.14);
           }
+          const alpha = (!c.collapsing && resPileFull && resPileCount >= 1200 && c.age > 1.4)
+            ? Math.max(0, 1 - (c.age - 1.4) / 0.4)
+            : 1;
+          tCtx.save();
+          tCtx.globalAlpha = alpha;
+          drawCanSprite(tCtx, c, popScale);
+          tCtx.restore();
         }
         if (resCollapsing && activeCollapseCount === 0 && resFallingCans.length === 0) {
           resCollapsing = false;
@@ -33149,8 +33871,9 @@ const APP_VERSION = "v2026.12.30-r9.18";
 
       const showResult = () => {
         gameState = "RESULT";
+        tameLaunchingFever = false;
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        hideCenterCallout();
         stopParuClapLoop();
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
@@ -33176,24 +33899,27 @@ const APP_VERSION = "v2026.12.30-r9.18";
         document.getElementById("paruMgResRank").textContent = rankStr;
         const bestLbl = document.getElementById("paruMgResBestLbl");
         if (bestLbl) bestLbl.textContent = isNewBest ? "👑 NEW HIGH SCORE!! 👑" : "✨ HIGH SCORE ✨";
-        document.getElementById("paruMgResBestNote").textContent = highScore.toLocaleString();
+        const bestNoteEl = document.getElementById("paruMgResBestNote");
+        if (bestNoteEl) bestNoteEl.textContent = highScore.toLocaleString();
         const resSp = document.getElementById("paruMgResSpeech");
         if (resSp) resSp.textContent = sessionCans >= 20 ? "ぷはーーっ！すっごい飲みっぷりじゃん🍻🌟" : "おつかれ乾杯ーっ！もっと飲めるっしょ？🌟";
         if (resBg) resBg.src = pickResultPortrait();
         resParticles = [];
         resetResultPile();
         resOv.classList.add("show");
+        requestAnimationFrame(() => fitResHighScore());
         spawnSparklesOn(resParticles, cw * 0.5, ch * 0.42, 26);
       };
 
       const endGame = () => {
         if (gameState !== "PLAYING") return;
         gameState = "FINISHING";
+        tameLaunchingFever = false;
         clearAllTargets();
         clearAllBombs();
         if (clapTimer) { clearInterval(clapTimer); clapTimer = null; }
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        hideCenterCallout();
         stopParuClapLoop();
         stage.classList.remove("is-fever");
         playWhistleBurst(0, 0.11, 0.22);
@@ -33209,19 +33935,21 @@ const APP_VERSION = "v2026.12.30-r9.18";
         stopMiniGameCutinBoomSfx(0.22);
         preloadAssets();
         clearAllTimers();
-        score = 0; normalScore = 0; diffTier = 0; combo = 0; maxCombo = 0;
+        score = 0; normalScore = 0; diffTier = 0; combo = 0; maxCombo = 0; lastDisplayedCombo = 0;
         sessionCans = 0; lives = 3; hit30 = false; hit40 = false;
         phase = "normal"; feverRemain = 0; turnsSinceEvent = 0; bombTurnsSinceSeen = 0;
+        tameLaunchingFever = false;
         flyingCans = []; fxParticles = []; resParticles = [];
         lastSpeechText = "";
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        hideCenterCallout();
+        scorePill?.classList.remove("is-lvup");
         stopParuClapLoop(0.08);
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
         resetResultPile();
         buildTableCans();
-        setCharPose("normal", "", false);
+        setCharPose("smile1", "");
         introOv.classList.remove("show");
         startOv.classList.remove("show");
         resOv.classList.remove("show");
@@ -33333,6 +34061,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       };
 
       const openModal = () => {
+        stopSlotBgm(0.22);
         preloadMiniGameCutinBoomSfx();
         preloadAssets();
         syncCreditForTitleShop();
@@ -33352,8 +34081,9 @@ const APP_VERSION = "v2026.12.30-r9.18";
         clearAllTimers();
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
         flyingCans = []; fxParticles = []; titleParticles = []; resParticles = [];
+        tameLaunchingFever = false;
         feverBanner?.classList.remove("show");
-        feverCallout?.classList.remove("show");
+        hideCenterCallout();
         stopParuClapLoop(0.08);
         stage.classList.remove("is-fever");
         speechEl?.classList.remove("show");
@@ -33365,6 +34095,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         resetResultPile();
         modal.classList.remove("open");
         document.body.classList.remove("paru-mg-open");
+        resumeSlotBgmIfNeeded();
       };
 
       // Event bindings
@@ -33395,13 +34126,9 @@ const APP_VERSION = "v2026.12.30-r9.18";
         resetResultPile();
         playIntroCutin();
       });
-      resShakePrompt?.addEventListener("pointerdown", (e) => {
-        e.stopPropagation();
-        triggerShakeCollapse();
-      });
       resOv.addEventListener("pointerdown", (e) => {
         if (gameState !== "RESULT") return;
-        if (e.target.closest("button") || e.target === resShakePrompt) return;
+        if (e.target.closest("button")) return;
         // Request iOS 13+ DeviceMotion permission cleanly on first tap inside result screen
         if (!motionPermissionAsked && typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
           motionPermissionAsked = true;
@@ -33441,12 +34168,18 @@ const APP_VERSION = "v2026.12.30-r9.18";
         bombIds: Array.from(bombs),
         canCount: canSlots.length,
         speechText: lastSpeechText,
+        speechSide: lastSpeechSide,
+        whistleCount,
+        levelUpSfxCount,
         resPileCount,
         resPileFillRatio: Number(getPileFillRatio().toFixed(3)),
+        pileAvgFillRatio: Number(getPileAvgFillRatio().toFixed(3)),
+        crushedCanCount: resSettledCans.filter((sc) => (sc.crush || 0) >= 0.2).length,
         resPileFull,
         shakePromptVisible: !!resShakePrompt?.classList.contains("show"),
         feverCalloutVisible: !!feverCallout?.classList.contains("show"),
         feverCalloutText: feverCallout?.textContent || "",
+        feverCalloutMode: feverCallout?.classList.contains("is-tame") ? "tame" : (feverCallout?.classList.contains("is-fever") ? "fever" : "none"),
         clapLoaded: !!paruSfxBufs.clap,
         clapPlaying: !!activeClapSrc,
         dropLoaded: !!paruSfxBufs.drop,
@@ -33963,7 +34696,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         document.getElementById("floatingDebugPanel")?.classList.add("collapsed");
       }));
 
-      document.getElementById("soundBtn").addEventListener("click", (e) => { state.soundOn = !state.soundOn; e.target.textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; if (!state.soundOn) { if (typeof window._stopKijitoraOperaBgm === "function") window._stopKijitoraOperaBgm(0.15); } else { if (typeof window._unlockKijitoraBgmAudio === "function") window._unlockKijitoraBgmAudio(); } persistBundleToStorage(); });
+      document.getElementById("soundBtn").addEventListener("click", (e) => { state.soundOn = !state.soundOn; e.target.textContent = state.soundOn ? "🔊 音声: ON" : "🔇 音声: OFF"; if (!state.soundOn) { if (typeof window._stopKijitoraOperaBgm === "function") window._stopKijitoraOperaBgm(0.15); stopSlotBgm(0.15); } else { unlockWebAudioOnGesture(true); if (typeof window._unlockKijitoraBgmAudio === "function") window._unlockKijitoraBgmAudio(); resumeSlotBgmIfNeeded(); } persistBundleToStorage(); });
       document.getElementById("vibeBtn").addEventListener("click", (e) => { state.vibeOn = !state.vibeOn; e.target.textContent = state.vibeOn ? "📳 バイブ: ON" : "📴 バイブ: OFF"; persistBundleToStorage(); });
       document.getElementById("panelBgBrightnessRange")?.addEventListener("input", (e) => {
         applyPanelBgBrightness(e.target.value);
@@ -33984,6 +34717,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
       document.getElementById("backTitleBtn").addEventListener("click", () => document.getElementById("exitTitleModal").classList.add("open"));
       const cleanupForTitleReturn = () => {
         if (typeof window._restoreLaserIfActive === "function") window._restoreLaserIfActive();
+        stopSlotBgm(0.30);
         if (typeof window._restoreShakeCrumble === "function") window._restoreShakeCrumble();
         document.getElementById("gameLoupe")?.classList.remove("open");
         document.getElementById("dataCounterScreen")?.classList.remove("open");
@@ -34059,6 +34793,8 @@ const APP_VERSION = "v2026.12.30-r9.18";
           showWinMai(0, true, renNotice);
           document.getElementById("winMaiPopup")?.classList.add("single-line-fit");
           playTone(780, 0.14, "triangle", 0.12);
+        } else if (state.mode !== "BIG") {
+          switchSlotBgmRandom(0.35);
         }
         autoSaveActiveSlot();
       });
@@ -34343,7 +35079,7 @@ const APP_VERSION = "v2026.12.30-r9.18";
         const out = "<!DOCTYPE html>\n" + clone.outerHTML;
         const blob = new Blob([out], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.18"])[0]}_complete.html`; a.click();
+        a.href = url; a.download = `kijitora_slot_${(APP_VERSION.match(/r[\d.]+/i) || ["r9.19"])[0]}_complete.html`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
       });
       // 修正6: 差枚タップで右端履歴レール表示・他操作で即非表示
